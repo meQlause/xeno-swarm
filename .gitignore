@@ -16,3 +16,10 @@
 # Free-plan ElevenLabs output: not licensed for release
 /Assets/Audio/SFX_ElevenLabs_TEST/
 /Assets/Audio/SFX_ElevenLabs_TEST.meta
+__pycache__/
+*.pyc
+.claude/settings.local.json
+el.key
+*.key
+.env
+**/.claude/worktrees/

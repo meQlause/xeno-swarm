@@ -1,0 +1,5 @@
+#!/bin/sh
+git diff --cached --name-only | grep -qE '\.(cs|asmdef|editorconfig)$' || exit 0
+lint="$(git rev-parse --show-toplevel)/../tools/lint/lint.ps1"
+[ -f "$lint" ] || { echo "pre-commit: $lint not found, skipping local lint"; exit 0; }
+exec pwsh -NoProfile -File "$lint"
