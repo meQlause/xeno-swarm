@@ -31,6 +31,7 @@ namespace ALS.Player
         private MoveRules _moveRules;
         private AimRules _aimRules;
         private AimAssist _aimAssist;
+        private StatModifiers _stats;
         private Collider[] _hits;
         private Vector3[] _targets;
         private Vector3 _velocity;
@@ -40,6 +41,11 @@ namespace ALS.Player
         public bool IsAiming => _aimDirection.sqrMagnitude > 0f;
 
         public Vector3 AimDirection => _aimDirection;
+
+        public void Bind(StatModifiers stats)
+        {
+            _stats = stats;
+        }
 
         public void Halt()
         {
@@ -90,7 +96,7 @@ namespace ALS.Player
         private void Move(float deltaTime)
         {
             var stick = MoveRules.ToWorld(_moveInput.ReadValue<Vector2>(), _data.ViewYaw);
-            _velocity = _moveRules.Step(_velocity, stick, deltaTime);
+            _velocity = _moveRules.Step(_velocity, stick, deltaTime, 1f + _stats.MoveSpeedBonus);
             var start = transform.position;
             var end = MoveRules.ClampToArena(start + (_velocity * deltaTime), _data.ArenaCenter, _data.ArenaRadius);
             _body.Move(end - start + (Physics.gravity * deltaTime));
@@ -118,7 +124,12 @@ namespace ALS.Player
 
         private void Animate(float deltaTime)
         {
-            var blend = LegBlend.Compute(_velocity, _yaw, _data.MaxSpeed, _data.IdleSpeed);
+            var blend = LegBlend.Compute(
+                _velocity,
+                _yaw,
+                _data.MaxSpeed * (1f + _stats.MoveSpeedBonus),
+                _data.IdleSpeed
+            );
             _animator.SetFloat(_moveXId, blend.x, _data.BlendDamping, deltaTime);
             _animator.SetFloat(_moveZId, blend.y, _data.BlendDamping, deltaTime);
         }

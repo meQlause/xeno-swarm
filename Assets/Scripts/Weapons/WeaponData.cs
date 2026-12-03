@@ -37,6 +37,21 @@ namespace ALS.Weapons
         [SerializeField]
         private LayerMask _hitMask;
 
+        [SerializeField]
+        private float _multiBoltSpreadDegrees = 10f;
+
+        [SerializeField]
+        private float _blastRadius = 1.5f;
+
+        [SerializeField]
+        private float _blastDamageFraction = 0.4f;
+
+        [SerializeField]
+        private int _blastCapacity = 32;
+
+        [SerializeField]
+        private LayerMask _blastMask;
+
         public int Damage => _damage;
 
         public float FireRate => _fireRate;
@@ -58,5 +73,15 @@ namespace ALS.Weapons
         public int PoolSize => _poolSize;
 
         public LayerMask HitMask => _hitMask;
+
+        public float MultiBoltSpreadDegrees => _multiBoltSpreadDegrees;
+
+        public float BlastRadius => _blastRadius;
+
+        public float BlastDamageFraction => _blastDamageFraction;
+
+        public int BlastCapacity => _blastCapacity;
+
+        public LayerMask BlastMask => _blastMask;
     }
 }

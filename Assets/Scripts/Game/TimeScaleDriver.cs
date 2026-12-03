@@ -13,13 +13,19 @@ namespace ALS.Game
 
         private static void Apply(TimeScaleController scale, GameState state)
         {
-            if (state == GameState.Paused)
+            Set(scale, TimeScaleSource.Pause, state == GameState.Paused);
+            Set(scale, TimeScaleSource.LevelUp, state == GameState.LevelUp);
+        }
+
+        private static void Set(TimeScaleController scale, TimeScaleSource source, bool isActive)
+        {
+            if (isActive)
             {
-                scale.Request(TimeScaleSource.Pause, 0f);
+                scale.Request(source, 0f);
                 return;
             }
 
-            scale.Release(TimeScaleSource.Pause);
+            scale.Release(source);
         }
     }
 }

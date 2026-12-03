@@ -32,7 +32,7 @@ namespace ALS.Game
         {
             playerHealth.Died += OnPlayerDied;
             director.WaveStarted += (wave, _) => _stats.StartWave(wave);
-            spawner.CrawlerDied += _stats.AddKill;
+            spawner.CrawlerDied += _ => _stats.AddKill();
         }
 
         public void Tick(float deltaTime)

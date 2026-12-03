@@ -11,16 +11,24 @@ namespace ALS.Weapons
         private TrailRenderer _trail;
 
         private WeaponData _data;
-        private DamageRules _rules;
+        private WeaponServices _services;
+        private BoltBlast _blast;
         private EffectPool _hitEffects;
         private Action<PlasmaBolt> _release;
         private Vector3 _direction;
         private float _travelled;
+        private int _pierceLeft;
 
-        public void Initialize(WeaponData data, DamageRules rules, EffectPool hitEffects, Action<PlasmaBolt> release)
+        public void Initialize(
+            WeaponData data,
+            WeaponServices services,
+            EffectPool hitEffects,
+            Action<PlasmaBolt> release
+        )
         {
             _data = data;
-            _rules = rules;
+            _services = services;
+            _blast = new BoltBlast(data, services.Rules);
             _hitEffects = hitEffects;
             _release = release;
         }
@@ -29,6 +37,7 @@ namespace ALS.Weapons
         {
             _direction = direction;
             _travelled = 0f;
+            _pierceLeft = _services.Stats.Pierce;
             transform.SetPositionAndRotation(origin, Quaternion.LookRotation(direction));
             _trail.Clear();
         }
@@ -63,13 +72,33 @@ namespace ALS.Weapons
 
         private void Strike(RaycastHit hit)
         {
-            if (hit.collider.TryGetComponent<IDamageable>(out var target))
+            var stats = _services.Stats;
+            var isDamageable = hit.collider.TryGetComponent<IDamageable>(out var target);
+            if (isDamageable)
             {
-                var stats = new HitStats(_data.Damage, 0f, _data.CritChance, _data.CritMultiplier);
-                target.ReceiveDamage(_rules.Roll(stats, hit.point, _direction));
+                var hitStats = new HitStats(
+                    _data.Damage,
+                    stats.DamageBonus,
+                    _data.CritChance + stats.CritChanceBonus,
+                    _data.CritMultiplier
+                );
+                target.ReceiveDamage(_services.Rules.Roll(hitStats, hit.point, _direction));
             }
 
             _hitEffects.Play(hit.point, Quaternion.LookRotation(hit.normal));
+            if (stats.HasExplosion)
+            {
+                _blast.Detonate(hit.point, stats.DamageBonus);
+            }
+
+            if (isDamageable && _pierceLeft > 0)
+            {
+                _pierceLeft--;
+                transform.position = hit.point;
+                _travelled += hit.distance;
+                return;
+            }
+
             _release(this);
         }
     }

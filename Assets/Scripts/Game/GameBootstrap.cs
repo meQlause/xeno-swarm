@@ -2,6 +2,7 @@ using ALS.Combat;
 using ALS.Core;
 using ALS.Enemies;
 using ALS.Player;
+using ALS.Progression;
 using ALS.UI;
 using ALS.Weapons;
 using UnityEngine;
@@ -18,6 +19,15 @@ namespace ALS.Game
 
         [SerializeField]
         private WeaponMount _weapon;
+
+        [SerializeField]
+        private PlayerRegen _regen;
+
+        [SerializeField]
+        private XpOrbField _orbs;
+
+        [SerializeField]
+        private ProgressionData _progression;
 
         [SerializeField]
         private WaveData _waves;
@@ -37,12 +47,15 @@ namespace ALS.Game
         {
             var random = new UnityRandomSource();
             var spawner = new PrefabSpawner();
-            _weapon.Bind(_player, new DamageRules(random), random, spawner);
+            var stats = new StatModifiers();
+            _player.Bind(stats);
+            _regen.Bind(stats);
+            _weapon.Bind(_player, new WeaponServices(new DamageRules(random), random, stats), spawner);
             var settings = _waves.ToSettings();
             var rules = new WaveRules(settings);
             var director = new WaveDirector(rules, settings);
             _burrows.Bind(director, rules, _player.transform, spawner);
-            BindSession(director);
+            BindSession(director, new SessionServices(stats, random, spawner));
         }
 
         private void Update()
@@ -50,14 +63,33 @@ namespace ALS.Game
             _flow.Tick(Time.deltaTime);
         }
 
-        private void BindSession(WaveDirector director)
+        private void BindSession(WaveDirector director, SessionServices services)
         {
             var states = new GameStateMachine();
             TimeScaleDriver.Bind(states, new TimeScaleController());
             _flow = new RunFlow(states, new SessionStats(), _hud, _data);
             var health = _playerHealth.Health;
             _flow.Bind(health, director, _burrows);
-            new HudPresenter(_hud, _data).Bind(health, director, _burrows);
+            var presenter = new HudPresenter(_hud, _data);
+            presenter.Bind(health, director, _burrows);
+            BindProgression(states, presenter, services);
+        }
+
+        private void BindProgression(GameStateMachine states, HudPresenter presenter, SessionServices services)
+        {
+            var tracker = new ExperienceTracker(new LevelCurve(_progression.ToCurve()));
+            var roller = new CardRoller(services.Random, _progression.ToWeights());
+            var effects = new UpgradeEffects(services.Stats, _playerHealth.Health);
+            new LevelUpFlow(states, _hud, _progression, roller).Bind(tracker, effects);
+            presenter.BindExperience(tracker);
+            _orbs.Bind(tracker, services.Stats, _player.transform, services.Spawner);
+            _burrows.CrawlerDied += _orbs.Drop;
+            _playerHealth.Health.Died += DisableOrbs;
+        }
+
+        private void DisableOrbs()
+        {
+            _orbs.enabled = false;
         }
     }
 }

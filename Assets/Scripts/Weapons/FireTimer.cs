@@ -4,10 +4,15 @@ namespace ALS.Weapons
 {
     public class FireTimer
     {
-        private readonly float _interval;
+        private float _interval;
         private float _cooldown;
 
         public FireTimer(float shotsPerSecond)
+        {
+            SetRate(shotsPerSecond);
+        }
+
+        public void SetRate(float shotsPerSecond)
         {
             _interval = 1f / shotsPerSecond;
         }

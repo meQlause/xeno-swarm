@@ -38,5 +38,16 @@ namespace ALS.Tests.EditMode
 
             Assert.AreEqual(16, shots);
         }
+
+        [Test]
+        public void SetRateChangesInterval()
+        {
+            var timer = new FireTimer(10f);
+            timer.TryFire(0f, true);
+            timer.SetRate(20f);
+            Assert.IsFalse(timer.TryFire(0.04f, true));
+            Assert.IsTrue(timer.TryFire(0.07f, true));
+            Assert.IsTrue(timer.TryFire(0.05f, true));
+        }
     }
 }

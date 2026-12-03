@@ -1,5 +1,6 @@
 using ALS.Combat;
 using ALS.Enemies;
+using ALS.Progression;
 using ALS.UI;
 
 namespace ALS.Game
@@ -27,6 +28,12 @@ namespace ALS.Game
             playerHealth.Changed += _hud.Health.SetHealth;
             director.WaveStarted += (wave, _) => ShowWave(wave);
             spawner.CrawlerDamaged += OnCrawlerDamaged;
+        }
+
+        public void BindExperience(ExperienceTracker tracker)
+        {
+            _hud.Experience.SetExperience(tracker.Progress, tracker.Level);
+            tracker.ExperienceChanged += _hud.Experience.SetExperience;
         }
 
         private void ShowWave(int wave)

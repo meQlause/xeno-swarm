@@ -26,28 +26,35 @@ namespace ALS.Tests.EditMode
         [Test]
         public void InsideDeadZoneDoesNotMove()
         {
-            var velocity = _rules.Step(Vector3.zero, new Vector3(0.1f, 0f, 0f), 1f);
+            var velocity = _rules.Step(Vector3.zero, new Vector3(0.1f, 0f, 0f), 1f, 1f);
             Assert.AreEqual(Vector3.zero, velocity);
+        }
+
+        [Test]
+        public void SpeedScaleRaisesTopSpeed()
+        {
+            var velocity = _rules.Step(Vector3.zero, Vector3.right, 10f, 1.08f);
+            Assert.AreEqual(6.48f, velocity.magnitude, Delta);
         }
 
         [Test]
         public void FullStickReachesMaxSpeedAndNoMore()
         {
-            var velocity = _rules.Step(Vector3.zero, Vector3.right, 10f);
+            var velocity = _rules.Step(Vector3.zero, Vector3.right, 10f, 1f);
             Assert.AreEqual(6f, velocity.magnitude, Delta);
         }
 
         [Test]
         public void AccelerationIsLimited()
         {
-            var velocity = _rules.Step(Vector3.zero, Vector3.right, 0.05f);
+            var velocity = _rules.Step(Vector3.zero, Vector3.right, 0.05f, 1f);
             Assert.AreEqual(2f, velocity.x, Delta);
         }
 
         [Test]
         public void ReleasedStickBrakesWithDeceleration()
         {
-            var velocity = _rules.Step(new Vector3(6f, 0f, 0f), Vector3.zero, 0.1f);
+            var velocity = _rules.Step(new Vector3(6f, 0f, 0f), Vector3.zero, 0.1f, 1f);
             Assert.AreEqual(1f, velocity.x, Delta);
         }
 

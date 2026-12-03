@@ -28,6 +28,12 @@ namespace ALS.UI
         [SerializeField]
         private GameOverScreen _gameOver;
 
+        [SerializeField]
+        private ExperienceBar _experience;
+
+        [SerializeField]
+        private LevelUpPanel _levelUp;
+
         public HealthBar Health => _health;
 
         public WaveLabel Wave => _wave;
@@ -43,5 +49,9 @@ namespace ALS.UI
         public PauseMenu PauseMenu => _pauseMenu;
 
         public GameOverScreen GameOver => _gameOver;
+
+        public ExperienceBar Experience => _experience;
+
+        public LevelUpPanel LevelUp => _levelUp;
     }
 }

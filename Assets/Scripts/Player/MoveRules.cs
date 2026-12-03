@@ -34,14 +34,14 @@ namespace ALS.Player
             return new Vector3(center.x + offset.x, position.y, center.y + offset.y);
         }
 
-        public Vector3 Step(Vector3 velocity, Vector3 worldStick, float deltaTime)
+        public Vector3 Step(Vector3 velocity, Vector3 worldStick, float deltaTime, float speedScale)
         {
-            var target = TargetVelocity(worldStick);
+            var target = TargetVelocity(worldStick, speedScale);
             var rate = target.sqrMagnitude > 0f ? _acceleration : _deceleration;
             return Vector3.MoveTowards(velocity, target, rate * deltaTime);
         }
 
-        private Vector3 TargetVelocity(Vector3 worldStick)
+        private Vector3 TargetVelocity(Vector3 worldStick, float speedScale)
         {
             var magnitude = worldStick.magnitude;
             if (magnitude <= _deadZone)
@@ -50,7 +50,7 @@ namespace ALS.Player
             }
 
             var strength = Mathf.Clamp01((magnitude - _deadZone) / (1f - _deadZone));
-            return worldStick / magnitude * (strength * _maxSpeed);
+            return worldStick / magnitude * (strength * _maxSpeed * speedScale);
         }
     }
 }

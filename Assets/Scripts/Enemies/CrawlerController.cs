@@ -40,7 +40,7 @@ namespace ALS.Enemies
 
         public event Action<DamageInfo> Damaged;
 
-        public event Action Died;
+        public event Action<Vector3> Died;
 
         public void Initialize(EnemyData data, CrawlerContext context, Action<CrawlerController> release)
         {
@@ -186,7 +186,7 @@ namespace ALS.Enemies
             _animator.Play(_deathId, 0, 0f);
             _context.DeathEffects.Play(transform.position, Quaternion.identity);
             _context.Gibs.Play(transform.position, Quaternion.identity);
-            Died?.Invoke();
+            Died?.Invoke(transform.position);
         }
     }
 }

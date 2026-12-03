@@ -25,3 +25,10 @@ MonoBehaviour:
   _hitMask:
     serializedVersion: 2
     m_Bits: 257
+  _multiBoltSpreadDegrees: 10
+  _blastRadius: 1.5
+  _blastDamageFraction: 0.4
+  _blastCapacity: 32
+  _blastMask:
+    serializedVersion: 2
+    m_Bits: 256

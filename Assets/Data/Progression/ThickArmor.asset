@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34515ac7b34da2248bc52c38aac39b30, type: 3}
+  m_Name: ThickArmor
+  m_EditorClassIdentifier: ALS.Progression::ALS.Progression.UpgradeData
+  _id: ThickArmor
+  _title: Thick Armor
+  _description: +20 max HP and heal 20
+  _icon: {fileID: 21300000, guid: 3eaf54db00507714dacc5e49361ea058, type: 3}
+  _rarity: 0
+  _maxStacks: 5
+  _effect: 3
+  _amount: 20
