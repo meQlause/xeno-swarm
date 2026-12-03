@@ -1,0 +1,128 @@
+# MECHANICS — Alien Last Stand (approved 2026-12-03)
+
+Endless twin-stick survival in the Crash Site crater. Survive waves of Xeno Crawlers, a Brood Titan every 5th wave.
+No win state: the run ends when the player dies. Score = wave reached, kills, seconds survived (`GameOverScreen`).
+Every number below is a starting value, stored in a ScriptableObject under `Assets/Data/<Module>/`, tuned in play-tests.
+
+## 0. Decisions (approved 2026-12-03)
+| # | Question | Proposal |
+|---|----------|----------|
+| D1 | Swarm tech | MVP: pooled GameObject crawlers (seek + separation), hard cap **150 alive**. Target: 150 crawlers at 60 fps on a mid-range Android phone. If the profiler misses it, switch to Jobs/Burst + flow field + VAT (task 13) |
+| D2 | Weapon unlocks | Only Plasma Blaster has art. Slots 2–4 show locked. Shotgun / Laser / Rocket come later as "New weapon" cards |
+| D3 | Level-up | Game pauses, 3 cards, pick 1 |
+| D4 | Retry | Retry reloads the scene. Best wave is saved on the phone |
+
+## 1. Player (`ALS.Player`) — data `PlayerData`
+- Left stick moves: speed 6 m/s, acceleration 40 m/s², stop 50 m/s², dead zone 0.15. `CharacterController`, stays inside the arena radius.
+- Right stick aims. Stick past 0.35 → body turns to it (900°/s) and the weapon fires automatically.
+  Right stick idle → body faces move direction, no firing.
+- Aim assist: when an enemy is within 12° of the aim direction and 14 m, aim snaps to the nearest one.
+- Legs: Animator 2D blend tree on the move vector in body space → Run_Forward / Run_Back / Strafe_Left / Strafe_Right,
+  Idle under 0.1 m/s. Upper body: Shoot, Hit, WeaponSwitch, Death.
+- HP 100, 0.5 s invulnerable after a hit, no regen (an upgrade adds it). Death → Death clip → Game Over after 1.5 s.
+- Later (needs a new clip): dash.
+
+## 2. Combat rules (`ALS.Combat`, plain C#, tested first)
+- `damage = round(base × (1 + damageBonus) × (isCrit ? critMultiplier : 1))`, crit when `roll < critChance`.
+- Random rolls go through an `IRandomSource` so tests are deterministic.
+- `Health`: current, max, `Damaged(DamageInfo)`, `Died` events. `DamageInfo` = amount, isCrit, point, direction.
+
+## 3. Weapons (`ALS.Weapons`) — data `WeaponData`
+| Plasma Blaster | Value |
+|----------------|-------|
+| Damage / fire rate | 10 / 8 shots per s |
+| Bolt speed / range | 40 m/s / 18 m |
+| Spread / pierce | 2° / 0 |
+| Crit chance / multiplier | 10% / ×2 |
+| Knockback | 0.5 m |
+Bolts are pooled; hit = `VFX_PlasmaHit`, muzzle = `VFX_MuzzleFlash`, shell = `ShellEject`. Bolts stop at barricades.
+
+## 4. Enemies (`ALS.Enemies`)
+**Xeno Crawler** — data `EnemyData`
+- HP `20 × (1 + 0.15 × (wave − 1))`. Speed `3.5 × (1 + 0.02 × (wave − 1))`, max 5.5 m/s.
+- Seeks the player, keeps 0.8 m apart from other crawlers, walks around props.
+- Attack: in range 1.2 m → 0.4 s wind-up (Attack clip) → 10 damage → 1 s cooldown.
+- Hit: white flash 0.06 s + knockback. Death: gibs + `VFX_CrawlerDeath`, drops 1 XP orb.
+
+**Waves** — data `WaveTable` (plain C# `WaveRules`, tested first)
+- Crawlers in wave `n`: `12 + 6 × (n − 1)`. Spawn rate `min(4 + 0.5 × (n − 1), 12)` per s. Alive cap 150.
+- Active burrows `min(6, 2 + n / 2)`. A burrow rumbles (`VFX_BurrowRumble`) 1 s before it spawns.
+- Wave ends when all its crawlers are dead → 3 s break → banner "WAVE n" + `wave_start`.
+- Every 5th wave is a boss wave: Brood Titan + half the normal crawlers.
+
+**Brood Titan** — data `BossData`
+- HP `1500 × (1 + 0.5 × (bossIndex − 1))`, speed 2 m/s. Enters with Roar (1.5 s) + big camera shake.
+- Player within 5 m → Stomp: 0.8 s red ring warning, 25 damage in 4 m, `VFX_BossStomp`.
+- Otherwise every 3 s, alternating: Spit (3 `AcidGlob`, 20° fan, 15 damage each, `VFX_AcidHit`) or Spawn (8 crawlers).
+- Death: `BroodTitan_Gibs` + `VFX_BossDeath` + long hitstop.
+
+## 5. Progression (`ALS.Progression`, plain C#, tested first) — data `ProgressionData`, `UpgradeData`
+- XP orbs (`VFX_XPOrb`): pulled in within 3 m at 15 m/s, `pickup_xp`. Cap 200 orbs on the ground (oldest merges).
+- XP for next level: `round(5 × level^1.3)`.
+- Level-up: pause, roll 3 different cards. Rarity weights: Common 60, Rare 28, Epic 10, Legendary 2.
+  An upgrade at its max stacks is not offered.
+- `Rarity` moves from `ALS.UI` to `ALS.Core` (shared type). Progression owns `UpgradeData`; Game maps it to `CardData`.
+
+| Upgrade | Rarity | Effect | Max |
+|---------|--------|--------|-----|
+| Sharp Rounds | Common | +15% damage | 5 |
+| Rapid Fire | Common | +12% fire rate | 5 |
+| Light Boots | Common | +8% move speed | 3 |
+| Thick Armor | Common | +20 max HP, heal 20 | 5 |
+| Magnet | Common | +40% pickup radius | 3 |
+| Weak Spot | Rare | +5% crit chance | 4 |
+| Piercing | Rare | +1 pierce | 3 |
+| Nanobots | Rare | +1 HP per s | 3 |
+| Triple Tap | Epic | +1 bolt, 10° spread | 2 |
+| Blast Radius | Legendary | bolts explode, 1.5 m, 40% damage | 1 |
+
+## 6. Map (`ALS.Map`) — data `PropData`
+| Prop | HP | Behaviour |
+|------|----|-----------|
+| Barricade | 60 | Blocks crawlers and bolts. Below 50% → `Barricade_Damaged`. Breaks → gibs + `VFX_BarricadeBreak` |
+| Energy barrel | 15 | Explodes: 60 damage in 4 m to enemies, 20 to the player, chains to other barrels, `VFX_BarrelExplosion` |
+| Crystal | 30 | Shatters (`VFX_CrystalShatter`), drops 3 XP orbs |
+Arena = crater radius; burrows are the 6 spawn points. Props do not respawn during a run.
+
+## 7. Feedback (`ALS.Feedback`) — data `FeedbackData`
+- One time owner in Core (`TimeScaleController`): requests from Pause, LevelUp, Hitstop; the lowest scale wins.
+  All UI tweens use unscaled time.
+- Hitstop: player hurt 0.04 s, barrel 0.06 s, boss death 0.12 s.
+- Camera impulse (Cinemachine): per shot tiny, explosion medium, stomp / roar big.
+- VFX pool for every `VFX_*` prefab. Damage numbers on every hit, crits big.
+- Multi-kill: 5 kills within 0.3 s → `multi_kill` sound.
+
+## 8. Audio (`ALS.Audio`)
+- `SfxPlayer`: pooled AudioSources (24 voices), clip variations, ±6% pitch jitter, per-sound cooldown and max voices.
+- `Footsteps` moves onto `SfxPlayer` (its static dictionary goes). Music later.
+
+## 9. Game (`ALS.Game`) — `GameBootstrap` wires events to UI
+| Gameplay event | UI call |
+|----------------|---------|
+| Player health changed | `HealthBar.SetHealth`, `DamageFlash.Play` on hit, `LowHealthAlarm` under 30% |
+| XP / level changed | `ExperienceBar.SetExperience` |
+| Level-up | `LevelUpPanel.Show(cards, onPick)` |
+| Wave started | `WaveLabel.SetWave`, `BannerView.Show("WAVE n")` |
+| Boss spawned / hit / died | `BossBar.Show` / `SetHealth` / `Hide` |
+| Weapon selected / locked / cooldown | `WeaponBar.Select` / `SetLocked` / `SetCooldown` |
+| Enemy damaged | `DamageNumbers.Show(point, amount, isCrit)` |
+| Pause pressed | `PauseMenu.Show`; Resumed / RestartRequested / QuitRequested |
+| Player died | `GameOverScreen.Show(wave, kills, seconds)`; RetryRequested → reload |
+Game state: Playing → Paused / LevelUp → Playing → GameOver.
+
+## 10. Implementation tasks (one agent each, run in order, each ends with `lint.ps1` green + play-test)
+| # | Task | Module | Done when |
+|---|------|--------|-----------|
+| 1 | Core: `TimeScaleController`, `GameState`, `IRandomSource`, move `Rarity` | Core, UI | tests pass |
+| 2 | Combat: `Health`, `DamageInfo`, `DamageRules` | Combat | tests pass |
+| 3 | Player: move, aim, assist, leg blend tree | Player | runs and turns in CrashSite |
+| 4 | Plasma Blaster: auto-fire, pooled bolts | Weapons | bolts hit a dummy |
+| 5 | Crawler: chase, separate, attack, die, pooled; simple burrow spawner | Enemies | crawlers chase and die |
+| 6 | **Playable slice**: `GameBootstrap`, HP, pause, Game Over, retry | Game | a full run is playable |
+| 7 | Waves: `WaveRules` + director + banners | Enemies, Game | waves 1–10 play |
+| 8 | XP orbs, level curve, card rolls, upgrades | Progression, Weapons, Game | cards change stats |
+| 9 | Props: barricade, barrel, crystal | Map | all three break |
+| 10 | Brood Titan | Enemies | boss wave 5 playable |
+| 11 | Juice: hitstop, impulse, VFX pool, damage numbers | Feedback, Game | effects visible |
+| 12 | `SfxPlayer`, Footsteps refactor, all SFX hooked | Audio, Game | no static state left |
+| 13 | Stress test: 150 crawlers, profile; Jobs/VAT only if below target | Enemies | profiler report |
