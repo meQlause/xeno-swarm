@@ -34,7 +34,11 @@ namespace ALS.Map
 
         public event Action<Vector3, int> CrystalShattered;
 
-        public event Action BarrelExploded;
+        public event Action<Vector3> BarrelExploded;
+
+        public event Action<Vector3> BarricadeHit;
+
+        public event Action<Vector3> BarricadeBroken;
 
         public void Bind(Transform player, IDamageable victim, ISpawner spawner)
         {
@@ -45,6 +49,8 @@ namespace ALS.Map
             foreach (var barricade in _barricades)
             {
                 barricade.Bind(_breakEffects);
+                barricade.Hit += RaiseBarricadeHit;
+                barricade.Broken += RaiseBarricadeBroken;
             }
 
             foreach (var barrel in _barrels)
@@ -67,9 +73,19 @@ namespace ALS.Map
             _shatterEffects.Recycle();
         }
 
-        private void RaiseBarrelExploded()
+        private void RaiseBarricadeHit(Vector3 position)
         {
-            BarrelExploded?.Invoke();
+            BarricadeHit?.Invoke(position);
+        }
+
+        private void RaiseBarricadeBroken(Vector3 position)
+        {
+            BarricadeBroken?.Invoke(position);
+        }
+
+        private void RaiseBarrelExploded(Vector3 position)
+        {
+            BarrelExploded?.Invoke(position);
         }
 
         private void RaiseCrystalShattered(Vector3 position, int orbs)

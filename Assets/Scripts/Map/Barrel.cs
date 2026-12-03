@@ -25,7 +25,7 @@ namespace ALS.Map
         private Fuse _fuse;
         private Collider[] _hits;
 
-        public event Action Exploded;
+        public event Action<Vector3> Exploded;
 
         public void Bind(BarrelContext context)
         {
@@ -65,7 +65,7 @@ namespace ALS.Map
             HurtEnemies(center);
             ChainBarrels(center);
             HurtPlayer(center);
-            Exploded?.Invoke();
+            Exploded?.Invoke(center);
             gameObject.SetActive(false);
         }
 

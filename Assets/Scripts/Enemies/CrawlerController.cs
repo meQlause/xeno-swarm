@@ -43,6 +43,8 @@ namespace ALS.Enemies
 
         public event Action<Vector3> Died;
 
+        public event Action<Vector3> Attacked;
+
         public void Initialize(EnemyData data, CrawlerContext context, Action<CrawlerController> release)
         {
             _data = data;
@@ -103,6 +105,7 @@ namespace ALS.Enemies
             else if (phase == AttackPhase.Strike)
             {
                 var point = _context.Target.position;
+                Attacked?.Invoke(transform.position);
                 _context.Victim.ReceiveDamage(new DamageInfo(_data.Damage, false, point, toTarget.normalized));
             }
 

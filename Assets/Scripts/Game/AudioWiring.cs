@@ -1,0 +1,87 @@
+using ALS.Audio;
+using ALS.Combat;
+using ALS.Core;
+using ALS.Enemies;
+using ALS.Map;
+using ALS.Progression;
+using ALS.Weapons;
+using UnityEngine;
+
+namespace ALS.Game
+{
+    public class AudioWiring
+    {
+        private readonly SfxPlayer _sfx;
+        private readonly MultiKillCounter _multiKill = new MultiKillCounter(MultiKillSettings.Default);
+        private Transform _boss;
+
+        public AudioWiring(SfxPlayer sfx)
+        {
+            _sfx = sfx;
+        }
+
+        public void BindPlayer(WeaponMount weapon, Health player, GameStateMachine states)
+        {
+            weapon.Fired += () => _sfx.Play(SoundId.Shot);
+            player.Damaged += _ => _sfx.Play(SoundId.PlayerHurt);
+            player.Died += () => _sfx.Play(SoundId.PlayerDeath);
+            states.Changed += OnStateChanged;
+        }
+
+        public void BindCrawlers(BurrowSpawner burrows, WaveDirector director)
+        {
+            burrows.CrawlerCreated += BindCrawlerSteps;
+            burrows.CrawlerDamaged += info => _sfx.Play(SoundId.CrawlerHit, info.Point);
+            burrows.CrawlerAttacked += position => _sfx.Play(SoundId.CrawlerAttack, position);
+            burrows.CrawlerDied += OnCrawlerDied;
+            director.SpawnTelegraphed += _ => _sfx.Play(SoundId.BurrowRumble);
+            director.BossRequested += () => _sfx.Play(SoundId.BurrowRumble);
+        }
+
+        public void BindBosses(BossSpawner bosses)
+        {
+            bosses.Created += OnBossCreated;
+            bosses.Spawned += _ => _sfx.Play(SoundId.BossRoar, _boss.position);
+            bosses.Died += (position, _) => _sfx.Play(SoundId.BossDeath, position);
+        }
+
+        public void BindWorld(PropField props, XpOrbField orbs)
+        {
+            props.BarrelExploded += position => _sfx.Play(SoundId.Explosion, position);
+            props.BarricadeHit += position => _sfx.Play(SoundId.BarricadeHit, position);
+            props.BarricadeBroken += position => _sfx.Play(SoundId.BarricadeBreak, position);
+            props.CrystalShattered += (position, _) => _sfx.Play(SoundId.CrystalShatter, position);
+            orbs.Collected += position => _sfx.Play(SoundId.XpPickup, position);
+        }
+
+        private void OnStateChanged(GameState state)
+        {
+            if (state == GameState.GameOver)
+            {
+                _sfx.Play(SoundId.GameOver);
+            }
+        }
+
+        private void BindCrawlerSteps(CrawlerController crawler)
+        {
+            crawler.GetComponent<Footsteps>().Bind(_sfx);
+        }
+
+        private void OnCrawlerDied(Vector3 position)
+        {
+            _sfx.Play(SoundId.CrawlerDeath, position);
+            if (_multiKill.RegisterKill(Time.time))
+            {
+                _sfx.Play(SoundId.MultiKill);
+            }
+        }
+
+        private void OnBossCreated(BossController boss)
+        {
+            _boss = boss.transform;
+            boss.GetComponent<Footsteps>().Bind(_sfx);
+            boss.Stomped += () => _sfx.Play(SoundId.BossStomp, _boss.position);
+            boss.Spat += position => _sfx.Play(SoundId.BossSpit, position);
+        }
+    }
+}

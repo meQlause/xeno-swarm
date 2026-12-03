@@ -53,6 +53,8 @@ namespace ALS.Enemies
 
         public event Action Stomped;
 
+        public event Action<Vector3> Spat;
+
         public event Action<Vector3> Died;
 
         public Health Health => _healthComponent.Health;
@@ -145,8 +147,7 @@ namespace ALS.Enemies
             _warningRing.gameObject.SetActive(false);
             _context.Effects.Stomp.Play(transform.position, Quaternion.identity);
             Stomped?.Invoke();
-            var offset = _context.Target.position - transform.position;
-            offset.y = 0f;
+            var offset = Vector3.ProjectOnPlane(_context.Target.position - transform.position, Vector3.up);
             if (offset.magnitude <= _data.Stomp.Radius)
             {
                 var point = _context.Target.position;
@@ -156,6 +157,7 @@ namespace ALS.Enemies
 
         private void Spit()
         {
+            Spat?.Invoke(_muzzle.position);
             var aim = _context.Target.position - _muzzle.position;
             aim.y = 0f;
             _spitter.Fire(_muzzle.position, aim.normalized);

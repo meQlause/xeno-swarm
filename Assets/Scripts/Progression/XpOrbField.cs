@@ -1,3 +1,4 @@
+using System;
 using ALS.Core;
 using UnityEngine;
 
@@ -17,6 +18,8 @@ namespace ALS.Progression
         private StatModifiers _stats;
         private Transform _player;
         private ISpawner _spawner;
+
+        public event Action<Vector3> Collected;
 
         public void Bind(ExperienceTracker tracker, StatModifiers stats, Transform player, ISpawner spawner)
         {
@@ -61,6 +64,7 @@ namespace ALS.Progression
             if (distance <= _data.ContactDistance)
             {
                 _orbs[slot].SetActive(false);
+                Collected?.Invoke(orb.position);
                 _tracker.Add(_ledger.Remove(slot));
             }
             else if (distance <= radius)

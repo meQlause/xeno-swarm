@@ -35,6 +35,8 @@ namespace ALS.Enemies
 
         public event Action<string> Spawned;
 
+        public event Action<BossController> Created;
+
         public event Action<float> HealthChanged;
 
         public event Action Stomped;
@@ -88,6 +90,7 @@ namespace ALS.Enemies
             boss.Damaged += RaiseDamaged;
             boss.Stomped += RaiseStomped;
             boss.Died += OnDied;
+            Created?.Invoke(boss);
             boss.Health.Changed += OnHealthChanged;
             return boss;
         }

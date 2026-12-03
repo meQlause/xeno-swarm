@@ -41,6 +41,10 @@ namespace ALS.Enemies
 
         public event Action<Vector3> CrawlerDied;
 
+        public event Action<Vector3> CrawlerAttacked;
+
+        public event Action<CrawlerController> CrawlerCreated;
+
         public event Action<Vector3> BossEmerged;
 
         public void Bind(WaveDirector director, WaveRules rules, Transform target, ISpawner spawner)
@@ -86,6 +90,8 @@ namespace ALS.Enemies
             crawler.Initialize(_data, context, spent => _crawlers.Release(spent));
             crawler.Died += RaiseCrawlerDied;
             crawler.Damaged += RaiseCrawlerDamaged;
+            crawler.Attacked += RaiseCrawlerAttacked;
+            CrawlerCreated?.Invoke(crawler);
             return crawler;
         }
 
@@ -93,6 +99,11 @@ namespace ALS.Enemies
         {
             _director.NotifyKilled();
             CrawlerDied?.Invoke(position);
+        }
+
+        private void RaiseCrawlerAttacked(Vector3 position)
+        {
+            CrawlerAttacked?.Invoke(position);
         }
 
         private void RaiseCrawlerDamaged(DamageInfo info)

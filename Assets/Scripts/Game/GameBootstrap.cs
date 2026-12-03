@@ -1,3 +1,4 @@
+using ALS.Audio;
 using ALS.Combat;
 using ALS.Core;
 using ALS.Enemies;
@@ -55,6 +56,12 @@ namespace ALS.Game
         [SerializeField]
         private CameraShaker _shaker;
 
+        [SerializeField]
+        private SfxPlayer _sfx;
+
+        [SerializeField]
+        private Footsteps _playerFootsteps;
+
         private RunFlow _flow;
         private Hitstop _hitstop;
 
@@ -88,12 +95,24 @@ namespace ALS.Game
             TimeScaleDriver.Bind(states, scale);
             _hitstop = new Hitstop(scale, _feedback.HitstopScale);
             new FeedbackWiring(_hitstop, _shaker, _feedback).Bind(_weapon, _playerHealth.Health, _props, _bosses);
+            BindAudio(states, director, services.Random);
             _flow = new RunFlow(states, new SessionStats(), _hud, _data);
             var health = _playerHealth.Health;
             _flow.Bind(health, director, _burrows, _bosses);
             var presenter = new HudPresenter(_hud, _data);
             presenter.Bind(health, director, _burrows, _bosses);
             BindProgression(states, presenter, services);
+        }
+
+        private void BindAudio(GameStateMachine states, WaveDirector director, IRandomSource random)
+        {
+            _sfx.Bind(random);
+            _playerFootsteps.Bind(_sfx);
+            var audio = new AudioWiring(_sfx);
+            audio.BindPlayer(_weapon, _playerHealth.Health, states);
+            audio.BindCrawlers(_burrows, director);
+            audio.BindBosses(_bosses);
+            audio.BindWorld(_props, _orbs);
         }
 
         private void BindProgression(GameStateMachine states, HudPresenter presenter, SessionServices services)

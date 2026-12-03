@@ -1,3 +1,4 @@
+using System;
 using ALS.Combat;
 using ALS.Core;
 using UnityEngine;
@@ -23,12 +24,22 @@ namespace ALS.Map
 
         private EffectPool _breakEffects;
 
+        public event Action<Vector3> Hit;
+
+        public event Action<Vector3> Broken;
+
         public void Bind(EffectPool breakEffects)
         {
             _breakEffects = breakEffects;
             _health.ResetHealth(_data.Health);
             _health.Health.Changed += OnChanged;
+            _health.Health.Damaged += OnDamaged;
             _health.Health.Died += OnDied;
+        }
+
+        private void OnDamaged(DamageInfo info)
+        {
+            Hit?.Invoke(_center.position);
         }
 
         private void OnChanged(int current, int max)
@@ -41,6 +52,7 @@ namespace ALS.Map
         private void OnDied()
         {
             _breakEffects.Play(_center.position, Quaternion.identity);
+            Broken?.Invoke(_center.position);
             gameObject.SetActive(false);
         }
     }

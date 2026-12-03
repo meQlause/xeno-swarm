@@ -24,7 +24,7 @@ namespace ALS.Game
         {
             weapon.Fired += () => _shaker.Shake(_data.ShotImpulse);
             player.Damaged += _ => Hit(_data.PlayerHurtHitstop, _data.PlayerHurtImpulse);
-            props.BarrelExploded += () => Hit(_data.BarrelHitstop, _data.ExplosionImpulse);
+            props.BarrelExploded += _ => Hit(_data.BarrelHitstop, _data.ExplosionImpulse);
             bosses.Spawned += _ => _shaker.Shake(_data.RoarImpulse);
             bosses.Stomped += () => _shaker.Shake(_data.StompImpulse);
             bosses.Died += (_, _) => _hitstop.Request(_data.BossDeathHitstop);

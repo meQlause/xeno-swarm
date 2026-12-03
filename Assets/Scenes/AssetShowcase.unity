@@ -390,10 +390,10 @@ MonoBehaviour:
     _repeat: 8
     _interval: 0.125
     _sfx:
-    - {fileID: 8300000, guid: 2621e9e6f79980f4f8ffb763224161ab, type: 3}
-    - {fileID: 8300000, guid: 10fd76b5a35fdd047bc0c58e973e2606, type: 3}
-    - {fileID: 8300000, guid: aa7e511d79b2de443bf4cf69b66af7b8, type: 3}
-    - {fileID: 8300000, guid: 63adb1af393498f4392be48e8aed349b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 692034772353161769, guid: 79077398aa38ee14e849b1bc7301d983, type: 3}
     _socket: Muzzle
     _delay: 0
@@ -403,8 +403,8 @@ MonoBehaviour:
     _repeat: 1
     _interval: 0.125
     _sfx:
-    - {fileID: 8300000, guid: c66bd0d53a43cbd40898a9d580c0a0ad, type: 3}
-    - {fileID: 8300000, guid: eae92209769790a489dda2d77e03decc, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 0}
     _socket: 
     _delay: 0
@@ -414,10 +414,10 @@ MonoBehaviour:
     _repeat: 8
     _interval: 0.125
     _sfx:
-    - {fileID: 8300000, guid: 2621e9e6f79980f4f8ffb763224161ab, type: 3}
-    - {fileID: 8300000, guid: 10fd76b5a35fdd047bc0c58e973e2606, type: 3}
-    - {fileID: 8300000, guid: aa7e511d79b2de443bf4cf69b66af7b8, type: 3}
-    - {fileID: 8300000, guid: 63adb1af393498f4392be48e8aed349b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 692034772353161769, guid: 79077398aa38ee14e849b1bc7301d983, type: 3}
     _socket: Muzzle
     _delay: 0
@@ -427,9 +427,9 @@ MonoBehaviour:
     _repeat: 1
     _interval: 0.125
     _sfx:
-    - {fileID: 8300000, guid: 95045f48c2078e54e85fd3f9d0e8c8ea, type: 3}
-    - {fileID: 8300000, guid: 1337d3330954fb448bc8df3e67afbc62, type: 3}
-    - {fileID: 8300000, guid: 67554035b90bfe74db7cdaef660f669b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 0}
     _socket: 
     _delay: 0
@@ -439,7 +439,7 @@ MonoBehaviour:
     _repeat: 1
     _interval: 1.2
     _sfx:
-    - {fileID: 8300000, guid: 1517a17dc23325a41a7931651339a9d1, type: 3}
+    - {fileID: 8300000, guid: e44df0c3d80e7f34f8987b0eb69985d9, type: 3}
     _vfx: {fileID: 3021800209354937113, guid: 9c949b558c4f1984290dabb4d7a86e8e, type: 3}
     _socket: VFX_Back
     _delay: 0
@@ -449,7 +449,7 @@ MonoBehaviour:
     _repeat: 1
     _interval: 1.5
     _sfx:
-    - {fileID: 8300000, guid: 7b0bd59a79f6b0642b99ff5ee60a17d6, type: 3}
+    - {fileID: 0}
     _vfx: {fileID: 0}
     _socket: 
     _delay: 0
@@ -506,7 +506,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 0408cede03cb5764fb4130a84baf8362, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 0.35
   m_Pitch: 1
@@ -713,17 +713,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
   _steps:
-  - {fileID: 8300000, guid: 2aa12dbc0c8e9d24d99405ab9340642f, type: 3}
-  - {fileID: 8300000, guid: 9f7567960afc1a04d8ea2e8f9d611757, type: 3}
-  - {fileID: 8300000, guid: 9d50c7a9553d8634b9a184e907f5f72d, type: 3}
-  - {fileID: 8300000, guid: b9cbb503df706934c8a6ddc410acf705, type: 3}
-  - {fileID: 8300000, guid: 4e8e311741cd98e48b14d61386cb3c5a, type: 3}
-  - {fileID: 8300000, guid: a2cff61269c3136469785f084926172b, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _vocals:
-  - {fileID: 8300000, guid: 53e63aa163ee8e842b94eec2cb90923c, type: 3}
-  - {fileID: 8300000, guid: f24287cfb2b61aa4e9f0c53b3f9cc34d, type: 3}
-  - {fileID: 8300000, guid: 1a07865d69d24dd4eb731493a214cb44, type: 3}
-  - {fileID: 8300000, guid: 41fa181d06f44eb489429956a3d81776, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _vocalChance: 0.08
   _sharedCooldown: 0.04
   _volume: 0.5
@@ -917,9 +917,9 @@ MonoBehaviour:
     _repeat: 1
     _interval: 0.125
     _sfx:
-    - {fileID: 8300000, guid: bfa036a2998cae3478dfc7b8adfd9ece, type: 3}
-    - {fileID: 8300000, guid: e393ca9f2c8748d4c90de21c33c81d54, type: 3}
-    - {fileID: 8300000, guid: c97ac0ca19074c049bb0b4390a9bf3ad, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 0}
     _socket: VFX_Mouth
     _delay: 0.2
@@ -929,10 +929,10 @@ MonoBehaviour:
     _repeat: 3
     _interval: 0.2
     _sfx:
-    - {fileID: 8300000, guid: 53e12c5f146e7974d98878187efca534, type: 3}
-    - {fileID: 8300000, guid: 30a05bae5eccc6c4c818c358aab95fe4, type: 3}
-    - {fileID: 8300000, guid: da4158be58eb48846b38edb665775f30, type: 3}
-    - {fileID: 8300000, guid: 26c59e218e704994f9a5bb9fbd789b03, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 1602601994392987101, guid: f69ae585b1eeec04d848b30fccd34866, type: 3}
     _socket: VFX_Body
     _delay: 0
@@ -942,11 +942,11 @@ MonoBehaviour:
     _repeat: 1
     _interval: 1.2
     _sfx:
-    - {fileID: 8300000, guid: 183216d106ec55b438c7e5383c6717df, type: 3}
-    - {fileID: 8300000, guid: b3dfdae4ac1569443a2e08d158847879, type: 3}
-    - {fileID: 8300000, guid: e635ae0bd4db4114789dabc2f64e3f19, type: 3}
-    - {fileID: 8300000, guid: b542c848fa8fe5940a85f351b02484bd, type: 3}
-    - {fileID: 8300000, guid: 7b30c91a3a23b3c4a9d0081ed8113f7e, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 6366439654688156665, guid: d1361bde2172e014685cee57fcac79b9, type: 3}
     _socket: 
     _delay: 0.15
@@ -956,10 +956,10 @@ MonoBehaviour:
     _repeat: 3
     _interval: 0.2
     _sfx:
-    - {fileID: 8300000, guid: 53e12c5f146e7974d98878187efca534, type: 3}
-    - {fileID: 8300000, guid: 30a05bae5eccc6c4c818c358aab95fe4, type: 3}
-    - {fileID: 8300000, guid: da4158be58eb48846b38edb665775f30, type: 3}
-    - {fileID: 8300000, guid: 26c59e218e704994f9a5bb9fbd789b03, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 1602601994392987101, guid: f69ae585b1eeec04d848b30fccd34866, type: 3}
     _socket: VFX_Body
     _delay: 0
@@ -969,11 +969,11 @@ MonoBehaviour:
     _repeat: 1
     _interval: 1.2
     _sfx:
-    - {fileID: 8300000, guid: 183216d106ec55b438c7e5383c6717df, type: 3}
-    - {fileID: 8300000, guid: b3dfdae4ac1569443a2e08d158847879, type: 3}
-    - {fileID: 8300000, guid: e635ae0bd4db4114789dabc2f64e3f19, type: 3}
-    - {fileID: 8300000, guid: b542c848fa8fe5940a85f351b02484bd, type: 3}
-    - {fileID: 8300000, guid: 7b30c91a3a23b3c4a9d0081ed8113f7e, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 6366439654688156665, guid: d1361bde2172e014685cee57fcac79b9, type: 3}
     _socket: 
     _delay: 0.15
@@ -1015,17 +1015,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
   _steps:
-  - {fileID: 8300000, guid: 2aa12dbc0c8e9d24d99405ab9340642f, type: 3}
-  - {fileID: 8300000, guid: 9f7567960afc1a04d8ea2e8f9d611757, type: 3}
-  - {fileID: 8300000, guid: 9d50c7a9553d8634b9a184e907f5f72d, type: 3}
-  - {fileID: 8300000, guid: b9cbb503df706934c8a6ddc410acf705, type: 3}
-  - {fileID: 8300000, guid: 4e8e311741cd98e48b14d61386cb3c5a, type: 3}
-  - {fileID: 8300000, guid: a2cff61269c3136469785f084926172b, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _vocals:
-  - {fileID: 8300000, guid: 53e63aa163ee8e842b94eec2cb90923c, type: 3}
-  - {fileID: 8300000, guid: f24287cfb2b61aa4e9f0c53b3f9cc34d, type: 3}
-  - {fileID: 8300000, guid: 1a07865d69d24dd4eb731493a214cb44, type: 3}
-  - {fileID: 8300000, guid: 41fa181d06f44eb489429956a3d81776, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _vocalChance: 0.08
   _sharedCooldown: 0.04
   _volume: 0.5
@@ -1216,7 +1216,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 0c6127e43bb21d6468a1f86d0e67d35c, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 0.45
   m_Pitch: 1
@@ -1423,17 +1423,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
   _steps:
-  - {fileID: 8300000, guid: 2aa12dbc0c8e9d24d99405ab9340642f, type: 3}
-  - {fileID: 8300000, guid: 9f7567960afc1a04d8ea2e8f9d611757, type: 3}
-  - {fileID: 8300000, guid: 9d50c7a9553d8634b9a184e907f5f72d, type: 3}
-  - {fileID: 8300000, guid: b9cbb503df706934c8a6ddc410acf705, type: 3}
-  - {fileID: 8300000, guid: 4e8e311741cd98e48b14d61386cb3c5a, type: 3}
-  - {fileID: 8300000, guid: a2cff61269c3136469785f084926172b, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _vocals:
-  - {fileID: 8300000, guid: 53e63aa163ee8e842b94eec2cb90923c, type: 3}
-  - {fileID: 8300000, guid: f24287cfb2b61aa4e9f0c53b3f9cc34d, type: 3}
-  - {fileID: 8300000, guid: 1a07865d69d24dd4eb731493a214cb44, type: 3}
-  - {fileID: 8300000, guid: 41fa181d06f44eb489429956a3d81776, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _vocalChance: 0.08
   _sharedCooldown: 0.04
   _volume: 0.5
@@ -1640,17 +1640,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
   _steps:
-  - {fileID: 8300000, guid: 2aa12dbc0c8e9d24d99405ab9340642f, type: 3}
-  - {fileID: 8300000, guid: 9f7567960afc1a04d8ea2e8f9d611757, type: 3}
-  - {fileID: 8300000, guid: 9d50c7a9553d8634b9a184e907f5f72d, type: 3}
-  - {fileID: 8300000, guid: b9cbb503df706934c8a6ddc410acf705, type: 3}
-  - {fileID: 8300000, guid: 4e8e311741cd98e48b14d61386cb3c5a, type: 3}
-  - {fileID: 8300000, guid: a2cff61269c3136469785f084926172b, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _vocals:
-  - {fileID: 8300000, guid: 53e63aa163ee8e842b94eec2cb90923c, type: 3}
-  - {fileID: 8300000, guid: f24287cfb2b61aa4e9f0c53b3f9cc34d, type: 3}
-  - {fileID: 8300000, guid: 1a07865d69d24dd4eb731493a214cb44, type: 3}
-  - {fileID: 8300000, guid: 41fa181d06f44eb489429956a3d81776, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _vocalChance: 0.08
   _sharedCooldown: 0.04
   _volume: 0.5
@@ -1857,17 +1857,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
   _steps:
-  - {fileID: 8300000, guid: 2aa12dbc0c8e9d24d99405ab9340642f, type: 3}
-  - {fileID: 8300000, guid: 9f7567960afc1a04d8ea2e8f9d611757, type: 3}
-  - {fileID: 8300000, guid: 9d50c7a9553d8634b9a184e907f5f72d, type: 3}
-  - {fileID: 8300000, guid: b9cbb503df706934c8a6ddc410acf705, type: 3}
-  - {fileID: 8300000, guid: 4e8e311741cd98e48b14d61386cb3c5a, type: 3}
-  - {fileID: 8300000, guid: a2cff61269c3136469785f084926172b, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _vocals:
-  - {fileID: 8300000, guid: 53e63aa163ee8e842b94eec2cb90923c, type: 3}
-  - {fileID: 8300000, guid: f24287cfb2b61aa4e9f0c53b3f9cc34d, type: 3}
-  - {fileID: 8300000, guid: 1a07865d69d24dd4eb731493a214cb44, type: 3}
-  - {fileID: 8300000, guid: 41fa181d06f44eb489429956a3d81776, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _vocalChance: 0.08
   _sharedCooldown: 0.04
   _volume: 0.5
@@ -2311,8 +2311,8 @@ MonoBehaviour:
     _repeat: 1
     _interval: 0.125
     _sfx:
-    - {fileID: 8300000, guid: 0ce1642770a4dce4986ff37aea6b1e69, type: 3}
-    - {fileID: 8300000, guid: 897d8000efb355f42bd4dc52ad0c3972, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 0}
     _socket: 
     _delay: 0
@@ -2322,8 +2322,8 @@ MonoBehaviour:
     _repeat: 1
     _interval: 0.125
     _sfx:
-    - {fileID: 8300000, guid: e70d9f7d241ac9145ac69ad483acafb7, type: 3}
-    - {fileID: 8300000, guid: d9c2dc925248c7149988be08884545db, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 7936068251281474195, guid: f289b847e9411254f8e8f3cd6e2e775a, type: 3}
     _socket: VFX_Stomp_L
     _delay: 0.5
@@ -2333,8 +2333,8 @@ MonoBehaviour:
     _repeat: 1
     _interval: 0.125
     _sfx:
-    - {fileID: 8300000, guid: 1f4d31ab8a11a9e4e931209cb9c30713, type: 3}
-    - {fileID: 8300000, guid: 42b718a2d6758bb40944e03ef7285621, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 0}
     _socket: VFX_Mouth
     _delay: 0.36666667
@@ -2344,9 +2344,9 @@ MonoBehaviour:
     _repeat: 4
     _interval: 0.18
     _sfx:
-    - {fileID: 8300000, guid: 9159b57fb1f5233419280784298ce022, type: 3}
-    - {fileID: 8300000, guid: cb0ec50de72279b46a28dcd7df7a4bdc, type: 3}
-    - {fileID: 8300000, guid: 3cea4b97f901c7b4b8752cde2225bcee, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 1602601994392987101, guid: f69ae585b1eeec04d848b30fccd34866, type: 3}
     _socket: VFX_Body
     _delay: 0
@@ -2356,9 +2356,9 @@ MonoBehaviour:
     _repeat: 1
     _interval: 0.125
     _sfx:
-    - {fileID: 8300000, guid: bfa036a2998cae3478dfc7b8adfd9ece, type: 3}
-    - {fileID: 8300000, guid: e393ca9f2c8748d4c90de21c33c81d54, type: 3}
-    - {fileID: 8300000, guid: c97ac0ca19074c049bb0b4390a9bf3ad, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 0}
     _socket: VFX_Back
     _delay: 0
@@ -2368,8 +2368,8 @@ MonoBehaviour:
     _repeat: 1
     _interval: 0.125
     _sfx:
-    - {fileID: 8300000, guid: e70d9f7d241ac9145ac69ad483acafb7, type: 3}
-    - {fileID: 8300000, guid: d9c2dc925248c7149988be08884545db, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     _vfx: {fileID: 7936068251281474195, guid: f289b847e9411254f8e8f3cd6e2e775a, type: 3}
     _socket: VFX_Stomp_L
     _delay: 0.5
@@ -2379,7 +2379,7 @@ MonoBehaviour:
     _repeat: 1
     _interval: 2
     _sfx:
-    - {fileID: 8300000, guid: 3b4261de9739f6e4397b35e289c82ebf, type: 3}
+    - {fileID: 0}
     _vfx: {fileID: 4651854737769534524, guid: a6c04fb935c93b24889f027187ce7e64, type: 3}
     _socket: 
     _delay: 0.9
@@ -2421,10 +2421,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
   _steps:
-  - {fileID: 8300000, guid: 5b7cc32e3ae876c4b8a28792151b4592, type: 3}
-  - {fileID: 8300000, guid: 8401a0053065b504d9a7f93140291956, type: 3}
-  - {fileID: 8300000, guid: e0af89541adac444ea707f9dee22419a, type: 3}
-  - {fileID: 8300000, guid: 3d7a0c1cbcecd3844b06a6f309a092d1, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _vocals: []
   _vocalChance: 0.08
   _sharedCooldown: 0.2
