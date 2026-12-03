@@ -1,0 +1,18 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Bb]uild/
+/[Bb]uilds/
+/[Uu]ser[Ss]ettings/
+*.csproj
+*.sln
+*.slnx
+.vs/
+*.apk
+*.aab
+
+# Free-plan ElevenLabs output: not licensed for release
+/Assets/Audio/SFX_ElevenLabs_TEST/
+/Assets/Audio/SFX_ElevenLabs_TEST.meta
