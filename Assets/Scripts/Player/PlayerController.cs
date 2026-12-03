@@ -1,0 +1,114 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace ALS.Player
+{
+    [RequireComponent(typeof(CharacterController))]
+    public class PlayerController : MonoBehaviour
+    {
+        private const string MoveActionName = "Move";
+        private const string AimActionName = "Aim";
+
+        private static readonly int _moveXId = Animator.StringToHash("MoveX");
+        private static readonly int _moveZId = Animator.StringToHash("MoveZ");
+
+        [SerializeField]
+        private PlayerData _data;
+
+        [SerializeField]
+        private InputActionAsset _controls;
+
+        [SerializeField]
+        private Animator _animator;
+
+        [SerializeField]
+        private LayerMask _enemyMask;
+
+        private CharacterController _body;
+        private InputAction _moveInput;
+        private InputAction _aimInput;
+        private MoveRules _moveRules;
+        private AimRules _aimRules;
+        private AimAssist _aimAssist;
+        private Collider[] _hits;
+        private Vector3[] _targets;
+        private Vector3 _velocity;
+        private float _yaw;
+
+        private void Awake()
+        {
+            _body = GetComponent<CharacterController>();
+            _moveInput = _controls.FindAction(MoveActionName, true);
+            _aimInput = _controls.FindAction(AimActionName, true);
+            _moveRules = new MoveRules(_data.MaxSpeed, _data.Acceleration, _data.Deceleration, _data.MoveDeadZone);
+            _aimRules = new AimRules(_data.AimThreshold, _data.TurnSpeed, _data.IdleSpeed);
+            _aimAssist = new AimAssist(_data.AssistAngle, _data.AssistRange);
+            _hits = new Collider[_data.AssistCandidates];
+            _targets = new Vector3[_data.AssistCandidates];
+            _yaw = transform.eulerAngles.y;
+        }
+
+        private void OnEnable()
+        {
+            _moveInput.Enable();
+            _aimInput.Enable();
+        }
+
+        private void OnDisable()
+        {
+            _moveInput.Disable();
+            _aimInput.Disable();
+        }
+
+        private void Update()
+        {
+            var deltaTime = Time.deltaTime;
+            if (deltaTime <= 0f)
+            {
+                return;
+            }
+
+            Move(deltaTime);
+            var aimDirection = ResolveAim(_aimInput.ReadValue<Vector2>());
+            _yaw = _aimRules.Step(_yaw, aimDirection, _velocity, deltaTime);
+            transform.rotation = Quaternion.Euler(0f, _yaw, 0f);
+            Animate(deltaTime);
+        }
+
+        private void Move(float deltaTime)
+        {
+            var stick = MoveRules.ToWorld(_moveInput.ReadValue<Vector2>(), _data.ViewYaw);
+            _velocity = _moveRules.Step(_velocity, stick, deltaTime);
+            var start = transform.position;
+            var end = MoveRules.ClampToArena(start + (_velocity * deltaTime), _data.ArenaCenter, _data.ArenaRadius);
+            _body.Move(end - start + (Physics.gravity * deltaTime));
+            var moved = transform.position - start;
+            moved.y = 0f;
+            _velocity = moved / deltaTime;
+        }
+
+        private Vector3 ResolveAim(Vector2 stick)
+        {
+            if (!_aimRules.IsAiming(stick))
+            {
+                return Vector3.zero;
+            }
+
+            var origin = transform.position;
+            var count = Physics.OverlapSphereNonAlloc(origin, _data.AssistRange, _hits, _enemyMask);
+            for (var index = 0; index < count; index++)
+            {
+                _targets[index] = _hits[index].transform.position;
+            }
+
+            return _aimAssist.Resolve(origin, MoveRules.ToWorld(stick, _data.ViewYaw), _targets, count);
+        }
+
+        private void Animate(float deltaTime)
+        {
+            var blend = LegBlend.Compute(_velocity, _yaw, _data.MaxSpeed, _data.IdleSpeed);
+            _animator.SetFloat(_moveXId, blend.x, _data.BlendDamping, deltaTime);
+            _animator.SetFloat(_moveZId, blend.y, _data.BlendDamping, deltaTime);
+        }
+    }
+}

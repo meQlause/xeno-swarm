@@ -692,6 +692,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XenoCrawler
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -705,6 +709,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 203545953}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 203545955}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &203545950 stripped
 Transform:
@@ -862,6 +869,29 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!136 &203545955
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203545951}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 0.8
+  m_Direction: 1
+  m_Center: {x: 0.000000012340024, y: 0.26218688, z: 0.022425944}
 --- !u!1 &212308869
 GameObject:
   m_ObjectHideFlags: 0
@@ -1137,6 +1167,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XenoCrawler
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1150,6 +1184,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 289107170}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 289107172}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &289107167 stripped
 Transform:
@@ -1307,6 +1344,29 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!136 &289107172
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 289107168}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 0.8
+  m_Direction: 1
+  m_Center: {x: -0.000000016356353, y: 0.2621869, z: 0.022426233}
 --- !u!1001 &294535177
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1979,6 +2039,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XenoCrawler
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1992,6 +2056,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 692003256}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 692003258}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &692003253 stripped
 Transform:
@@ -2149,6 +2216,29 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!136 &692003258
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 692003254}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 0.8
+  m_Direction: 1
+  m_Center: {x: -0.000000059604645, y: 0.26218694, z: 0.022425648}
 --- !u!1001 &704307272
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2263,6 +2353,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XenoCrawler
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2276,6 +2370,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 729209526}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 729209528}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &729209523 stripped
 Transform:
@@ -2433,6 +2530,29 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!136 &729209528
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729209524}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 0.8
+  m_Direction: 1
+  m_Center: {x: -0.00000015180558, y: 0.26218694, z: 0.02242534}
 --- !u!1001 &738925699
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2567,6 +2687,7 @@ GameObject:
   m_Component:
   - component: {fileID: 812667020}
   - component: {fileID: 812667019}
+  - component: {fileID: 812667021}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -2654,6 +2775,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &812667021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812667018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &825615197
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2706,6 +2856,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XenoCrawler
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2719,6 +2873,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 825615201}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 825615203}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &825615198 stripped
 Transform:
@@ -2876,6 +3033,29 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!136 &825615203
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 825615199}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 0.8
+  m_Direction: 1
+  m_Center: {x: 0.00000014714897, y: 0.2621869, z: 0.022425668}
 --- !u!1001 &836530351
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3052,6 +3232,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XenoCrawler
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3065,6 +3249,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 945211219}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 945211221}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &945211216 stripped
 Transform:
@@ -3222,6 +3409,29 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!136 &945211221
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 945211217}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 0.8
+  m_Direction: 1
+  m_Center: {x: 0.00000003632158, y: 0.26218694, z: 0.022425525}
 --- !u!1001 &949780707
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3745,6 +3955,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1151138937}
   - component: {fileID: 1151138938}
+  - component: {fileID: 1151138939}
   m_Layer: 0
   m_Name: RedLight
   m_TagString: Untagged
@@ -3832,6 +4043,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &1151138939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151138936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &1189969898
 GameObject:
   m_ObjectHideFlags: 0
@@ -4460,6 +4700,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XenoCrawler
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4473,6 +4717,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1476612346}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1476612348}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &1476612343 stripped
 Transform:
@@ -4630,6 +4877,29 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!136 &1476612348
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476612344}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 0.8
+  m_Direction: 1
+  m_Center: {x: -0.0000005820766, y: 0.26218688, z: 0.022425862}
 --- !u!1001 &1487645972
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4868,6 +5138,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XenoCrawler
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4881,6 +5155,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1642137552}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1642137554}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &1642137549 stripped
 Transform:
@@ -5038,6 +5315,29 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!136 &1642137554
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1642137550}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 0.8
+  m_Direction: 1
+  m_Center: {x: -0.00000001816079, y: 0.26218694, z: 0.022425696}
 --- !u!1 &1682506890
 GameObject:
   m_ObjectHideFlags: 0
@@ -5408,6 +5708,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XenoCrawler
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5421,6 +5725,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1870907856}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1870907858}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &1870907853 stripped
 Transform:
@@ -5578,6 +5885,29 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!136 &1870907858
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870907854}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 0.8
+  m_Direction: 1
+  m_Center: {x: -0.00000006891787, y: 0.26218688, z: 0.022425864}
 --- !u!1001 &1884401253
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5823,6 +6153,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1956082902}
   - component: {fileID: 1956082903}
+  - component: {fileID: 1956082904}
   m_Layer: 0
   m_Name: RedLight
   m_TagString: Untagged
@@ -5910,6 +6241,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &1956082904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1956082901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &1988609072
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6282,6 +6642,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2087299643}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2087299647}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2087299646}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2087299645}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2087299644}
   m_SourcePrefab: {fileID: 100100000, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
 --- !u!4 &2087299640 stripped
 Transform:
@@ -6308,7 +6680,7 @@ Animator:
   m_GameObject: {fileID: 2087299642}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 3b08bfe37fcc7a349b0ff9ed971e11d4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 4f777f48df559f343b4be942746f3cd8, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -6320,6 +6692,163 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2087299644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087299642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaf5b3928ecb84847a2c07fc3d85f5de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Player::ALS.Player.PlayerController
+  _data: {fileID: 11400000, guid: 50381ae375284a348b9508c9deb0fe7a, type: 2}
+  _controls: {fileID: -944628639613478452, guid: ab2111bd39f25404bbe3ed5fa7b16d83, type: 3}
+  _animator: {fileID: 2087299643}
+  _enemyMask:
+    serializedVersion: 2
+    m_Bits: 256
+--- !u!114 &2087299645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087299642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfd1120250e7de84eabdb7f75cd41382, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Audio::ALS.Audio.Footsteps
+  _steps: []
+  _vocals: []
+  _vocalChance: 0.08
+  _sharedCooldown: 0.04
+  _volume: 0.8
+--- !u!82 &2087299646
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087299642}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!143 &2087299647
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087299642}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 1.8
+  m_Radius: 0.4
+  m_SlopeLimit: 45
+  m_StepOffset: 0.2
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

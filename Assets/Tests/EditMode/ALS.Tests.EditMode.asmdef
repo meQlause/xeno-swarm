@@ -4,6 +4,7 @@
     "references": [
         "ALS.Core",
         "ALS.Combat",
+        "ALS.Player",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
