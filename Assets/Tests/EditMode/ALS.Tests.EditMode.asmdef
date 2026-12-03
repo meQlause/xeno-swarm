@@ -10,6 +10,7 @@
         "ALS.Audio",
         "ALS.Weapons",
         "ALS.Map",
+        "ALS.Feedback",
         "ALS.Game",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

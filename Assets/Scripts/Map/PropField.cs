@@ -34,6 +34,8 @@ namespace ALS.Map
 
         public event Action<Vector3, int> CrystalShattered;
 
+        public event Action BarrelExploded;
+
         public void Bind(Transform player, IDamageable victim, ISpawner spawner)
         {
             _breakEffects = new EffectPool(_breakPrefab, _poolSize, spawner);
@@ -48,6 +50,7 @@ namespace ALS.Map
             foreach (var barrel in _barrels)
             {
                 barrel.Bind(context);
+                barrel.Exploded += RaiseBarrelExploded;
             }
 
             foreach (var crystal in _crystals)
@@ -62,6 +65,11 @@ namespace ALS.Map
             _breakEffects.Recycle();
             _blastEffects.Recycle();
             _shatterEffects.Recycle();
+        }
+
+        private void RaiseBarrelExploded()
+        {
+            BarrelExploded?.Invoke();
         }
 
         private void RaiseCrystalShattered(Vector3 position, int orbs)

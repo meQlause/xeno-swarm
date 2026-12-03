@@ -1,3 +1,4 @@
+using System;
 using ALS.Core;
 using UnityEngine;
 using UnityEngine.Pool;
@@ -27,6 +28,8 @@ namespace ALS.Weapons
         private ObjectPool<PlasmaBolt> _bolts;
         private EffectPool _muzzleEffects;
         private EffectPool _hitEffects;
+
+        public event Action Fired;
 
         public void Bind(IAimSource aim, WeaponServices services, ISpawner spawner)
         {
@@ -77,6 +80,7 @@ namespace ALS.Weapons
             }
 
             _muzzleEffects.Play(origin, Quaternion.LookRotation(aimed));
+            Fired?.Invoke();
         }
     }
 }

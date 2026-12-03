@@ -37,6 +37,8 @@ namespace ALS.Enemies
 
         public event Action<float> HealthChanged;
 
+        public event Action Stomped;
+
         public event Action<DamageInfo> Damaged;
 
         public event Action<Vector3, int> Died;
@@ -84,6 +86,7 @@ namespace ALS.Enemies
             boss.Initialize(_data, _context, _spawner);
             boss.Summoned += SummonCrawlers;
             boss.Damaged += RaiseDamaged;
+            boss.Stomped += RaiseStomped;
             boss.Died += OnDied;
             boss.Health.Changed += OnHealthChanged;
             return boss;
@@ -97,6 +100,11 @@ namespace ALS.Enemies
             {
                 _burrows.SpawnAt(_ring[index]);
             }
+        }
+
+        private void RaiseStomped()
+        {
+            Stomped?.Invoke();
         }
 
         private void RaiseDamaged(DamageInfo info)

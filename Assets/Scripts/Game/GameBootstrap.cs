@@ -1,6 +1,7 @@
 using ALS.Combat;
 using ALS.Core;
 using ALS.Enemies;
+using ALS.Feedback;
 using ALS.Map;
 using ALS.Player;
 using ALS.Progression;
@@ -48,7 +49,14 @@ namespace ALS.Game
         [SerializeField]
         private GameData _data;
 
+        [SerializeField]
+        private FeedbackData _feedback;
+
+        [SerializeField]
+        private CameraShaker _shaker;
+
         private RunFlow _flow;
+        private Hitstop _hitstop;
 
         private void Start()
         {
@@ -70,12 +78,16 @@ namespace ALS.Game
         private void Update()
         {
             _flow.Tick(Time.deltaTime);
+            _hitstop.Tick(Time.unscaledDeltaTime);
         }
 
         private void BindSession(WaveDirector director, SessionServices services)
         {
             var states = new GameStateMachine();
-            TimeScaleDriver.Bind(states, new TimeScaleController());
+            var scale = new TimeScaleController();
+            TimeScaleDriver.Bind(states, scale);
+            _hitstop = new Hitstop(scale, _feedback.HitstopScale);
+            new FeedbackWiring(_hitstop, _shaker, _feedback).Bind(_weapon, _playerHealth.Health, _props, _bosses);
             _flow = new RunFlow(states, new SessionStats(), _hud, _data);
             var health = _playerHealth.Health;
             _flow.Bind(health, director, _burrows, _bosses);

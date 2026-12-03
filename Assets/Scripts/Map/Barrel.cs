@@ -1,3 +1,4 @@
+using System;
 using ALS.Combat;
 using UnityEngine;
 
@@ -23,6 +24,8 @@ namespace ALS.Map
         private BarrelContext _context;
         private Fuse _fuse;
         private Collider[] _hits;
+
+        public event Action Exploded;
 
         public void Bind(BarrelContext context)
         {
@@ -62,6 +65,7 @@ namespace ALS.Map
             HurtEnemies(center);
             ChainBarrels(center);
             HurtPlayer(center);
+            Exploded?.Invoke();
             gameObject.SetActive(false);
         }
 

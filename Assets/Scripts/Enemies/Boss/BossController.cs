@@ -51,6 +51,8 @@ namespace ALS.Enemies
 
         public event Action<Vector3> Summoned;
 
+        public event Action Stomped;
+
         public event Action<Vector3> Died;
 
         public Health Health => _healthComponent.Health;
@@ -142,6 +144,7 @@ namespace ALS.Enemies
         {
             _warningRing.gameObject.SetActive(false);
             _context.Effects.Stomp.Play(transform.position, Quaternion.identity);
+            Stomped?.Invoke();
             var offset = _context.Target.position - transform.position;
             offset.y = 0f;
             if (offset.magnitude <= _data.Stomp.Radius)

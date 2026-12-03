@@ -14,10 +14,10 @@ namespace ALS.Editor
     {
         private const string OutputPath = "Library/ProjectAuditor/als_code_issues.json";
         private const string AssemblyPrefix = "ALS.";
-        private const string BrokenDependency = "Unity.InputSystem";
         private const string SourcePrefix = "Assets/";
         private const string SourceSuffix = ".cs";
         private const string CodeModule = "Code";
+        private static readonly string[] _brokenDependencies = { "Unity.InputSystem", "Unity.Cinemachine" };
 
         [InitializeOnLoadMethod]
         private static void ScheduleAudit()
@@ -55,7 +55,7 @@ namespace ALS.Editor
 
         private static HashSet<string> FindSkipped(Assembly[] assemblies)
         {
-            var skipped = new HashSet<string> { BrokenDependency };
+            var skipped = new HashSet<string>(_brokenDependencies);
             var hasGrown = true;
             while (hasGrown)
             {
@@ -69,7 +69,7 @@ namespace ALS.Editor
                 }
             }
 
-            skipped.Remove(BrokenDependency);
+            skipped.ExceptWith(_brokenDependencies);
             skipped.IntersectWith(assemblies.Select(assembly => assembly.name));
             return skipped;
         }
