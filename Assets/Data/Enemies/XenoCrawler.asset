@@ -28,4 +28,10 @@ MonoBehaviour:
   _neighbourMask:
     serializedVersion: 2
     m_Bits: 256
+  _obstacleMask:
+    serializedVersion: 2
+    m_Bits: 512
+  _lookAhead: 1.5
+  _probeRadius: 0.4
+  _probeHeight: 0.4
   _flashColor: {r: 1, g: 1, b: 1, a: 1}

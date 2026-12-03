@@ -1,0 +1,101 @@
+using ALS.Combat;
+using UnityEngine;
+
+namespace ALS.Map
+{
+    public class Barrel : MonoBehaviour
+    {
+        [SerializeField]
+        private PropData _data;
+
+        [SerializeField]
+        private HealthComponent _health;
+
+        [SerializeField]
+        private Collider _body;
+
+        [SerializeField]
+        private Transform _center;
+
+        [SerializeField]
+        private GameObject _model;
+
+        private BarrelContext _context;
+        private Fuse _fuse;
+        private Collider[] _hits;
+
+        public void Bind(BarrelContext context)
+        {
+            _context = context;
+            _fuse = new Fuse(_data.ChainDelaySeconds);
+            _hits = new Collider[_data.BlastCapacity];
+            _health.ResetHealth(_data.Health);
+            _health.Health.Died += OnDied;
+        }
+
+        private static DamageInfo BlastInfo(int amount, Vector3 center, Vector3 target)
+        {
+            var direction = target - center;
+            direction.y = 0f;
+            return new DamageInfo(amount, false, target, direction.normalized);
+        }
+
+        private void Update()
+        {
+            if (_fuse.Tick(Time.deltaTime))
+            {
+                Explode();
+            }
+        }
+
+        private void OnDied()
+        {
+            _model.SetActive(false);
+            _body.enabled = false;
+            _fuse.Arm();
+        }
+
+        private void Explode()
+        {
+            var center = _center.position;
+            _context.Effects.Play(center, Quaternion.identity);
+            HurtEnemies(center);
+            ChainBarrels(center);
+            HurtPlayer(center);
+            gameObject.SetActive(false);
+        }
+
+        private void HurtEnemies(Vector3 center)
+        {
+            var count = Physics.OverlapSphereNonAlloc(center, _data.BlastRadius, _hits, _data.EnemyMask);
+            for (var index = 0; index < count; index++)
+            {
+                if (_hits[index].TryGetComponent<IDamageable>(out var target))
+                {
+                    target.ReceiveDamage(BlastInfo(_data.EnemyDamage, center, _hits[index].transform.position));
+                }
+            }
+        }
+
+        private void ChainBarrels(Vector3 center)
+        {
+            var count = Physics.OverlapSphereNonAlloc(center, _data.BlastRadius, _hits, _data.PropMask);
+            for (var index = 0; index < count; index++)
+            {
+                if (_hits[index].TryGetComponent<Barrel>(out var other))
+                {
+                    other._health.ReceiveDamage(BlastInfo(_data.EnemyDamage, center, other.transform.position));
+                }
+            }
+        }
+
+        private void HurtPlayer(Vector3 center)
+        {
+            var player = _context.Player.position;
+            if (PropRules.IsWithin(center, player, _data.BlastRadius))
+            {
+                _context.Victim.ReceiveDamage(BlastInfo(_data.PlayerDamage, center, player));
+            }
+        }
+    }
+}

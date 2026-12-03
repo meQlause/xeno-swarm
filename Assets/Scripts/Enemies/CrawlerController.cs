@@ -28,6 +28,7 @@ namespace ALS.Enemies
         private Action<CrawlerController> _release;
         private CrawlerSteering _steering;
         private CrawlerAttack _attack;
+        private CrawlerAvoidance _avoidance;
         private MaterialPropertyBlock _flashBlock;
         private Collider[] _hits;
         private Vector3[] _neighbours;
@@ -49,6 +50,7 @@ namespace ALS.Enemies
             _release = release;
             _steering = new CrawlerSteering(data.SeparationRadius, data.SeparationWeight);
             _attack = new CrawlerAttack(data.WindUpSeconds, data.CooldownSeconds);
+            _avoidance = new CrawlerAvoidance(data);
             _hits = new Collider[data.NeighbourCapacity];
             _neighbours = new Vector3[data.NeighbourCapacity];
             _flashBlock = new MaterialPropertyBlock();
@@ -122,6 +124,7 @@ namespace ALS.Enemies
 
             var neighbours = new ReadOnlySpan<Vector3>(_neighbours, 0, neighbourCount);
             var velocity = _steering.Compute(position, _context.Target.position, neighbours, _speed);
+            velocity = _avoidance.Apply(position, velocity);
             transform.position = position + (velocity * deltaTime);
             return velocity;
         }

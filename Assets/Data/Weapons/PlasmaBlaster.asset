@@ -24,7 +24,7 @@ MonoBehaviour:
   _poolSize: 32
   _hitMask:
     serializedVersion: 2
-    m_Bits: 257
+    m_Bits: 769
   _multiBoltSpreadDegrees: 10
   _blastRadius: 1.5
   _blastDamageFraction: 0.4

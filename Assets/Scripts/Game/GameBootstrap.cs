@@ -1,6 +1,7 @@
 using ALS.Combat;
 using ALS.Core;
 using ALS.Enemies;
+using ALS.Map;
 using ALS.Player;
 using ALS.Progression;
 using ALS.UI;
@@ -25,6 +26,9 @@ namespace ALS.Game
 
         [SerializeField]
         private XpOrbField _orbs;
+
+        [SerializeField]
+        private PropField _props;
 
         [SerializeField]
         private ProgressionData _progression;
@@ -55,6 +59,7 @@ namespace ALS.Game
             var rules = new WaveRules(settings);
             var director = new WaveDirector(rules, settings);
             _burrows.Bind(director, rules, _player.transform, spawner);
+            _props.Bind(_player.transform, _playerHealth, spawner);
             BindSession(director, new SessionServices(stats, random, spawner));
         }
 
@@ -84,7 +89,16 @@ namespace ALS.Game
             presenter.BindExperience(tracker);
             _orbs.Bind(tracker, services.Stats, _player.transform, services.Spawner);
             _burrows.CrawlerDied += _orbs.Drop;
+            _props.CrystalShattered += DropOrbs;
             _playerHealth.Health.Died += DisableOrbs;
+        }
+
+        private void DropOrbs(Vector3 position, int count)
+        {
+            for (var index = 0; index < count; index++)
+            {
+                _orbs.Drop(position);
+            }
         }
 
         private void DisableOrbs()
