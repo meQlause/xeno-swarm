@@ -1,1 +1,2 @@
 -analyzerconfig:.editorconfig
+-additionalfile:SonarLint.xml

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace ALS.Dev
 {
-    public class VFXTestLoop : MonoBehaviour
+    public class VfxTestLoop : MonoBehaviour
     {
         [SerializeField]
         private float _interval = 4f;

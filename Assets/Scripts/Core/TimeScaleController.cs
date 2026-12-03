@@ -36,7 +36,7 @@ namespace ALS.Core
                 lowest = Math.Min(lowest, _requests[index]);
             }
 
-            if (lowest == Current)
+            if (Math.Abs(lowest - Current) < float.Epsilon)
             {
                 return;
             }
