@@ -5,6 +5,8 @@ namespace ALS.UI
 {
     public class HealthBar : MonoBehaviour
     {
+        private const float LowRatio = 0.3f;
+
         [SerializeField]
         private TrailBar _bar;
 
@@ -31,7 +33,7 @@ namespace ALS.UI
 
             _bar.Set(ratio);
             _ratio = ratio;
-            _alarm.SetRaised(ratio > 0 && ratio < 0.25f);
+            _alarm.SetRaised(ratio > 0 && ratio < LowRatio);
         }
     }
 }

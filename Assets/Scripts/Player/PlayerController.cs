@@ -41,6 +41,12 @@ namespace ALS.Player
 
         public Vector3 AimDirection => _aimDirection;
 
+        public void Halt()
+        {
+            _aimDirection = Vector3.zero;
+            enabled = false;
+        }
+
         private void Awake()
         {
             _body = GetComponent<CharacterController>();

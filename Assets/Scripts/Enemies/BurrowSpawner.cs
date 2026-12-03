@@ -1,3 +1,4 @@
+using System;
 using ALS.Combat;
 using ALS.Core;
 using UnityEngine;
@@ -33,6 +34,10 @@ namespace ALS.Enemies
         private ParticleSystem[] _rumbles;
         private int[] _pendingRumbles;
 
+        public event Action<DamageInfo> CrawlerDamaged;
+
+        public event Action CrawlerDied;
+
         public void Bind(WaveDirector director, WaveRules rules, Transform target, ISpawner spawner)
         {
             _director = director;
@@ -67,7 +72,19 @@ namespace ALS.Enemies
             var crawler = spawner.Spawn(_crawlerPrefab);
             crawler.Initialize(_data, context, spent => _crawlers.Release(spent));
             crawler.Died += _director.NotifyKilled;
+            crawler.Died += RaiseCrawlerDied;
+            crawler.Damaged += RaiseCrawlerDamaged;
             return crawler;
+        }
+
+        private void RaiseCrawlerDied()
+        {
+            CrawlerDied?.Invoke();
+        }
+
+        private void RaiseCrawlerDamaged(DamageInfo info)
+        {
+            CrawlerDamaged?.Invoke(info);
         }
 
         private void CreateRumbles(ISpawner spawner)

@@ -9,6 +9,7 @@
         "ALS.Progression",
         "ALS.Audio",
         "ALS.Weapons",
+        "ALS.Game",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

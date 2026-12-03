@@ -1,0 +1,43 @@
+using ALS.Combat;
+using ALS.Enemies;
+using ALS.UI;
+
+namespace ALS.Game
+{
+    public class HudPresenter
+    {
+        private readonly HudRoot _hud;
+        private readonly GameData _data;
+
+        public HudPresenter(HudRoot hud, GameData data)
+        {
+            _hud = hud;
+            _data = data;
+        }
+
+        public void Bind(Health playerHealth, WaveDirector director, BurrowSpawner spawner)
+        {
+            _hud.Health.SetHealth(playerHealth.Current, playerHealth.Max);
+            _hud.Weapons.Select(0);
+            for (var slot = 1; slot < _data.WeaponSlotCount; slot++)
+            {
+                _hud.Weapons.SetLocked(slot, true);
+            }
+
+            playerHealth.Changed += _hud.Health.SetHealth;
+            director.WaveStarted += (wave, _) => ShowWave(wave);
+            spawner.CrawlerDamaged += OnCrawlerDamaged;
+        }
+
+        private void ShowWave(int wave)
+        {
+            _hud.Wave.SetWave(wave);
+            _hud.Banner.Show(string.Format(_data.WaveBannerFormat, wave));
+        }
+
+        private void OnCrawlerDamaged(DamageInfo info)
+        {
+            _hud.DamageNumbers.Show(info.Point, info.Amount, info.IsCrit);
+        }
+    }
+}

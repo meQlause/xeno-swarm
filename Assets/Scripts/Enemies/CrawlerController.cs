@@ -38,6 +38,8 @@ namespace ALS.Enemies
         private float _corpseRemaining;
         private bool _isDead;
 
+        public event Action<DamageInfo> Damaged;
+
         public event Action Died;
 
         public void Initialize(EnemyData data, CrawlerContext context, Action<CrawlerController> release)
@@ -167,6 +169,7 @@ namespace ALS.Enemies
 
         private void OnDamaged(DamageInfo info)
         {
+            Damaged?.Invoke(info);
             _flashRemaining = _data.HitFlashSeconds;
             _renderer.SetPropertyBlock(_flashBlock);
             _animator.Play(_hitId, 0, 0f);

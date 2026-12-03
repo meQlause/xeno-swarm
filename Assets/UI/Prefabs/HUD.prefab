@@ -407,6 +407,7 @@ GameObject:
   - component: {fileID: 5212849270305291169}
   - component: {fileID: 2477362892341781484}
   - component: {fileID: 6844610048711266308}
+  - component: {fileID: 1028186752229881857}
   m_Layer: 0
   m_Name: HUD
   m_TagString: Untagged
@@ -720,6 +721,26 @@ MonoBehaviour:
   _pause: {fileID: 8300000, guid: fe44df533d9fc9c49895080c7e01ba7b, type: 3}
   _levelUp: {fileID: 8300000, guid: 1517a17dc23325a41a7931651339a9d1, type: 3}
   _waveStart: {fileID: 8300000, guid: 377c504647af0c74ca007568983018a5, type: 3}
+--- !u!114 &1028186752229881857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634868066938805582}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d740d34f5de7e8498557430feceeb62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.HudRoot
+  _health: {fileID: 2654192882626858921}
+  _wave: {fileID: 7845216364052141320}
+  _banner: {fileID: 1616975256721180740}
+  _weapons: {fileID: 8992945804366623334}
+  _damageNumbers: {fileID: 1520816745902885873}
+  _pauseButton: {fileID: 2026871317686413603}
+  _pauseMenu: {fileID: 7471621280138898855}
+  _gameOver: {fileID: 7679600080091587812}
 --- !u!1 &1926234377286868763
 GameObject:
   m_ObjectHideFlags: 0
@@ -3165,6 +3186,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9c00115b0ed80524d9da61c03b82c7ab, type: 3}
+--- !u!114 &1616975256721180740 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1570451204201959656, guid: 9c00115b0ed80524d9da61c03b82c7ab, type: 3}
+  m_PrefabInstance: {fileID: 269084998818896044}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77a4b051e5ddaea48895ac7a0e653e60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.BannerView
 --- !u!224 &6927523091091370078 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7176621165634234610, guid: 9c00115b0ed80524d9da61c03b82c7ab, type: 3}
@@ -3276,6 +3308,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2022644980605010001, guid: 7d67077edc6b48d4fb9cc1bdbaaf080b, type: 3}
   m_PrefabInstance: {fileID: 2271557254982727620}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8992945804366623334 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7154933131247109538, guid: 7d67077edc6b48d4fb9cc1bdbaaf080b, type: 3}
+  m_PrefabInstance: {fileID: 2271557254982727620}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66589421f3c90694591ac59c2d21aa1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.WeaponBar
 --- !u!1001 &4359263152924747637
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3484,6 +3527,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 329183930838306394, guid: 7dfbc66d57bcec445bd95b11ae3d6aa2, type: 3}
   m_PrefabInstance: {fileID: 6217010955189135976}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7679600080091587812 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4383173502848011916, guid: 7dfbc66d57bcec445bd95b11ae3d6aa2, type: 3}
+  m_PrefabInstance: {fileID: 6217010955189135976}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0889729f0b676d3408b22a5fc133a231, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.GameOverScreen
 --- !u!1001 &6223660790423332187
 PrefabInstance:
   m_ObjectHideFlags: 0
