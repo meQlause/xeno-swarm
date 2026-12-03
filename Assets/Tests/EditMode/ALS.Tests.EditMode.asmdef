@@ -5,6 +5,9 @@
         "ALS.Core",
         "ALS.Combat",
         "ALS.Player",
+        "ALS.Enemies",
+        "ALS.Progression",
+        "ALS.Audio",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

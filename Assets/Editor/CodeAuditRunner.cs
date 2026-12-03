@@ -41,9 +41,12 @@ namespace ALS.Editor
             var names = assemblies.Select(assembly => assembly.name).Except(skipped).ToArray();
             var issues = new List<ReportItem>();
             var failed = new List<string>();
-            if (names.Length > 0 && !TryAudit(names, issues))
+            foreach (var name in names)
             {
-                failed.AddRange(names);
+                if (!TryAudit(new[] { name }, issues))
+                {
+                    failed.Add(name);
+                }
             }
 
             Directory.CreateDirectory(Path.GetDirectoryName(OutputPath));
