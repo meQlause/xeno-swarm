@@ -712,6 +712,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 203545955}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 203545956}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &203545950 stripped
 Transform:
@@ -892,6 +895,19 @@ CapsuleCollider:
   m_Height: 0.8
   m_Direction: 1
   m_Center: {x: 0.000000012340024, y: 0.26218688, z: 0.022425944}
+--- !u!114 &203545956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203545951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34b534e75e4353a49a688359697bd27c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Combat::ALS.Combat.HealthComponent
+  _maxHealth: 20
 --- !u!1 &212308869
 GameObject:
   m_ObjectHideFlags: 0
@@ -1187,6 +1203,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 289107172}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 289107173}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &289107167 stripped
 Transform:
@@ -1367,6 +1386,19 @@ CapsuleCollider:
   m_Height: 0.8
   m_Direction: 1
   m_Center: {x: -0.000000016356353, y: 0.2621869, z: 0.022426233}
+--- !u!114 &289107173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 289107168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34b534e75e4353a49a688359697bd27c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Combat::ALS.Combat.HealthComponent
+  _maxHealth: 20
 --- !u!1001 &294535177
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2059,6 +2091,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 692003258}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 692003259}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &692003253 stripped
 Transform:
@@ -2239,6 +2274,19 @@ CapsuleCollider:
   m_Height: 0.8
   m_Direction: 1
   m_Center: {x: -0.000000059604645, y: 0.26218694, z: 0.022425648}
+--- !u!114 &692003259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 692003254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34b534e75e4353a49a688359697bd27c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Combat::ALS.Combat.HealthComponent
+  _maxHealth: 20
 --- !u!1001 &704307272
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2373,6 +2421,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 729209528}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 729209529}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &729209523 stripped
 Transform:
@@ -2553,6 +2604,19 @@ CapsuleCollider:
   m_Height: 0.8
   m_Direction: 1
   m_Center: {x: -0.00000015180558, y: 0.26218694, z: 0.02242534}
+--- !u!114 &729209529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729209524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34b534e75e4353a49a688359697bd27c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Combat::ALS.Combat.HealthComponent
+  _maxHealth: 20
 --- !u!1001 &738925699
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2876,6 +2940,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 825615203}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 825615204}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &825615198 stripped
 Transform:
@@ -3056,6 +3123,19 @@ CapsuleCollider:
   m_Height: 0.8
   m_Direction: 1
   m_Center: {x: 0.00000014714897, y: 0.2621869, z: 0.022425668}
+--- !u!114 &825615204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 825615199}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34b534e75e4353a49a688359697bd27c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Combat::ALS.Combat.HealthComponent
+  _maxHealth: 20
 --- !u!1001 &836530351
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3252,6 +3332,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 945211221}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 945211222}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &945211216 stripped
 Transform:
@@ -3432,6 +3515,19 @@ CapsuleCollider:
   m_Height: 0.8
   m_Direction: 1
   m_Center: {x: 0.00000003632158, y: 0.26218694, z: 0.022425525}
+--- !u!114 &945211222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 945211217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34b534e75e4353a49a688359697bd27c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Combat::ALS.Combat.HealthComponent
+  _maxHealth: 20
 --- !u!1001 &949780707
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4519,6 +4615,98 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 07f7e92f0f364f447a7de0ad4fc47c60, type: 3}
   m_PrefabInstance: {fileID: 1452556874}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1457303128
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2087299641}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+      propertyPath: m_Name
+      value: PlasmaBlaster
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1457303132}
+  m_SourcePrefab: {fileID: 100100000, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+--- !u!4 &1457303129 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8708639282089872736, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+  m_PrefabInstance: {fileID: 1457303128}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1457303130 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+  m_PrefabInstance: {fileID: 1457303128}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1457303131 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+  m_PrefabInstance: {fileID: 1457303128}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1457303132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457303131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e71e4b4627db0941bda843ae30e94c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Weapons::ALS.Weapons.WeaponMount
+  _data: {fileID: 11400000, guid: d6c366ec9a55fd845971252ba3f976b9, type: 2}
+  _muzzle: {fileID: 1457303129}
+  _boltPrefab: {fileID: 7069097982142438008, guid: d77bda739d40eb946bb569b03356489d, type: 3}
+  _muzzleEffectPrefab: {fileID: 8998951292537498210, guid: 79077398aa38ee14e849b1bc7301d983, type: 3}
+  _hitEffectPrefab: {fileID: 4752437955624801866, guid: f69ae585b1eeec04d848b30fccd34866, type: 3}
 --- !u!1 &1459337159
 GameObject:
   m_ObjectHideFlags: 0
@@ -4720,6 +4908,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1476612348}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1476612349}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &1476612343 stripped
 Transform:
@@ -4900,6 +5091,19 @@ CapsuleCollider:
   m_Height: 0.8
   m_Direction: 1
   m_Center: {x: -0.0000005820766, y: 0.26218688, z: 0.022425862}
+--- !u!114 &1476612349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476612344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34b534e75e4353a49a688359697bd27c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Combat::ALS.Combat.HealthComponent
+  _maxHealth: 20
 --- !u!1001 &1487645972
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5158,6 +5362,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1642137554}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1642137555}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &1642137549 stripped
 Transform:
@@ -5338,6 +5545,19 @@ CapsuleCollider:
   m_Height: 0.8
   m_Direction: 1
   m_Center: {x: -0.00000001816079, y: 0.26218694, z: 0.022425696}
+--- !u!114 &1642137555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1642137550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34b534e75e4353a49a688359697bd27c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Combat::ALS.Combat.HealthComponent
+  _maxHealth: 20
 --- !u!1 &1682506890
 GameObject:
   m_ObjectHideFlags: 0
@@ -5728,6 +5948,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1870907858}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1870907859}
   m_SourcePrefab: {fileID: 100100000, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
 --- !u!4 &1870907853 stripped
 Transform:
@@ -5908,6 +6131,19 @@ CapsuleCollider:
   m_Height: 0.8
   m_Direction: 1
   m_Center: {x: -0.00000006891787, y: 0.26218688, z: 0.022425864}
+--- !u!114 &1870907859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870907854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34b534e75e4353a49a688359697bd27c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Combat::ALS.Combat.HealthComponent
+  _maxHealth: 20
 --- !u!1001 &1884401253
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6332,6 +6568,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2901557609856898812, guid: e8967f5c420c84a4582acef94e01ff3c, type: 3}
   m_PrefabInstance: {fileID: 1988609072}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1995754816
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1995754818}
+  - component: {fileID: 1995754817}
+  m_Layer: 0
+  m_Name: GameBootstrap
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1995754817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1995754816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bb5b63958a02874eb07fec18b40f011, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Game::ALS.Game.GameBootstrap
+  _player: {fileID: 2087299644}
+  _weapon: {fileID: 1457303132}
+--- !u!4 &1995754818
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1995754816}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2009620701
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6638,6 +6920,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -7746546131153866799, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 738925700}
+    - targetCorrespondingSourceObject: {fileID: -7746546131153866799, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1457303130}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
       insertIndex: -1
@@ -6863,3 +7148,4 @@ SceneRoots:
   - {fileID: 1402850554}
   - {fileID: 1459337161}
   - {fileID: 1682506894}
+  - {fileID: 1995754818}

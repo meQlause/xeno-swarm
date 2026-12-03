@@ -1,10 +1,11 @@
+using ALS.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace ALS.Player
 {
     [RequireComponent(typeof(CharacterController))]
-    public class PlayerController : MonoBehaviour
+    public class PlayerController : MonoBehaviour, IAimSource
     {
         private const string MoveActionName = "Move";
         private const string AimActionName = "Aim";
@@ -33,7 +34,12 @@ namespace ALS.Player
         private Collider[] _hits;
         private Vector3[] _targets;
         private Vector3 _velocity;
+        private Vector3 _aimDirection;
         private float _yaw;
+
+        public bool IsAiming => _aimDirection.sqrMagnitude > 0f;
+
+        public Vector3 AimDirection => _aimDirection;
 
         private void Awake()
         {
@@ -69,8 +75,8 @@ namespace ALS.Player
             }
 
             Move(deltaTime);
-            var aimDirection = ResolveAim(_aimInput.ReadValue<Vector2>());
-            _yaw = _aimRules.Step(_yaw, aimDirection, _velocity, deltaTime);
+            _aimDirection = ResolveAim(_aimInput.ReadValue<Vector2>()).normalized;
+            _yaw = _aimRules.Step(_yaw, _aimDirection, _velocity, deltaTime);
             transform.rotation = Quaternion.Euler(0f, _yaw, 0f);
             Animate(deltaTime);
         }
