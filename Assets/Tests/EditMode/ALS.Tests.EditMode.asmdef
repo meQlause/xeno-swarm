@@ -3,6 +3,7 @@
     "rootNamespace": "",
     "references": [
         "ALS.Core",
+        "ALS.Combat",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

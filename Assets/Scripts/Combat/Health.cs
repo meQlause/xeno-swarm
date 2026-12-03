@@ -1,0 +1,61 @@
+using System;
+
+namespace ALS.Combat
+{
+    public class Health
+    {
+        public Health(int maxHealth)
+        {
+            Max = maxHealth;
+            Current = maxHealth;
+        }
+
+        public event Action<int, int> Changed;
+
+        public event Action<DamageInfo> Damaged;
+
+        public event Action Died;
+
+        public int Current { get; private set; }
+
+        public int Max { get; private set; }
+
+        public bool IsDead => Current <= 0;
+
+        public void Damage(DamageInfo info)
+        {
+            if (IsDead)
+            {
+                return;
+            }
+
+            Current = Math.Max(0, Current - info.Amount);
+            Damaged?.Invoke(info);
+            Changed?.Invoke(Current, Max);
+            if (IsDead)
+            {
+                Died?.Invoke();
+            }
+        }
+
+        public void Heal(int amount)
+        {
+            if (IsDead)
+            {
+                return;
+            }
+
+            Current = Math.Min(Max, Current + amount);
+            Changed?.Invoke(Current, Max);
+        }
+
+        public void SetMax(int newMax, bool fillDifference)
+        {
+            var difference = newMax - Max;
+            Max = newMax;
+            Current = fillDifference && !IsDead ? Current + difference : Current;
+            Current = Math.Clamp(Current, IsDead ? 0 : 1, Max);
+            Changed?.Invoke(Current, Max);
+        }
+    }
+}

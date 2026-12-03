@@ -1,7 +1,9 @@
 {
     "name": "ALS.Combat",
     "rootNamespace": "",
-    "references": ["ALS.Core"],
+    "references": [
+        "ALS.Core"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

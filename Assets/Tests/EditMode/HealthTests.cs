@@ -1,0 +1,112 @@
+using System.Collections.Generic;
+using ALS.Combat;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace ALS.Tests.EditMode
+{
+    public class HealthTests
+    {
+        private Health _health;
+        private List<(int, int)> _changes;
+        private List<DamageInfo> _hits;
+        private int _deaths;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _health = new Health(100);
+            _changes = new List<(int, int)>();
+            _hits = new List<DamageInfo>();
+            _deaths = 0;
+            _health.Changed += (current, max) => _changes.Add((current, max));
+            _health.Damaged += _hits.Add;
+            _health.Died += () => _deaths++;
+        }
+
+        [Test]
+        public void StartsFull()
+        {
+            Assert.AreEqual(100, _health.Current);
+            Assert.AreEqual(100, _health.Max);
+            Assert.IsFalse(_health.IsDead);
+        }
+
+        [Test]
+        public void DamageReducesCurrentAndRaisesEvents()
+        {
+            _health.Damage(Hit(30));
+            Assert.AreEqual(70, _health.Current);
+            Assert.AreEqual(30, _hits[0].Amount);
+            Assert.AreEqual((70, 100), _changes[0]);
+        }
+
+        [Test]
+        public void OverkillClampsAtZeroAndDiesOnce()
+        {
+            _health.Damage(Hit(500));
+            _health.Damage(Hit(10));
+            Assert.AreEqual(0, _health.Current);
+            Assert.IsTrue(_health.IsDead);
+            Assert.AreEqual(1, _deaths);
+            Assert.AreEqual(1, _hits.Count);
+            Assert.AreEqual(1, _changes.Count);
+        }
+
+        [Test]
+        public void HealClampsAtMax()
+        {
+            _health.Damage(Hit(10));
+            _health.Heal(50);
+            Assert.AreEqual(100, _health.Current);
+            Assert.AreEqual((100, 100), _changes[1]);
+        }
+
+        [Test]
+        public void NoHealWhenDead()
+        {
+            _health.Damage(Hit(100));
+            _health.Heal(50);
+            Assert.AreEqual(0, _health.Current);
+            Assert.AreEqual(1, _changes.Count);
+        }
+
+        [Test]
+        public void SetMaxWithFillRaisesCurrentByDifference()
+        {
+            _health.Damage(Hit(40));
+            _health.SetMax(120, true);
+            Assert.AreEqual(80, _health.Current);
+            Assert.AreEqual(120, _health.Max);
+            Assert.AreEqual((80, 120), _changes[1]);
+        }
+
+        [Test]
+        public void SetMaxWithoutFillKeepsCurrent()
+        {
+            _health.Damage(Hit(40));
+            _health.SetMax(120, false);
+            Assert.AreEqual(60, _health.Current);
+        }
+
+        [Test]
+        public void SetMaxLowerClampsCurrent()
+        {
+            _health.SetMax(50, false);
+            Assert.AreEqual(50, _health.Current);
+        }
+
+        [Test]
+        public void SetMaxDoesNotReviveDead()
+        {
+            _health.Damage(Hit(100));
+            _health.SetMax(200, true);
+            Assert.IsTrue(_health.IsDead);
+        }
+
+        private static DamageInfo Hit(int amount)
+        {
+            return new DamageInfo(amount, false, Vector3.zero, Vector3.up);
+        }
+    }
+}
