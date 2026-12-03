@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using ALS.Core;
 using ALS.UI;
 using UnityEngine;
 
@@ -56,7 +57,6 @@ namespace ALS.Dev
             _health.SetHealth(200, 200);
             _weapons.SetLocked(3, true);
             _weapons.Select(0);
-            yield return Wait(1);
             while (true)
             {
                 yield return RunHealth();

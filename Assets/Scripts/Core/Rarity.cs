@@ -1,4 +1,4 @@
-namespace ALS.UI
+namespace ALS.Core
 {
     public enum Rarity
     {
