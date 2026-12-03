@@ -7,16 +7,30 @@ namespace ALS.Combat
         [SerializeField]
         private int _maxHealth = 20;
 
+        [SerializeField]
+        private float _invulnerableSeconds;
+
+        private InvulnerabilityWindow _window;
+
         public Health Health { get; private set; }
 
         public void ReceiveDamage(DamageInfo info)
         {
-            Health.Damage(info);
+            if (_window.TryHit(Time.time))
+            {
+                Health.Damage(info);
+            }
+        }
+
+        public void ResetHealth(int maxHealth)
+        {
+            Health.Reset(maxHealth);
         }
 
         private void Awake()
         {
             Health = new Health(_maxHealth);
+            _window = new InvulnerabilityWindow(_invulnerableSeconds);
         }
     }
 }

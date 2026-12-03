@@ -49,6 +49,13 @@ namespace ALS.Combat
             Changed?.Invoke(Current, Max);
         }
 
+        public void Reset(int newMax)
+        {
+            Max = newMax;
+            Current = newMax;
+            Changed?.Invoke(Current, Max);
+        }
+
         public void SetMax(int newMax, bool fillDifference)
         {
             var difference = newMax - Max;

@@ -42,6 +42,17 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
+        public void ResetRevivesWithNewMax()
+        {
+            _health.Damage(Hit(500));
+            _health.Reset(40);
+            Assert.IsFalse(_health.IsDead);
+            Assert.AreEqual((40, 40), (_health.Current, _health.Max));
+            _health.Damage(Hit(500));
+            Assert.AreEqual(2, _deaths);
+        }
+
+        [Test]
         public void OverkillClampsAtZeroAndDiesOnce()
         {
             _health.Damage(Hit(500));

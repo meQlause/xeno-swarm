@@ -1,0 +1,110 @@
+using ALS.Combat;
+using ALS.Core;
+using UnityEngine;
+using UnityEngine.Pool;
+
+namespace ALS.Enemies
+{
+    public class BurrowSpawner : MonoBehaviour
+    {
+        [SerializeField]
+        private EnemyData _data;
+
+        [SerializeField]
+        private CrawlerController _crawlerPrefab;
+
+        [SerializeField]
+        private ParticleSystem _deathEffectPrefab;
+
+        [SerializeField]
+        private ParticleSystem _gibsPrefab;
+
+        [SerializeField]
+        private ParticleSystem _rumblePrefab;
+
+        [SerializeField]
+        private BurrowPoint[] _burrows;
+
+        private WaveDirector _director;
+        private WaveRules _rules;
+        private ObjectPool<CrawlerController> _crawlers;
+        private EffectPool _deathEffects;
+        private EffectPool _gibs;
+        private ParticleSystem[] _rumbles;
+        private int[] _pendingRumbles;
+
+        public void Bind(WaveDirector director, WaveRules rules, Transform target, ISpawner spawner)
+        {
+            _director = director;
+            _rules = rules;
+            _deathEffects = new EffectPool(_deathEffectPrefab, _data.EffectPoolSize, spawner);
+            _gibs = new EffectPool(_gibsPrefab, _data.EffectPoolSize, spawner);
+            var context = new CrawlerContext(target, target.GetComponent<IDamageable>(), _deathEffects, _gibs);
+            _crawlers = new ObjectPool<CrawlerController>(
+                () => CreateCrawler(context, spawner),
+                crawler => crawler.gameObject.SetActive(true),
+                crawler => crawler.gameObject.SetActive(false),
+                crawler => Destroy(crawler.gameObject),
+                false,
+                rules.AliveCap,
+                rules.AliveCap
+            );
+            CreateRumbles(spawner);
+            director.SpawnTelegraphed += StartRumble;
+            director.SpawnRequested += SpawnCrawler;
+            director.BossRequested += SkipBoss;
+        }
+
+        private void Update()
+        {
+            _director.Tick(Time.deltaTime);
+            _deathEffects.Recycle();
+            _gibs.Recycle();
+        }
+
+        private CrawlerController CreateCrawler(CrawlerContext context, ISpawner spawner)
+        {
+            var crawler = spawner.Spawn(_crawlerPrefab);
+            crawler.Initialize(_data, context, spent => _crawlers.Release(spent));
+            crawler.Died += _director.NotifyKilled;
+            return crawler;
+        }
+
+        private void CreateRumbles(ISpawner spawner)
+        {
+            _rumbles = new ParticleSystem[_burrows.Length];
+            _pendingRumbles = new int[_burrows.Length];
+            for (var index = 0; index < _burrows.Length; index++)
+            {
+                var anchor = _burrows[index].Rumble;
+                _rumbles[index] = spawner.Spawn(_rumblePrefab);
+                _rumbles[index].transform.SetPositionAndRotation(anchor.position, anchor.rotation);
+                _rumbles[index].Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
+        }
+
+        private void StartRumble(int burrow)
+        {
+            _pendingRumbles[burrow]++;
+            _rumbles[burrow].Play(true);
+        }
+
+        private void SpawnCrawler(int burrow)
+        {
+            _pendingRumbles[burrow]--;
+            if (_pendingRumbles[burrow] == 0)
+            {
+                _rumbles[burrow].Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            }
+
+            var wave = _director.Wave;
+            var hp = Mathf.RoundToInt(_rules.CrawlerHp(wave));
+            _crawlers.Get().Activate(_burrows[burrow].Spawn.position, hp, _rules.CrawlerSpeed(wave));
+        }
+
+        private void SkipBoss()
+        {
+            _director.NotifyKilled();
+        }
+    }
+}

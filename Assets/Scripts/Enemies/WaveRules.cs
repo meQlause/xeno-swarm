@@ -11,6 +11,8 @@ namespace ALS.Enemies
             _settings = settings;
         }
 
+        public int AliveCap => _settings.Flow.Limits.AliveCap;
+
         public bool IsBossWave(int wave)
         {
             return wave % _settings.Boss.Interval == 0;

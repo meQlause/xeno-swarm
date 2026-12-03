@@ -1,9 +1,8 @@
 using System.Collections.Generic;
-using ALS.Core;
 using UnityEngine;
 using UnityEngine.Pool;
 
-namespace ALS.Weapons
+namespace ALS.Core
 {
     public class EffectPool
     {
