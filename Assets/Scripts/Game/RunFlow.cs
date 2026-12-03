@@ -28,11 +28,12 @@ namespace ALS.Game
             hud.GameOver.RetryRequested += SceneRestart.Reload;
         }
 
-        public void Bind(Health playerHealth, WaveDirector director, BurrowSpawner spawner)
+        public void Bind(Health playerHealth, WaveDirector director, BurrowSpawner spawner, BossSpawner bosses)
         {
             playerHealth.Died += OnPlayerDied;
             director.WaveStarted += (wave, _) => _stats.StartWave(wave);
             spawner.CrawlerDied += _ => _stats.AddKill();
+            bosses.Died += (_, _) => _stats.AddKill();
         }
 
         public void Tick(float deltaTime)

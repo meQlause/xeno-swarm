@@ -16,7 +16,7 @@ namespace ALS.Game
             _data = data;
         }
 
-        public void Bind(Health playerHealth, WaveDirector director, BurrowSpawner spawner)
+        public void Bind(Health playerHealth, WaveDirector director, BurrowSpawner spawner, BossSpawner bosses)
         {
             _hud.Health.SetHealth(playerHealth.Current, playerHealth.Max);
             _hud.Weapons.Select(0);
@@ -28,6 +28,10 @@ namespace ALS.Game
             playerHealth.Changed += _hud.Health.SetHealth;
             director.WaveStarted += (wave, _) => ShowWave(wave);
             spawner.CrawlerDamaged += OnCrawlerDamaged;
+            bosses.Spawned += _hud.Boss.Show;
+            bosses.HealthChanged += _hud.Boss.SetHealth;
+            bosses.Damaged += OnCrawlerDamaged;
+            bosses.Died += (_, _) => _hud.Boss.Hide();
         }
 
         public void BindExperience(ExperienceTracker tracker)

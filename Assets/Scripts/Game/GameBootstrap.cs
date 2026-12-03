@@ -40,6 +40,9 @@ namespace ALS.Game
         private BurrowSpawner _burrows;
 
         [SerializeField]
+        private BossSpawner _bosses;
+
+        [SerializeField]
         private HudRoot _hud;
 
         [SerializeField]
@@ -59,6 +62,7 @@ namespace ALS.Game
             var rules = new WaveRules(settings);
             var director = new WaveDirector(rules, settings);
             _burrows.Bind(director, rules, _player.transform, spawner);
+            _bosses.Bind(new WaveContext(director, rules), _burrows, _player.transform, spawner);
             _props.Bind(_player.transform, _playerHealth, spawner);
             BindSession(director, new SessionServices(stats, random, spawner));
         }
@@ -74,9 +78,9 @@ namespace ALS.Game
             TimeScaleDriver.Bind(states, new TimeScaleController());
             _flow = new RunFlow(states, new SessionStats(), _hud, _data);
             var health = _playerHealth.Health;
-            _flow.Bind(health, director, _burrows);
+            _flow.Bind(health, director, _burrows, _bosses);
             var presenter = new HudPresenter(_hud, _data);
-            presenter.Bind(health, director, _burrows);
+            presenter.Bind(health, director, _burrows, _bosses);
             BindProgression(states, presenter, services);
         }
 
@@ -89,6 +93,7 @@ namespace ALS.Game
             presenter.BindExperience(tracker);
             _orbs.Bind(tracker, services.Stats, _player.transform, services.Spawner);
             _burrows.CrawlerDied += _orbs.Drop;
+            _bosses.Died += DropOrbs;
             _props.CrystalShattered += DropOrbs;
             _playerHealth.Health.Died += DisableOrbs;
         }

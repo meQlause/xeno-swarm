@@ -90,6 +90,18 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
+        public void AddedEnemiesMustAlsoBeKilledBeforeWaveClears()
+        {
+            Create(150, 1);
+            Run(30f);
+            _director.AddEnemies(8);
+            KillAll(14);
+            Assert.IsEmpty(_cleared);
+            KillAll(1);
+            Assert.AreEqual(new[] { 1 }, _cleared);
+        }
+
+        [Test]
         public void BurrowsAreUsedRoundRobin()
         {
             Create(150, 5);

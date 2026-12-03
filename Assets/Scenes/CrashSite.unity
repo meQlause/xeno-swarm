@@ -5727,6 +5727,7 @@ MonoBehaviour:
   _progression: {fileID: 11400000, guid: 0afc604087642ed48a72343f93d6e74d, type: 2}
   _waves: {fileID: 11400000, guid: 6fa30837f01ba7845b5023fa0829e937, type: 2}
   _burrows: {fileID: 824318680}
+  _bosses: {fileID: 2071056880}
   _hud: {fileID: 1977747438}
   _data: {fileID: 11400000, guid: 6c1e19ca5a9a7b2449b62b9fa3754ad8, type: 2}
 --- !u!4 &1995754818
@@ -6096,6 +6097,56 @@ MonoBehaviour:
   _data: {fileID: 11400000, guid: c1f3ea0a034ef654cae5ebc25cf16585, type: 2}
   _health: {fileID: 2056771971}
   _center: {fileID: 2056771968}
+--- !u!1 &2071056879
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2071056881}
+  - component: {fileID: 2071056880}
+  m_Layer: 0
+  m_Name: BossSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2071056880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2071056879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2d76bfffae1c09499bab852073e9ac7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.BossSpawner
+  _data: {fileID: 11400000, guid: e3ab69d8542ac734696223b5485eaafb, type: 2}
+  _bossPrefab: {fileID: 3152298730511335336, guid: 850b169658775dd499dfcac2c6a36632, type: 3}
+  _stompPrefab: {fileID: 3850968880605972524, guid: f289b847e9411254f8e8f3cd6e2e775a, type: 3}
+  _deathPrefab: {fileID: 4933372144465505813, guid: a6c04fb935c93b24889f027187ce7e64, type: 3}
+  _gibsPrefab: {fileID: 7406295022883412117, guid: 5d5d1c6b19275a94fb92c6343d03f32c, type: 3}
+  _acidHitPrefab: {fileID: 4167977505935544872, guid: c954f25571ef3ad47a9237b580a04eb3, type: 3}
+--- !u!4 &2071056881
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2071056879}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2084030673
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6168,11 +6219,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6501,3 +6552,4 @@ SceneRoots:
   - {fileID: 1279271021}
   - {fileID: 1711792181}
   - {fileID: 914465321}
+  - {fileID: 2071056881}

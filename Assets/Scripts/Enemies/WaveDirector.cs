@@ -74,6 +74,12 @@ namespace ALS.Enemies
             }
         }
 
+        public void AddEnemies(int count)
+        {
+            _alive += count;
+            _remaining += count;
+        }
+
         private void TickBreak(float deltaTime)
         {
             _breakTimer += deltaTime;

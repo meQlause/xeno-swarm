@@ -8,6 +8,8 @@ namespace ALS.Enemies
 {
     public class BurrowSpawner : MonoBehaviour
     {
+        private const int BossBurrowIndex = 0;
+
         [SerializeField]
         private EnemyData _data;
 
@@ -33,10 +35,13 @@ namespace ALS.Enemies
         private EffectPool _gibs;
         private ParticleSystem[] _rumbles;
         private int[] _pendingRumbles;
+        private float _bossTimer;
 
         public event Action<DamageInfo> CrawlerDamaged;
 
         public event Action<Vector3> CrawlerDied;
+
+        public event Action<Vector3> BossEmerged;
 
         public void Bind(WaveDirector director, WaveRules rules, Transform target, ISpawner spawner)
         {
@@ -57,12 +62,20 @@ namespace ALS.Enemies
             CreateRumbles(spawner);
             director.SpawnTelegraphed += StartRumble;
             director.SpawnRequested += SpawnCrawler;
-            director.BossRequested += SkipBoss;
+            director.BossRequested += StartBoss;
+        }
+
+        public void SpawnAt(Vector3 position)
+        {
+            var wave = _director.Wave;
+            var hp = Mathf.RoundToInt(_rules.CrawlerHp(wave));
+            _crawlers.Get().Activate(position, hp, _rules.CrawlerSpeed(wave));
         }
 
         private void Update()
         {
             _director.Tick(Time.deltaTime);
+            TickBoss(Time.deltaTime);
             _deathEffects.Recycle();
             _gibs.Recycle();
         }
@@ -106,22 +119,40 @@ namespace ALS.Enemies
             _rumbles[burrow].Play(true);
         }
 
-        private void SpawnCrawler(int burrow)
+        private void StopRumble(int burrow)
         {
             _pendingRumbles[burrow]--;
             if (_pendingRumbles[burrow] == 0)
             {
                 _rumbles[burrow].Stop(true, ParticleSystemStopBehavior.StopEmitting);
             }
-
-            var wave = _director.Wave;
-            var hp = Mathf.RoundToInt(_rules.CrawlerHp(wave));
-            _crawlers.Get().Activate(_burrows[burrow].Spawn.position, hp, _rules.CrawlerSpeed(wave));
         }
 
-        private void SkipBoss()
+        private void SpawnCrawler(int burrow)
         {
-            _director.NotifyKilled();
+            StopRumble(burrow);
+            SpawnAt(_burrows[burrow].Spawn.position);
+        }
+
+        private void StartBoss()
+        {
+            _bossTimer = _rules.TelegraphSeconds;
+            StartRumble(BossBurrowIndex);
+        }
+
+        private void TickBoss(float deltaTime)
+        {
+            if (_bossTimer <= 0f)
+            {
+                return;
+            }
+
+            _bossTimer -= deltaTime;
+            if (_bossTimer <= 0f)
+            {
+                StopRumble(BossBurrowIndex);
+                BossEmerged?.Invoke(_burrows[BossBurrowIndex].Spawn.position);
+            }
         }
     }
 }

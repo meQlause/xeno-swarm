@@ -743,6 +743,7 @@ MonoBehaviour:
   _gameOver: {fileID: 7679600080091587812}
   _experience: {fileID: 2437314124402156188}
   _levelUp: {fileID: 8015700973530902235}
+  _boss: {fileID: 1303974503432057400}
 --- !u!1 &1926234377286868763
 GameObject:
   m_ObjectHideFlags: 0

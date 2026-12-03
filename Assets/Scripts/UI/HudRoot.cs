@@ -34,6 +34,9 @@ namespace ALS.UI
         [SerializeField]
         private LevelUpPanel _levelUp;
 
+        [SerializeField]
+        private BossBar _boss;
+
         public HealthBar Health => _health;
 
         public WaveLabel Wave => _wave;
@@ -53,5 +56,7 @@ namespace ALS.UI
         public ExperienceBar Experience => _experience;
 
         public LevelUpPanel LevelUp => _levelUp;
+
+        public BossBar Boss => _boss;
     }
 }

@@ -1,0 +1,194 @@
+using System;
+using ALS.Combat;
+using ALS.Core;
+using UnityEngine;
+
+namespace ALS.Enemies
+{
+    public class BossController : MonoBehaviour
+    {
+        private static readonly int _deathId = Animator.StringToHash("Death");
+        private static readonly int[] _clipIds =
+        {
+            Animator.StringToHash("Walk"),
+            Animator.StringToHash("Roar"),
+            Animator.StringToHash("Stomp"),
+            Animator.StringToHash("Spit"),
+            Animator.StringToHash("Spawn"),
+        };
+
+        [SerializeField]
+        private HealthComponent _healthComponent;
+
+        [SerializeField]
+        private Animator _animator;
+
+        [SerializeField]
+        private Collider _body;
+
+        [SerializeField]
+        private Renderer _renderer;
+
+        [SerializeField]
+        private Transform _muzzle;
+
+        [SerializeField]
+        private Transform _warningRing;
+
+        [SerializeField]
+        private AcidGlob _globPrefab;
+
+        private BossData _data;
+        private BossContext _context;
+        private BossBrain _brain;
+        private AcidSpitter _spitter;
+        private HitFlash _flash;
+        private BossAttack _lastAttack;
+        private float _corpseRemaining;
+        private bool _isDead;
+
+        public event Action<DamageInfo> Damaged;
+
+        public event Action<Vector3> Summoned;
+
+        public event Action<Vector3> Died;
+
+        public Health Health => _healthComponent.Health;
+
+        public void Initialize(BossData data, BossContext context, ISpawner spawner)
+        {
+            _data = data;
+            _context = context;
+            _spitter = new AcidSpitter(data.Spit, context, _globPrefab, spawner);
+            _flash = new HitFlash(_renderer, data.FlashColor, data.HitFlashSeconds);
+            var diameter = data.Stomp.Radius * 2f;
+            _warningRing.localScale = new Vector3(diameter, 1f, diameter);
+            Health.Damaged += OnDamaged;
+            Health.Died += OnDied;
+        }
+
+        public void Activate(Vector3 position, int hp)
+        {
+            transform.position = position;
+            gameObject.SetActive(true);
+            _isDead = false;
+            _corpseRemaining = _data.CorpseSeconds;
+            _flash.Clear();
+            _warningRing.gameObject.SetActive(false);
+            _body.enabled = true;
+            CreateBrain();
+            _healthComponent.ResetHealth(hp);
+        }
+
+        private void CreateBrain()
+        {
+            _brain = new BossBrain(_data.ToSettings());
+            _brain.StompTelegraphed += ShowWarning;
+            _brain.Stomped += Stomp;
+            _brain.Spat += Spit;
+            _brain.Spawned += RaiseSummoned;
+            _lastAttack = _brain.CurrentAttack;
+            _animator.Play(_clipIds[(int)_lastAttack], 0, 0f);
+        }
+
+        private void Update()
+        {
+            var deltaTime = Time.deltaTime;
+            if (_isDead)
+            {
+                TickCorpse(deltaTime);
+                return;
+            }
+
+            _flash.Tick(deltaTime);
+            var toTarget = _context.Target.position - transform.position;
+            toTarget.y = 0f;
+            _brain.Tick(deltaTime, toTarget.magnitude);
+            PlayClip();
+            if (_brain.IsMoving && toTarget.magnitude > _data.StopDistance)
+            {
+                transform.position += toTarget.normalized * (_data.Speed * deltaTime);
+            }
+
+            Turn(toTarget, deltaTime);
+        }
+
+        private void PlayClip()
+        {
+            if (_brain.CurrentAttack != _lastAttack)
+            {
+                _lastAttack = _brain.CurrentAttack;
+                _animator.Play(_clipIds[(int)_lastAttack], 0, 0f);
+            }
+        }
+
+        private void Turn(Vector3 heading, float deltaTime)
+        {
+            if (heading.sqrMagnitude < Mathf.Epsilon)
+            {
+                return;
+            }
+
+            var goal = Quaternion.LookRotation(heading);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, goal, _data.TurnSpeed * deltaTime);
+        }
+
+        private void ShowWarning()
+        {
+            _warningRing.gameObject.SetActive(true);
+        }
+
+        private void Stomp()
+        {
+            _warningRing.gameObject.SetActive(false);
+            _context.Effects.Stomp.Play(transform.position, Quaternion.identity);
+            var offset = _context.Target.position - transform.position;
+            offset.y = 0f;
+            if (offset.magnitude <= _data.Stomp.Radius)
+            {
+                var point = _context.Target.position;
+                _context.Victim.ReceiveDamage(new DamageInfo(_data.Stomp.Damage, false, point, offset.normalized));
+            }
+        }
+
+        private void Spit()
+        {
+            var aim = _context.Target.position - _muzzle.position;
+            aim.y = 0f;
+            _spitter.Fire(_muzzle.position, aim.normalized);
+        }
+
+        private void RaiseSummoned()
+        {
+            Summoned?.Invoke(transform.position);
+        }
+
+        private void TickCorpse(float deltaTime)
+        {
+            _corpseRemaining -= deltaTime;
+            if (_corpseRemaining <= 0f)
+            {
+                gameObject.SetActive(false);
+            }
+        }
+
+        private void OnDamaged(DamageInfo info)
+        {
+            Damaged?.Invoke(info);
+            _flash.Start();
+        }
+
+        private void OnDied()
+        {
+            _isDead = true;
+            _brain.Stop();
+            _body.enabled = false;
+            _warningRing.gameObject.SetActive(false);
+            _flash.Clear();
+            _animator.Play(_deathId, 0, 0f);
+            _context.Effects.Death.Play(transform.position, Quaternion.identity);
+            _context.Effects.Gibs.Play(transform.position, Quaternion.identity);
+            Died?.Invoke(transform.position);
+        }
+    }
+}
