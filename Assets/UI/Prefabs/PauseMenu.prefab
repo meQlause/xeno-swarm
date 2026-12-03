@@ -464,6 +464,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3624989877439431627}
   - component: {fileID: 6996558776577072603}
+  - component: {fileID: 7099846542169757248}
+  - component: {fileID: 880919682746503613}
   m_Layer: 0
   m_Name: PauseMenu
   m_TagString: Untagged
@@ -504,6 +506,37 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &7099846542169757248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090627846738307490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7b9ff0476a4824daffc8f2d4b9815e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.PopPanel
+  _group: {fileID: 6996558776577072603}
+  _panel: {fileID: 5062634923821251173}
+--- !u!114 &880919682746503613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090627846738307490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4ef5cebbc34dfd4f848303705e9143a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.PauseMenu
+  _popup: {fileID: 7099846542169757248}
+  _resume: {fileID: 6505508858192903091}
+  _restart: {fileID: 9196988908314304039}
+  _quit: {fileID: 6870019628104647598}
+  _sound: {fileID: 0}
 --- !u!1 &4431672854780103085
 GameObject:
   m_ObjectHideFlags: 0

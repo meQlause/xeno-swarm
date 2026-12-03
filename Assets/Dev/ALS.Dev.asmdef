@@ -1,0 +1,14 @@
+{
+    "name": "ALS.Dev",
+    "rootNamespace": "",
+    "references": ["ALS.Core", "ALS.UI"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

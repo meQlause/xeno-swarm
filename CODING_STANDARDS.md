@@ -1,4 +1,4 @@
-# CODING STANDARDS — Alien Last Stand (DRAFT, awaiting approval)
+# CODING STANDARDS — Alien Last Stand (approved 2026-12-03)
 
 Applies to every C# file under `Assets/Scripts`, `Assets/Editor` and `Assets/Tests`.
 Base: Microsoft C# coding conventions + Unity C# style guide. Rules below override them.
@@ -75,14 +75,16 @@ Assets/
   Models/ Materials/ Audio/ VFX/ UI/ Scenes/   (art, unchanged)
 ```
 
-## 6. Toolchain
+## 6. Toolchain (installed)
 | Job | Tool | Where |
 |-----|------|-------|
-| Formatter | CSharpier (pinned in `.config/dotnet-tools.json`, `printWidth: 120`) | `dotnet csharpier format .` |
-| Linter in Unity (live, as you type in the IDE + console) | Roslyn analyzers as DLLs labelled `RoslynAnalyzer`: Microsoft.Unity.Analyzers, StyleCop.Analyzers, Roslynator; severities in `.editorconfig` | Unity console / IDE |
-| Limits from section 1 the analyzers cannot express (lines, name length, comments) | `tools/lint/check_rules.py` (tree-sitter C# parser) | CI + pre-commit |
-| Dead code across files (unused public members, types, files) | jcodemunch `get_dead_code_v2`, Unity messages (`Awake`, `Update`, animation events…) allow-listed | `tools/lint/lint.ps1` |
-| Everything at once | `tools/lint/lint.ps1` → exit code ≠ 0 on any violation | before every commit |
+| Formatter | CSharpier 1.2.6 (pinned in `.config/dotnet-tools.json`; `.csharpierrc.yaml` printWidth 120) | `dotnet csharpier format .` in `AlienLastStand/` |
+| Linter | Roslyn analyzers in `Assets/Analyzers/` (label `RoslynAnalyzer`): Microsoft.Unity.Analyzers 1.28, StyleCop.Analyzers 1.3.180, Roslynator 5.0.1, Roslyn CodeStyle 4.10 (IDE rules). Severities + naming in `AlienLastStand/.editorconfig`, passed to the compiler by `Assets/csc.rsp` | Unity console, IDE, `lint.ps1` |
+| Limits the analyzers cannot express (lines, params, complexity, nesting, name length, comments, cross-file dead code) | `tools/lint/check_rules.py` (tree-sitter C#), self-test `tools/lint/test_check_rules.py` | `lint.ps1` |
+| Dead code | private: IDE0051/IDE0052/IDE0059/IDE0060 + CS0168/0169/0219/0414. Cross-file: `check_rules.py` (identifier usage + scene/prefab/meta references; Unity messages, overrides and attributed methods are entry points). jcodemunch = navigation and second opinion only (its dead-code signals do not work on Unity C#) | `lint.ps1` |
+| Performance (per-frame allocations, LINQ, `Debug.Log` in `Update`) | Unity Project Auditor (`com.unity.project-auditor` 2.0.0 + `-rules` 3.2.0). `Assets/Editor/CodeAuditRunner.cs` audits the `ALS.*` runtime assemblies after every compile into `Library/ProjectAuditor/als_code_issues.json`; `lint.ps1` fails on performance-critical or Moderate+ findings, on a missing/stale report, and on any assembly it could not analyse (`ALS.UI` is allowlisted until the Unity AssemblyBuilder bug is gone) | `lint.ps1`, Unity compile |
+| Everything at once | `tools/lint/lint.ps1` re-runs Unity's own compiler arguments (`Library/Bee/*.rsp`) outside Unity. Exit ≠ 0 on any warning or violation | `pwsh tools/lint/lint.ps1` |
+| Gate | `.githooks/pre-commit` (`core.hooksPath`) runs `lint.ps1` when `.cs`/`.asmdef`/`.editorconfig` are staged | every commit |
 
 ## 7. Workflow
 1. Plan the change, list touched modules.

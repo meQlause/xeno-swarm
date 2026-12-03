@@ -1,0 +1,14 @@
+{
+    "name": "ALS.Game",
+    "rootNamespace": "",
+    "references": ["ALS.Core", "ALS.Combat", "ALS.Player", "ALS.Weapons", "ALS.Enemies", "ALS.Progression", "ALS.Map", "ALS.Feedback", "ALS.Audio", "ALS.UI"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

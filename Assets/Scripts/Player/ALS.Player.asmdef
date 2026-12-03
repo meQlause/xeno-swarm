@@ -1,0 +1,14 @@
+{
+    "name": "ALS.Player",
+    "rootNamespace": "",
+    "references": ["ALS.Core", "ALS.Combat", "Unity.InputSystem"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

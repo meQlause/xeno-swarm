@@ -1410,6 +1410,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5483673159336781804}
+  - component: {fileID: 2791735284746458479}
   m_Layer: 0
   m_Name: Card1
   m_TagString: Untagged
@@ -1437,6 +1438,26 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -52}
   m_SizeDelta: {x: 371, y: 536}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2791735284746458479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5009781783250512333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b12054eb7535047449ed44c4b237821e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.LevelUpCard
+  _button: {fileID: 7893155915057224605}
+  _frame: {fileID: 955817768143448631}
+  _glow: {fileID: 1669884804160760306}
+  _icon: {fileID: 2769989820394242131}
+  _shine: {fileID: 225141875586065544}
+  _title: {fileID: 6620144061287754441}
+  _description: {fileID: 2022285141971704251}
+  _rarity: {fileID: 7926117667858191432}
 --- !u!1 &5413368146125607300
 GameObject:
   m_ObjectHideFlags: 0
@@ -2145,6 +2166,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5973737490384931249}
+  - component: {fileID: 8964594040364382238}
   m_Layer: 0
   m_Name: Card0
   m_TagString: Untagged
@@ -2172,6 +2194,26 @@ RectTransform:
   m_AnchoredPosition: {x: -400, y: -52}
   m_SizeDelta: {x: 371, y: 536}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8964594040364382238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7001331083294670630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b12054eb7535047449ed44c4b237821e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.LevelUpCard
+  _button: {fileID: 7580981529461028070}
+  _frame: {fileID: 5671121951284370488}
+  _glow: {fileID: 3904108247572034197}
+  _icon: {fileID: 2813932568111368917}
+  _shine: {fileID: 2361426423320693761}
+  _title: {fileID: 8846396766393963654}
+  _description: {fileID: 8920617814204199734}
+  _rarity: {fileID: 5629581164328601158}
 --- !u!1 &7118346981565002001
 GameObject:
   m_ObjectHideFlags: 0
@@ -2668,6 +2710,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6383814333274013802}
   - component: {fileID: 2701127244824902663}
+  - component: {fileID: 4135323785580137344}
   m_Layer: 0
   m_Name: LevelUpPanel
   m_TagString: Untagged
@@ -2708,6 +2751,31 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &4135323785580137344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7772120475174301644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 340c626f01f47b848b7b3c2c0ad3a3f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.LevelUpPanel
+  _group: {fileID: 2701127244824902663}
+  _content: {fileID: 2184578619472433004}
+  _banner: {fileID: 2545117195648785242}
+  _cards:
+  - {fileID: 8964594040364382238}
+  - {fileID: 2791735284746458479}
+  - {fileID: 8897706601159132731}
+  _cardFrames:
+  - {fileID: 21300000, guid: caccf3a4a28cf51408fbbad7a91d832d, type: 3}
+  - {fileID: 21300000, guid: 55e74428796c1f24085322e4e4606a3e, type: 3}
+  - {fileID: 21300000, guid: 8f238f20490d10c41b67be474416ed0f, type: 3}
+  - {fileID: 21300000, guid: 428864ada5972ad4eb0451ad5b5af23a, type: 3}
+  _sound: {fileID: 0}
 --- !u!1 &8078839882331743248
 GameObject:
   m_ObjectHideFlags: 0
@@ -2793,6 +2861,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2402711244580919705}
+  - component: {fileID: 8897706601159132731}
   m_Layer: 0
   m_Name: Card2
   m_TagString: Untagged
@@ -2820,6 +2889,26 @@ RectTransform:
   m_AnchoredPosition: {x: 400, y: -52}
   m_SizeDelta: {x: 371, y: 536}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8897706601159132731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8420327202009760131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b12054eb7535047449ed44c4b237821e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.LevelUpCard
+  _button: {fileID: 5201539141601745228}
+  _frame: {fileID: 4220784669395683304}
+  _glow: {fileID: 4740825866321784124}
+  _icon: {fileID: 8535645665777396635}
+  _shine: {fileID: 43676440886625435}
+  _title: {fileID: 1524662955289324872}
+  _description: {fileID: 5396140511784245882}
+  _rarity: {fileID: 2260646913587885451}
 --- !u!1 &8587326467993831206
 GameObject:
   m_ObjectHideFlags: 0

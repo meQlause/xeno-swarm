@@ -1,0 +1,14 @@
+{
+    "name": "ALS.Combat",
+    "rootNamespace": "",
+    "references": ["ALS.Core"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

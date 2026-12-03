@@ -750,21 +750,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfd1120250e7de84eabdb7f75cd41382, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
-  steps:
+  _steps:
   - {fileID: 8300000, guid: 2aa12dbc0c8e9d24d99405ab9340642f, type: 3}
   - {fileID: 8300000, guid: 9f7567960afc1a04d8ea2e8f9d611757, type: 3}
   - {fileID: 8300000, guid: 9d50c7a9553d8634b9a184e907f5f72d, type: 3}
   - {fileID: 8300000, guid: b9cbb503df706934c8a6ddc410acf705, type: 3}
   - {fileID: 8300000, guid: 4e8e311741cd98e48b14d61386cb3c5a, type: 3}
   - {fileID: 8300000, guid: a2cff61269c3136469785f084926172b, type: 3}
-  vocals:
+  _vocals:
   - {fileID: 8300000, guid: 53e63aa163ee8e842b94eec2cb90923c, type: 3}
   - {fileID: 8300000, guid: f24287cfb2b61aa4e9f0c53b3f9cc34d, type: 3}
   - {fileID: 8300000, guid: 1a07865d69d24dd4eb731493a214cb44, type: 3}
   - {fileID: 8300000, guid: 41fa181d06f44eb489429956a3d81776, type: 3}
-  vocalChance: 0.08
-  sharedCooldown: 0.04
-  volume: 0.5
+  _vocalChance: 0.08
+  _sharedCooldown: 0.04
+  _volume: 0.5
 --- !u!82 &203545954
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1195,21 +1195,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfd1120250e7de84eabdb7f75cd41382, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
-  steps:
+  _steps:
   - {fileID: 8300000, guid: 2aa12dbc0c8e9d24d99405ab9340642f, type: 3}
   - {fileID: 8300000, guid: 9f7567960afc1a04d8ea2e8f9d611757, type: 3}
   - {fileID: 8300000, guid: 9d50c7a9553d8634b9a184e907f5f72d, type: 3}
   - {fileID: 8300000, guid: b9cbb503df706934c8a6ddc410acf705, type: 3}
   - {fileID: 8300000, guid: 4e8e311741cd98e48b14d61386cb3c5a, type: 3}
   - {fileID: 8300000, guid: a2cff61269c3136469785f084926172b, type: 3}
-  vocals:
+  _vocals:
   - {fileID: 8300000, guid: 53e63aa163ee8e842b94eec2cb90923c, type: 3}
   - {fileID: 8300000, guid: f24287cfb2b61aa4e9f0c53b3f9cc34d, type: 3}
   - {fileID: 8300000, guid: 1a07865d69d24dd4eb731493a214cb44, type: 3}
   - {fileID: 8300000, guid: 41fa181d06f44eb489429956a3d81776, type: 3}
-  vocalChance: 0.08
-  sharedCooldown: 0.04
-  volume: 0.5
+  _vocalChance: 0.08
+  _sharedCooldown: 0.04
+  _volume: 0.5
 --- !u!82 &289107171
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2037,21 +2037,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfd1120250e7de84eabdb7f75cd41382, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
-  steps:
+  _steps:
   - {fileID: 8300000, guid: 2aa12dbc0c8e9d24d99405ab9340642f, type: 3}
   - {fileID: 8300000, guid: 9f7567960afc1a04d8ea2e8f9d611757, type: 3}
   - {fileID: 8300000, guid: 9d50c7a9553d8634b9a184e907f5f72d, type: 3}
   - {fileID: 8300000, guid: b9cbb503df706934c8a6ddc410acf705, type: 3}
   - {fileID: 8300000, guid: 4e8e311741cd98e48b14d61386cb3c5a, type: 3}
   - {fileID: 8300000, guid: a2cff61269c3136469785f084926172b, type: 3}
-  vocals:
+  _vocals:
   - {fileID: 8300000, guid: 53e63aa163ee8e842b94eec2cb90923c, type: 3}
   - {fileID: 8300000, guid: f24287cfb2b61aa4e9f0c53b3f9cc34d, type: 3}
   - {fileID: 8300000, guid: 1a07865d69d24dd4eb731493a214cb44, type: 3}
   - {fileID: 8300000, guid: 41fa181d06f44eb489429956a3d81776, type: 3}
-  vocalChance: 0.08
-  sharedCooldown: 0.04
-  volume: 0.5
+  _vocalChance: 0.08
+  _sharedCooldown: 0.04
+  _volume: 0.5
 --- !u!82 &692003257
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2321,21 +2321,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfd1120250e7de84eabdb7f75cd41382, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
-  steps:
+  _steps:
   - {fileID: 8300000, guid: 2aa12dbc0c8e9d24d99405ab9340642f, type: 3}
   - {fileID: 8300000, guid: 9f7567960afc1a04d8ea2e8f9d611757, type: 3}
   - {fileID: 8300000, guid: 9d50c7a9553d8634b9a184e907f5f72d, type: 3}
   - {fileID: 8300000, guid: b9cbb503df706934c8a6ddc410acf705, type: 3}
   - {fileID: 8300000, guid: 4e8e311741cd98e48b14d61386cb3c5a, type: 3}
   - {fileID: 8300000, guid: a2cff61269c3136469785f084926172b, type: 3}
-  vocals:
+  _vocals:
   - {fileID: 8300000, guid: 53e63aa163ee8e842b94eec2cb90923c, type: 3}
   - {fileID: 8300000, guid: f24287cfb2b61aa4e9f0c53b3f9cc34d, type: 3}
   - {fileID: 8300000, guid: 1a07865d69d24dd4eb731493a214cb44, type: 3}
   - {fileID: 8300000, guid: 41fa181d06f44eb489429956a3d81776, type: 3}
-  vocalChance: 0.08
-  sharedCooldown: 0.04
-  volume: 0.5
+  _vocalChance: 0.08
+  _sharedCooldown: 0.04
+  _volume: 0.5
 --- !u!82 &729209527
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2764,21 +2764,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfd1120250e7de84eabdb7f75cd41382, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
-  steps:
+  _steps:
   - {fileID: 8300000, guid: 2aa12dbc0c8e9d24d99405ab9340642f, type: 3}
   - {fileID: 8300000, guid: 9f7567960afc1a04d8ea2e8f9d611757, type: 3}
   - {fileID: 8300000, guid: 9d50c7a9553d8634b9a184e907f5f72d, type: 3}
   - {fileID: 8300000, guid: b9cbb503df706934c8a6ddc410acf705, type: 3}
   - {fileID: 8300000, guid: 4e8e311741cd98e48b14d61386cb3c5a, type: 3}
   - {fileID: 8300000, guid: a2cff61269c3136469785f084926172b, type: 3}
-  vocals:
+  _vocals:
   - {fileID: 8300000, guid: 53e63aa163ee8e842b94eec2cb90923c, type: 3}
   - {fileID: 8300000, guid: f24287cfb2b61aa4e9f0c53b3f9cc34d, type: 3}
   - {fileID: 8300000, guid: 1a07865d69d24dd4eb731493a214cb44, type: 3}
   - {fileID: 8300000, guid: 41fa181d06f44eb489429956a3d81776, type: 3}
-  vocalChance: 0.08
-  sharedCooldown: 0.04
-  volume: 0.5
+  _vocalChance: 0.08
+  _sharedCooldown: 0.04
+  _volume: 0.5
 --- !u!82 &825615202
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3110,21 +3110,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfd1120250e7de84eabdb7f75cd41382, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
-  steps:
+  _steps:
   - {fileID: 8300000, guid: 2aa12dbc0c8e9d24d99405ab9340642f, type: 3}
   - {fileID: 8300000, guid: 9f7567960afc1a04d8ea2e8f9d611757, type: 3}
   - {fileID: 8300000, guid: 9d50c7a9553d8634b9a184e907f5f72d, type: 3}
   - {fileID: 8300000, guid: b9cbb503df706934c8a6ddc410acf705, type: 3}
   - {fileID: 8300000, guid: 4e8e311741cd98e48b14d61386cb3c5a, type: 3}
   - {fileID: 8300000, guid: a2cff61269c3136469785f084926172b, type: 3}
-  vocals:
+  _vocals:
   - {fileID: 8300000, guid: 53e63aa163ee8e842b94eec2cb90923c, type: 3}
   - {fileID: 8300000, guid: f24287cfb2b61aa4e9f0c53b3f9cc34d, type: 3}
   - {fileID: 8300000, guid: 1a07865d69d24dd4eb731493a214cb44, type: 3}
   - {fileID: 8300000, guid: 41fa181d06f44eb489429956a3d81776, type: 3}
-  vocalChance: 0.08
-  sharedCooldown: 0.04
-  volume: 0.5
+  _vocalChance: 0.08
+  _sharedCooldown: 0.04
+  _volume: 0.5
 --- !u!82 &945211220
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4518,21 +4518,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfd1120250e7de84eabdb7f75cd41382, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
-  steps:
+  _steps:
   - {fileID: 8300000, guid: 2aa12dbc0c8e9d24d99405ab9340642f, type: 3}
   - {fileID: 8300000, guid: 9f7567960afc1a04d8ea2e8f9d611757, type: 3}
   - {fileID: 8300000, guid: 9d50c7a9553d8634b9a184e907f5f72d, type: 3}
   - {fileID: 8300000, guid: b9cbb503df706934c8a6ddc410acf705, type: 3}
   - {fileID: 8300000, guid: 4e8e311741cd98e48b14d61386cb3c5a, type: 3}
   - {fileID: 8300000, guid: a2cff61269c3136469785f084926172b, type: 3}
-  vocals:
+  _vocals:
   - {fileID: 8300000, guid: 53e63aa163ee8e842b94eec2cb90923c, type: 3}
   - {fileID: 8300000, guid: f24287cfb2b61aa4e9f0c53b3f9cc34d, type: 3}
   - {fileID: 8300000, guid: 1a07865d69d24dd4eb731493a214cb44, type: 3}
   - {fileID: 8300000, guid: 41fa181d06f44eb489429956a3d81776, type: 3}
-  vocalChance: 0.08
-  sharedCooldown: 0.04
-  volume: 0.5
+  _vocalChance: 0.08
+  _sharedCooldown: 0.04
+  _volume: 0.5
 --- !u!82 &1476612347
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4926,21 +4926,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfd1120250e7de84eabdb7f75cd41382, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
-  steps:
+  _steps:
   - {fileID: 8300000, guid: 2aa12dbc0c8e9d24d99405ab9340642f, type: 3}
   - {fileID: 8300000, guid: 9f7567960afc1a04d8ea2e8f9d611757, type: 3}
   - {fileID: 8300000, guid: 9d50c7a9553d8634b9a184e907f5f72d, type: 3}
   - {fileID: 8300000, guid: b9cbb503df706934c8a6ddc410acf705, type: 3}
   - {fileID: 8300000, guid: 4e8e311741cd98e48b14d61386cb3c5a, type: 3}
   - {fileID: 8300000, guid: a2cff61269c3136469785f084926172b, type: 3}
-  vocals:
+  _vocals:
   - {fileID: 8300000, guid: 53e63aa163ee8e842b94eec2cb90923c, type: 3}
   - {fileID: 8300000, guid: f24287cfb2b61aa4e9f0c53b3f9cc34d, type: 3}
   - {fileID: 8300000, guid: 1a07865d69d24dd4eb731493a214cb44, type: 3}
   - {fileID: 8300000, guid: 41fa181d06f44eb489429956a3d81776, type: 3}
-  vocalChance: 0.08
-  sharedCooldown: 0.04
-  volume: 0.5
+  _vocalChance: 0.08
+  _sharedCooldown: 0.04
+  _volume: 0.5
 --- !u!82 &1642137553
 AudioSource:
   m_ObjectHideFlags: 0
@@ -5466,21 +5466,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfd1120250e7de84eabdb7f75cd41382, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Footsteps
-  steps:
+  _steps:
   - {fileID: 8300000, guid: 2aa12dbc0c8e9d24d99405ab9340642f, type: 3}
   - {fileID: 8300000, guid: 9f7567960afc1a04d8ea2e8f9d611757, type: 3}
   - {fileID: 8300000, guid: 9d50c7a9553d8634b9a184e907f5f72d, type: 3}
   - {fileID: 8300000, guid: b9cbb503df706934c8a6ddc410acf705, type: 3}
   - {fileID: 8300000, guid: 4e8e311741cd98e48b14d61386cb3c5a, type: 3}
   - {fileID: 8300000, guid: a2cff61269c3136469785f084926172b, type: 3}
-  vocals:
+  _vocals:
   - {fileID: 8300000, guid: 53e63aa163ee8e842b94eec2cb90923c, type: 3}
   - {fileID: 8300000, guid: f24287cfb2b61aa4e9f0c53b3f9cc34d, type: 3}
   - {fileID: 8300000, guid: 1a07865d69d24dd4eb731493a214cb44, type: 3}
   - {fileID: 8300000, guid: 41fa181d06f44eb489429956a3d81776, type: 3}
-  vocalChance: 0.08
-  sharedCooldown: 0.04
-  volume: 0.5
+  _vocalChance: 0.08
+  _sharedCooldown: 0.04
+  _volume: 0.5
 --- !u!82 &1870907857
 AudioSource:
   m_ObjectHideFlags: 0

@@ -1,38 +1,69 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Plays a random step clip when the walk clip's "Step" animation event fires (events are set on the FBX import).
-// A cooldown shared by every instance using the same clips keeps a swarm from stacking hundreds of clicks.
-[RequireComponent(typeof(AudioSource))]
-public class Footsteps : MonoBehaviour
+namespace ALS.Audio
 {
-    public AudioClip[] steps;
-    public AudioClip[] vocals;                 // occasional chitter/growl while moving
-    [Range(0, 1)] public float vocalChance = 0.08f;
-    public float sharedCooldown = 0.04f;       // min seconds between any two steps of this clip set
-    [Range(0, 1)] public float volume = 0.8f;
-
-    static readonly Dictionary<AudioClip, float> lastPlayed = new();
-    AudioSource src;
-    int lastIndex = -1;
-
-    void Awake() => src = GetComponent<AudioSource>();
-
-    // Animation Event
-    public void Step()
+    [RequireComponent(typeof(AudioSource))]
+    public class Footsteps : MonoBehaviour
     {
-        if (steps == null || steps.Length == 0) return;
-        lastPlayed.TryGetValue(steps[0], out var t);
-        if (Time.time - t < sharedCooldown) return;
-        lastPlayed[steps[0]] = Time.time;
+        private const float PitchMin = 0.9f;
+        private const float PitchMax = 1.1f;
+        private const float VolumeJitterMin = 0.85f;
 
-        int i = Random.Range(0, steps.Length);
-        if (i == lastIndex && steps.Length > 1) i = (i + 1) % steps.Length;  // never the same variation twice in a row
-        lastIndex = i;
-        src.pitch = Random.Range(0.9f, 1.1f);
-        src.PlayOneShot(steps[i], volume * Random.Range(0.85f, 1f));
+        private static readonly Dictionary<AudioClip, float> _lastPlayed = new();
 
-        if (vocals != null && vocals.Length > 0 && Random.value < vocalChance)
-            src.PlayOneShot(vocals[Random.Range(0, vocals.Length)], volume);
+        [SerializeField]
+        private AudioClip[] _steps;
+
+        [SerializeField]
+        private AudioClip[] _vocals;
+
+        [SerializeField]
+        [Range(0, 1)]
+        private float _vocalChance = 0.08f;
+
+        [SerializeField]
+        private float _sharedCooldown = 0.04f;
+
+        [SerializeField]
+        [Range(0, 1)]
+        private float _volume = 0.8f;
+
+        private AudioSource _source;
+        private int _lastIndex = -1;
+
+        public void Step()
+        {
+            if (_steps == null || _steps.Length == 0)
+            {
+                return;
+            }
+
+            _lastPlayed.TryGetValue(_steps[0], out float lastTime);
+            if (Time.time - lastTime < _sharedCooldown)
+            {
+                return;
+            }
+
+            _lastPlayed[_steps[0]] = Time.time;
+            int index = Random.Range(0, _steps.Length);
+            if (index == _lastIndex && _steps.Length > 1)
+            {
+                index = (index + 1) % _steps.Length;
+            }
+
+            _lastIndex = index;
+            _source.pitch = Random.Range(PitchMin, PitchMax);
+            _source.PlayOneShot(_steps[index], _volume * Random.Range(VolumeJitterMin, 1f));
+            if (_vocals != null && _vocals.Length > 0 && Random.value < _vocalChance)
+            {
+                _source.PlayOneShot(_vocals[Random.Range(0, _vocals.Length)], _volume);
+            }
+        }
+
+        private void Awake()
+        {
+            _source = GetComponent<AudioSource>();
+        }
     }
 }

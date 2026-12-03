@@ -1,0 +1,14 @@
+{
+    "name": "ALS.Enemies",
+    "rootNamespace": "",
+    "references": ["ALS.Core", "ALS.Combat"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

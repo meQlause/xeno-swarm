@@ -149,6 +149,7 @@ GameObject:
   - component: {fileID: 7431816457038444627}
   - component: {fileID: 1568065317757039467}
   - component: {fileID: 5095241884838836442}
+  - component: {fileID: 1570451204201959656}
   m_Layer: 0
   m_Name: Banner
   m_TagString: Untagged
@@ -226,3 +227,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 0.71428573
+--- !u!114 &1570451204201959656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4234383601022795235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77a4b051e5ddaea48895ac7a0e653e60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.BannerView
+  _group: {fileID: 7431816457038444627}
+  _label: {fileID: 8885439562897740077}
+  _sound: {fileID: 0}

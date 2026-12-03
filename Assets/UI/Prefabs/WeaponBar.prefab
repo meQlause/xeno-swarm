@@ -371,6 +371,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2022644980605010001}
+  - component: {fileID: 7154933131247109538}
   m_Layer: 0
   m_Name: WeaponBar
   m_TagString: Untagged
@@ -401,6 +402,24 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 140}
   m_SizeDelta: {x: 510, y: 110}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7154933131247109538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 698097950060492259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66589421f3c90694591ac59c2d21aa1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.WeaponBar
+  _slots:
+  - {fileID: 5373232477333487703}
+  - {fileID: 798120842464309048}
+  - {fileID: 3481016238799372085}
+  - {fileID: 7166988350833795287}
+  _sound: {fileID: 0}
 --- !u!1 &758719813667915260
 GameObject:
   m_ObjectHideFlags: 0
@@ -413,6 +432,7 @@ GameObject:
   - component: {fileID: 6189870117446401206}
   - component: {fileID: 3200317101315981323}
   - component: {fileID: 8879140541970767770}
+  - component: {fileID: 798120842464309048}
   m_Layer: 0
   m_Name: Slot1
   m_TagString: Untagged
@@ -525,6 +545,26 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &798120842464309048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758719813667915260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d84b108c650ff94987df3af0e93218c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.WeaponSlot
+  _button: {fileID: 8879140541970767770}
+  _frame: {fileID: 3200317101315981323}
+  _icon: {fileID: 1449365638622904195}
+  _cooldown: {fileID: 4231270259796781319}
+  _lockIcon: {fileID: 7501319765717381766}
+  _normalFrame: {fileID: 21300000, guid: c3137ed1b4b0c8141877d7855a2f02c0, type: 3}
+  _selectedFrame: {fileID: 21300000, guid: b7e60a20f6f510840896504e7494927d, type: 3}
+  _lockedFrame: {fileID: 21300000, guid: f4139f43584b6074f94af026433eb589, type: 3}
 --- !u!1 &1834799452223271698
 GameObject:
   m_ObjectHideFlags: 0
@@ -837,6 +877,7 @@ GameObject:
   - component: {fileID: 3964379056199485360}
   - component: {fileID: 755615500565464048}
   - component: {fileID: 5478370311240922034}
+  - component: {fileID: 5373232477333487703}
   m_Layer: 0
   m_Name: Slot0
   m_TagString: Untagged
@@ -949,6 +990,26 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5373232477333487703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4552006695978673235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d84b108c650ff94987df3af0e93218c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.WeaponSlot
+  _button: {fileID: 5478370311240922034}
+  _frame: {fileID: 755615500565464048}
+  _icon: {fileID: 427051162719327463}
+  _cooldown: {fileID: 4994063347773637423}
+  _lockIcon: {fileID: 5443856849714223131}
+  _normalFrame: {fileID: 21300000, guid: c3137ed1b4b0c8141877d7855a2f02c0, type: 3}
+  _selectedFrame: {fileID: 21300000, guid: b7e60a20f6f510840896504e7494927d, type: 3}
+  _lockedFrame: {fileID: 21300000, guid: f4139f43584b6074f94af026433eb589, type: 3}
 --- !u!1 &5214943092857488735
 GameObject:
   m_ObjectHideFlags: 0
@@ -1036,6 +1097,7 @@ GameObject:
   - component: {fileID: 8604773796793298762}
   - component: {fileID: 7673415685927639215}
   - component: {fileID: 616625990243435062}
+  - component: {fileID: 3481016238799372085}
   m_Layer: 0
   m_Name: Slot2
   m_TagString: Untagged
@@ -1148,6 +1210,26 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3481016238799372085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5254255366711229972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d84b108c650ff94987df3af0e93218c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.WeaponSlot
+  _button: {fileID: 616625990243435062}
+  _frame: {fileID: 7673415685927639215}
+  _icon: {fileID: 4361280599804161047}
+  _cooldown: {fileID: 2054264683906313645}
+  _lockIcon: {fileID: 8640688135352974838}
+  _normalFrame: {fileID: 21300000, guid: c3137ed1b4b0c8141877d7855a2f02c0, type: 3}
+  _selectedFrame: {fileID: 21300000, guid: b7e60a20f6f510840896504e7494927d, type: 3}
+  _lockedFrame: {fileID: 21300000, guid: f4139f43584b6074f94af026433eb589, type: 3}
 --- !u!1 &5267531321973501864
 GameObject:
   m_ObjectHideFlags: 0
@@ -1597,6 +1679,7 @@ GameObject:
   - component: {fileID: 6359604266937944936}
   - component: {fileID: 466357575400133331}
   - component: {fileID: 2507877149034231168}
+  - component: {fileID: 7166988350833795287}
   m_Layer: 0
   m_Name: Slot3
   m_TagString: Untagged
@@ -1709,6 +1792,26 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7166988350833795287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6633424880429763838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d84b108c650ff94987df3af0e93218c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.WeaponSlot
+  _button: {fileID: 2507877149034231168}
+  _frame: {fileID: 466357575400133331}
+  _icon: {fileID: 1744627397031938095}
+  _cooldown: {fileID: 2317286819599162715}
+  _lockIcon: {fileID: 8663468380479219525}
+  _normalFrame: {fileID: 21300000, guid: c3137ed1b4b0c8141877d7855a2f02c0, type: 3}
+  _selectedFrame: {fileID: 21300000, guid: b7e60a20f6f510840896504e7494927d, type: 3}
+  _lockedFrame: {fileID: 21300000, guid: f4139f43584b6074f94af026433eb589, type: 3}
 --- !u!1 &6719713482042614771
 GameObject:
   m_ObjectHideFlags: 0

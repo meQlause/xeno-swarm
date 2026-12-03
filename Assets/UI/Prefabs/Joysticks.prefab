@@ -289,9 +289,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 959b2f11a520e71419e019bc10c72edb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StickView
-  baseRect: {fileID: 5408534822880374452}
-  arrow: {fileID: 0}
-  baseGroup: {fileID: 8085886452839307165}
+  _baseRect: {fileID: 5408534822880374452}
+  _arrow: {fileID: 0}
+  _baseGroup: {fileID: 8085886452839307165}
 --- !u!1 &4200924411659970730
 GameObject:
   m_ObjectHideFlags: 0
@@ -507,9 +507,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 959b2f11a520e71419e019bc10c72edb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StickView
-  baseRect: {fileID: 601412933861666130}
-  arrow: {fileID: 5469922515906798023}
-  baseGroup: {fileID: 1627676053328611129}
+  _baseRect: {fileID: 601412933861666130}
+  _arrow: {fileID: 5469922515906798023}
+  _baseGroup: {fileID: 1627676053328611129}
 --- !u!1 &7285006314198576232
 GameObject:
   m_ObjectHideFlags: 0

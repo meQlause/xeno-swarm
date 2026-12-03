@@ -210,7 +210,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9bdb943f84a384ea3e59b0489f51bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VFXTestLoop
-  interval: 3.5
+  _interval: 3.5
 --- !u!4 &142898139
 Transform:
   m_ObjectHideFlags: 0
