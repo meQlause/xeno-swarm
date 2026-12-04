@@ -10,6 +10,7 @@ namespace ALS.Game
     {
         private readonly HudRoot _hud;
         private readonly GameData _data;
+        private bool _isStory;
 
         public HudPresenter(HudRoot hud, GameData data)
         {
@@ -35,6 +36,13 @@ namespace ALS.Game
             bosses.Died += (_, _) => _hud.Boss.Hide();
         }
 
+        public void HideSurvival()
+        {
+            _isStory = true;
+            _hud.Wave.gameObject.SetActive(false);
+            _hud.Experience.Hide();
+        }
+
         public void BindHeat(HeatGauge heat)
         {
             heat.HeatChanged += value => _hud.Weapons.SetCooldown(0, value);
@@ -50,6 +58,11 @@ namespace ALS.Game
 
         private void ShowWave(int wave)
         {
+            if (_isStory)
+            {
+                return;
+            }
+
             _hud.Wave.SetWave(wave);
             _hud.Banner.Show(string.Format(_data.WaveBannerFormat, wave));
         }

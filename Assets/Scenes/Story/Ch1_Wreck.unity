@@ -4853,6 +4853,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b9efb0fbef3cea4e874637e86e0f148, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ALS.Game::ALS.Game.ChapterDirector
+  _chapterId: ch1
+  _saveFileName: story_save.json
   _zones:
   - {fileID: 2056123615}
   - {fileID: 1895427086}
@@ -4861,6 +4863,11 @@ MonoBehaviour:
   - {fileID: 2086777672}
   - {fileID: 1821174264}
   - {fileID: 633633219}
+  _checkpoints:
+  - {fileID: 533332319}
+  - {fileID: 513156229}
+  - {fileID: 610162327}
+  _player: {fileID: 2087299653}
   _completeMessage: Ch1 complete
 --- !u!1001 &277770608
 PrefabInstance:
@@ -9423,6 +9430,7 @@ GameObject:
   - component: {fileID: 513156228}
   - component: {fileID: 513156227}
   - component: {fileID: 513156226}
+  - component: {fileID: 513156229}
   m_Layer: 9
   m_Name: Workbench1
   m_TagString: Untagged
@@ -9442,8 +9450,9 @@ Transform:
   m_LocalPosition: {x: 95.45942, y: 0.5, z: 102.53049}
   m_LocalScale: {x: 2.6, y: 1, z: 1.3}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1223347768}
+  m_Children:
+  - {fileID: 1055416523}
+  m_Father: {fileID: 1750360957}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &513156226
 MeshRenderer:
@@ -9523,6 +9532,21 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 513156224}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &513156229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 513156224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33cfaf36e2c06584f8d0a199a40bb40c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Game::ALS.Game.Checkpoint
+  _id: workbench_1
+  _respawnPoint: {fileID: 1055416523}
+  _radius: 3
 --- !u!1 &516906897
 GameObject:
   m_ObjectHideFlags: 0
@@ -9851,6 +9875,113 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 530363365}
   m_Mesh: {fileID: -5053251131827776484, guid: c91f9db313d0b8444844a2cbdc0f1f25, type: 3}
+--- !u!1 &533332317
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 533332318}
+  - component: {fileID: 533332321}
+  - component: {fileID: 533332320}
+  - component: {fileID: 533332319}
+  m_Layer: 9
+  m_Name: Checkpoint_Slope
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &533332318
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533332317}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.38268346, z: -0, w: 0.9238795}
+  m_LocalPosition: {x: 54, y: 0.5, z: 52}
+  m_LocalScale: {x: 2.6, y: 1, z: 1.3}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1855541235}
+  m_Father: {fileID: 1750360957}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &533332319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533332317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33cfaf36e2c06584f8d0a199a40bb40c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Game::ALS.Game.Checkpoint
+  _id: slope_exit
+  _respawnPoint: {fileID: 1855541235}
+  _radius: 3
+--- !u!23 &533332320
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533332317}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 239d0d0bf8cba874e921ba42c34ba6e3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &533332321
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533332317}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &546101815
 GameObject:
   m_ObjectHideFlags: 0
@@ -10883,6 +11014,113 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.2105204, y: 0.8356166, z: 1.194946}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &610162325
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 610162326}
+  - component: {fileID: 610162329}
+  - component: {fileID: 610162328}
+  - component: {fileID: 610162327}
+  m_Layer: 9
+  m_Name: Checkpoint_Gap
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &610162326
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610162325}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.38268346, z: -0, w: 0.9238795}
+  m_LocalPosition: {x: 152, y: 0.5, z: 146}
+  m_LocalScale: {x: 2.6, y: 1, z: 1.3}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1565497744}
+  m_Father: {fileID: 1750360957}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &610162327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610162325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33cfaf36e2c06584f8d0a199a40bb40c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Game::ALS.Game.Checkpoint
+  _id: cliff_gap
+  _respawnPoint: {fileID: 1565497744}
+  _radius: 3
+--- !u!23 &610162328
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610162325}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 239d0d0bf8cba874e921ba42c34ba6e3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &610162329
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610162325}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &611651280
 GameObject:
   m_ObjectHideFlags: 0
@@ -11136,6 +11374,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c6494d6f485b7b40961611d35d0bf54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ALS.Game::ALS.Game.ChapterZone
+  _id: z6_exit
   _encounter: {fileID: 0}
   _spawnPoints: []
   _isExit: 1
@@ -16935,6 +17174,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -6485408413390834639, guid: c92d0562c3aa6844f9d999d33287756a, type: 3}
   m_PrefabInstance: {fileID: 1051705772}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1055416522
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1055416523}
+  m_Layer: 0
+  m_Name: Respawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1055416523
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055416522}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.38268346, z: -0, w: 0.9238795}
+  m_LocalPosition: {x: 0.019327998, y: -0.45, z: -2.7141514}
+  m_LocalScale: {x: 0.51282054, y: 1, z: 0.5128205}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 513156225}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1059299203
 GameObject:
   m_ObjectHideFlags: 0
@@ -19682,7 +19952,6 @@ Transform:
   - {fileID: 1735869566}
   - {fileID: 1847338901}
   - {fileID: 1693429549}
-  - {fileID: 513156225}
   - {fileID: 335785015}
   m_Father: {fileID: 2063598593}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -25171,6 +25440,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1563547142}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1565497743
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1565497744}
+  m_Layer: 0
+  m_Name: Respawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1565497744
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1565497743}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.38268346, z: -0, w: 0.9238795}
+  m_LocalPosition: {x: 0.000000091699455, y: -0.45, z: -2.175713}
+  m_LocalScale: {x: 0.51282054, y: 1, z: 0.5128205}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 610162326}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1568468756
 GameObject:
   m_ObjectHideFlags: 0
@@ -28336,6 +28636,40 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1748944751}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1750360956
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1750360957}
+  m_Layer: 0
+  m_Name: Checkpoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1750360957
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1750360956}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 513156225}
+  - {fileID: 533332318}
+  - {fileID: 610162326}
+  m_Father: {fileID: 2063598593}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1752472883
 GameObject:
   m_ObjectHideFlags: 0
@@ -29074,6 +29408,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c6494d6f485b7b40961611d35d0bf54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ALS.Game::ALS.Game.ChapterZone
+  _id: z5_gap
   _encounter: {fileID: 0}
   _spawnPoints: []
   _isExit: 0
@@ -29970,6 +30305,37 @@ MonoBehaviour:
   _body: {fileID: 1854420046}
   _center: {fileID: 1854420043}
   _model: {fileID: 1854420044}
+--- !u!1 &1855541234
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1855541235}
+  m_Layer: 0
+  m_Name: Respawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1855541235
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1855541234}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.38268346, z: -0, w: 0.9238795}
+  m_LocalPosition: {x: 0.000000091699455, y: -0.45, z: -2.175713}
+  m_LocalScale: {x: 0.51282054, y: 1, z: 0.5128205}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 533332318}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1867287971
 GameObject:
   m_ObjectHideFlags: 0
@@ -30634,6 +31000,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c6494d6f485b7b40961611d35d0bf54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ALS.Game::ALS.Game.ChapterZone
+  _id: z1_slope
   _encounter: {fileID: 11400000, guid: f1d75348e7fdaf04785beb4518284537, type: 2}
   _spawnPoints:
   - {fileID: 670149505}
@@ -31713,6 +32080,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c6494d6f485b7b40961611d35d0bf54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ALS.Game::ALS.Game.ChapterZone
+  _id: z2_debris
   _encounter: {fileID: 0}
   _spawnPoints: []
   _isExit: 0
@@ -33242,6 +33610,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c6494d6f485b7b40961611d35d0bf54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ALS.Game::ALS.Game.ChapterZone
+  _id: z3_workbench
   _encounter: {fileID: 0}
   _spawnPoints: []
   _isExit: 0
@@ -33311,6 +33680,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c6494d6f485b7b40961611d35d0bf54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ALS.Game::ALS.Game.ChapterZone
+  _id: z0_start
   _encounter: {fileID: 0}
   _spawnPoints: []
   _isExit: 0
@@ -33531,6 +33901,7 @@ Transform:
   - {fileID: 277603323}
   - {fileID: 997880750}
   - {fileID: 444453101}
+  - {fileID: 1750360957}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2063893679
@@ -34150,6 +34521,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c6494d6f485b7b40961611d35d0bf54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ALS.Game::ALS.Game.ChapterZone
+  _id: z4_rim
   _encounter: {fileID: 11400000, guid: f9c37d7acdd4638489da8e078d51bb8b, type: 2}
   _spawnPoints:
   - {fileID: 911898606}
@@ -34291,6 +34663,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2087299651}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2087299653}
   m_SourcePrefab: {fileID: 100100000, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
 --- !u!4 &2087299640 stripped
 Transform:
@@ -34464,6 +34839,23 @@ MonoBehaviour:
   _controls: {fileID: -944628639613478452, guid: ab2111bd39f25404bbe3ed5fa7b16d83, type: 3}
   _player: {fileID: 2087299644}
   _health: {fileID: 2087299648}
+--- !u!114 &2087299653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087299642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89af30afc9ca85049a817e166ac02763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Player::ALS.Player.PlayerRespawn
+  _controller: {fileID: 2087299644}
+  _dodge: {fileID: 2087299652}
+  _health: {fileID: 2087299648}
+  _animator: {fileID: 2087299643}
+  _graceSeconds: 1.5
 --- !u!1 &2088836207
 GameObject:
   m_ObjectHideFlags: 0

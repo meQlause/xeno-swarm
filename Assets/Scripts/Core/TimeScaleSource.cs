@@ -5,5 +5,6 @@ namespace ALS.Core
         Pause,
         LevelUp,
         Hitstop,
+        Death,
     }
 }

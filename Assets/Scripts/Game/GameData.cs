@@ -15,6 +15,16 @@ namespace ALS.Game
         private float _deathDelaySeconds = 1.5f;
 
         [SerializeField]
+        private float _storyDeathSeconds = 0.5f;
+
+        [SerializeField]
+        [Range(0.05f, 1f)]
+        private float _storyDeathTimeScale = 0.35f;
+
+        [SerializeField]
+        private string _checkpointBanner = "CHECKPOINT";
+
+        [SerializeField]
         private int _weaponSlotCount = 4;
 
         public string BestWaveKey => _bestWaveKey;
@@ -22,6 +32,12 @@ namespace ALS.Game
         public string WaveBannerFormat => _waveBannerFormat;
 
         public float DeathDelaySeconds => _deathDelaySeconds;
+
+        public float StoryDeathSeconds => _storyDeathSeconds;
+
+        public float StoryDeathTimeScale => _storyDeathTimeScale;
+
+        public string CheckpointBanner => _checkpointBanner;
 
         public int WeaponSlotCount => _weaponSlotCount;
     }

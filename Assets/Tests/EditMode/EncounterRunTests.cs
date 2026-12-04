@@ -30,5 +30,15 @@ namespace ALS.Tests.EditMode
             Assert.AreEqual(0, run.Advance(10f));
             Assert.AreEqual(3, run.Spawned);
         }
+
+        [Test]
+        public void ClearedOnlyWhenAllSpawnedAndNoneAlive()
+        {
+            var run = new EncounterRun(2, 1f);
+            Assert.IsFalse(run.IsCleared(0));
+            run.Advance(10f);
+            Assert.IsFalse(run.IsCleared(1));
+            Assert.IsTrue(run.IsCleared(0));
+        }
     }
 }

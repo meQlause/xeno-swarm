@@ -12,6 +12,8 @@ namespace ALS.Game
         private readonly SessionStats _stats;
         private readonly HudRoot _hud;
         private readonly GameData _data;
+        private ChapterDirector _story;
+        private TimeScaleController _scale;
         private float _deathCountdown;
         private bool _isDying;
 
@@ -36,6 +38,12 @@ namespace ALS.Game
             bosses.Died += (_, _) => _stats.AddKill();
         }
 
+        public void BindStory(ChapterDirector story, TimeScaleController scale)
+        {
+            _story = story;
+            _scale = scale;
+        }
+
         public void Tick(float deltaTime)
         {
             if (_states.State != GameState.Playing)
@@ -52,7 +60,7 @@ namespace ALS.Game
             _deathCountdown -= deltaTime;
             if (_deathCountdown <= 0f)
             {
-                EndRun();
+                FinishDeath();
             }
         }
 
@@ -75,8 +83,34 @@ namespace ALS.Game
         private void OnPlayerDied()
         {
             _isDying = true;
-            _deathCountdown = _data.DeathDelaySeconds;
             _hud.PauseButton.gameObject.SetActive(false);
+            if (_story == null)
+            {
+                _deathCountdown = _data.DeathDelaySeconds;
+                return;
+            }
+
+            _deathCountdown = _data.StoryDeathSeconds;
+            _scale.Request(TimeScaleSource.Death, _data.StoryDeathTimeScale);
+        }
+
+        private void RespawnInStory()
+        {
+            _isDying = false;
+            _scale.Release(TimeScaleSource.Death);
+            _story.RespawnPlayer();
+            _hud.PauseButton.gameObject.SetActive(true);
+        }
+
+        private void FinishDeath()
+        {
+            if (_story == null)
+            {
+                EndRun();
+                return;
+            }
+
+            RespawnInStory();
         }
 
         private void EndRun()

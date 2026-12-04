@@ -8,6 +8,9 @@ namespace ALS.Game
     public class ChapterZone : MonoBehaviour
     {
         [SerializeField]
+        private string _id;
+
+        [SerializeField]
         private EncounterData _encounter;
 
         [SerializeField]
@@ -22,7 +25,15 @@ namespace ALS.Game
 
         public event Action<ChapterZone> Entered;
 
+        public string ZoneId => _id;
+
         public bool IsExit => _isExit;
+
+        public void Restore(bool isCompleted)
+        {
+            _isEncounterSpent = isCompleted;
+            _isInside = false;
+        }
 
         public EncounterData TakeEncounter()
         {

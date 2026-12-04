@@ -99,11 +99,6 @@ namespace ALS.Game
             _navigation.Bind(_player.transform);
             new NavigationWiring(_navigation).Bind(_props);
             _burrows.Bind(director, rules, _player.transform, spawner);
-            if (_chapter != null)
-            {
-                _chapter.Bind(_navigation, _burrows, _player.transform);
-            }
-
             _bosses.Bind(new WaveContext(director, rules), _burrows, _player.transform, spawner);
             _props.Bind(_player.transform, _playerHealth, spawner);
             BindSession(director, new SessionServices(stats, random, spawner));
@@ -136,6 +131,25 @@ namespace ALS.Game
             presenter.Bind(health, director, _burrows, _bosses);
             presenter.BindHeat(_weapon.Heat);
             BindProgression(states, presenter, services);
+            BindStory(presenter, scale);
+        }
+
+        private void BindStory(HudPresenter presenter, TimeScaleController scale)
+        {
+            if (_chapter == null)
+            {
+                return;
+            }
+
+            presenter.HideSurvival();
+            _chapter.Bind(_navigation, _burrows, _hud.Banner, _data.CheckpointBanner);
+            _chapter.Respawned += EnableOrbs;
+            _flow.BindStory(_chapter, scale);
+        }
+
+        private void EnableOrbs()
+        {
+            _orbs.enabled = true;
         }
 
         private void BindAudio(GameStateMachine states, WaveDirector director, IRandomSource random)

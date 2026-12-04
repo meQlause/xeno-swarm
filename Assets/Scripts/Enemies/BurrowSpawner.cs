@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using ALS.Combat;
 using ALS.Core;
 using ALS.Navigation;
@@ -11,6 +12,7 @@ namespace ALS.Enemies
     {
         private const int BossBurrowIndex = 0;
         private readonly IRandomSource _random = new UnityRandomSource();
+        private readonly List<CrawlerController> _live = new List<CrawlerController>();
 
         [SerializeField]
         private EnemyData _data;
@@ -52,6 +54,8 @@ namespace ALS.Enemies
 
         public event Action<Vector3> BossEmerged;
 
+        public int AliveCount => _live.Count;
+
         public void Bind(WaveDirector director, WaveRules rules, Transform target, ISpawner spawner)
         {
             _director = director;
@@ -79,7 +83,19 @@ namespace ALS.Enemies
             var wave = _director.Wave;
             var hp = Mathf.RoundToInt(_rules.CrawlerHp(wave));
             var variation = CrawlerVariation.Roll(_random, _data.Feel);
-            _crawlers.Get().Activate(position, hp, _rules.CrawlerSpeed(wave), variation);
+            var crawler = _crawlers.Get();
+            _live.Add(crawler);
+            crawler.Activate(position, hp, _rules.CrawlerSpeed(wave), variation);
+        }
+
+        public void ReleaseAll()
+        {
+            for (var index = _live.Count - 1; index >= 0; index--)
+            {
+                _crawlers.Release(_live[index]);
+            }
+
+            _live.Clear();
         }
 
         private void Update()
@@ -93,12 +109,18 @@ namespace ALS.Enemies
         private CrawlerController CreateCrawler(CrawlerContext context, ISpawner spawner)
         {
             var crawler = spawner.Spawn(_crawlerPrefab);
-            crawler.Initialize(_data, context, _flow.CrawlerLayer, spent => _crawlers.Release(spent));
+            crawler.Initialize(_data, context, _flow.CrawlerLayer, ReleaseCrawler);
             crawler.Died += RaiseCrawlerDied;
             crawler.Damaged += RaiseCrawlerDamaged;
             crawler.Attacked += RaiseCrawlerAttacked;
             CrawlerCreated?.Invoke(crawler);
             return crawler;
+        }
+
+        private void ReleaseCrawler(CrawlerController crawler)
+        {
+            _live.Remove(crawler);
+            _crawlers.Release(crawler);
         }
 
         private void RaiseCrawlerDied(Vector3 position)

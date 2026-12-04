@@ -19,6 +19,11 @@ namespace ALS.Enemies
 
         public bool IsDone => Spawned >= _count;
 
+        public bool IsCleared(int aliveCount)
+        {
+            return IsDone && aliveCount == 0;
+        }
+
         public int Advance(float deltaTime)
         {
             _timer += deltaTime;

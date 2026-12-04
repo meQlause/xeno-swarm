@@ -16,6 +16,12 @@ namespace ALS.UI
         private int _level;
         private Tween _fillTween;
 
+        public void Hide()
+        {
+            _levelLabel.gameObject.SetActive(false);
+            gameObject.SetActive(false);
+        }
+
         public void SetExperience(float value01, int level)
         {
             _levelLabel.text = "LV " + level;
