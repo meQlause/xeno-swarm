@@ -211,6 +211,8 @@ edge list, `EmberBudget`). Pure rules: `SkillGraph` (defs + links), `SkillLedger
 - Ember budget for one playthrough (design numbers, STORY.md gives none): 6 bosses x 12 = 72, 8 chapters x 3 Lyra
   memories x 2 = 48, 8 chapters x 2 secrets x 3 = 48, total 168 = 60% of 279 (`SkillTree._emberBudget`; a test keeps the
   ratio within 55 to 65%). Retune costs or the placed amounts together.
+- Ch1 as placed (no boss): 2 `EmberShard` secrets x 3 + 3 `MemoryShard` x 2 = 12 Ember (matches 8 chapters x (6 + 6)).
+  The other 16 former secret spots are Scrap caches (`WreckCache` 15 / `ScrapCrate` 6, ids `scrap_13..28`).
 
 **Implemented effects** (stats via `StatModifiers`): Quick Step move +12%; Ghost Roll roll cooldown -0.9 s (2.5 to 1.6 s,
 `DodgeStateMachine.SetCooldownReduction`, never below 0.1 s); Hunter's Eye crit +15% (base crit x2); Glass Cannon crit
