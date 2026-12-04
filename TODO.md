@@ -27,3 +27,8 @@
       apply to environment materials (and the vegetation sway shader).
 - [ ] Ground detail: decals/patches (cracks, stains, scorch, sand drifts) scattered irregularly.
 
+## Ch6 IceKit leftovers (fix when Ch6 is built in Unity)
+- [ ] Vehicle orange still saturated (fade/frost material), fence lines need visible wobble in placement.
+- [ ] Interior storytelling props: dark stains, broken window with creeping frost, open cage door, overturned cart;
+      orange cable strips read like hazard tape; Red vs Green keycard doors look identical; Lyra's room still sparse.
+
