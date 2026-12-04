@@ -48,6 +48,11 @@ Every number below is a starting value, stored in a ScriptableObject under `Asse
 | Spread / pierce | 2° / 0 |
 | Crit chance / multiplier | 10% / ×2 |
 | Knockback | 0.5 m |
+**Bolt rules (2.5D, `BoltCaster`, `BoltRules`, `BoltGround`, data `WeaponData`)**
+- A bolt hits an enemy in its path whatever the height difference: the enemy test is a tall vertical capsule cast along the horizontal (XZ) path (`EnemyReach` 40 m up and down), so uphill, downhill, above or below all count.
+- Props, scenery and the terrain (`Ground` layer) block bolts in 3D. The flight line leaves the shooter at feet height + `BoltHeight` and is tilted once, at launch, to the slope of the ground under the shooter (ground sampled at the feet and `ProbeAhead` 2.5 m ahead, clamped to `MaxSlope` 0.7). Ground that rises above that line (ridge, hill, cliff) stops the bolt, so an enemy behind it cannot be shot; ground the shooter stands on does not. The first thing hit, enemy or blocker, wins.
+- A bolt never hits the shooter: every collider under the shooter is skipped by the cast.
+- Explosions are not filtered by shooter: `BlastMask` decides what a blast damages (now only the `Enemy` layer).
 Bolts are pooled; hit = `VFX_PlasmaHit`, muzzle = `VFX_MuzzleFlash`, shell = `ShellEject`. Bolts stop at barricades and at every solid scenery object (rocks, ship, debris, damaged barricades).
 
 **Overheat (no ammo)** � pure rule `HeatGauge`, numbers in `WeaponData`

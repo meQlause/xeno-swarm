@@ -32,10 +32,31 @@ namespace ALS.Weapons
         private float _boltHeight = 0.4f;
 
         [SerializeField]
+        private LayerMask _groundMask;
+
+        [SerializeField]
+        private float _groundProbeRise = 3f;
+
+        [SerializeField]
+        private float _groundProbeRange = 40f;
+
+        [SerializeField]
         private int _poolSize = 32;
 
         [SerializeField]
-        private LayerMask _hitMask;
+        private LayerMask _blockMask;
+
+        [SerializeField]
+        private LayerMask _enemyMask;
+
+        [SerializeField]
+        private float _enemyReach = 40f;
+
+        [SerializeField]
+        private float _probeAhead = 2.5f;
+
+        [SerializeField]
+        private float _maxSlope = 0.7f;
 
         [SerializeField]
         private float _multiBoltSpreadDegrees = 10f;
@@ -83,9 +104,23 @@ namespace ALS.Weapons
 
         public float BoltHeight => _boltHeight;
 
+        public LayerMask GroundMask => _groundMask;
+
+        public float GroundProbeRise => _groundProbeRise;
+
+        public float GroundProbeRange => _groundProbeRange;
+
         public int PoolSize => _poolSize;
 
-        public LayerMask HitMask => _hitMask;
+        public LayerMask BlockMask => _blockMask;
+
+        public LayerMask EnemyMask => _enemyMask;
+
+        public float EnemyReach => _enemyReach;
+
+        public float ProbeAhead => _probeAhead;
+
+        public float MaxSlope => _maxSlope;
 
         public float MultiBoltSpreadDegrees => _multiBoltSpreadDegrees;
 
