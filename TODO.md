@@ -8,4 +8,10 @@
 ## Next big steps (after the maps)
 - [ ] Prolog and Chapter 1: crash cutscene and the tutorial in the crater; first playable Story mode.
 - [ ] New alien AI: Spitter, Burrower and the others behave as designed; try them first in Survival mode.
+- [ ] Alien animations in game: Animator controllers per alien and boss (idle/move/attack/hit/death states,
+      transitions, loops), wired to their behaviour; Mimic Disguised -> Transform; Hive Warden ArmorBreak phase 2.
+- [ ] Boss behaviour: Myco Mother, Dune Leviathan (incl. the chase sequence), Hive Warden, The Rememberer,
+      Heart of the Hive (attack patterns, phases, weak spots).
+- [ ] New weapons in game: Shotgun, Laser Rifle, Rocket Launcher (firing behaviour, projectiles, muzzle flash,
+      sounds, weapon switch, upgrade tiers), using the imported models.
 - [ ] Skill tree system: the skill tree screen and its effects.
