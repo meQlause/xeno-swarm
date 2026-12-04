@@ -65,7 +65,7 @@ Twist: Kai died in the crash. The signal he follows is his own ship's emergency 
   Kai reads it as hope: she knows he is here and is coming for him. Outpost computer: "Rescue team dispatched:
   crater sector." The door scanner logs "0 personnel" when Kai walks in, but every scanner in the base is shown
   malfunctioning (doors stuck, turrets idle, lights flickering).
-- **Ch7 "Sunken Lab"**: Hollows that attack only Kai. CCTV, heavy static: a rescue team at a wreck lifting a body bag; Kai (and the player) assume it is
+- **Ch7 "Sunken Lab"**: blind Hollows that hunt by sound (stay quiet, or roll past them). CCTV, heavy static: a rescue team at a wreck lifting a body bag; Kai (and the player) assume it is
   Lyra's team recovering one of their own, or Lyra herself. Boss: The Rememberer, with Lyra's face and voice,
   whispering "She's not coming back for you." (heard as: Lyra is dead; true meaning: she came back for his body).
 - **Ch8 "Last Light"** (Heart of the Crater): the crater full of every alien type, the longest survival stretch.
