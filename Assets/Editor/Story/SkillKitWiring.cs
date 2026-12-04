@@ -8,6 +8,7 @@ namespace ALS.Editor
     {
         private const string DataFolder = "Assets/Data/Progression/Story";
         private const string FxFolder = "Assets/VFX/Prefabs/";
+        private const string MaterialFolder = "Assets/VFX/Materials/";
 
         public static void Wire(StoryKit kit)
         {
@@ -22,6 +23,7 @@ namespace ALS.Editor
             UiFactory.Wire(kit, "_fx._explosion", Particle("VFX_BarrelExplosion"));
             UiFactory.Wire(kit, "_fx._blitz", Particle("VFX_PlasmaHit"));
             UiFactory.Wire(kit, "_fx._revive", Particle("VFX_LevelUp"));
+            UiFactory.Wire(kit, "_fx._hologram", Hologram());
         }
 
         private static TAsset Ensure<TAsset>(string name)
@@ -36,6 +38,19 @@ namespace ALS.Editor
             }
 
             return asset;
+        }
+
+        private static Material Hologram()
+        {
+            var path = MaterialFolder + "EchoHologram.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(Shader.Find("ALS/EchoHologram"));
+                AssetDatabase.CreateAsset(material, path);
+            }
+
+            return material;
         }
 
         private static ParticleSystem Particle(string name)

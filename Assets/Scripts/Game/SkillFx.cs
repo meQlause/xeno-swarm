@@ -22,14 +22,19 @@ namespace ALS.Game
         [SerializeField]
         private ParticleSystem _revive;
 
+        [SerializeField]
+        private Material _hologram;
+
         private EffectPool _shockwavePool;
         private EffectPool _echoPool;
         private EffectPool _explosionPool;
         private EffectPool _blitzPool;
         private EffectPool _revivePool;
+        private EchoHologram _echoHologram;
 
-        public void Bind(int poolSize, ISpawner spawner)
+        public void Bind(int poolSize, ISpawner spawner, SkinnedMeshRenderer[] bodies)
         {
+            _echoHologram = new EchoHologram(bodies, _hologram);
             _shockwavePool = new EffectPool(_shockwave, poolSize, spawner);
             _echoPool = new EffectPool(_echo, poolSize, spawner);
             _explosionPool = new EffectPool(_explosion, poolSize, spawner);
@@ -39,7 +44,11 @@ namespace ALS.Game
 
         public void Shockwave(Vector3 point) => _shockwavePool.Play(point, Quaternion.identity);
 
-        public void Echo(Vector3 point) => _echoPool.Play(point, Quaternion.identity);
+        public void Echo(Vector3 point, HologramSpec spec)
+        {
+            _echoPool.Play(point, Quaternion.identity);
+            _echoHologram.Show(point, spec);
+        }
 
         public void Explosion(Vector3 point) => _explosionPool.Play(point, Quaternion.identity);
 
@@ -47,8 +56,9 @@ namespace ALS.Game
 
         public void Revive(Vector3 point) => _revivePool.Play(point, Quaternion.identity);
 
-        public void Recycle()
+        public void Tick(float deltaTime)
         {
+            _echoHologram.Tick(deltaTime);
             _shockwavePool.Recycle();
             _echoPool.Recycle();
             _explosionPool.Recycle();

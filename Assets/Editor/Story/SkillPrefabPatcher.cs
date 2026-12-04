@@ -2,6 +2,7 @@ using ALS.Game;
 using ALS.UI;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace ALS.Editor
 {
@@ -15,9 +16,21 @@ namespace ALS.Editor
             var uiPath = StoryUiBuilder.Folder + "/StoryUi.prefab";
             var ui = PrefabUtility.LoadPrefabContents(uiPath);
             var hud = ui.GetComponentInChildren<StoryHudView>(true);
-            if (new SerializedObject(hud).FindProperty("_active").objectReferenceValue == null)
+            var hudObject = new SerializedObject(hud);
+            var activeButton = (Button)hudObject.FindProperty("_active").objectReferenceValue;
+            if (activeButton == null)
             {
                 ActiveButtonBuilder.Add(hud);
+            }
+            else if (hudObject.FindProperty("_activeIcon").objectReferenceValue == null)
+            {
+                ActiveButtonBuilder.AddIcon(hud, activeButton);
+            }
+
+            var screen = ui.GetComponentInChildren<SkillTreeScreen>(true);
+            if (new SerializedObject(screen).FindProperty("_activePicker").objectReferenceValue == null)
+            {
+                ActivePickerBuilder.Add(screen, screen.transform.Find("Panel/SkillsPage"));
             }
 
             Save(ui, uiPath);

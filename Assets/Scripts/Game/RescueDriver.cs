@@ -29,7 +29,7 @@ namespace ALS.Game
             var position = _rig.Scene.Health.transform.position;
             _rig.Scene.Health.GrantInvulnerability(_tuning.RescueGraceSeconds);
             _rig.Feedback.Effects.Revive(position);
-            _rig.Feedback.Sfx.Play(SoundId.XpPickup, position);
+            _rig.Feedback.Sfx.Play(SoundId.LastBreath, position);
         }
     }
 }

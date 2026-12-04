@@ -39,6 +39,8 @@ namespace ALS.Player
             }
         }
 
+        public bool IsChained => _used > 1;
+
         public float RollSeconds
         {
             get

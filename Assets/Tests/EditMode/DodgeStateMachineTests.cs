@@ -162,6 +162,20 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
+        public void OnlyTheSecondRollOfAChainIsChained()
+        {
+            _machine.SetCharges(2);
+            _machine.TryStart();
+            Assert.IsFalse(_machine.IsChained);
+            _machine.Tick(0.7f);
+            _machine.TryStart();
+            Assert.IsTrue(_machine.IsChained);
+            _machine.Tick(10f);
+            _machine.TryStart();
+            Assert.IsFalse(_machine.IsChained);
+        }
+
+        [Test]
         public void ASingleChargeCannotChain()
         {
             _machine.TryStart();

@@ -4,27 +4,13 @@ namespace ALS.Game
 {
     public class ActiveSlot
     {
-        private ActiveKind _last;
-
         public Cooldown Cooldown { get; } = new Cooldown();
 
-        public bool TryUse(bool hasShockwave, bool hasEcho, out ActiveKind kind)
+        public static ActiveKind Resolve(ActiveKind chosen, bool hasShockwave, bool hasEcho)
         {
-            kind = Pick(hasShockwave, hasEcho);
-            if (kind == ActiveKind.None || !Cooldown.IsReady)
+            if ((chosen == ActiveKind.Shockwave && hasShockwave) || (chosen == ActiveKind.Echo && hasEcho))
             {
-                return false;
-            }
-
-            _last = kind;
-            return true;
-        }
-
-        private ActiveKind Pick(bool hasShockwave, bool hasEcho)
-        {
-            if (hasShockwave && hasEcho)
-            {
-                return _last == ActiveKind.Shockwave ? ActiveKind.Echo : ActiveKind.Shockwave;
+                return chosen;
             }
 
             if (hasShockwave)
@@ -33,6 +19,11 @@ namespace ALS.Game
             }
 
             return hasEcho ? ActiveKind.Echo : ActiveKind.None;
+        }
+
+        public bool CanUse(ActiveKind kind)
+        {
+            return kind != ActiveKind.None && Cooldown.IsReady;
         }
     }
 }

@@ -49,21 +49,29 @@ namespace ALS.Game
             _isSlowed = true;
             _slow.Start(_tuning.PerfectSlowSeconds);
             _rig.World.Scale.Request(TimeScaleSource.PerfectDodge, _tuning.PerfectSlowScale);
-            _rig.Feedback.Sfx.Play(SoundId.JumpReady);
+            _rig.Feedback.Sfx.Play(SoundId.PerfectDodge);
         }
 
         private void OnLaunched()
         {
-            if (!_rig.Stats.IsActive(UpgradeEffect.Blitz))
+            if (_rig.Stats.IsActive(UpgradeEffect.FlickerRoll) && _rig.Scene.Dodge.IsChained)
             {
-                return;
+                _rig.Feedback.Sfx.Play(SoundId.FlickerRoll);
             }
 
-            var origin = _rig.Scene.Player.transform.position;
+            if (_rig.Stats.IsActive(UpgradeEffect.Blitz))
+            {
+                Blitz(_rig.Scene.Player.transform.position);
+            }
+        }
+
+        private void Blitz(Vector3 origin)
+        {
             var damage = Mathf.RoundToInt(_active.BlitzDamage * (1f + _rig.Stats.DamageBonus));
             _blast.Hurt(origin, _active.BlitzRadius, damage);
             _blast.Push(origin, _active.BlitzRadius, new PushSpec(_active.BlitzPush, 1f, 0f));
             _rig.Feedback.Effects.Blitz(origin);
+            _rig.Feedback.Sfx.Play(SoundId.BlitzPunch);
         }
     }
 }

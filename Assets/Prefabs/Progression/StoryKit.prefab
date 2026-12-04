@@ -154,6 +154,7 @@ MonoBehaviour:
     _explosion: {fileID: 6596769134763192564, guid: 9ae14d5d58345584ea77b867be995312, type: 3}
     _blitz: {fileID: 4752437955624801866, guid: f69ae585b1eeec04d848b30fccd34866, type: 3}
     _revive: {fileID: 7148760928068457172, guid: 9c949b558c4f1984290dabb4d7a86e8e, type: 3}
+    _hologram: {fileID: 2100000, guid: b0ee22fc232124b44827b24a94fbb44c, type: 2}
 --- !u!1001 &7396235863309001205
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using ALS.Audio;
 using ALS.Core;
 
 namespace ALS.Game
@@ -10,6 +11,7 @@ namespace ALS.Game
         private readonly StillnessTimer _still;
         private readonly ShotCharges _shots = new ShotCharges();
         private bool _isMoving;
+        private bool _wasStill;
 
         public StanceDriver(SkillRig rig, SkillTuning tuning)
         {
@@ -22,7 +24,7 @@ namespace ALS.Game
         public void Bind()
         {
             _rig.Scene.Dodge.Landed += _ => GrantShots();
-            _rig.Scene.Dodge.PlantChanged += _ => Refresh();
+            _rig.Scene.Dodge.PlantChanged += OnPlantChanged;
             _rig.Scene.Weapon.Fired += OnFired;
         }
 
@@ -31,7 +33,19 @@ namespace ALS.Game
             var speed = _tuning.MovingSpeed;
             _isMoving = _rig.Scene.Player.Velocity.sqrMagnitude > speed * speed;
             _still.Tick(deltaTime, _isMoving);
+            if (_still.IsStill && !_wasStill && _rig.Stats.IsActive(UpgradeEffect.Brace))
+            {
+                _rig.Feedback.Sfx.Play(SoundId.BraceReady);
+            }
+
+            _wasStill = _still.IsStill;
             Refresh();
+        }
+
+        private void OnPlantChanged(bool isPlanted)
+        {
+            Refresh();
+            _rig.Feedback.Sfx.Play(isPlanted ? SoundId.SiegePlant : SoundId.SiegeUnplant);
         }
 
         private void GrantShots()
@@ -44,6 +58,11 @@ namespace ALS.Game
 
         private void OnFired()
         {
+            if (_shots.HasCharges && _rig.Stats.IsActive(UpgradeEffect.BulletDancer))
+            {
+                _rig.Feedback.Sfx.Play(SoundId.DancerShot);
+            }
+
             _shots.Consume();
             Refresh();
         }

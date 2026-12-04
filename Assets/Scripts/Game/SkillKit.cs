@@ -37,7 +37,7 @@ namespace ALS.Game
             _rolls.Tick(realDeltaTime);
             _warning.Tick(deltaTime);
             _active.Tick(deltaTime);
-            _fx.Recycle();
+            _fx.Tick(deltaTime);
         }
     }
 }

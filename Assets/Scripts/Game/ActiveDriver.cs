@@ -13,7 +13,7 @@ namespace ALS.Game
         private readonly StoryHudView _hud;
         private readonly ActiveSlot _slot = new ActiveSlot();
         private readonly Decoy _decoy;
-        private bool _isShown;
+        private ActiveKind _equipped;
 
         public ActiveDriver(SkillRig rig, ActiveSkillData data, SkillBlast blast, StoryHudView hud)
         {
@@ -37,20 +37,31 @@ namespace ALS.Game
         {
             _slot.Cooldown.Tick(deltaTime);
             _decoy.Tick(deltaTime);
-            var isOwned = _rig.Stats.IsActive(UpgradeEffect.Shockwave) || _rig.Stats.IsActive(UpgradeEffect.Echo);
-            if (isOwned != _isShown)
+            var equipped = Equipped();
+            if (equipped != _equipped)
             {
-                _isShown = isOwned;
-                _hud.ShowActive(isOwned);
+                _equipped = equipped;
+                _hud.ShowActive(equipped != ActiveKind.None);
+                _hud.SetActiveIcon(equipped);
             }
 
             _hud.SetActiveFill(_slot.Cooldown.Fill);
         }
 
+        private ActiveKind Equipped()
+        {
+            var chosen = _rig.World.Chapter.Progress.Inventory.ActiveSkill;
+            return ActiveSlot.Resolve(
+                chosen,
+                _rig.Stats.IsActive(UpgradeEffect.Shockwave),
+                _rig.Stats.IsActive(UpgradeEffect.Echo)
+            );
+        }
+
         private void OnPressed()
         {
-            var hasShockwave = _rig.Stats.IsActive(UpgradeEffect.Shockwave);
-            if (!_slot.TryUse(hasShockwave, _rig.Stats.IsActive(UpgradeEffect.Echo), out var kind))
+            var kind = Equipped();
+            if (!_slot.CanUse(kind))
             {
                 return;
             }
@@ -73,14 +84,15 @@ namespace ALS.Game
             _blast.Push(origin, _data.ShockwaveRadius, spec);
             _rig.Feedback.Effects.Shockwave(origin);
             _rig.Feedback.Shaker.Shake(_data.ShakeStrength);
-            _rig.Feedback.Sfx.Play(SoundId.BossStomp, origin);
+            _rig.Feedback.Sfx.Play(SoundId.Shockwave, origin);
         }
 
         private void PlaceEcho(Vector3 origin)
         {
             _slot.Cooldown.Start(_data.EchoCooldown);
             _decoy.Place(origin, _data.EchoSeconds);
-            _rig.Feedback.Effects.Echo(origin);
+            _rig.Feedback.Effects.Echo(origin, _data.ToHologramSpec());
+            _rig.Feedback.Sfx.Play(SoundId.EchoDeploy, origin);
         }
 
         private void OnDecoyExploded(Vector3 point)
@@ -89,7 +101,7 @@ namespace ALS.Game
             _blast.Hurt(point, _data.EchoBlastRadius, damage);
             _rig.Feedback.Effects.Explosion(point);
             _rig.Feedback.Shaker.Shake(_data.ShakeStrength);
-            _rig.Feedback.Sfx.Play(SoundId.Explosion, point);
+            _rig.Feedback.Sfx.Play(SoundId.EchoBlast, point);
         }
 
         private void OnKill()

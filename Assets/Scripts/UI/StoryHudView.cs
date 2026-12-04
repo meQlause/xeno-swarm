@@ -1,4 +1,5 @@
 using System;
+using ALS.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,6 +23,15 @@ namespace ALS.UI
         [SerializeField]
         private ActionButton _activeRing;
 
+        [SerializeField]
+        private Image _activeIcon;
+
+        [SerializeField]
+        private Sprite _shockwaveIcon;
+
+        [SerializeField]
+        private Sprite _echoIcon;
+
         public event Action InteractPressed;
 
         public event Action ActivePressed;
@@ -39,6 +49,11 @@ namespace ALS.UI
         public void ShowActive(bool isVisible)
         {
             _active.gameObject.SetActive(isVisible);
+        }
+
+        public void SetActiveIcon(ActiveKind kind)
+        {
+            _activeIcon.sprite = kind == ActiveKind.Echo ? _echoIcon : _shockwaveIcon;
         }
 
         public void SetActiveFill(float fill)

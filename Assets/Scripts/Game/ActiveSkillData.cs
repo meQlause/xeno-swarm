@@ -45,6 +45,12 @@ namespace ALS.Game
         private float _echoCooldown = 14f;
 
         [SerializeField]
+        private float _hologramFadeSeconds = 0.3f;
+
+        [SerializeField]
+        private float _hologramRingSize = 2.6f;
+
+        [SerializeField]
         private float _blitzRadius = 2.5f;
 
         [SerializeField]
@@ -89,5 +95,10 @@ namespace ALS.Game
         public float BlitzPush => _blitzPush;
 
         public float RampageCutSeconds => _rampageCutSeconds;
+
+        public HologramSpec ToHologramSpec()
+        {
+            return new HologramSpec(_echoSeconds, _hologramFadeSeconds, _hologramRingSize);
+        }
     }
 }

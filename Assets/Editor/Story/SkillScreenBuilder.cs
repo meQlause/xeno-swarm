@@ -38,6 +38,7 @@ namespace ALS.Editor
             UiFactory.Wire(screen, "_graph", GraphBuilder.Build(skills));
             UiFactory.Wire(screen, "_detail", DetailBuilder.Build(skills));
             UiFactory.Wire(screen, "_upgrades", UpgradePageBuilder.Build(Page("UpgradePage", panel)));
+            ActivePickerBuilder.Add(screen, skills);
             UiFactory.Wire(screen, "_skillsTab", Header(panel, "SKILLS", new Vector2(0f, 1f), new Vector2(30f, -20f)));
             UiFactory.Wire(screen, "_weaponTab", Header(panel, "WEAPON", new Vector2(0f, 1f), new Vector2(270f, -20f)));
             UiFactory.Wire(screen, "_respec", Header(panel, "RESPEC", Vector2.one, new Vector2(-250f, -20f)));

@@ -241,22 +241,18 @@ sfx, shaker, HUD) and ticks from `StoryKit.Update`. Skills are Story only.
   and started at most 0.25 s ago, time scale 0.3 for 1 s (real time, stops while paused; `TimeScaleSource.PerfectDodge`).
 - **Shockwave** (active): radius 6 m, push 3 m, 1 s stun (speed 0 and no attack), cooldown 12 s. Bosses resist.
 - **Echo** (active): decoy at Kai's position for 3 s; every 0.5 s it lures crawlers within 12 m (`ILurable`, they walk
-  to it) and at the end explodes for 40 damage in 4 m, cooldown 14 s. The decoy has no model, only a spark effect.
+  to it) and at the end explodes for 40 damage in 4 m, cooldown 14 s. The decoy is a holographic afterimage of Kai (EchoHologram: the player's skinned meshes baked once per deploy into preallocated meshes, additive cyan-teal fresnel ALS/EchoHologram shader with scanlines, flicker, vertical jitter, soft ground ring, fade in/out by HologramFade) plus a spark effect.
 - **Equipped active**: HUD button `Active` (StoryHudView, left of Jump, `ActionButton` ring = cooldown), shown once
-  Shockwave or Echo is owned. Decision: with both owned the button alternates Shockwave, Echo, Shockwave... (no equip
-  screen); a blocked press does not advance the alternation (`ActiveSlot`).
+  Shockwave or Echo is owned. The equipped skill is chosen at the workbench (SkillTreeScreen `ACTIVE SKILL` selector, shown when both are owned), saved in `StoryInventory.ActiveSkill` (old saves load as none; `ActiveSlot.Resolve` falls back to the owned one, Shockwave first). The button shows the equipped skill's icon.
 - **Last Breath**: `Health.SetDeathSave(IDeathSave)`; `LastBreath` rescues at 50% max HP instead of `Died`, once per
   checkpoint (re-armed by `ChapterDirector.CheckpointReached` and `Respawned`), 2 s invulnerability (`Health.Rescued`).
 - **Blitz**: each roll start deals 25 damage and a 1.5 m push to enemies within 2.5 m of the start point.
 - **Rampage**: each crawler or boss kill reduces the active cooldown by 1 s.
 - **Bullet Dancer**: after a roll lands, the next 3 shots deal x2 (`ShotCharges`).
 - **Unstoppable**: while planted, move scale 0.35 instead of 0; Run & Gun keeps working because it reads real speed.
-- Reused effects and sounds, no dedicated ones: Shockwave VFX_BossStomp + BossStomp, Echo VFX_ElectricSparks and
-  VFX_BarrelExplosion + Explosion, Blitz VFX_PlasmaHit, Last Breath VFX_LevelUp + XpPickup, Perfect Dodge JumpReady,
-  Sixth Sense WeaponReady. Dedicated `SoundId`s would need `SoundBank` entries.
+- Effects reused: Shockwave VFX_BossStomp, Echo VFX_ElectricSparks and VFX_BarrelExplosion, Blitz VFX_PlasmaHit, Last Breath VFX_LevelUp. Every skill has its own `SoundId` with 3 generated variations (Shockwave, EchoDeploy, EchoBlast, SiegePlant, SiegeUnplant, BraceReady, PerfectDodge, LastBreath, SixthSense, FlickerRoll, DancerShot, BlitzPunch).
 
-**TODO (not built):** the "bigger bolts" visual of Big Bore, a proper decoy model, dedicated skill sounds, an equip
-choice between Shockwave and Echo, all skills play-tested. Weapons other than the Plasma Blaster do not exist yet, so
+**TODO (not built):** the "bigger bolts" visual of Big Bore, all skills play-tested (hologram look and skill sounds especially). Weapons other than the Plasma Blaster do not exist yet, so
 the three tracks (below) apply to the blaster only. No pickup sound or collect VFX yet.
 
 **Workbench and weapon upgrades.** `Workbench` prefab = art + `Checkpoint` (save point, refills on first reach, must

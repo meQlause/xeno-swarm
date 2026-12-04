@@ -49,6 +49,8 @@ namespace ALS.Player
 
         public bool IsPlanted => _plant.IsPlanted;
 
+        public bool IsChained => _machine.IsChained;
+
         public float RollSeconds => _machine.RollSeconds;
 
         public Vector3 Direction => _direction;

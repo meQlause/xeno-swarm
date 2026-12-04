@@ -35,7 +35,7 @@ namespace ALS.Game
 
             _cooldown.Start(_tuning.WarningCooldownSeconds);
             _rig.Feedback.Banner.Show(_tuning.WarningText);
-            _rig.Feedback.Sfx.Play(SoundId.WeaponReady, position);
+            _rig.Feedback.Sfx.Play(SoundId.SixthSense, position);
         }
     }
 }

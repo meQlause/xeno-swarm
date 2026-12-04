@@ -1,4 +1,4 @@
-namespace ALS.Game
+namespace ALS.Core
 {
     public enum ActiveKind
     {

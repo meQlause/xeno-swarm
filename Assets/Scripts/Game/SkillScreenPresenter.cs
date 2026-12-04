@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ALS.Core;
 using ALS.Progression;
 using ALS.UI;
 
@@ -11,18 +12,26 @@ namespace ALS.Game
         private readonly StoryLedgers _ledgers;
         private readonly SkillNodeData[] _nodes;
         private readonly UpgradeRowData[] _rows;
+        private readonly StatModifiers _stats;
 
-        public SkillScreenPresenter(SkillTreeScreen screen, StoryDefinitions defs, StoryLedgers ledgers)
+        public SkillScreenPresenter(
+            SkillTreeScreen screen,
+            StoryDefinitions defs,
+            StoryLedgers ledgers,
+            StatModifiers stats
+        )
         {
             _screen = screen;
             _defs = defs;
             _ledgers = ledgers;
+            _stats = stats;
             _nodes = BuildNodes(defs.Tree.Nodes);
             _rows = BuildRows(defs.Tracks);
             screen.Build(_nodes, BuildLinks(defs.Tree));
             screen.UnlockRequested += id => _ledgers.Skills.TryUnlock(id);
             screen.UpgradeRequested += id => _ledgers.Upgrades.TryBuy(id);
             screen.RespecRequested += () => _ledgers.Skills.Respec();
+            screen.ActivePicked += OnActivePicked;
             ledgers.Wallet.Changed += (_, _) => Refresh();
             ledgers.Skills.Changed += Refresh;
             ledgers.Upgrades.Changed += Refresh;
@@ -43,6 +52,7 @@ namespace ALS.Game
             }
 
             _screen.Refresh(_rows, _ledgers.Wallet.Balance(Currency.Ember), _ledgers.Wallet.Balance(Currency.Scrap));
+            RefreshActivePicker();
         }
 
         private static SkillNodeData[] BuildNodes(SkillNode[] nodes)
@@ -95,6 +105,20 @@ namespace ALS.Game
             }
 
             return links;
+        }
+
+        private void RefreshActivePicker()
+        {
+            var hasShockwave = _stats.IsActive(UpgradeEffect.Shockwave);
+            var hasEcho = _stats.IsActive(UpgradeEffect.Echo);
+            var equipped = ActiveSlot.Resolve(_ledgers.Inventory.ActiveSkill, hasShockwave, hasEcho);
+            _screen.ShowActivePicker(hasShockwave && hasEcho, equipped == ActiveKind.Echo ? 1 : 0);
+        }
+
+        private void OnActivePicked(int index)
+        {
+            _ledgers.Inventory.ActiveSkill = index == 1 ? ActiveKind.Echo : ActiveKind.Shockwave;
+            RefreshActivePicker();
         }
     }
 }

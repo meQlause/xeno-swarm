@@ -7,6 +7,7 @@ namespace ALS.Game
     {
         public StoryLedgers(StoryDefinitions defs, StoryInventory inventory)
         {
+            Inventory = inventory;
             Wallet = new Wallet(inventory);
             Skills = new SkillLedger(defs.Tree.ToGraph(), inventory, Wallet);
             var tracks = new UpgradeTrackDef[defs.Tracks.Length];
@@ -17,6 +18,8 @@ namespace ALS.Game
 
             Upgrades = new UpgradeLedger(tracks, inventory, Wallet);
         }
+
+        public StoryInventory Inventory { get; }
 
         public Wallet Wallet { get; }
 
