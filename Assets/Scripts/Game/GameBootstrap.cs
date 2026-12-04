@@ -101,6 +101,7 @@ namespace ALS.Game
             _flow.Bind(health, director, _burrows, _bosses);
             var presenter = new HudPresenter(_hud, _data);
             presenter.Bind(health, director, _burrows, _bosses);
+            presenter.BindHeat(_weapon.Heat);
             BindProgression(states, presenter, services);
         }
 

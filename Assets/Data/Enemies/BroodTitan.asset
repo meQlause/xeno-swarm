@@ -48,3 +48,6 @@ MonoBehaviour:
     _range: 30
     _hitRadius: 0.8
     _poolSize: 9
+    _obstacleMask:
+      serializedVersion: 2
+      m_Bits: 512

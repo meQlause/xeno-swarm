@@ -7,6 +7,9 @@ namespace ALS.UI
 {
     public class WeaponSlot : MonoBehaviour
     {
+        private const float BlinkAlpha = 0.3f;
+        private const float BlinkSeconds = 0.15f;
+
         [SerializeField]
         private Button _button;
 
@@ -30,6 +33,8 @@ namespace ALS.UI
 
         [SerializeField]
         private Sprite _lockedFrame;
+
+        private Tween _blink;
 
         public event Action Clicked;
 
@@ -59,6 +64,16 @@ namespace ALS.UI
         public void SetCooldown(float remaining01)
         {
             _cooldown.fillAmount = remaining01;
+        }
+
+        public void SetOverheated(bool isOverheated)
+        {
+            _blink?.Kill();
+            _cooldown.color = isOverheated ? UiPalette.Overheat : UiPalette.Cooling;
+            if (isOverheated)
+            {
+                _blink = _cooldown.DOFade(BlinkAlpha, BlinkSeconds).SetLoops(-1, LoopType.Yoyo).SetUpdate(true);
+            }
         }
 
         private void Awake()

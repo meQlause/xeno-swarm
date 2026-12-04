@@ -2,6 +2,7 @@ using ALS.Combat;
 using ALS.Enemies;
 using ALS.Progression;
 using ALS.UI;
+using ALS.Weapons;
 
 namespace ALS.Game
 {
@@ -32,6 +33,13 @@ namespace ALS.Game
             bosses.HealthChanged += _hud.Boss.SetHealth;
             bosses.Damaged += OnCrawlerDamaged;
             bosses.Died += (_, _) => _hud.Boss.Hide();
+        }
+
+        public void BindHeat(HeatGauge heat)
+        {
+            heat.HeatChanged += value => _hud.Weapons.SetCooldown(0, value);
+            heat.Overheated += () => _hud.Weapons.SetOverheated(0, true);
+            heat.CooledDown += () => _hud.Weapons.SetOverheated(0, false);
         }
 
         public void BindExperience(ExperienceTracker tracker)

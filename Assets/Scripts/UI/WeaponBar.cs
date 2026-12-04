@@ -34,6 +34,11 @@ namespace ALS.UI
             _slots[index].SetCooldown(remaining01);
         }
 
+        public void SetOverheated(int index, bool isOverheated)
+        {
+            _slots[index].SetOverheated(isOverheated);
+        }
+
         private void Awake()
         {
             for (int index = 0; index < _slots.Length; index++)

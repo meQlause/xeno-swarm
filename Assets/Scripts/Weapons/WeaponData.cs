@@ -52,6 +52,19 @@ namespace ALS.Weapons
         [SerializeField]
         private LayerMask _blastMask;
 
+        [SerializeField]
+        [Range(0.001f, 1f)]
+        private float _heatPerShot = 0.045f;
+
+        [SerializeField]
+        private float _coolDelay = 0.25f;
+
+        [SerializeField]
+        private float _coolRate = 0.6f;
+
+        [SerializeField]
+        private float _overheatLockSeconds = 1.5f;
+
         public int Damage => _damage;
 
         public float FireRate => _fireRate;
@@ -83,5 +96,13 @@ namespace ALS.Weapons
         public int BlastCapacity => _blastCapacity;
 
         public LayerMask BlastMask => _blastMask;
+
+        public float HeatPerShot => _heatPerShot;
+
+        public float CoolDelay => _coolDelay;
+
+        public float CoolRate => _coolRate;
+
+        public float OverheatLockSeconds => _overheatLockSeconds;
     }
 }

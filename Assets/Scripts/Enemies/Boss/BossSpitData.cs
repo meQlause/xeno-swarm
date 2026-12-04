@@ -30,6 +30,9 @@ namespace ALS.Enemies
         [SerializeField]
         private int _poolSize = 9;
 
+        [SerializeField]
+        private LayerMask _obstacleMask;
+
         public float Seconds => _seconds;
 
         public int Count => _count;
@@ -45,5 +48,7 @@ namespace ALS.Enemies
         public float HitRadius => _hitRadius;
 
         public int PoolSize => _poolSize;
+
+        public LayerMask ObstacleMask => _obstacleMask;
     }
 }

@@ -32,3 +32,7 @@ MonoBehaviour:
   _blastMask:
     serializedVersion: 2
     m_Bits: 256
+  _heatPerShot: 0.045
+  _coolDelay: 0.25
+  _coolRate: 0.6
+  _overheatLockSeconds: 1.5

@@ -23,5 +23,7 @@ namespace ALS.Audio
         CrawlerStep,
         BossStep,
         PlayerStep,
+        Overheat,
+        WeaponReady,
     }
 }

@@ -29,7 +29,14 @@ namespace ALS.Enemies
         private void Update()
         {
             var step = _data.Speed * Time.deltaTime;
-            var position = transform.position + (_direction * step);
+            var start = transform.position;
+            var position = start + (_direction * step);
+            if (Physics.Linecast(start, position, out var wall, _data.ObstacleMask, QueryTriggerInteraction.Ignore))
+            {
+                Splash(wall.point);
+                return;
+            }
+
             transform.position = position;
             _travelled += step;
             var offset = _context.Target.position - position;
@@ -47,6 +54,11 @@ namespace ALS.Enemies
         private void Strike(Vector3 position)
         {
             _context.Victim.ReceiveDamage(new DamageInfo(_data.Damage, false, position, _direction));
+            Splash(position);
+        }
+
+        private void Splash(Vector3 position)
+        {
             _context.Effects.AcidHit.Play(position, Quaternion.identity);
             _release(this);
         }

@@ -35,7 +35,16 @@ Every number below is a starting value, stored in a ScriptableObject under `Asse
 | Spread / pierce | 2° / 0 |
 | Crit chance / multiplier | 10% / ×2 |
 | Knockback | 0.5 m |
-Bolts are pooled; hit = `VFX_PlasmaHit`, muzzle = `VFX_MuzzleFlash`, shell = `ShellEject`. Bolts stop at barricades.
+Bolts are pooled; hit = `VFX_PlasmaHit`, muzzle = `VFX_MuzzleFlash`, shell = `ShellEject`. Bolts stop at barricades and at every solid scenery object (rocks, ship, debris, damaged barricades).
+
+**Overheat (no ammo)** � pure rule `HeatGauge`, numbers in `WeaponData`
+| Rule | Value |
+|------|-------|
+| Heat per shot (a multi-bolt volley counts once) | 0.045 of the bar, so 23 shots fill it, about 2.8 s of continuous fire at 8 shots per s |
+| Cooling | 0.6 of the bar per s, starts 0.25 s after the last shot |
+| Overheated | bar at 100%: firing locked until the bar reaches 0, cooling takes a fixed 1.5 s, no delay |
+| Feedback | active weapon slot ring fills with heat (cyan), turns red and blinks while locked; `overheat` sound (steam hiss + beeps) at lock, `weapon_ready` click at unlock |
+Rapid Fire raises shots per s but not heat per shot, so it overheats sooner (trade-off kept). Tap fire (about 3 shots per s) never reaches the limit.
 
 ## 4. Enemies (`ALS.Enemies`)
 **Xeno Crawler** — data `EnemyData`
@@ -83,6 +92,7 @@ Bolts are pooled; hit = `VFX_PlasmaHit`, muzzle = `VFX_MuzzleFlash`, shell = `Sh
 | Energy barrel | 15 | Explodes: 60 damage in 4 m to enemies, 20 to the player, chains to other barrels, `VFX_BarrelExplosion` |
 | Crystal | 30 | Shatters (`VFX_CrystalShatter`), drops 3 XP orbs |
 Arena = crater radius; burrows are the 6 spawn points. Props do not respawn during a run.
+Solid scenery (boulders, crashed ship, ship debris, damaged barricades) has box colliders on the `Props` layer: the player cannot walk through, crawlers and the Titan steer around them, bolts and acid globs stop on them. Cliffs, burrows and the ground are not solid (the arena radius keeps the player in; burrows are spawn points).
 
 ## 7. Feedback (`ALS.Feedback`) — data `FeedbackData`
 - One time owner in Core (`TimeScaleController`): requests from Pause, LevelUp, Hitstop; the lowest scale wins.

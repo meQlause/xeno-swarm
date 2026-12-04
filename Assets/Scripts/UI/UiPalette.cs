@@ -14,6 +14,8 @@ namespace ALS.UI
         };
 
         public static Color Crit { get; } = Parse("FF7A1A");
+        public static Color Cooling { get; } = Parse("3EF6FF");
+        public static Color Overheat { get; } = Parse("FF3B2F");
         public static Color Normal { get; } = Parse("E8F4F6");
 
         public static Color ForRarity(Rarity rarity)

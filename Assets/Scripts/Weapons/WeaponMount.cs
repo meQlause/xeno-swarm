@@ -25,17 +25,21 @@ namespace ALS.Weapons
         private IAimSource _aim;
         private WeaponServices _services;
         private FireTimer _timer;
+        private HeatGauge _heat;
         private ObjectPool<PlasmaBolt> _bolts;
         private EffectPool _muzzleEffects;
         private EffectPool _hitEffects;
 
         public event Action Fired;
 
+        public HeatGauge Heat => _heat;
+
         public void Bind(IAimSource aim, WeaponServices services, ISpawner spawner)
         {
             _aim = aim;
             _services = services;
             _timer = new FireTimer(_data.FireRate);
+            _heat = new HeatGauge(_data.HeatPerShot, _data.CoolDelay, _data.CoolRate, _data.OverheatLockSeconds);
             _muzzleEffects = new EffectPool(_muzzleEffectPrefab, _data.PoolSize, spawner);
             _hitEffects = new EffectPool(_hitEffectPrefab, _data.PoolSize, spawner);
             _bolts = new ObjectPool<PlasmaBolt>(
@@ -54,7 +58,8 @@ namespace ALS.Weapons
             _timer.SetRate(_data.FireRate * (1f + _services.Stats.FireRateBonus));
             _muzzleEffects.Recycle();
             _hitEffects.Recycle();
-            if (_timer.TryFire(Time.deltaTime, _aim.IsAiming))
+            _heat.Tick(Time.deltaTime);
+            if (_timer.TryFire(Time.deltaTime, _aim.IsAiming && !_heat.IsLocked))
             {
                 Fire();
             }
@@ -80,6 +85,7 @@ namespace ALS.Weapons
 
             _muzzleEffects.Play(origin, Quaternion.LookRotation(aimed));
             Fired?.Invoke();
+            _heat.AddShot();
         }
     }
 }

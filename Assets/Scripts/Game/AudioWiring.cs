@@ -23,6 +23,8 @@ namespace ALS.Game
         public void BindPlayer(WeaponMount weapon, Health player, GameStateMachine states)
         {
             weapon.Fired += () => _sfx.Play(SoundId.Shot);
+            weapon.Heat.Overheated += () => _sfx.Play(SoundId.Overheat);
+            weapon.Heat.CooledDown += () => _sfx.Play(SoundId.WeaponReady);
             player.Damaged += _ => _sfx.Play(SoundId.PlayerHurt);
             player.Died += () => _sfx.Play(SoundId.PlayerDeath);
             states.Changed += OnStateChanged;
