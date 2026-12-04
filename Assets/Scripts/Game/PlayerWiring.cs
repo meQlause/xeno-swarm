@@ -17,6 +17,7 @@ namespace ALS.Game
         {
             weapon.Fired += visuals.Recoil;
             dodge.PhaseChanged += visuals.OnPhase;
+            dodge.PlantChanged += visuals.OnPlant;
             dodge.CooldownChanged += _hud.Dodge.SetFill;
             jump.PhaseChanged += visuals.OnPhase;
             jump.RefillChanged += _hud.Jump.SetFill;

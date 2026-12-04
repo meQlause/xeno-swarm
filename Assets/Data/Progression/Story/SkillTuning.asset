@@ -28,4 +28,8 @@ MonoBehaviour:
   _rescueGraceSeconds: 2
   _warningCooldownSeconds: 6
   _warningText: AMBUSH
+  _plantColor: {r: 1, g: 0.62, b: 0.2, a: 1}
+  _plantPulseSize: 3.2
+  _plantGlowSize: 1.5
+  _plantPulseSeconds: 0.25
   _effectPoolSize: 4

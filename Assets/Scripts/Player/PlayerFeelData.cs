@@ -90,6 +90,9 @@ namespace ALS.Player
         private Vector3 _crouchScale = new Vector3(1f, 0.9f, 1f);
 
         [SerializeField]
+        private Vector3 _plantScale = new Vector3(1.04f, 0.88f, 1.04f);
+
+        [SerializeField]
         private Vector3 _squashScale = new Vector3(1.08f, 0.85f, 1.08f);
 
         public float RecoilKick => _recoilKick;
@@ -147,6 +150,8 @@ namespace ALS.Player
         public float ScaleDamping => _scaleDamping;
 
         public Vector3 CrouchScale => _crouchScale;
+
+        public Vector3 PlantScale => _plantScale;
 
         public Vector3 SquashScale => _squashScale;
     }

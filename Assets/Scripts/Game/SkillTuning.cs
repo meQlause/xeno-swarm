@@ -54,6 +54,18 @@ namespace ALS.Game
         private string _warningText = "AMBUSH";
 
         [SerializeField]
+        private Color _plantColor = new Color(1f, 0.62f, 0.2f, 1f);
+
+        [SerializeField]
+        private float _plantPulseSize = 3.2f;
+
+        [SerializeField]
+        private float _plantGlowSize = 1.5f;
+
+        [SerializeField]
+        private float _plantPulseSeconds = 0.25f;
+
+        [SerializeField]
         private int _effectPoolSize = 4;
 
         public float MovingSpeed => _movingSpeed;
@@ -87,6 +99,14 @@ namespace ALS.Game
         public float WarningCooldownSeconds => _warningCooldownSeconds;
 
         public string WarningText => _warningText;
+
+        public Color PlantColor => _plantColor;
+
+        public float PlantPulseSize => _plantPulseSize;
+
+        public float PlantGlowSize => _plantGlowSize;
+
+        public float PlantPulseSeconds => _plantPulseSeconds;
 
         public int EffectPoolSize => _effectPoolSize;
     }

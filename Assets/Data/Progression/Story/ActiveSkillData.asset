@@ -27,6 +27,9 @@ MonoBehaviour:
   _echoBlastRadius: 4
   _echoDamage: 40
   _echoCooldown: 14
+  _hologramFadeSeconds: 0.3
+  _hologramRingSize: 2.6
+  _hologramSweepSeconds: 0.35
   _blitzRadius: 2.5
   _blitzDamage: 25
   _blitzPush: 1.5

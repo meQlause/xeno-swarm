@@ -15,5 +15,10 @@ namespace ALS.Core
             var fadeOut = Math.Min(1f, (total - elapsed) / fadeSeconds);
             return Math.Min(fadeIn, fadeOut);
         }
+
+        public static float Sweep(float elapsed, float sweepSeconds)
+        {
+            return sweepSeconds <= 0f ? 1f : Math.Max(0f, Math.Min(1f, elapsed / sweepSeconds));
+        }
     }
 }

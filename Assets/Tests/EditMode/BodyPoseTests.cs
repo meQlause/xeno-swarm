@@ -105,5 +105,25 @@ namespace ALS.Tests.EditMode
 
             Assert.AreEqual(1f, _pose.Scale.y, 0.01f);
         }
+
+        [Test]
+        public void PlantingCrouchesAndStaysLowUntilReleased()
+        {
+            _pose.OnPlant(true);
+            _pose.OnPhase(DodgePhase.Cooldown);
+            for (var index = 0; index < 600; index++)
+            {
+                _pose.Step(Step, new PoseInput(Vector3.zero, 0f));
+            }
+
+            Assert.AreEqual(_data.PlantScale.y, _pose.Scale.y, 0.01f);
+            _pose.OnPlant(false);
+            for (var index = 0; index < 600; index++)
+            {
+                _pose.Step(Step, new PoseInput(Vector3.zero, 0f));
+            }
+
+            Assert.AreEqual(1f, _pose.Scale.y, 0.01f);
+        }
     }
 }

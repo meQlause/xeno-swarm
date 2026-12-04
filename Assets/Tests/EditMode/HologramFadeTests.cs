@@ -23,6 +23,16 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
+        public void SweepRisesFromZeroToOneAndHolds()
+        {
+            Assert.AreEqual(0f, HologramFade.Sweep(0f, 0.4f), 0.0001f);
+            Assert.AreEqual(0.5f, HologramFade.Sweep(0.2f, 0.4f), 0.0001f);
+            Assert.AreEqual(1f, HologramFade.Sweep(0.4f, 0.4f), 0.0001f);
+            Assert.AreEqual(1f, HologramFade.Sweep(5f, 0.4f), 0.0001f);
+            Assert.AreEqual(1f, HologramFade.Sweep(0.1f, 0f), 0.0001f);
+        }
+
+        [Test]
         public void ShortLifetimeNeverExceedsFullAlpha()
         {
             Assert.LessOrEqual(HologramFade.Alpha(0.2f, 0.4f, 0.5f), 1f);

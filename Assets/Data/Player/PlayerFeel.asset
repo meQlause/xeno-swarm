@@ -40,4 +40,5 @@ MonoBehaviour:
   _scaleFrequency: 5
   _scaleDamping: 0.4
   _crouchScale: {x: 1, y: 0.9, z: 1}
+  _plantScale: {x: 1.04, y: 0.88, z: 1.04}
   _squashScale: {x: 1.08, y: 0.85, z: 1.08}

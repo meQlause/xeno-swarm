@@ -19,7 +19,9 @@ namespace ALS.Editor
             serialized.ApplyModifiedPropertiesWithoutUndo();
             UiFactory.Wire(kit, "_active", active);
             UiFactory.Wire(kit, "_fx._shockwave", Particle("VFX_BossStomp"));
-            UiFactory.Wire(kit, "_fx._echo", Particle("VFX_ElectricSparks"));
+            UiFactory.Wire(kit, "_fx._echo", Particle("VFX_EchoDeploy"));
+            UiFactory.Wire(kit, "_fx._plantDust", Particle("VFX_PlantDust"));
+            UiFactory.Wire(kit, "_fx._releasePuff", Particle("VFX_ReleasePuff"));
             UiFactory.Wire(kit, "_fx._explosion", Particle("VFX_BarrelExplosion"));
             UiFactory.Wire(kit, "_fx._blitz", Particle("VFX_PlasmaHit"));
             UiFactory.Wire(kit, "_fx._revive", Particle("VFX_LevelUp"));

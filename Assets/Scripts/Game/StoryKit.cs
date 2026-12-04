@@ -65,7 +65,7 @@ namespace ALS.Game
         {
             _pickups.BindDrops(world.Burrows, world.Bosses);
             _scale = world.Scale;
-            _fx.Bind(_tuning.EffectPoolSize, _services.Spawner, outputs.Bodies);
+            _fx.Bind(_tuning, _services.Spawner, outputs.Bodies);
             var feedback = new SkillFeedback(outputs.Sfx, outputs.Shaker, outputs.Banner, _fx);
             _skills = new SkillKit(new SkillRig(_services.Stats, scene, world, feedback), _tuning, _active, _ui.Hud);
             _skills.Bind();

@@ -12,6 +12,7 @@ namespace ALS.Player
         private readonly SecondOrderDynamics _flinch;
         private readonly SecondOrderDynamics _scale;
         private Vector3 _scaleTarget = Vector3.one;
+        private bool _isPlanted;
 
         public BodyPose(PlayerFeelData data)
         {
@@ -33,6 +34,8 @@ namespace ALS.Player
 
         public Vector3 Scale => _scale.Value;
 
+        private Vector3 RestScale => _isPlanted ? _data.PlantScale : Vector3.one;
+
         public void SnapYaw(float yaw)
         {
             _turn.Snap(new Vector3(yaw, 0f, 0f));
@@ -50,9 +53,15 @@ namespace ALS.Player
             _flinch.Kick(new Vector3(pitch, 0f, roll) * _data.FlinchDegrees);
         }
 
+        public void OnPlant(bool isPlanted)
+        {
+            _isPlanted = isPlanted;
+            _scaleTarget = RestScale;
+        }
+
         public void OnPhase(DodgePhase phase)
         {
-            _scaleTarget = phase == DodgePhase.Anticipation ? _data.CrouchScale : Vector3.one;
+            _scaleTarget = phase == DodgePhase.Anticipation ? _data.CrouchScale : RestScale;
             if (phase == DodgePhase.Landing)
             {
                 _scale.Snap(_data.SquashScale);

@@ -56,6 +56,11 @@ namespace ALS.Player
             _vent.End();
         }
 
+        public void OnPlant(bool isPlanted)
+        {
+            _pose.OnPlant(isPlanted);
+        }
+
         public void OnPhase(DodgePhase phase)
         {
             _pose.OnPhase(phase);

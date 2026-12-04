@@ -45,6 +45,16 @@ namespace ALS.Game
         private void OnPlantChanged(bool isPlanted)
         {
             Refresh();
+            var point = _rig.Scene.Player.transform.position;
+            if (isPlanted)
+            {
+                _rig.Feedback.Effects.Plant(point);
+            }
+            else
+            {
+                _rig.Feedback.Effects.Release(point);
+            }
+
             _rig.Feedback.Sfx.Play(isPlanted ? SoundId.SiegePlant : SoundId.SiegeUnplant);
         }
 

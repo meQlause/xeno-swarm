@@ -8,6 +8,8 @@ namespace ALS.Game
     {
         private static readonly int _fadeId = Shader.PropertyToID("_Fade");
         private static readonly int _isRingId = Shader.PropertyToID("_IsRing");
+        private static readonly int _baseYId = Shader.PropertyToID("_BaseY");
+        private static readonly int _sweepId = Shader.PropertyToID("_Sweep");
 
         private readonly SkinnedMeshRenderer[] _bodies;
         private readonly Mesh[] _meshes;
@@ -35,7 +37,7 @@ namespace ALS.Game
                 _parts[index] = CreatePart("Body", _meshes[index], _bodyMaterial);
             }
 
-            _ring = CreatePart("Ring", CreateQuad(), _ringMaterial);
+            _ring = CreatePart("Ring", GroundQuad.Create(), _ringMaterial);
             _root.SetActive(false);
         }
 
@@ -53,6 +55,8 @@ namespace ALS.Game
             _ring.position = point + (Vector3.up * 0.03f);
             _ring.localScale = new Vector3(spec.RingSize, 1f, spec.RingSize);
             SetAlpha(0f);
+            _bodyMaterial.SetFloat(_baseYId, point.y);
+            _bodyMaterial.SetFloat(_sweepId, 0f);
             _root.SetActive(true);
         }
 
@@ -65,28 +69,11 @@ namespace ALS.Game
 
             _elapsed += deltaTime;
             SetAlpha(HologramFade.Alpha(_elapsed, _spec.Seconds, _spec.FadeSeconds));
+            _bodyMaterial.SetFloat(_sweepId, HologramFade.Sweep(_elapsed, _spec.SweepSeconds));
             if (_elapsed >= _spec.Seconds)
             {
                 _root.SetActive(false);
             }
-        }
-
-        private static Mesh CreateQuad()
-        {
-            var quad = new Mesh
-            {
-                vertices = new[]
-                {
-                    new Vector3(-0.5f, 0f, -0.5f),
-                    new Vector3(-0.5f, 0f, 0.5f),
-                    new Vector3(0.5f, 0f, 0.5f),
-                    new Vector3(0.5f, 0f, -0.5f),
-                },
-                uv = new[] { Vector2.zero, Vector2.up, Vector2.one, Vector2.right },
-                triangles = new[] { 0, 1, 2, 0, 2, 3 },
-            };
-            quad.RecalculateBounds();
-            return quad;
         }
 
         private Transform CreatePart(string name, Mesh mesh, Material material)

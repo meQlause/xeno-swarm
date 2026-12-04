@@ -9,6 +9,11 @@ Shader "ALS/EchoHologram"
         _ScanSpeed ("Scanline Speed", Float) = 1.6
         _Flicker ("Flicker", Range(0, 1)) = 0.3
         _Jitter ("Vertical Jitter", Float) = 0.02
+        _RimColor ("Rim Color", Color) = (0.75, 1, 1, 1)
+        _CoreColor ("Core Color", Color) = (0.01, 0.1, 0.13, 1)
+        _BaseY ("Sweep Base Height", Float) = 0
+        _SweepHeight ("Sweep Height", Float) = 2.2
+        _Sweep ("Sweep Progress", Range(0, 1)) = 1
         [Toggle] _IsRing ("Is Ground Ring", Float) = 0
     }
 
@@ -20,7 +25,7 @@ Shader "ALS/EchoHologram"
         {
             Name "Hologram"
             Tags { "LightMode" = "UniversalForward" }
-            Blend SrcAlpha One
+            Blend SrcAlpha OneMinusSrcAlpha
             ZWrite Off
             Cull Off
 
@@ -38,6 +43,11 @@ Shader "ALS/EchoHologram"
                 half _Flicker;
                 half _Jitter;
                 half _IsRing;
+                half4 _RimColor;
+                half4 _CoreColor;
+                half _BaseY;
+                half _SweepHeight;
+                half _Sweep;
             CBUFFER_END
 
             struct Attributes
@@ -83,11 +93,23 @@ Shader "ALS/EchoHologram"
 
                 float3 viewDir = normalize(GetWorldSpaceViewDir(input.positionWS));
                 float fresnel = pow(1.0 - saturate(abs(dot(normalize(input.normalWS), viewDir))), _FresnelPower);
-                float scan = 0.55 + 0.45 * step(0.5, frac(input.positionWS.y * _ScanDensity * 0.1 - _Time.y * _ScanSpeed));
-                float bodyAlpha = (0.22 + fresnel * 0.9) * scan;
+                float rim = saturate(fresnel * 1.6);
+                float lineMask = step(0.5, frac(input.positionWS.y * _ScanDensity * 0.1 - _Time.y * _ScanSpeed));
+                float scan = 0.45 + 0.55 * lineMask;
+
+                float height = input.positionWS.y - _BaseY;
+                float sweepY = _Sweep * _SweepHeight;
+                clip(lerp(sweepY - height, 1.0, _IsRing));
+                float band = 1.0 - saturate((sweepY - height) / 0.18);
+                band *= step(_Sweep, 0.999);
+
+                float3 body = lerp(_CoreColor.rgb, _Color.rgb, lineMask * 0.35);
+                float3 colour = lerp(body, _RimColor.rgb, rim) + band * _RimColor.rgb;
+                float bodyAlpha = lerp(0.62, 1.0, rim) * scan + band;
 
                 float alpha = lerp(bodyAlpha, ringAlpha, _IsRing) * flicker * _Fade;
-                return half4(_Color.rgb * (1.0 + fresnel * 0.8), saturate(alpha));
+                colour = lerp(colour, _Color.rgb * (1.0 + ring), _IsRing);
+                return half4(colour, saturate(alpha));
             }
             ENDHLSL
         }

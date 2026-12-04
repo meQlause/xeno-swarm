@@ -51,6 +51,9 @@ namespace ALS.Game
         private float _hologramRingSize = 2.6f;
 
         [SerializeField]
+        private float _hologramSweepSeconds = 0.35f;
+
+        [SerializeField]
         private float _blitzRadius = 2.5f;
 
         [SerializeField]
@@ -98,7 +101,7 @@ namespace ALS.Game
 
         public HologramSpec ToHologramSpec()
         {
-            return new HologramSpec(_echoSeconds, _hologramFadeSeconds, _hologramRingSize);
+            return new HologramSpec(_echoSeconds, _hologramFadeSeconds, _hologramRingSize, _hologramSweepSeconds);
         }
     }
 }
