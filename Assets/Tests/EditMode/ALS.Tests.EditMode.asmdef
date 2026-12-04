@@ -11,6 +11,7 @@
         "ALS.Weapons",
         "ALS.Map",
         "ALS.Feedback",
+        "ALS.Atmosphere",
         "ALS.Game",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

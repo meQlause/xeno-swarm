@@ -58,6 +58,7 @@ Editor ──> any runtime module      Tests ──> the module under test
 | Map | `ALS.Map` | destructible props, burrows, arena bounds |
 | Feedback | `ALS.Feedback` | camera impulse, hitstop, VFX pool, juice timing |
 | Audio | `ALS.Audio` | SFX player (variations, cooldowns, voice limits), footsteps, music |
+| Atmosphere | `ALS.Atmosphere` | lighting profiles (sun, ambient, fog, sky, post-process, flashlight, wind) |
 | UI | `ALS.UI` | HUD views, joystick views, menus |
 | Game | `ALS.Game` | `GameBootstrap`, scene wiring |
 | Editor | `ALS.Editor` | asset builders, importers (Editor platform only) |

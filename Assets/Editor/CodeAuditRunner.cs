@@ -17,7 +17,12 @@ namespace ALS.Editor
         private const string SourcePrefix = "Assets/";
         private const string SourceSuffix = ".cs";
         private const string CodeModule = "Code";
-        private static readonly string[] _brokenDependencies = { "Unity.InputSystem", "Unity.Cinemachine" };
+        private static readonly string[] _brokenDependencies =
+        {
+            "Unity.InputSystem",
+            "Unity.Cinemachine",
+            "Unity.RenderPipelines.Core.Runtime",
+        };
 
         [InitializeOnLoadMethod]
         private static void ScheduleAudit()
