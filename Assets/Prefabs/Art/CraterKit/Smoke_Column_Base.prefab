@@ -48,6 +48,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -2935051767318561628, guid: ed3b152067df91749ba0106e27771544, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f0d53921974700f4db46ce668a7b3aca, type: 2}
+    - target: {fileID: -2935051767318561628, guid: ed3b152067df91749ba0106e27771544, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 73f271ede3eded84caf8574e7f50b0a4, type: 2}
+    - target: {fileID: -2935051767318561628, guid: ed3b152067df91749ba0106e27771544, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 89c3cc9515b8ca84fa10642502b9b030, type: 2}
+    - target: {fileID: -2935051767318561628, guid: ed3b152067df91749ba0106e27771544, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 177c3e9fe90baf84b83280d38075d482, type: 2}
     - target: {fileID: 919132149155446097, guid: ed3b152067df91749ba0106e27771544, type: 3}
       propertyPath: m_Name
       value: Smoke_Column_Base

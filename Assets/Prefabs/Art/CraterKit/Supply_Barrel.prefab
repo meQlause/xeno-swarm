@@ -80,6 +80,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b1cc0fe5d1d6eef46b050ba4d9ed87f4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 89c3cc9515b8ca84fa10642502b9b030, type: 2}
+    - target: {fileID: -7511558181221131132, guid: b1cc0fe5d1d6eef46b050ba4d9ed87f4, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 042597814693a314caa6364d50395b3c, type: 2}
+    - target: {fileID: -7511558181221131132, guid: b1cc0fe5d1d6eef46b050ba4d9ed87f4, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cbc7eac8576e89942bccaa8da204faa7, type: 2}
     - target: {fileID: 919132149155446097, guid: b1cc0fe5d1d6eef46b050ba4d9ed87f4, type: 3}
       propertyPath: m_Name
       value: Supply_Barrel

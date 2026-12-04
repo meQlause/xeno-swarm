@@ -27,14 +27,25 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _GrungeMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Cull: 2
+    - _Cutoff: 0.5
+    - _DustAmount: 0.35
+    - _GrimeHeight: 1.2
+    - _GrimeStrength: 0.45
+    - _GrungeScale: 0.18
+    - _GrungeStrength: 0.7
     - _Metallic: 0
     - _Parallax: 0.012
     - _Smoothness: 0.25
     m_Colors:
     - _BaseColor: {r: 0.29411763, g: 0.16470584, b: 0.41960782, a: 1}
+    - _DustColor: {r: 0.62, g: 0.52, b: 0.47999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

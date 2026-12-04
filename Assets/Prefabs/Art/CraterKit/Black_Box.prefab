@@ -80,6 +80,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: ed733037a73b167418d25881a18b38d0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1568a038b00a82d4ebc59844de41a7bb, type: 2}
+    - target: {fileID: -7511558181221131132, guid: ed733037a73b167418d25881a18b38d0, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 89c3cc9515b8ca84fa10642502b9b030, type: 2}
+    - target: {fileID: -7511558181221131132, guid: ed733037a73b167418d25881a18b38d0, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cbc7eac8576e89942bccaa8da204faa7, type: 2}
+    - target: {fileID: -7511558181221131132, guid: ed733037a73b167418d25881a18b38d0, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f0d53921974700f4db46ce668a7b3aca, type: 2}
     - target: {fileID: 919132149155446097, guid: ed733037a73b167418d25881a18b38d0, type: 3}
       propertyPath: m_Name
       value: Black_Box

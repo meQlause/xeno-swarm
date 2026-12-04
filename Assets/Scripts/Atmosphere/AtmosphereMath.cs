@@ -14,5 +14,10 @@ namespace ALS.Atmosphere
             var heading = wind.HeadingDegrees * Mathf.Deg2Rad;
             return new Vector4(Mathf.Sin(heading) * wind.Strength, Mathf.Cos(heading) * wind.Strength, 0f, wind.Speed);
         }
+
+        public static float FlickerFactor(float time, float seed, float depth)
+        {
+            return 1f - (depth * Mathf.PerlinNoise(time, seed));
+        }
     }
 }

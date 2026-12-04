@@ -60,6 +60,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 964358384608825306, guid: e829a86f0067d694899dc950220ab4f6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 042597814693a314caa6364d50395b3c, type: 2}
+    - target: {fileID: 964358384608825306, guid: e829a86f0067d694899dc950220ab4f6, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 89c3cc9515b8ca84fa10642502b9b030, type: 2}
+    - target: {fileID: 964358384608825306, guid: e829a86f0067d694899dc950220ab4f6, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cbc7eac8576e89942bccaa8da204faa7, type: 2}
     - target: {fileID: 4891885020028130121, guid: e829a86f0067d694899dc950220ab4f6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4

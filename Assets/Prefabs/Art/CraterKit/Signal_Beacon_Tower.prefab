@@ -64,6 +64,22 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: -3319953476525527578, guid: 5d86e1608ffffa445a0e15fdc4dc34f6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 89c3cc9515b8ca84fa10642502b9b030, type: 2}
+    - target: {fileID: -3319953476525527578, guid: 5d86e1608ffffa445a0e15fdc4dc34f6, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cbc7eac8576e89942bccaa8da204faa7, type: 2}
+    - target: {fileID: -3319953476525527578, guid: 5d86e1608ffffa445a0e15fdc4dc34f6, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 177c3e9fe90baf84b83280d38075d482, type: 2}
+    - target: {fileID: -3319953476525527578, guid: 5d86e1608ffffa445a0e15fdc4dc34f6, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f0d53921974700f4db46ce668a7b3aca, type: 2}
     - target: {fileID: 919132149155446097, guid: 5d86e1608ffffa445a0e15fdc4dc34f6, type: 3}
       propertyPath: m_Name
       value: Signal_Beacon_Tower

@@ -80,6 +80,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f47a0be9073991b42ab3b5d734dd4aae, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1c7fe08caee4d434da938be93488a7b5, type: 2}
+    - target: {fileID: -7511558181221131132, guid: f47a0be9073991b42ab3b5d734dd4aae, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f0d53921974700f4db46ce668a7b3aca, type: 2}
     - target: {fileID: 919132149155446097, guid: f47a0be9073991b42ab3b5d734dd4aae, type: 3}
       propertyPath: m_Name
       value: Backdrop_Ground_Tile_32

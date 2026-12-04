@@ -80,6 +80,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 24b2fde09c13993469b7077ae29b1256, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 177c3e9fe90baf84b83280d38075d482, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 24b2fde09c13993469b7077ae29b1256, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 89c3cc9515b8ca84fa10642502b9b030, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 24b2fde09c13993469b7077ae29b1256, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 042597814693a314caa6364d50395b3c, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 24b2fde09c13993469b7077ae29b1256, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d4297d12803bf7340a7b2c1cf83f7e31, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 24b2fde09c13993469b7077ae29b1256, type: 3}
+      propertyPath: 'm_Materials.Array.data[5]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f0d53921974700f4db46ce668a7b3aca, type: 2}
     - target: {fileID: 919132149155446097, guid: 24b2fde09c13993469b7077ae29b1256, type: 3}
       propertyPath: m_Name
       value: Wreck_Wing

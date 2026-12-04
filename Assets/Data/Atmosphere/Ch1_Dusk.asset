@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Ch1_Dusk
   m_EditorClassIdentifier: ALS.Atmosphere::ALS.Atmosphere.LightingProfile
   _sun:
-    _color: {r: 1, g: 0.55, b: 0.34, a: 1}
-    _intensity: 1.5
-    _elevationDegrees: 26
+    _color: {r: 1, g: 0.78, b: 0.64, a: 1}
+    _intensity: 2.1
+    _elevationDegrees: 36
     _azimuthDegrees: 215
   _ambient:
-    _sky: {r: 0.36, g: 0.32, b: 0.6, a: 1}
-    _equator: {r: 0.24, g: 0.42, b: 0.5, a: 1}
-    _ground: {r: 0.2, g: 0.17, b: 0.24, a: 1}
+    _sky: {r: 0.5, g: 0.46, b: 0.78, a: 1}
+    _equator: {r: 0.36, g: 0.52, b: 0.6, a: 1}
+    _ground: {r: 0.3, g: 0.25, b: 0.33, a: 1}
   _fog:
     _enabled: 1
     _color: {r: 0.24, g: 0.19, b: 0.32, a: 1}
@@ -31,7 +31,7 @@ MonoBehaviour:
   _flashlight:
     _enabled: 1
     _color: {r: 1, g: 0.93, b: 0.8, a: 1}
-    _intensity: 20
+    _intensity: 12
     _range: 14
     _spotAngle: 80
     _innerSpotAngle: 35

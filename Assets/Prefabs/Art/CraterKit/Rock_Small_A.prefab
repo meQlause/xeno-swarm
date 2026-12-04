@@ -80,6 +80,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 5185ae9fbdd498344b2f2909a9b79b8d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d4297d12803bf7340a7b2c1cf83f7e31, type: 2}
     - target: {fileID: 919132149155446097, guid: 5185ae9fbdd498344b2f2909a9b79b8d, type: 3}
       propertyPath: m_Name
       value: Rock_Small_A

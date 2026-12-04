@@ -35,5 +35,21 @@ namespace ALS.Tests.EditMode
             var wind = new WindSettings();
             Assert.AreEqual(wind.Speed, AtmosphereMath.WindVector(wind).w, 0.0001f);
         }
+
+        [Test]
+        public void FlickerFactorStaysWithinDepth()
+        {
+            for (var step = 0; step < 50; step++)
+            {
+                var factor = AtmosphereMath.FlickerFactor(step * 0.37f, 12.5f, 0.6f);
+                Assert.That(factor, Is.InRange(0.4f, 1f));
+            }
+        }
+
+        [Test]
+        public void FlickerFactorIsSteadyWithoutDepth()
+        {
+            Assert.AreEqual(1f, AtmosphereMath.FlickerFactor(3.3f, 1.2f, 0f), 0.0001f);
+        }
     }
 }
