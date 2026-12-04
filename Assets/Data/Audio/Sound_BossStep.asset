@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47e5324c90025944bbb8b5d589d10115, type: 3}
   m_Name: Sound_BossStep
   m_EditorClassIdentifier: ALS.Audio::ALS.Audio.SoundData
-  _clips: []
+  _clips:
+  - {fileID: 8300000, guid: 9c9d70cb60ee58f4580e0bdc793dafcd, type: 3}
   _volume: 0.8
   _pitch: 1
   _pitchJitter: 0.06

@@ -614,9 +614,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 127bcecaf79dc194ca785b6b129c1681, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.8
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -714,11 +714,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: ALS.UI::ALS.UI.UiSound
   _source: {fileID: 5212849270305291169}
   _click: {fileID: 8300000, guid: e63cea8b8ab76fd49902e2b6540ea69c, type: 3}
-  _slamFirst: {fileID: 8300000, guid: 9eae21afecf61e34a954f2290d562681, type: 3}
-  _slamSecond: {fileID: 8300000, guid: 9eae21afecf61e34a954f2290d562681, type: 3}
-  _confirm: {fileID: 8300000, guid: e63cea8b8ab76fd49902e2b6540ea69c, type: 3}
-  _back: {fileID: 8300000, guid: e63cea8b8ab76fd49902e2b6540ea69c, type: 3}
-  _pause: {fileID: 8300000, guid: e63cea8b8ab76fd49902e2b6540ea69c, type: 3}
+  _slamFirst: {fileID: 8300000, guid: d2eaba4ab5625644f9072fe0d646ca2b, type: 3}
+  _slamSecond: {fileID: 8300000, guid: df95cc081bccd504eb36809129a6df53, type: 3}
+  _confirm: {fileID: 8300000, guid: 31038a9a7d2664e4c8cda736b0ee7c9a, type: 3}
+  _back: {fileID: 8300000, guid: de582ff8eac154946943bd9ec864920f, type: 3}
+  _pause: {fileID: 8300000, guid: 733c64f42a8fff14692ebbe767339694, type: 3}
   _levelUp: {fileID: 8300000, guid: e44df0c3d80e7f34f8987b0eb69985d9, type: 3}
   _waveStart: {fileID: 8300000, guid: ce3a4831e9857de4883d62b4cca2d278, type: 3}
 --- !u!114 &1028186752229881857

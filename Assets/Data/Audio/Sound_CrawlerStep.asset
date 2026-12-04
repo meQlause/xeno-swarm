@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47e5324c90025944bbb8b5d589d10115, type: 3}
   m_Name: Sound_CrawlerStep
   m_EditorClassIdentifier: ALS.Audio::ALS.Audio.SoundData
-  _clips: []
+  _clips:
+  - {fileID: 8300000, guid: 5e63259aaca40604d938aba4f451b243, type: 3}
+  - {fileID: 8300000, guid: ac0979a735dd43e4883b989d4ac36638, type: 3}
+  - {fileID: 8300000, guid: 672e73f75e84fd04581a720e47d7abd7, type: 3}
   _volume: 0.5
   _pitch: 1
   _pitchJitter: 0.06

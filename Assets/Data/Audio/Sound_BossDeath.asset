@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Sound_BossDeath
   m_EditorClassIdentifier: ALS.Audio::ALS.Audio.SoundData
   _clips:
-  - {fileID: 8300000, guid: d76383540ac8d26408aa7272cca38e42, type: 3}
+  - {fileID: 8300000, guid: b02fb94f7b70b6c42b4bd9aad8f77109, type: 3}
   _volume: 1
-  _pitch: 0.45
+  _pitch: 1
   _pitchJitter: 0.06
   _cooldown: 1
   _maxVoices: 1

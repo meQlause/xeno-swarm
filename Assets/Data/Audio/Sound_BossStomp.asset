@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Sound_BossStomp
   m_EditorClassIdentifier: ALS.Audio::ALS.Audio.SoundData
   _clips:
-  - {fileID: 8300000, guid: 8cc959a96913f4441b96618701f18ba2, type: 3}
+  - {fileID: 8300000, guid: 6621fdeba5b8dd84f9626ccb317c51ce, type: 3}
   _volume: 1
-  _pitch: 0.6
+  _pitch: 1
   _pitchJitter: 0.06
   _cooldown: 0.3
   _maxVoices: 2

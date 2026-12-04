@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Sound_BarricadeBreak
   m_EditorClassIdentifier: ALS.Audio::ALS.Audio.SoundData
   _clips:
-  - {fileID: 8300000, guid: 8cc959a96913f4441b96618701f18ba2, type: 3}
+  - {fileID: 8300000, guid: bace822a317735a4da2fa1da8104c915, type: 3}
   _volume: 0.6
-  _pitch: 1.4
+  _pitch: 1
   _pitchJitter: 0.06
   _cooldown: 0.1
   _maxVoices: 2

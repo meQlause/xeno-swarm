@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Sound_CrystalShatter
   m_EditorClassIdentifier: ALS.Audio::ALS.Audio.SoundData
   _clips:
-  - {fileID: 8300000, guid: 22fe10b8b7927fd4396c90cf0fae57b9, type: 3}
+  - {fileID: 8300000, guid: 57b61c1825693c4459a9417b410c53f2, type: 3}
   _volume: 0.7
-  _pitch: 1.5
+  _pitch: 1
   _pitchJitter: 0.06
   _cooldown: 0.1
   _maxVoices: 2

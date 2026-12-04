@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Sound_BarricadeHit
   m_EditorClassIdentifier: ALS.Audio::ALS.Audio.SoundData
   _clips:
-  - {fileID: 8300000, guid: 22c980aa8195be14db317f281aa7d80b, type: 3}
+  - {fileID: 8300000, guid: d7c3ad9516665064b85b1fa8ca5d15dc, type: 3}
   _volume: 0.6
-  _pitch: 0.6
+  _pitch: 1
   _pitchJitter: 0.06
   _cooldown: 0.08
   _maxVoices: 3
