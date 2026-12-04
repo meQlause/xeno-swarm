@@ -151,7 +151,6 @@ namespace ALS.Game
 
             presenter.HideSurvival();
             _chapter.Bind(_navigation, _burrows, _hud.Banner, _data.CheckpointBanner);
-            _chapter.Respawned += () => _orbs.enabled = true;
             _flow.BindStory(_chapter, scale);
         }
 
@@ -170,6 +169,12 @@ namespace ALS.Game
 
         private void BindProgression(GameStateMachine states, HudPresenter presenter, SessionServices services)
         {
+            if (_chapter != null)
+            {
+                _orbs.enabled = false;
+                return;
+            }
+
             var tracker = new ExperienceTracker(new LevelCurve(_progression.ToCurve()));
             var roller = new CardRoller(services.Random, _progression.ToWeights());
             var effects = new UpgradeEffects(services.Stats, _playerHealth.Health);
