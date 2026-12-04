@@ -1,0 +1,100 @@
+using System.Collections.Generic;
+using ALS.Progression;
+using ALS.UI;
+
+namespace ALS.Game
+{
+    public class SkillScreenPresenter
+    {
+        private readonly SkillTreeScreen _screen;
+        private readonly StoryDefinitions _defs;
+        private readonly StoryLedgers _ledgers;
+        private readonly SkillNodeData[] _nodes;
+        private readonly UpgradeRowData[] _rows;
+
+        public SkillScreenPresenter(SkillTreeScreen screen, StoryDefinitions defs, StoryLedgers ledgers)
+        {
+            _screen = screen;
+            _defs = defs;
+            _ledgers = ledgers;
+            _nodes = BuildNodes(defs.Tree.Nodes);
+            _rows = BuildRows(defs.Tracks);
+            screen.Build(_nodes, BuildLinks(defs.Tree));
+            screen.UnlockRequested += id => _ledgers.Skills.TryUnlock(id);
+            screen.UpgradeRequested += id => _ledgers.Upgrades.TryBuy(id);
+            screen.RespecRequested += () => _ledgers.Skills.Respec();
+            ledgers.Wallet.Changed += (_, _) => Refresh();
+            ledgers.Skills.Changed += Refresh;
+            ledgers.Upgrades.Changed += Refresh;
+        }
+
+        public void Refresh()
+        {
+            foreach (var data in _nodes)
+            {
+                data.State = _ledgers.Skills.StateOf(data.NodeId);
+            }
+
+            for (var index = 0; index < _rows.Length; index++)
+            {
+                var track = _defs.Tracks[index];
+                _rows[index].Tier = _ledgers.Upgrades.Tier(track.TrackId);
+                _rows[index].NextCost = _ledgers.Upgrades.NextCost(track.TrackId);
+            }
+
+            _screen.Refresh(_rows, _ledgers.Wallet.Balance(Currency.Ember), _ledgers.Wallet.Balance(Currency.Scrap));
+        }
+
+        private static SkillNodeData[] BuildNodes(SkillNode[] nodes)
+        {
+            var data = new SkillNodeData[nodes.Length];
+            for (var index = 0; index < nodes.Length; index++)
+            {
+                data[index] = new SkillNodeData
+                {
+                    NodeId = nodes[index].NodeId,
+                    Title = nodes[index].Title,
+                    Description = nodes[index].Description,
+                    Cost = nodes[index].EmberCost,
+                    Branch = nodes[index].Branch,
+                    Position = nodes[index].Position,
+                };
+            }
+
+            return data;
+        }
+
+        private static UpgradeRowData[] BuildRows(WeaponUpgradeTrack[] tracks)
+        {
+            var rows = new UpgradeRowData[tracks.Length];
+            for (var index = 0; index < rows.Length; index++)
+            {
+                rows[index] = new UpgradeRowData
+                {
+                    TrackId = tracks[index].TrackId,
+                    Title = tracks[index].Title,
+                    TierCount = tracks[index].TierCount,
+                };
+            }
+
+            return rows;
+        }
+
+        private static SkillLinkData[] BuildLinks(SkillTree tree)
+        {
+            var indices = new Dictionary<SkillNode, int>();
+            for (var index = 0; index < tree.Nodes.Length; index++)
+            {
+                indices[tree.Nodes[index]] = index;
+            }
+
+            var links = new SkillLinkData[tree.Links.Length];
+            for (var index = 0; index < links.Length; index++)
+            {
+                links[index] = new SkillLinkData(indices[tree.Links[index].First], indices[tree.Links[index].Second]);
+            }
+
+            return links;
+        }
+    }
+}

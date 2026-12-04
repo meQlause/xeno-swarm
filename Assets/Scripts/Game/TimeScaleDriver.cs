@@ -15,6 +15,7 @@ namespace ALS.Game
         {
             Set(scale, TimeScaleSource.Pause, state == GameState.Paused);
             Set(scale, TimeScaleSource.LevelUp, state == GameState.LevelUp);
+            Set(scale, TimeScaleSource.Workbench, state == GameState.Workbench);
         }
 
         private static void Set(TimeScaleController scale, TimeScaleSource source, bool isActive)

@@ -70,6 +70,9 @@ namespace ALS.Game
         private ChapterDirector _chapter;
 
         [SerializeField]
+        private StoryKit _storyKit;
+
+        [SerializeField]
         private HudRoot _hud;
 
         [SerializeField]
@@ -97,6 +100,7 @@ namespace ALS.Game
             var stats = new StatModifiers();
             _player.Bind(stats);
             _regen.Bind(stats);
+            _dodge.Bind(stats);
             var services = new WeaponServices(new DamageRules(random), random, stats, Camera.main.transform);
             _weapon.Bind(_player, services, spawner);
             var settings = _waves.ToSettings();
@@ -139,10 +143,15 @@ namespace ALS.Game
             presenter.Bind(health, director, _burrows, _bosses);
             presenter.BindHeat(_weapon.Heat);
             BindProgression(states, presenter, services);
-            BindStory(presenter, scale);
+            BindStory(presenter, scale, services, states);
         }
 
-        private void BindStory(HudPresenter presenter, TimeScaleController scale)
+        private void BindStory(
+            HudPresenter presenter,
+            TimeScaleController scale,
+            SessionServices services,
+            GameStateMachine states
+        )
         {
             if (_chapter == null)
             {
@@ -152,6 +161,8 @@ namespace ALS.Game
             presenter.HideSurvival();
             _chapter.Bind(_navigation, _burrows, _hud.Banner, _data.CheckpointBanner);
             _flow.BindStory(_chapter, scale);
+            _storyKit.Bind(_chapter, services, states, _playerHealth);
+            _storyKit.BindDrops(_burrows, _bosses);
         }
 
         private void BindAudio(GameStateMachine states, WaveDirector director, IRandomSource random)
@@ -181,18 +192,7 @@ namespace ALS.Game
             new LevelUpFlow(states, _hud, _progression, roller).Bind(tracker, effects);
             presenter.BindExperience(tracker);
             _orbs.Bind(tracker, services.Stats, _player.transform, services.Spawner);
-            _burrows.CrawlerDied += _orbs.Drop;
-            _bosses.Died += DropOrbs;
-            _props.CrystalShattered += DropOrbs;
-            _playerHealth.Health.Died += () => _orbs.enabled = false;
-        }
-
-        private void DropOrbs(Vector3 position, int count)
-        {
-            for (var index = 0; index < count; index++)
-            {
-                _orbs.Drop(position);
-            }
+            new OrbWiring(_orbs).Bind(_burrows, _bosses, _props, _playerHealth.Health);
         }
     }
 }
