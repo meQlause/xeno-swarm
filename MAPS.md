@@ -21,9 +21,10 @@ small puzzles, workbenches (checkpoint + save + upgrades) and a boss arena. Stor
   green fog, Ch4 pale moonlit glass, Ch5 dark hive glow, Ch6 cold blue night, Ch7 flooded dark with red alarms).
 - Checkpoints: 3 to 4 workbenches per chapter (refill HP, save, respawn point; death respawns there in Story mode).
 - Open and wide, never corridors: the chapter is a chain of large open areas (60 to 150 m across) joined by broad
-  passages, with room to roam, explore off the main line and kite enemies. Boundaries are soft and natural and sit far
+  open ground, with room to roam, explore off the main line and kite enemies. Boundaries are soft and natural and sit far
   from the path: distant cliffs, chasms, rough rock fields, dense alien forest, deep water. The player is guided by
-  landmarks (spires, beacon lights, smoke columns), light and the terrain's flow, not by walls. Same top-down camera.
+  landmarks (spires, beacon lights, smoke columns), light and the terrain's flow, not by walls. A narrow gap or
+  canyon may appear once as a short dramatic moment, never as the main way. Same top-down camera.
 - One scene per chapter, split into zones loaded in turn so phones stay light.
 - Navigation: the flow field covers one area at a time and must be large enough for a 150 m open area.
 - Workflow: greybox blockout first (simple shapes), play-test on the phone, then biome art from Blender.
