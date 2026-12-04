@@ -14,6 +14,11 @@ small puzzles, workbenches (checkpoint + save + upgrades) and a boss arena. Stor
   wreckage, sparks and flickering lights on the ship debris, ambient wildlife (small scavengers that flee, flocks of
   flyers circling, glowing floaters, a big docile grazer in the distance), gusts of dust, positional ambient sounds
   (wind, creaks, distant calls, sparking cables), and light changes between zones.
+- Mood: never bright daylight. Dusk or night under an alien sky (dark purple/teal), a low dim sun or moon as rim
+  light, thick distance fog plus low ground fog in hollows, strong colour grading, bloom so glows read, vignette.
+  Light comes from the scene: emergency lights, fires, bioluminescent plants and alien growth, and a flashlight cone
+  from Kai's suit that lights the way. Each chapter has its own lighting profile (Ch1 dusk dust-haze, Ch3 sickly
+  green fog, Ch4 pale moonlit glass, Ch5 dark hive glow, Ch6 cold blue night, Ch7 flooded dark with red alarms).
 - Checkpoints: 3 to 4 workbenches per chapter (refill HP, save, respawn point; death respawns there in Story mode).
 - Same top-down follow camera. Cliffs and walls bound the path; big landmarks show the direction.
 - One scene per chapter, split into zones loaded in turn so phones stay light.
