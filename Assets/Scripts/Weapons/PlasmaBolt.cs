@@ -16,6 +16,9 @@ namespace ALS.Weapons
         private WeaponData _data;
         private WeaponServices _services;
         private BoltBlast _blast;
+        private BoltCaster _caster;
+        private BoltGround _ground;
+        private Transform _shooter;
         private EffectPool _hitEffects;
         private Action<PlasmaBolt> _release;
         private Vector3 _direction;
@@ -32,37 +35,39 @@ namespace ALS.Weapons
             _data = data;
             _services = services;
             _blast = new BoltBlast(data, services.Rules);
+            _caster = new BoltCaster(data);
+            _ground = new BoltGround(data.GroundMask, data.GroundProbeRise, data.GroundProbeRange);
             _hitEffects = hitEffects;
             _release = release;
         }
 
-        public void Launch(Vector3 origin, Vector3 direction)
+        public void Launch(Vector3 origin, Vector3 aim, Transform shooter)
         {
-            _direction = direction;
+            _shooter = shooter;
             _travelled = 0f;
             _pierceLeft = _services.Stats.Pierce;
-            var gameplayOrigin = new Vector3(origin.x, _data.BoltHeight, origin.z);
-            transform.SetPositionAndRotation(gameplayOrigin, Quaternion.LookRotation(direction));
-            _visual.localPosition = new Vector3(0f, origin.y - _data.BoltHeight, 0f);
+            _direction = BoltRules.FlightDirection(aim, FlightSlope(shooter.position, aim));
+            var flightHeight = shooter.position.y + _data.BoltHeight;
+            var gameplayOrigin = new Vector3(origin.x, flightHeight, origin.z);
+            transform.SetPositionAndRotation(gameplayOrigin, Quaternion.LookRotation(_direction));
+            _visual.localPosition = new Vector3(0f, origin.y - flightHeight, 0f);
             _trail.Clear();
             _trail.emitting = true;
+        }
+
+        private float FlightSlope(Vector3 feet, Vector3 aim)
+        {
+            var ahead = feet + (new Vector3(aim.x, 0f, aim.z).normalized * _data.ProbeAhead);
+            var heightHere = _ground.Height(feet, feet.y);
+            var heightAhead = _ground.Height(ahead, feet.y);
+            return BoltRules.Slope(heightHere, heightAhead, _data.ProbeAhead, _data.MaxSlope);
         }
 
         private void Update()
         {
             var distance = Mathf.Min(_data.BoltSpeed * Time.deltaTime, _data.Range - _travelled);
             var origin = transform.position;
-            if (
-                Physics.SphereCast(
-                    origin,
-                    _data.BoltRadius,
-                    _direction,
-                    out var hit,
-                    distance,
-                    _data.HitMask,
-                    QueryTriggerInteraction.Ignore
-                )
-            )
+            if (_caster.TryCast(new BoltPath(origin, _direction, distance), _shooter, out var hit))
             {
                 Strike(hit);
                 return;
@@ -83,11 +88,11 @@ namespace ALS.Weapons
             _release(this);
         }
 
-        private void Strike(RaycastHit hit)
+        private void Strike(BoltHit hit)
         {
             var stats = _services.Stats;
             var point = ImpactPoint(hit);
-            var isDamageable = hit.collider.TryGetComponent<IDamageable>(out var target);
+            var isDamageable = hit.Collider.TryGetComponent<IDamageable>(out var target);
             if (isDamageable)
             {
                 var hitStats = new HitStats(
@@ -99,27 +104,27 @@ namespace ALS.Weapons
                 target.ReceiveDamage(_services.Rules.Roll(hitStats, point, _direction));
             }
 
-            _hitEffects.Play(point, Quaternion.LookRotation(hit.normal));
+            _hitEffects.Play(point, Quaternion.LookRotation(hit.Normal));
             if (stats.HasExplosion)
             {
-                _blast.Detonate(hit.point, stats.DamageBonus);
+                _blast.Detonate(hit.Point, stats.DamageBonus);
             }
 
             if (isDamageable && _pierceLeft > 0)
             {
                 _pierceLeft--;
-                transform.position += _direction * hit.distance;
-                _travelled += hit.distance;
+                transform.position += hit.Travel;
+                _travelled += hit.Travel.magnitude;
                 return;
             }
 
             Release();
         }
 
-        private Vector3 ImpactPoint(RaycastHit hit)
+        private Vector3 ImpactPoint(BoltHit hit)
         {
-            var tip = _visual.position + (_direction * hit.distance);
-            return BoltImpact.Resolve(hit.collider, _services.Camera.position, tip, hit.point);
+            var tip = _visual.position + hit.Travel;
+            return BoltImpact.Resolve(hit.Collider, _services.Camera.position, tip, hit.Point);
         }
     }
 }

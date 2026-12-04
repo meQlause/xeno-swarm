@@ -58,8 +58,10 @@ namespace ALS.Player
         {
             _leapVelocity = velocity;
             _isLeaping = true;
-            _body.excludeLayers = _enemyMask;
+            Float();
         }
+
+        public void Float() => _body.excludeLayers = _enemyMask;
 
         public void Land()
         {

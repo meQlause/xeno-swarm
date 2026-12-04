@@ -7,20 +7,6 @@ namespace ALS.Tests.EditMode
     public class DodgeRulesTests
     {
         [Test]
-        public void ArcPeaksAtPeakHeightInTheMiddle()
-        {
-            Assert.AreEqual(1.2f, DodgeRules.ArcHeight(0.5f, 1.2f), 0.0001f);
-            Assert.AreEqual(0f, DodgeRules.ArcHeight(0f, 1.2f), 0.0001f);
-            Assert.AreEqual(0f, DodgeRules.ArcHeight(1f, 1.2f), 0.0001f);
-        }
-
-        [Test]
-        public void ArcIsSymmetric()
-        {
-            Assert.AreEqual(DodgeRules.ArcHeight(0.2f, 1f), DodgeRules.ArcHeight(0.8f, 1f), 0.0001f);
-        }
-
-        [Test]
         public void RollTurnsAFullCircleEasedAtBothEnds()
         {
             Assert.AreEqual(0f, DodgeRules.RollAngle(0f), 0.0001f);

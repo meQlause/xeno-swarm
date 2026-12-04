@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 324a3730a8c14f258b2a23eb64a873a4, type: 3}
+  m_Name: CritterData
+  m_EditorClassIdentifier: ALS.Critters::ALS.Critters.CritterData
+  _cullDistance: 40
+  _orbitRadius: {x: 3, y: 7}
+  _orbitHeight: {x: 4, y: 7}
+  _angularSpeed: {x: 0.25, y: 0.6}
+  _bobAmplitude: 0.3
+  _bobFrequency: 1.2
+  _wanderRadius: 6
+  _wanderSpeed: 1.2
+  _wanderPause: {x: 1, y: 3}
+  _fleeRadius: 5
+  _fleeSpeed: 5
+  _calmSeconds: 2.5
+  _turnSharpness: 10

@@ -3,14 +3,14 @@ using UnityEngine.UI;
 
 namespace ALS.UI
 {
-    public class DodgeButton : MonoBehaviour
+    public class ActionButton : MonoBehaviour
     {
         [SerializeField]
         private Image _ring;
 
-        public void SetCooldown(float remaining)
+        public void SetFill(float fill)
         {
-            _ring.fillAmount = remaining;
+            _ring.fillAmount = fill;
         }
     }
 }

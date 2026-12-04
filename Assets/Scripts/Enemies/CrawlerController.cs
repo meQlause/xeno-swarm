@@ -103,7 +103,8 @@ namespace ALS.Enemies
             _flash.Tick(deltaTime);
             var toTarget = _context.Target.position - transform.position;
             toTarget.y = 0f;
-            var isInRange = toTarget.sqrMagnitude <= _data.AttackRange * _data.AttackRange;
+            var isInRange =
+                !_context.Reach.IsOutOfReach && toTarget.sqrMagnitude <= _data.AttackRange * _data.AttackRange;
             var phase = _attack.Tick(deltaTime, isInRange);
             React(phase, toTarget);
             var isAttacking = isInRange || phase == AttackPhase.WindUp;
@@ -170,8 +171,8 @@ namespace ALS.Enemies
         {
             var visual = transform.position + transform.TransformVector(_pose.Offset);
             _pose.Land();
-            _context.DeathEffects.Play(visual, Quaternion.identity);
-            _context.Gibs.Play(visual, Quaternion.identity);
+            _context.Effects.Death.Play(visual, Quaternion.identity);
+            _context.Effects.Gibs.Play(visual, Quaternion.identity);
         }
 
         private void OnDamaged(DamageInfo info)

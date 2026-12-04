@@ -66,6 +66,28 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
+        public void BusyFromStartUntilCooldown()
+        {
+            Assert.IsFalse(_machine.IsBusy);
+            _machine.TryStart();
+            Assert.IsTrue(_machine.IsBusy);
+            _machine.Tick(0.2f);
+            Assert.IsTrue(_machine.IsBusy);
+            _machine.Tick(0.5f);
+            Assert.AreEqual(DodgePhase.Cooldown, _machine.Phase);
+            Assert.IsFalse(_machine.IsBusy);
+        }
+
+        [Test]
+        public void ZeroLengthAnticipationStartsAirborneAtOnce()
+        {
+            var jump = new DodgeStateMachine(new DodgeTiming(0f, 0.9f, 0.12f, 6f));
+            jump.TryStart();
+            jump.Tick(0.016f);
+            Assert.AreEqual(DodgePhase.Airborne, jump.Phase);
+        }
+
+        [Test]
         public void ResetReturnsToReady()
         {
             _machine.TryStart();

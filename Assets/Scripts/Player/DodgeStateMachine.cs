@@ -17,6 +17,8 @@ namespace ALS.Player
 
         public DodgePhase Phase { get; private set; }
 
+        public bool IsBusy => Phase != DodgePhase.Ready && Phase != DodgePhase.Cooldown;
+
         public float Progress => Phase == DodgePhase.Airborne ? Mathf.Clamp01(_elapsed / _timing.Airborne) : 0f;
 
         public float CooldownFill

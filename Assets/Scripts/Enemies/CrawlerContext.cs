@@ -6,20 +6,20 @@ namespace ALS.Enemies
 {
     public readonly struct CrawlerContext
     {
-        public CrawlerContext(Transform target, IDamageable victim, EffectPool deathEffects, EffectPool gibs)
+        public CrawlerContext(Transform target, IDamageable victim, IMeleeReach reach, CrawlerEffects effects)
         {
             Target = target;
             Victim = victim;
-            DeathEffects = deathEffects;
-            Gibs = gibs;
+            Reach = reach;
+            Effects = effects;
         }
 
         public Transform Target { get; }
 
         public IDamageable Victim { get; }
 
-        public EffectPool DeathEffects { get; }
+        public IMeleeReach Reach { get; }
 
-        public EffectPool Gibs { get; }
+        public CrawlerEffects Effects { get; }
     }
 }

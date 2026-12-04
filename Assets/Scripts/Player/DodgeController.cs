@@ -7,7 +7,7 @@ namespace ALS.Player
 {
     public class DodgeController : MonoBehaviour
     {
-        private const string JumpActionName = "Jump";
+        private const string RollActionName = "Roll";
 
         [SerializeField]
         private DodgeData _data;
@@ -21,7 +21,10 @@ namespace ALS.Player
         [SerializeField]
         private HealthComponent _health;
 
-        private InputAction _jumpInput;
+        [SerializeField]
+        private JumpController _jump;
+
+        private InputAction _rollInput;
         private DodgeStateMachine _machine;
         private Vector3 _direction;
         private float _lastFill;
@@ -34,17 +37,17 @@ namespace ALS.Player
 
         public event Action<float> CooldownChanged;
 
+        public bool IsBusy => _machine.IsBusy;
+
         public bool IsAirborne => _machine.Phase == DodgePhase.Airborne;
 
         public Vector3 Direction => _direction;
-
-        public float Height => IsAirborne ? DodgeRules.ArcHeight(_machine.Progress, _data.PeakHeight) : 0f;
 
         public float RollDegrees => IsAirborne ? DodgeRules.RollAngle(_machine.Progress) : 0f;
 
         public float Tuck => IsAirborne ? DodgeRules.TuckScale(_machine.Progress, _data.TuckScale, _data.TuckEdge) : 1f;
 
-        public Vector3 PivotOffset => Vector3.up * (_data.RollPivotHeight + Height);
+        public Vector3 PivotOffset => Vector3.up * _data.RollPivotHeight;
 
         public void Halt()
         {
@@ -55,19 +58,19 @@ namespace ALS.Player
 
         private void Awake()
         {
-            _jumpInput = _controls.FindAction(JumpActionName, true);
+            _rollInput = _controls.FindAction(RollActionName, true);
             _machine = new DodgeStateMachine(_data.ToTiming());
             _machine.PhaseChanged += OnPhaseChanged;
         }
 
         private void OnEnable()
         {
-            _jumpInput.Enable();
+            _rollInput.Enable();
         }
 
         private void OnDisable()
         {
-            _jumpInput.Disable();
+            _rollInput.Disable();
         }
 
         private void Update()
@@ -78,7 +81,7 @@ namespace ALS.Player
                 return;
             }
 
-            if (_jumpInput.WasPressedThisFrame() && _machine.TryStart())
+            if (_rollInput.WasPressedThisFrame() && !_jump.IsBusy && _machine.TryStart())
             {
                 _direction = DodgeRules.ResolveDirection(_player.WorldStick, transform.forward, _data.StickThreshold);
             }

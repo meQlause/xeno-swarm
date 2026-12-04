@@ -21,17 +21,28 @@ MonoBehaviour:
   _critMultiplier: 2
   _boltRadius: 0.1
   _boltHeight: 0.4
-  _poolSize: 32
-  _hitMask:
+  _groundMask:
     serializedVersion: 2
-    m_Bits: 769
+    m_Bits: 1024
+  _groundProbeRise: 3
+  _groundProbeRange: 40
+  _poolSize: 32
+  _blockMask:
+    serializedVersion: 2
+    m_Bits: 1537
+  _enemyMask:
+    serializedVersion: 2
+    m_Bits: 256
+  _enemyReach: 40
+  _probeAhead: 2.5
+  _maxSlope: 0.7
   _multiBoltSpreadDegrees: 10
   _blastRadius: 1.5
   _blastDamageFraction: 0.4
   _blastCapacity: 32
   _blastMask:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 257
   _heatPerShot: 0.045
   _coolDelay: 0.25
   _coolRate: 0.6

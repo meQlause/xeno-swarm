@@ -26,12 +26,21 @@ Every number below is a starting value, stored in a ScriptableObject under `Asse
   - Lean: body tilts toward acceleration, max 10 degrees (full at 15 m/s^2), spring f 3 Hz, zeta 0.6.
   - Turning: the visual body yaw follows the gameplay yaw through a spring f 5 Hz, zeta 0.7.
   - Hit flinch: spine pushed 10 degrees along the damage direction, spring f 4 Hz, zeta 0.4, plus 0.3 m knockback (v0 = 3.6 m/s, decay 12 /s) moved through the CharacterController.
-- Dodge roll (`DodgeController`, data `DodgeData`; input action `Jump`: Space, gamepad south, HUD button above the aim stick with a cooldown ring):
-  - Roll 4 m along the move stick (facing when the stick is under 0.3), 0.45 s, 0.04 s anticipation crouch (scale y 0.9), 0.12 s landing, 2 s cooldown after landing.
-  - Phases: Ready, Anticipation, Airborne, Landing, Cooldown (`DodgeStateMachine`). No roll while dead, paused or in level-up (time scale 0). Firing stays possible and still follows the aim stick.
-  - Invulnerable for the whole airborne phase. Enemy colliders are ignored while airborne (`excludeLayers`), solids still block; on landing overlapping enemies push the player out by 0.6 m.
-  - Visual only (`PlayerVisuals`): a forward roll, one full 360 degrees around the axis perpendicular to the travel direction, pivoting about the body centre (0.9 m up, `DodgeData.RollPivotHeight`), smoothstep eased so it starts and ends upright (`DodgeRules.RollAngle`). Low hop arc 0.3 m (h = 4H t (1 - t)), tucked to scale y 0.75 eased in and out over the first and last 20% (`DodgeRules.TuckScale`).
-  - Feel: landing squash (y 0.85, xz 1.08) recovering through a spring (f 5 Hz, zeta 0.4), landing dust, camera impulse 0.25, sounds `jump_whoosh` and `land_thud`.
+- **Roll and jet jump** (two separate moves, neither can overlap the other, neither works while dead, paused or in level-up; firing stays possible and follows the aim stick in both)
+- Roll (`DodgeController`, `DodgeStateMachine`, `DodgeRules`, data `DodgeData`; input action `Roll`: Space, gamepad south, HUD button above the aim stick with a cooldown ring that drains):
+  - Grounded: no hop, the body stays on the ground. 4 m along the move stick (facing when the stick is under 0.3), 0.45 s, 0.04 s anticipation crouch (scale y 0.9), 0.12 s landing, 2.5 s cooldown after landing (`DodgeData`). Not available while a jump is in progress.
+  - Phases: Ready, Anticipation, Airborne (the roll itself), Landing, Cooldown.
+  - Invulnerable for the whole roll. Enemy colliders are ignored during the roll (`excludeLayers`), solids still block; on landing overlapping enemies push the player out by 0.6 m.
+  - Visual only (`PlayerVisuals`): one full 360 degree forward roll around the axis perpendicular to the travel direction, pivoting about the body centre (0.9 m up, `DodgeData.RollPivotHeight`), smoothstep eased (`DodgeRules.RollAngle`), tucked to scale y 0.75 eased in and out over the first and last 20% (`DodgeRules.TuckScale`).
+  - Feel: landing squash (y 0.85, xz 1.08) recovering through a spring (f 5 Hz, zeta 0.4), landing dust, camera impulse 0.25, sound `Roll` (armour and cloth scraping gravel ending in a soft heavy body thud, 3 variations).
+  - Dust (`RollFx`, pooled, one burst prefab and one trail system per scene tint: `VFX_RollBurst_*`, `VFX_RollTrail_*`, `_Sand` in CrashSite, `_Moss` dusty moss-brown in Ch1): a dust and gravel spray kicked up against the roll direction at the start with 6 pebbles that skip on the ground (particle world collision, bounce 0.45), a low dust trail emitted by distance along the path, the existing `LandingDust` puff at the end.
+- Jet jump (`JumpController`, `JumpRules`, data `JumpData` in `Assets/Data/Player/Jump.asset`; input action `Jump`: E or LeftShift, gamepad north, second HUD button left of the roll button):
+  - Boot thrusters lift Kai 2.7 m (`PeakHeight`) in 0.9 s of air time (`AirSeconds`): a fast burst up (35% of the time, `RiseFraction`, ease-out) then a slow hang and drop (`JumpRules.Height`). Uses the same phase machine as the roll with no anticipation: Airborne, Landing 0.12 s, then Cooldown.
+  - The stick keeps moving Kai in the air at normal speed and firing works. Enemy colliders are ignored while airborne, so Kai can hop over a swarm; landing pushes overlapping enemies out. The jump is a height value lifted onto the model (`PlayerVisuals`); the CharacterController, the bolts (shooter feet height) and the camera stay on the ground.
+  - Out of crawler melee reach: while the height is above `ReachHeight` (0.5 m) crawlers neither start an attack nor deal contact damage (`IMeleeReach`, read by `CrawlerController`). Bosses and their projectiles are unaffected.
+  - Cooldown 6 s (`CooldownSeconds`) starting at the landing; the HUD ring is a refill gauge (empty at take-off, filling up, full = ready, `JumpRules.Refill`), not stamina. A quiet `JumpReady` click plays when it is full.
+  - Feel: `JetFx` shows two gas plumes from the feet pointing down (pale blue-white gas with a warm core) and gas rising around the legs during thrust; on landing a small gas puff (`VFX_JetPuff`), `LandingDust` and camera impulse 0.25. Sounds `JumpStart` (gas ignition hiss over a low rumble), `JumpLand` (boot impact on dirt plus a gas puff), `JumpReady`, 3 variations each.
+  - More jump effects (`JetFx`, pooled, tinted per scene like the roll): at take-off a ground blast ring of dust and flattened grass-coloured debris (`VFX_JetBlast_*`) and a bright additive flash at each boot (`Flash` child of the plume); the plumes only burn while the burst rises (first 35%), with a thin fading gas trail behind the feet; sparks and embers fall from the boots during the hang (`VFX_JetEmbers`, stop at landing); on landing a gas puff plus a small dust ring (`VFX_JetPuff_*`).
 - Overheat feedback (visual only, `WeaponHeatFx` + `VentPose` + `OverheatLabel`, wired by `HeatWiring` from `WeaponMount.Heat` events; data `HeatFxData`, `PlayerFeelData`): the blaster coil tints from cyan to orange-red with heat (`MaterialPropertyBlock`), red flash and steam burst on overheat, light vapour from the muzzle while locked, blinking OVERHEAT label above the player, gun arm raised 45 degrees muzzle-up and tilted 40 degrees with a small shake while locked, rack-back kick plus a cyan ready sparkle on cool down.
 - Bolt impacts (`BoltImpact`): hit VFX and damage numbers appear where the camera ray through the bolt's visual tip meets the hit collider (fallback: closest point on the collider), so the flash sits on the visible surface of the enemy.
 
@@ -48,6 +57,11 @@ Every number below is a starting value, stored in a ScriptableObject under `Asse
 | Spread / pierce | 2° / 0 |
 | Crit chance / multiplier | 10% / ×2 |
 | Knockback | 0.5 m |
+**Bolt rules (2.5D, `BoltCaster`, `BoltRules`, `BoltGround`, data `WeaponData`)**
+- A bolt hits an enemy in its path whatever the height difference: the enemy test is a tall vertical capsule cast along the horizontal (XZ) path (`EnemyReach` 40 m up and down), so uphill, downhill, above or below all count.
+- Props, scenery and the terrain (`Ground` layer) block bolts in 3D. The flight line leaves the shooter at feet height + `BoltHeight` and is tilted once, at launch, to the slope of the ground under the shooter (ground sampled at the feet and `ProbeAhead` 2.5 m ahead, clamped to `MaxSlope` 0.7). Ground that rises above that line (ridge, hill, cliff) stops the bolt, so an enemy behind it cannot be shot; ground the shooter stands on does not. The first thing hit, enemy or blocker, wins.
+- A bolt never hits the shooter: every collider under the shooter is skipped by the cast.
+- Explosions (the explosion upgrade) also hurt Kai: `BlastMask` covers the `Enemy` layer and `Default`, the layer of the player, so a blast within 1.5 m of Kai damages him for the blast fraction (40% of a bolt) through the normal damage path, i-frames from a roll still protect him. Barrels, barricades and crystals are on the `Props` layer and are not part of the mask, so nothing chain-reacts from bolt blasts.
 Bolts are pooled; hit = `VFX_PlasmaHit`, muzzle = `VFX_MuzzleFlash`, shell = `ShellEject`. Bolts stop at barricades and at every solid scenery object (rocks, ship, debris, damaged barricades).
 
 **Overheat (no ammo)** � pure rule `HeatGauge`, numbers in `WeaponData`
@@ -142,6 +156,17 @@ Solid scenery (boulders, crashed ship, ship debris, damaged barricades) has box 
 | Pause pressed | `PauseMenu.Show`; Resumed / RestartRequested / QuitRequested |
 | Player died | `GameOverScreen.Show(wave, kills, seconds)`; RetryRequested → reload |
 Game state: Playing → Paused / LevelUp → Playing → GameOver.
+
+Story mode has no level-up cards: in chapters (a `ChapterDirector` is present) `GameBootstrap` skips the XP tracker,
+`LevelUpFlow` and orb drops, the orb field stays disabled and the game never pauses for a level-up. Story
+progression is Scrap and Ember (STORY.md). Survival (CrashSite) is unchanged.
+
+## 9b. Critters (`ALS.Critters`) - data `CritterData`
+Ambient wildlife on the CraterKit critter prefabs (no colliders, never block bolts or the player).
+- `FlyerCritter`: circles its placed position (per-individual radius, height, speed, direction), with a slight bob.
+- `SkitterCritter`: wanders within a leash around its home, flees Kai inside the flee radius, calms down after
+  `CalmSeconds`, then wanders again.
+- Beyond `CullDistance` (40 m) from Kai a critter does not update. Pure rules in `CritterRules` and `FleeTimer`.
 
 ## 10. Implementation tasks (one agent each, run in order, each ends with `lint.ps1` green + play-test)
 | # | Task | Module | Done when |

@@ -31,6 +31,12 @@ namespace ALS.Game
         private DodgeController _dodge;
 
         [SerializeField]
+        private JumpController _jump;
+
+        [SerializeField]
+        private JetFx _jetFx;
+
+        [SerializeField]
         private PlayerVisuals _visuals;
 
         [SerializeField]
@@ -118,11 +124,13 @@ namespace ALS.Game
             _hitstop = new Hitstop(scale, _feedback.HitstopScale);
             var feedback = new FeedbackWiring(_hitstop, _shaker, _feedback);
             feedback.Bind(_weapon, _playerHealth.Health, _props, _bosses);
-            feedback.BindDodge(_dodge, _landingDust);
+            feedback.BindDodge(_dodge, _landingDust, _jetFx.Roll);
+            feedback.BindJump(_jump, _landingDust, _jetFx);
+            _jetFx.Bind(services.Spawner, _feedback.DustPoolSize);
             _landingDust.Bind(services.Spawner, _feedback.DustPoolSize);
             _heatFx.Bind(services.Spawner);
             HeatWiring.Bind(_weapon.Heat, _heatFx, _visuals, _hud);
-            new PlayerWiring(_hud).Bind(_weapon, _visuals, _dodge);
+            new PlayerWiring(_hud).Bind(_weapon, _visuals, _dodge, _jump);
             BindAudio(states, director, services.Random);
             _flow = new RunFlow(states, new SessionStats(), _hud, _data);
             var health = _playerHealth.Health;
@@ -143,13 +151,7 @@ namespace ALS.Game
 
             presenter.HideSurvival();
             _chapter.Bind(_navigation, _burrows, _hud.Banner, _data.CheckpointBanner);
-            _chapter.Respawned += EnableOrbs;
             _flow.BindStory(_chapter, scale);
-        }
-
-        private void EnableOrbs()
-        {
-            _orbs.enabled = true;
         }
 
         private void BindAudio(GameStateMachine states, WaveDirector director, IRandomSource random)
@@ -159,6 +161,7 @@ namespace ALS.Game
             var audio = new AudioWiring(_sfx);
             audio.BindPlayer(_weapon, _playerHealth.Health, states);
             audio.BindDodge(_dodge);
+            audio.BindJump(_jump);
             audio.BindCrawlers(_burrows, director);
             audio.BindBosses(_bosses);
             audio.BindWorld(_props, _orbs);
@@ -166,6 +169,12 @@ namespace ALS.Game
 
         private void BindProgression(GameStateMachine states, HudPresenter presenter, SessionServices services)
         {
+            if (_chapter != null)
+            {
+                _orbs.enabled = false;
+                return;
+            }
+
             var tracker = new ExperienceTracker(new LevelCurve(_progression.ToCurve()));
             var roller = new CardRoller(services.Random, _progression.ToWeights());
             var effects = new UpgradeEffects(services.Stats, _playerHealth.Health);
@@ -175,7 +184,7 @@ namespace ALS.Game
             _burrows.CrawlerDied += _orbs.Drop;
             _bosses.Died += DropOrbs;
             _props.CrystalShattered += DropOrbs;
-            _playerHealth.Health.Died += DisableOrbs;
+            _playerHealth.Health.Died += () => _orbs.enabled = false;
         }
 
         private void DropOrbs(Vector3 position, int count)
@@ -184,11 +193,6 @@ namespace ALS.Game
             {
                 _orbs.Drop(position);
             }
-        }
-
-        private void DisableOrbs()
-        {
-            _orbs.enabled = false;
         }
     }
 }

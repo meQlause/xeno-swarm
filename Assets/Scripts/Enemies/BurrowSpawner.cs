@@ -62,7 +62,9 @@ namespace ALS.Enemies
             _rules = rules;
             _deathEffects = new EffectPool(_deathEffectPrefab, _data.EffectPoolSize, spawner);
             _gibs = new EffectPool(_gibsPrefab, _data.EffectPoolSize, spawner);
-            var context = new CrawlerContext(target, target.GetComponent<IDamageable>(), _deathEffects, _gibs);
+            var effects = new CrawlerEffects(_deathEffects, _gibs);
+            var reach = target.GetComponent<IMeleeReach>();
+            var context = new CrawlerContext(target, target.GetComponent<IDamageable>(), reach, effects);
             _crawlers = new ObjectPool<CrawlerController>(
                 () => CreateCrawler(context, spawner),
                 crawler => crawler.gameObject.SetActive(true),
