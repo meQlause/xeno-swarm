@@ -267,6 +267,12 @@ Weapon tracks (`WeaponUpgradeTrack` SO, Scrap, bought in order, not refundable):
 Cycle Rate +10% fire rate per tier (40/80/120), Heat Sink -10% heat per shot per tier (30/60/100); total 620 Scrap.
 Rebuild the prefabs after changing the UI code: menu `ALS/Story/Build Progression Prefabs`
 (`StoryPrefabBuilder`); the SO assets under `Assets/Data/Progression/Story/` are authored directly.
+## 9d. Zone streaming (`ALS.Streaming`, `ALS.Game`) - data `ChapterLayout`
+Chapters are streamed area by area: `ZoneStreamer` keeps the current area plus `Ahead`/`Behind` neighbours loaded (default
+1 and 1) as additive scenes, `StreamingPlan` (pure, tested) decides the next load or unload, and respawn loads the checkpoint's
+area before placing Kai behind a short fade. Full description, authoring steps and the
+`ALS/Streaming/Split Chapter Into Areas` tool: `MAPS.md`, section "Zone streaming (all chapters)".
+
 ## 10. Implementation tasks (one agent each, run in order, each ends with `lint.ps1` green + play-test)
 | # | Task | Module | Done when |
 |---|------|--------|-----------|

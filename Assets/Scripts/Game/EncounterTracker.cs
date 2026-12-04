@@ -1,0 +1,56 @@
+using System;
+using System.Collections.Generic;
+using ALS.Enemies;
+
+namespace ALS.Game
+{
+    public sealed class EncounterTracker
+    {
+        private readonly List<ActiveEncounter> _active = new List<ActiveEncounter>();
+        private readonly BurrowSpawner _spawner;
+        private readonly Action<ChapterZone> _completed;
+
+        public EncounterTracker(BurrowSpawner spawner, Action<ChapterZone> completed)
+        {
+            _spawner = spawner;
+            _completed = completed;
+        }
+
+        public void Begin(ChapterZone zone)
+        {
+            var data = zone.TakeEncounter();
+            if (data != null)
+            {
+                _active.Add(new ActiveEncounter(zone, data.CreateRun()));
+            }
+        }
+
+        public void Clear()
+        {
+            _active.Clear();
+        }
+
+        public void Tick(float deltaTime)
+        {
+            for (var index = _active.Count - 1; index >= 0; index--)
+            {
+                var encounter = _active[index];
+                SpawnDue(encounter, encounter.Run.Advance(deltaTime));
+                if (encounter.Run.IsCleared(_spawner.AliveCount))
+                {
+                    _completed(encounter.Zone);
+                    _active.RemoveAt(index);
+                }
+            }
+        }
+
+        private void SpawnDue(ActiveEncounter encounter, int due)
+        {
+            var first = encounter.Run.Spawned - due;
+            for (var offset = 0; offset < due; offset++)
+            {
+                _spawner.SpawnAt(encounter.Zone.SpawnPointAt(first + offset));
+            }
+        }
+    }
+}
