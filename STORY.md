@@ -1,4 +1,4 @@
-# STORY — Xeno Swarm: Last Light (draft 2, approved 2026-12-04)
+# STORY — Xeno Swarm: Last Light (draft 3, 2026-12-04)
 
 Single-player Story mode (adventure, several maps). The wave game stays as a separate Survival mode.
 Dialogue: on-screen text and radio logs, no voice. Cutscenes: real-time (Timeline + Cinemachine).
@@ -30,7 +30,7 @@ Twist: Kai died in the crash. The signal he follows is his own ship's emergency 
 | Stalker | Fast, semi-transparent, visible only when lunging | Ch4 |
 | Carapace | Armoured front, weak spot on the back (roll behind it) | Ch5 |
 | Mimic | Disguises itself as Lyra's silhouette, transforms when approached | Ch6 |
-| Hollow | Pale ghost-like alien that attacks only Kai (a clue) | Ch7 |
+| Hollow | Pale, blind cave alien that hunts by sound | Ch7 |
 
 ## Bosses
 | Boss | Chapter | Core of the fight |
@@ -46,22 +46,28 @@ Twist: Kai died in the crash. The signal he follows is his own ship's emergency 
 - **Prolog "Signal"** (cutscene): flying through the storm, Lyra's broken message
   ("...if anyone hears this... the hive... they remember..."), something huge hits the ship, white.
 - **Ch1 "Wreck"** (Crash Crater): tutorial (move, shoot, roll), blaster from the emergency kit. The cockpit is jammed.
-  The radio picks up a looping beacon; Kai believes it is Lyra. Crawlers care more about the ship than about Kai.
+  The radio picks up a looping beacon; Kai believes it is Lyra. Crawlers swarm the ship; Kai's log blames the leaking
+  reactor ("they're drawn to the core"). Suit screen: "BIO-MONITOR OFFLINE: crash damage", shown once among other
+  damage warnings (hull, comms, nav) so it reads as one broken system of many.
   First sighting: a woman's silhouette on the crater rim turns and vanishes in a dust storm.
 - **Ch2 "Whispering Canyon"**: power cells for drones and bridges, Spitters and Burrowers. Drone log:
-  "They don't attack the living...". Fresh footprints of Lyra lead to a dead end. Boss: Brood Titan.
+  "Specimens strip the wrecks first... metal, fuel, whatever's left inside...". Fresh footprints of Lyra lead to a dead end. Boss: Brood Titan.
 - **Ch3 "Spore Marsh"**: thick fog, Sporelings, Lyra's voice calling from shifting directions. Kai finds Lyra's
   wedding ring hanging on a fungus. Boss: Myco Mother. The fog parts: the real Lyra with a flashlight across the lake;
   Kai shouts, she can't hear him.
 - **Ch4 "Glass Desert"** (chase chapter): the Dune Leviathan bursts out; forward-scrolling run, roll through crystal
-  spray, jump cracks, shoot obstacles. Final fight in old ship ruins. Clue: everything reflects in the glass except Kai.
-- **Ch5 "Hive Tunnels"**: Carapace and Stalker. Lyra's helmet. Lyra's log: "The hive feeds on the dead, then shows
-  them what they want most." Boss: Hive Warden; phase 2 in a collapsing tunnel.
+  spray, jump cracks, shoot obstacles. Final fight in old ship ruins. In the ruins, an old wrecked ship with a
+  skeleton still strapped in the pilot seat: Kai salutes it ("poor guy never got out"). Read as atmosphere; in hindsight it mirrors him.
+- **Ch5 "Hive Tunnels"**: Carapace and Stalker. Lyra's helmet. Lyra's log: "The hive keeps what it eats. It
+  remembers them." (the player now fears Lyra was taken). Boss: Hive Warden; phase 2 in a collapsing tunnel.
 - **Ch6 "Ice Outpost"**: Lyra's base is empty. A Mimic appears as Lyra; Kai finally holds her, and she turns into a
-  monster (lowest point). Lyra's real journal: she survived and left for a crashed ship's beacon. Outpost computer:
-  "1 vessel down. Crater sector. Passenger vital signs: 0." Kai calls it an error.
-- **Ch7 "Sunken Lab"**: Hollows that attack only Kai. CCTV: a rescue team lifting someone from the wreck, face unseen.
-  Boss: The Rememberer, with Lyra's face and voice, whispering "You stopped breathing a long time ago, Kai."
+  monster (lowest point). Lyra's real journal, last entry: "A ship came down in the crater. I know that ship. I'm going to bring him home."
+  Kai reads it as hope: she knows he is here and is coming for him. Outpost computer: "Rescue team dispatched:
+  crater sector." The door scanner logs "0 personnel" when Kai walks in, but every scanner in the base is shown
+  malfunctioning (doors stuck, turrets idle, lights flickering).
+- **Ch7 "Sunken Lab"**: Hollows that attack only Kai. CCTV, heavy static: a rescue team at a wreck lifting a body bag; Kai (and the player) assume it is
+  Lyra's team recovering one of their own, or Lyra herself. Boss: The Rememberer, with Lyra's face and voice,
+  whispering "She's not coming back for you." (heard as: Lyra is dead; true meaning: she came back for his body).
 - **Ch8 "Last Light"** (Heart of the Crater): the crater full of every alien type, the longest survival stretch.
   Beneath the ship, final boss Heart of the Hive with roots wrapped around the cockpit. Then silence, and the reveal:
   1. The cockpit opens: Kai's body in the pilot seat, holding Lyra's photo.
@@ -73,9 +79,25 @@ Twist: Kai died in the crash. The signal he follows is his own ship's emergency 
 - Payoff: the crater silhouette (Ch1), the footprints (Ch2) and the flashlight across the lake (Ch3) were the real
   Lyra, searching for Kai on the same planet; they kept crossing paths without ever meeting.
 
-## Clues throughout
-The HUD heart never beats. Kai has no shadow, reflection or footprints. The cockpit is always jammed.
-Hollows hunt only Kai. Logs cut off at the key sentence.
+## Hiding the twist
+Rule: the twist must not be guessable, only obvious in hindsight. Every clue has a natural cover story inside the
+game, and the story actively points suspicion somewhere else.
+- Misdirection: the whole game makes the player fear that LYRA is dead and that the Lyra he sees is a hive copy
+  (Mimic in Ch6, The Rememberer in Ch7, the body bag on CCTV, the "it remembers them" log). The expected twist is
+  "Lyra is dead"; the real one is "Kai is".
+- Kai looks and plays like a normal living hero: shadow, footprints, a beating HUD heart, healing, hurt sounds.
+  Nothing on screen marks him as a ghost.
+- Fair clues, each with a cover:
+  - BIO-MONITOR OFFLINE in Ch1: one of many crash-damage warnings.
+  - Cockpit door jammed in Ch1 and Ch8: crash damage; Kai says he got out through the cargo hatch.
+  - Crawlers swarm the ship: Kai blames the reactor core.
+  - Lyra can't hear him across the lake: wind, fog, distance.
+  - "0 personnel" door log at the outpost: every scanner there is broken.
+  - "I'm going to bring him home": read as rescue, means recovering his body.
+  - "She's not coming back for you": read as Lyra being dead.
+  - Nobody ever answers Kai on the radio; the planet's comms are shown jammed by the storm from the Prolog on.
+- Never use: missing shadow/reflection, enemies ignoring Kai, "vital signs 0", dialogue that says he is dead before
+  the reveal.
 
 ## Progression (Story mode)
 - **Scrap** (crates, drones, wreckage, aliens) buys weapon upgrades at **workbenches** (also checkpoint and save).
