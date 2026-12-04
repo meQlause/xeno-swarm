@@ -10,6 +10,19 @@ Kai crosses the planet chasing Lyra's signal. Every time he gets close, she slip
 the hive ("it shows the dead what they want most"); some are the real Lyra, who is searching for his crashed ship.
 Twist: Kai died in the crash. The signal he follows is his own ship's emergency beacon.
 
+## The planet takes the dead
+Veyra-9's hive is one mind that feeds on the souls of the dead. Whoever dies on the planet does not leave: the hive
+roots into the body, keeps the soul and wears its memories (that is how Mimics and The Rememberer copy people).
+Lyra's research found this; her logs call it "the hive keeps what it eats; it remembers them".
+- During the game the player reads this as a threat to LYRA (is she dead, is the hive keeping her?), never to Kai.
+- Truth: the hive is trying to keep Kai. The swarms that hunt him, the roots around the cockpit and the Heart under
+  the ship are the planet holding on to his soul; Ember is what is left of his soul, and every boss he kills loosens
+  the hive's grip.
+- A soul can only leave if its body leaves the planet. Lyra came back for his body: "I'm going to bring him home."
+- Ending: Lyra carries Kai's body to the rescue ship. As it lifts off, Kai's Last Light (the Ember he gathered) rises
+  from the crater and follows her; the hive reaches for it and cannot hold it. Kai is saved: not alive, but free,
+  going home with her. The planet keeps everyone else.
+
 ## Maps
 1. Crash Crater (existing CrashSite)
 2. Whispering Canyon
@@ -74,8 +87,12 @@ Twist: Kai died in the crash. The signal he follows is his own ship's emergency 
   2. The HUD heart flatlines; the HUD fades away.
   3. Searchlights: Lyra arrives with a rescue team, runs straight through Kai, kneels at the cockpit, calls his name.
   4. She turns around for a moment, as if she felt something.
-  5. White fade back to the Prolog cockpit shot with Lyra's photo on the dashboard. Credits.
-  6. After credits, radio static: "...I'll take you home, Kai."
+  5. The team cuts the dead roots and carries Kai's body to the rescue ship; Lyra walks beside it, holding the photo.
+  6. Liftoff: a small light (Kai's Last Light, glowing like Ember) rises from the cockpit and follows the ship. Hive
+     tendrils lunge up from the crater and close on nothing; the light slips through and joins the ship above the
+     clouds. Kai is saved: his soul leaves the planet with her.
+  7. White fade back to the Prolog cockpit shot with Lyra's photo on the dashboard. Credits.
+  8. After credits, radio static: "...I'll take you home, Kai."
 - Payoff: the crater silhouette (Ch1), the footprints (Ch2) and the flashlight across the lake (Ch3) were the real
   Lyra, searching for Kai on the same planet; they kept crossing paths without ever meeting.
 
@@ -85,6 +102,8 @@ game, and the story actively points suspicion somewhere else.
 - Misdirection: the whole game makes the player fear that LYRA is dead and that the Lyra he sees is a hive copy
   (Mimic in Ch6, The Rememberer in Ch7, the body bag on CCTV, the "it remembers them" log). The expected twist is
   "Lyra is dead"; the real one is "Kai is".
+- The soul lore (the hive keeps the dead) is aimed at Lyra: every log and sighting makes the player fear the hive
+  has her soul. Nothing links it to Kai until the cockpit opens; the swarms on Kai keep their reactor cover story.
 - Kai looks and plays like a normal living hero: shadow, footprints, a beating HUD heart, healing, hurt sounds.
   Nothing on screen marks him as a ghost.
 - Fair clues, each with a cover:
