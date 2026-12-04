@@ -1543,6 +1543,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b3aca3ef11614fc41b7b32036e45e46a, type: 3}
   m_PrefabInstance: {fileID: 435233453}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &455583324 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4673916515357664330, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+  m_PrefabInstance: {fileID: 2087299639}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &455583325 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8879528566716807029, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+  m_PrefabInstance: {fileID: 2087299639}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &472158217
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1940,6 +1950,51 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.2105204, y: 0.8356166, z: 1.194946}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &621426535
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 621426537}
+  - component: {fileID: 621426536}
+  m_Layer: 0
+  m_Name: LandingDust
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &621426536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621426535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c368e55a9a2a31b4c88886c79358ad5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Feedback::ALS.Feedback.LandingDust
+  _dustPrefab: {fileID: 7041674520857806457, guid: 49d0cf6251599094d89b230e1590f713, type: 3}
+--- !u!4 &621426537
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621426535}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &636363442
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6535,6 +6590,9 @@ MonoBehaviour:
   _playerHealth: {fileID: 2087299648}
   _weapon: {fileID: 1457303132}
   _regen: {fileID: 2087299650}
+  _dodge: {fileID: 2087299652}
+  _visuals: {fileID: 2087299651}
+  _landingDust: {fileID: 621426536}
   _orbs: {fileID: 1711792180}
   _props: {fileID: 914465320}
   _navigation: {fileID: 1718943367}
@@ -7111,6 +7169,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2087299650}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2087299652}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2087299651}
   m_SourcePrefab: {fileID: 100100000, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
 --- !u!4 &2087299640 stripped
 Transform:
@@ -7162,6 +7226,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ALS.Player::ALS.Player.PlayerController
   _data: {fileID: 11400000, guid: 50381ae375284a348b9508c9deb0fe7a, type: 2}
+  _feel: {fileID: 11400000, guid: bfa0a806ecc02bb4cb70803e34ea9bc7, type: 2}
   _controls: {fileID: -944628639613478452, guid: ab2111bd39f25404bbe3ed5fa7b16d83, type: 3}
   _animator: {fileID: 2087299643}
   _enemyMask:
@@ -7234,6 +7299,8 @@ MonoBehaviour:
   _healthComponent: {fileID: 2087299648}
   _animator: {fileID: 2087299643}
   _controller: {fileID: 2087299644}
+  _dodge: {fileID: 2087299652}
+  _visuals: {fileID: 2087299651}
 --- !u!114 &2087299650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7247,6 +7314,39 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ALS.Player::ALS.Player.PlayerRegen
   _healthComponent: {fileID: 2087299648}
+--- !u!114 &2087299651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087299642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbdc584b7c847564b8696b82edf43b8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Player::ALS.Player.PlayerVisuals
+  _data: {fileID: 11400000, guid: bfa0a806ecc02bb4cb70803e34ea9bc7, type: 2}
+  _controller: {fileID: 2087299644}
+  _dodge: {fileID: 2087299652}
+  _armature: {fileID: 455583325}
+  _spine: {fileID: 455583324}
+--- !u!114 &2087299652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087299642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38421253b22ab974b96f6d13142e0b59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Player::ALS.Player.DodgeController
+  _data: {fileID: 11400000, guid: f57b018d0e4e6ca45b32848817b3eaab, type: 2}
+  _controls: {fileID: -944628639613478452, guid: ab2111bd39f25404bbe3ed5fa7b16d83, type: 3}
+  _player: {fileID: 2087299644}
+  _health: {fileID: 2087299648}
 --- !u!1 &2111242751
 GameObject:
   m_ObjectHideFlags: 0
@@ -7324,3 +7424,4 @@ SceneRoots:
   - {fileID: 1075509465}
   - {fileID: 1838207773}
   - {fileID: 1718943368}
+  - {fileID: 621426537}

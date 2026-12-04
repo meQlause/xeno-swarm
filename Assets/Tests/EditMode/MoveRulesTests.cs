@@ -71,5 +71,12 @@ namespace ALS.Tests.EditMode
             var inside = new Vector3(3f, 0f, 4f);
             Assert.AreEqual(inside, MoveRules.ClampToArena(inside, Vector2.zero, 16.5f));
         }
+
+        [Test]
+        public void FiringSlowsMovementByTheConfiguredScale()
+        {
+            Assert.AreEqual(0.85f, MoveRules.SpeedScale(0f, true, 0.85f), 0.0001f);
+            Assert.AreEqual(1.2f, MoveRules.SpeedScale(0.2f, false, 0.85f), 0.0001f);
+        }
     }
 }

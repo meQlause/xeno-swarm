@@ -12,9 +12,13 @@ namespace ALS.Player
 
         private static readonly int _moveXId = Animator.StringToHash("MoveX");
         private static readonly int _moveZId = Animator.StringToHash("MoveZ");
+        private static readonly int _legSpeedId = Animator.StringToHash("LegSpeed");
 
         [SerializeField]
         private PlayerData _data;
+
+        [SerializeField]
+        private PlayerFeelData _feel;
 
         [SerializeField]
         private InputActionAsset _controls;
@@ -31,16 +35,43 @@ namespace ALS.Player
         private MoveRules _moveRules;
         private AimRules _aimRules;
         private AimAssist _aimAssist;
+        private Knockback _knockback;
         private StatModifiers _stats;
         private Collider[] _hits;
         private Vector3[] _targets;
         private Vector3 _velocity;
+        private Vector3 _worldStick;
+        private Vector3 _leapVelocity;
         private Vector3 _aimDirection;
+        private bool _isLeaping;
         private float _yaw;
 
         public bool IsAiming => _aimDirection.sqrMagnitude > 0f;
 
         public Vector3 AimDirection => _aimDirection;
+
+        public Vector3 Velocity => _velocity;
+
+        public Vector3 WorldStick => _worldStick;
+
+        public void Leap(Vector3 velocity)
+        {
+            _leapVelocity = velocity;
+            _isLeaping = true;
+            _body.excludeLayers = _enemyMask;
+        }
+
+        public void Land()
+        {
+            _isLeaping = false;
+            _body.excludeLayers = 0;
+            PushOutOfEnemies();
+        }
+
+        public void Knock(Vector3 direction)
+        {
+            _knockback.Hit(direction);
+        }
 
         public void Bind(StatModifiers stats)
         {
@@ -61,6 +92,7 @@ namespace ALS.Player
             _moveRules = new MoveRules(_data.MaxSpeed, _data.Acceleration, _data.Deceleration, _data.MoveDeadZone);
             _aimRules = new AimRules(_data.AimThreshold, _data.TurnSpeed, _data.IdleSpeed);
             _aimAssist = new AimAssist(_data.AssistAngle, _data.AssistRange);
+            _knockback = new Knockback(_feel.KnockbackDistance, _feel.KnockbackDecay);
             _hits = new Collider[_data.AssistCandidates];
             _targets = new Vector3[_data.AssistCandidates];
             _yaw = transform.eulerAngles.y;
@@ -95,14 +127,38 @@ namespace ALS.Player
 
         private void Move(float deltaTime)
         {
-            var stick = MoveRules.ToWorld(_moveInput.ReadValue<Vector2>(), _data.ViewYaw);
-            _velocity = _moveRules.Step(_velocity, stick, deltaTime, 1f + _stats.MoveSpeedBonus);
+            _worldStick = MoveRules.ToWorld(_moveInput.ReadValue<Vector2>(), _data.ViewYaw);
+            var scale = MoveRules.SpeedScale(_stats.MoveSpeedBonus, IsAiming, _feel.FiringSpeedScale);
+            _velocity = _isLeaping ? _leapVelocity : _moveRules.Step(_velocity, _worldStick, deltaTime, scale);
             var start = transform.position;
             var end = MoveRules.ClampToArena(start + (_velocity * deltaTime), _data.ArenaCenter, _data.ArenaRadius);
             _body.Move(end - start + (Physics.gravity * deltaTime));
             var moved = transform.position - start;
             moved.y = 0f;
             _velocity = moved / deltaTime;
+            ApplyKnockback(deltaTime);
+        }
+
+        private void ApplyKnockback(float deltaTime)
+        {
+            var origin = transform.position;
+            var target = origin + _knockback.Step(deltaTime);
+            _body.Move(MoveRules.ClampToArena(target, _data.ArenaCenter, _data.ArenaRadius) - origin);
+        }
+
+        private void PushOutOfEnemies()
+        {
+            var center = transform.TransformPoint(_body.center);
+            var count = Physics.OverlapSphereNonAlloc(center, _body.radius, _hits, _enemyMask);
+            var push = Vector3.zero;
+            for (var index = 0; index < count; index++)
+            {
+                var away = center - _hits[index].transform.position;
+                away.y = 0f;
+                push += away.normalized;
+            }
+
+            _body.Move(Vector3.ClampMagnitude(push, 1f) * _data.LandingPushOut);
         }
 
         private Vector3 ResolveAim(Vector2 stick)
@@ -132,6 +188,8 @@ namespace ALS.Player
             );
             _animator.SetFloat(_moveXId, blend.x, _data.BlendDamping, deltaTime);
             _animator.SetFloat(_moveZId, blend.y, _data.BlendDamping, deltaTime);
+            var playback = LegBlend.PlaybackSpeed(_velocity.magnitude, _feel.LegClipSpeed, _data.IdleSpeed);
+            _animator.SetFloat(_legSpeedId, playback);
         }
     }
 }

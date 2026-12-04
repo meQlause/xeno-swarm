@@ -1,0 +1,42 @@
+using UnityEngine;
+
+namespace ALS.Player
+{
+    [CreateAssetMenu(menuName = "ALS/Dodge Data", fileName = "DodgeData")]
+    public class DodgeData : ScriptableObject
+    {
+        [SerializeField]
+        private float _distance = 4f;
+
+        [SerializeField]
+        private float _airSeconds = 0.45f;
+
+        [SerializeField]
+        private float _peakHeight = 1.2f;
+
+        [SerializeField]
+        private float _anticipationSeconds = 0.04f;
+
+        [SerializeField]
+        private float _landingSeconds = 0.12f;
+
+        [SerializeField]
+        private float _cooldownSeconds = 2f;
+
+        [SerializeField]
+        private float _stickThreshold = 0.3f;
+
+        public float Distance => _distance;
+
+        public float AirSeconds => _airSeconds;
+
+        public float PeakHeight => _peakHeight;
+
+        public float StickThreshold => _stickThreshold;
+
+        public DodgeTiming ToTiming()
+        {
+            return new DodgeTiming(_anticipationSeconds, _airSeconds, _landingSeconds, _cooldownSeconds);
+        }
+    }
+}

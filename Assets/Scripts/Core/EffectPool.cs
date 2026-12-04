@@ -16,7 +16,7 @@ namespace ALS.Core
                 () => spawner.Spawn(prefab),
                 effect => effect.gameObject.SetActive(true),
                 effect => effect.gameObject.SetActive(false),
-                effect => Object.Destroy(effect.gameObject),
+                PooledObjects.Destroy,
                 false,
                 size,
                 size

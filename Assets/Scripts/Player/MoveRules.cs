@@ -22,6 +22,11 @@ namespace ALS.Player
             return Quaternion.Euler(0f, viewYaw, 0f) * new Vector3(stick.x, 0f, stick.y);
         }
 
+        public static float SpeedScale(float bonus, bool isFiring, float firingScale)
+        {
+            return (1f + bonus) * (isFiring ? firingScale : 1f);
+        }
+
         public static Vector3 ClampToArena(Vector3 position, Vector2 center, float radius)
         {
             var offset = new Vector2(position.x - center.x, position.z - center.y);

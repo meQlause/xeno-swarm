@@ -20,7 +20,7 @@ namespace ALS.Enemies
                 () => Create(prefab, spawner),
                 glob => glob.gameObject.SetActive(true),
                 glob => glob.gameObject.SetActive(false),
-                glob => Object.Destroy(glob.gameObject),
+                PooledObjects.Destroy,
                 false,
                 data.PoolSize,
                 data.PoolSize

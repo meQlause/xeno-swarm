@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ALS.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Pool;
@@ -58,11 +59,6 @@ namespace ALS.UI
             label.gameObject.SetActive(false);
         }
 
-        private static void DestroyLabel(TMP_Text label)
-        {
-            Destroy(label.gameObject);
-        }
-
         private static float EaseOutBack(float value)
         {
             var shifted = value - 1;
@@ -90,7 +86,7 @@ namespace ALS.UI
         private void Awake()
         {
             _root = (RectTransform)transform;
-            _pool = new ObjectPool<TMP_Text>(CreateLabel, GetLabel, ReleaseLabel, DestroyLabel);
+            _pool = new ObjectPool<TMP_Text>(CreateLabel, GetLabel, ReleaseLabel, PooledObjects.Destroy);
         }
 
         private void Update()

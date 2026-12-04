@@ -46,6 +46,9 @@ namespace ALS.Player
         [SerializeField]
         private float _arenaRadius = 16.5f;
 
+        [SerializeField]
+        private float _landingPushOut = 0.6f;
+
         public float MaxSpeed => _maxSpeed;
 
         public float Acceleration => _acceleration;
@@ -73,5 +76,7 @@ namespace ALS.Player
         public Vector2 ArenaCenter => _arenaCenter;
 
         public float ArenaRadius => _arenaRadius;
+
+        public float LandingPushOut => _landingPushOut;
     }
 }

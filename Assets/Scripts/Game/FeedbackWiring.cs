@@ -2,6 +2,7 @@ using ALS.Combat;
 using ALS.Enemies;
 using ALS.Feedback;
 using ALS.Map;
+using ALS.Player;
 using ALS.Weapons;
 
 namespace ALS.Game
@@ -28,6 +29,15 @@ namespace ALS.Game
             bosses.Spawned += _ => _shaker.Shake(_data.RoarImpulse);
             bosses.Stomped += () => _shaker.Shake(_data.StompImpulse);
             bosses.Died += (_, _) => _hitstop.Request(_data.BossDeathHitstop);
+        }
+
+        public void BindDodge(DodgeController dodge, LandingDust dust)
+        {
+            dodge.Landed += position =>
+            {
+                dust.Play(position);
+                _shaker.Shake(_data.LandImpulse);
+            };
         }
 
         private void Hit(float hitstopSeconds, float impulse)

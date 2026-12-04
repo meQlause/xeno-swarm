@@ -25,5 +25,7 @@ namespace ALS.Audio
         PlayerStep,
         Overheat,
         WeaponReady,
+        JumpWhoosh,
+        LandThud,
     }
 }

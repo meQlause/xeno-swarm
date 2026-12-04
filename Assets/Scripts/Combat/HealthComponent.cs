@@ -22,6 +22,11 @@ namespace ALS.Combat
             }
         }
 
+        public void GrantInvulnerability(float seconds)
+        {
+            _window.Extend(Time.time, seconds);
+        }
+
         public void ResetHealth(int maxHealth)
         {
             Health.Reset(maxHealth);

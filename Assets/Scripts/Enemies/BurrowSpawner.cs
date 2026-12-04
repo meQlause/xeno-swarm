@@ -62,7 +62,7 @@ namespace ALS.Enemies
                 () => CreateCrawler(context, spawner),
                 crawler => crawler.gameObject.SetActive(true),
                 crawler => crawler.gameObject.SetActive(false),
-                crawler => Destroy(crawler.gameObject),
+                PooledObjects.Destroy,
                 false,
                 rules.AliveCap,
                 rules.AliveCap

@@ -17,6 +17,12 @@ namespace ALS.Player
         [SerializeField]
         private PlayerController _controller;
 
+        [SerializeField]
+        private DodgeController _dodge;
+
+        [SerializeField]
+        private PlayerVisuals _visuals;
+
         private void Start()
         {
             _healthComponent.Health.Damaged += OnDamaged;
@@ -26,6 +32,8 @@ namespace ALS.Player
         private void OnDamaged(DamageInfo info)
         {
             _animator.SetTrigger(_hitId);
+            _visuals.Flinch(info.Direction);
+            _controller.Knock(info.Direction);
         }
 
         private void OnDied()
@@ -33,6 +41,7 @@ namespace ALS.Player
             _animator.ResetTrigger(_hitId);
             _animator.SetTrigger(_deathId);
             _controller.Halt();
+            _dodge.Halt();
         }
     }
 }

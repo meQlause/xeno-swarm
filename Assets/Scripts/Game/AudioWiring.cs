@@ -3,6 +3,7 @@ using ALS.Combat;
 using ALS.Core;
 using ALS.Enemies;
 using ALS.Map;
+using ALS.Player;
 using ALS.Progression;
 using ALS.Weapons;
 using UnityEngine;
@@ -28,6 +29,12 @@ namespace ALS.Game
             player.Damaged += _ => _sfx.Play(SoundId.PlayerHurt);
             player.Died += () => _sfx.Play(SoundId.PlayerDeath);
             states.Changed += OnStateChanged;
+        }
+
+        public void BindDodge(DodgeController dodge)
+        {
+            dodge.Launched += () => _sfx.Play(SoundId.JumpWhoosh);
+            dodge.Landed += position => _sfx.Play(SoundId.LandThud, position);
         }
 
         public void BindCrawlers(BurrowSpawner burrows, WaveDirector director)

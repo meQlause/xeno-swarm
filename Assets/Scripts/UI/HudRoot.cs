@@ -37,6 +37,9 @@ namespace ALS.UI
         [SerializeField]
         private BossBar _boss;
 
+        [SerializeField]
+        private DodgeButton _dodge;
+
         public HealthBar Health => _health;
 
         public WaveLabel Wave => _wave;
@@ -58,5 +61,7 @@ namespace ALS.UI
         public LevelUpPanel LevelUp => _levelUp;
 
         public BossBar Boss => _boss;
+
+        public DodgeButton Dodge => _dodge;
     }
 }

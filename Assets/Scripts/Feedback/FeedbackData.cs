@@ -35,6 +35,12 @@ namespace ALS.Feedback
         [SerializeField]
         private float _shakeSeconds = 0.35f;
 
+        [SerializeField]
+        private float _landImpulse = 0.25f;
+
+        [SerializeField]
+        private int _dustPoolSize = 4;
+
         public float HitstopScale => _hitstopScale;
 
         public float PlayerHurtHitstop => _playerHurtHitstop;
@@ -54,5 +60,9 @@ namespace ALS.Feedback
         public float RoarImpulse => _roarImpulse;
 
         public float ShakeSeconds => _shakeSeconds;
+
+        public float LandImpulse => _landImpulse;
+
+        public int DustPoolSize => _dustPoolSize;
     }
 }

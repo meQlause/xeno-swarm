@@ -28,6 +28,15 @@ namespace ALS.Game
         private PlayerRegen _regen;
 
         [SerializeField]
+        private DodgeController _dodge;
+
+        [SerializeField]
+        private PlayerVisuals _visuals;
+
+        [SerializeField]
+        private LandingDust _landingDust;
+
+        [SerializeField]
         private XpOrbField _orbs;
 
         [SerializeField]
@@ -100,7 +109,11 @@ namespace ALS.Game
             var scale = new TimeScaleController();
             TimeScaleDriver.Bind(states, scale);
             _hitstop = new Hitstop(scale, _feedback.HitstopScale);
-            new FeedbackWiring(_hitstop, _shaker, _feedback).Bind(_weapon, _playerHealth.Health, _props, _bosses);
+            var feedback = new FeedbackWiring(_hitstop, _shaker, _feedback);
+            feedback.Bind(_weapon, _playerHealth.Health, _props, _bosses);
+            feedback.BindDodge(_dodge, _landingDust);
+            _landingDust.Bind(services.Spawner, _feedback.DustPoolSize);
+            new PlayerWiring(_hud).Bind(_weapon, _visuals, _dodge);
             BindAudio(states, director, services.Random);
             _flow = new RunFlow(states, new SessionStats(), _hud, _data);
             var health = _playerHealth.Health;
@@ -117,6 +130,7 @@ namespace ALS.Game
             _playerFootsteps.Bind(_sfx);
             var audio = new AudioWiring(_sfx);
             audio.BindPlayer(_weapon, _playerHealth.Health, states);
+            audio.BindDodge(_dodge);
             audio.BindCrawlers(_burrows, director);
             audio.BindBosses(_bosses);
             audio.BindWorld(_props, _orbs);

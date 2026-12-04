@@ -1,0 +1,109 @@
+using System;
+using ALS.Combat;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace ALS.Player
+{
+    public class DodgeController : MonoBehaviour
+    {
+        private const string JumpActionName = "Jump";
+
+        [SerializeField]
+        private DodgeData _data;
+
+        [SerializeField]
+        private InputActionAsset _controls;
+
+        [SerializeField]
+        private PlayerController _player;
+
+        [SerializeField]
+        private HealthComponent _health;
+
+        private InputAction _jumpInput;
+        private DodgeStateMachine _machine;
+        private Vector3 _direction;
+        private float _lastFill;
+
+        public event Action Launched;
+
+        public event Action<Vector3> Landed;
+
+        public event Action<DodgePhase> PhaseChanged;
+
+        public event Action<float> CooldownChanged;
+
+        public bool IsAirborne => _machine.Phase == DodgePhase.Airborne;
+
+        public Vector3 Direction => _direction;
+
+        public float Height => IsAirborne ? DodgeRules.ArcHeight(_machine.Progress, _data.PeakHeight) : 0f;
+
+        public void Halt()
+        {
+            _machine.Reset();
+            _player.Land();
+            enabled = false;
+        }
+
+        private void Awake()
+        {
+            _jumpInput = _controls.FindAction(JumpActionName, true);
+            _machine = new DodgeStateMachine(_data.ToTiming());
+            _machine.PhaseChanged += OnPhaseChanged;
+        }
+
+        private void OnEnable()
+        {
+            _jumpInput.Enable();
+        }
+
+        private void OnDisable()
+        {
+            _jumpInput.Disable();
+        }
+
+        private void Update()
+        {
+            var deltaTime = Time.deltaTime;
+            if (deltaTime <= 0f || !_player.enabled)
+            {
+                return;
+            }
+
+            if (_jumpInput.WasPressedThisFrame() && _machine.TryStart())
+            {
+                _direction = DodgeRules.ResolveDirection(_player.WorldStick, transform.forward, _data.StickThreshold);
+            }
+
+            _machine.Tick(deltaTime);
+            RaiseCooldown();
+        }
+
+        private void RaiseCooldown()
+        {
+            if (!Mathf.Approximately(_lastFill, _machine.CooldownFill))
+            {
+                _lastFill = _machine.CooldownFill;
+                CooldownChanged?.Invoke(_lastFill);
+            }
+        }
+
+        private void OnPhaseChanged(DodgePhase phase)
+        {
+            PhaseChanged?.Invoke(phase);
+            if (phase == DodgePhase.Airborne)
+            {
+                _player.Leap(_direction * (_data.Distance / _data.AirSeconds));
+                _health.GrantInvulnerability(_data.AirSeconds);
+                Launched?.Invoke();
+            }
+            else if (phase == DodgePhase.Landing)
+            {
+                _player.Land();
+                Landed?.Invoke(transform.position);
+            }
+        }
+    }
+}

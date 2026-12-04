@@ -20,7 +20,17 @@ Every number below is a starting value, stored in a ScriptableObject under `Asse
 - Legs: Animator 2D blend tree on the move vector in body space → Run_Forward / Run_Back / Strafe_Left / Strafe_Right,
   Idle under 0.1 m/s. Upper body: Shoot, Hit, WeaponSwitch, Death.
 - HP 100, 0.5 s invulnerable after a hit, no regen (an upgrade adds it). Death → Death clip → Game Over after 1.5 s.
-- Later (needs a new clip): dash.
+- Firing slows movement to x0.85 (`PlayerFeelData.FiringSpeedScale`). Leg playback speed = actual speed / 6 m/s (`LegSpeed` animator parameter), idle plays at 1.
+- Feel (visual only, `PlayerVisuals` in LateUpdate, springs = `SecondOrderDynamics`, data `PlayerFeelData`; gameplay yaw, aim and bolts stay exact):
+  - Shot recoil: each shot kicks the spine back 4 cm and pitches it up 5 degrees, spring f 6 Hz, zeta 0.45 (limit 1.5 stacked shots).
+  - Lean: body tilts toward acceleration, max 10 degrees (full at 15 m/s^2), spring f 3 Hz, zeta 0.6.
+  - Turning: the visual body yaw follows the gameplay yaw through a spring f 5 Hz, zeta 0.7.
+  - Hit flinch: spine pushed 10 degrees along the damage direction, spring f 4 Hz, zeta 0.4, plus 0.3 m knockback (v0 = 3.6 m/s, decay 12 /s) moved through the CharacterController.
+- Dodge jump (`DodgeController`, data `DodgeData`; input action `Jump`: Space, gamepad south, HUD button above the aim stick with a cooldown ring):
+  - Leap 4 m along the move stick (facing when the stick is under 0.3), 0.45 s, arc height 1.2 m (h = 4H t (1 - t), visual only), 0.04 s anticipation crouch (scale y 0.9), 0.12 s landing, 2 s cooldown after landing.
+  - Phases: Ready, Anticipation, Airborne, Landing, Cooldown (`DodgeStateMachine`). No jump while dead, paused or in level-up (time scale 0). Firing stays possible.
+  - Invulnerable for the whole airborne phase. Enemy colliders are ignored while airborne (`excludeLayers`), solids still block; on landing overlapping enemies push the player out by 0.6 m.
+  - Feel: take-off stretch (y 1.15, xz 0.93), body pitches 15 degrees into the travel direction, landing squash (y 0.85, xz 1.08) recovering through a spring (f 5 Hz, zeta 0.4), landing dust, camera impulse 0.25, sounds `jump_whoosh` and `land_thud`.
 
 ## 2. Combat rules (`ALS.Combat`, plain C#, tested first)
 - `damage = round(base × (1 + damageBonus) × (isCrit ? critMultiplier : 1))`, crit when `roll < critChance`.

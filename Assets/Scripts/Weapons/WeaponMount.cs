@@ -46,7 +46,7 @@ namespace ALS.Weapons
                 () => CreateBolt(spawner),
                 bolt => bolt.gameObject.SetActive(true),
                 bolt => bolt.gameObject.SetActive(false),
-                bolt => Destroy(bolt.gameObject),
+                PooledObjects.Destroy,
                 false,
                 _data.PoolSize,
                 _data.PoolSize
