@@ -7417,6 +7417,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2087299653}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2087299655}
   m_SourcePrefab: {fileID: 100100000, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
 --- !u!4 &2087299640 stripped
 Transform:
@@ -7606,7 +7609,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ALS.Feedback::ALS.Feedback.JetFx
   _plumePrefab: {fileID: 8332843247158628487, guid: dc0668cddc84e454fb0840ccf31f4354, type: 3}
-  _puffPrefab: {fileID: 5399116700501663128, guid: cdc31d251217db740a2c6f8c490cdc16, type: 3}
+  _puffPrefab: {fileID: 8577384219515330402, guid: e7cd28d42a745f943b3fc998db151640, type: 3}
+  _blastPrefab: {fileID: 3692975489264069532, guid: 78fe06b101d992545b224c1df2d2932f, type: 3}
+  _emberPrefab: {fileID: 2813691970248086034, guid: 7b97de62f1b3dd045a6dce9bbb43aaf6, type: 3}
+  _roll: {fileID: 2087299655}
   _leftFoot: {fileID: 1631045233}
   _rightFoot: {fileID: 1631045232}
 --- !u!114 &2087299654
@@ -7625,6 +7631,20 @@ MonoBehaviour:
   _controls: {fileID: -944628639613478452, guid: ab2111bd39f25404bbe3ed5fa7b16d83, type: 3}
   _player: {fileID: 2087299644}
   _roll: {fileID: 2087299652}
+--- !u!114 &2087299655
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087299642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d48987d0bb6a3ce47878c7107ce9ff14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Feedback::ALS.Feedback.RollFx
+  _burstPrefab: {fileID: 8445351727867573850, guid: 22590e639787ebc4cad7c57e03e5890f, type: 3}
+  _trailPrefab: {fileID: 1904469997517521852, guid: ac4978becb243cd4eba36e88c5c30f83, type: 3}
 --- !u!1 &2111242751
 GameObject:
   m_ObjectHideFlags: 0

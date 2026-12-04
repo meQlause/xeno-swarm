@@ -323643,6 +323643,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2087299654}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2087299656}
   m_SourcePrefab: {fileID: 100100000, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
 --- !u!4 &2087299640 stripped
 Transform:
@@ -323850,7 +323853,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ALS.Feedback::ALS.Feedback.JetFx
   _plumePrefab: {fileID: 8332843247158628487, guid: dc0668cddc84e454fb0840ccf31f4354, type: 3}
-  _puffPrefab: {fileID: 5399116700501663128, guid: cdc31d251217db740a2c6f8c490cdc16, type: 3}
+  _puffPrefab: {fileID: 1163789982673705887, guid: 8a98b063a22d8364e98e56b0d1fd27c5, type: 3}
+  _blastPrefab: {fileID: 6362125466779587751, guid: bbad25b6e79d1974caf028844a0f6c29, type: 3}
+  _emberPrefab: {fileID: 2813691970248086034, guid: 7b97de62f1b3dd045a6dce9bbb43aaf6, type: 3}
+  _roll: {fileID: 2087299656}
   _leftFoot: {fileID: 2072049793}
   _rightFoot: {fileID: 2072049792}
 --- !u!114 &2087299655
@@ -323869,6 +323875,20 @@ MonoBehaviour:
   _controls: {fileID: -944628639613478452, guid: ab2111bd39f25404bbe3ed5fa7b16d83, type: 3}
   _player: {fileID: 2087299644}
   _roll: {fileID: 2087299652}
+--- !u!114 &2087299656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087299642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d48987d0bb6a3ce47878c7107ce9ff14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Feedback::ALS.Feedback.RollFx
+  _burstPrefab: {fileID: 3284037159894330601, guid: 8d565593afc4389438be771bd689debd, type: 3}
+  _trailPrefab: {fileID: 4429845423636858609, guid: bb595d598db9bbb4bbec7f6d4db63c07, type: 3}
 --- !u!1001 &2087685068
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -124,7 +124,7 @@ namespace ALS.Game
             _hitstop = new Hitstop(scale, _feedback.HitstopScale);
             var feedback = new FeedbackWiring(_hitstop, _shaker, _feedback);
             feedback.Bind(_weapon, _playerHealth.Health, _props, _bosses);
-            feedback.BindDodge(_dodge, _landingDust);
+            feedback.BindDodge(_dodge, _landingDust, _jetFx.Roll);
             feedback.BindJump(_jump, _landingDust, _jetFx);
             _jetFx.Bind(services.Spawner, _feedback.DustPoolSize);
             _landingDust.Bind(services.Spawner, _feedback.DustPoolSize);

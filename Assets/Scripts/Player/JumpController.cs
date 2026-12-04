@@ -25,8 +25,11 @@ namespace ALS.Player
         private DodgeStateMachine _machine;
         private DodgePhase _lastPhase;
         private float _lastRefill = 1f;
+        private bool _hasThrustEnded;
 
         public event Action Launched;
+
+        public event Action ThrustEnded;
 
         public event Action<Vector3> Landed;
 
@@ -84,7 +87,20 @@ namespace ALS.Player
             }
 
             _machine.Tick(deltaTime);
+            RaiseThrustEnd();
             RaiseRefill();
+        }
+
+        private void RaiseThrustEnd()
+        {
+            var isThrusting = _machine.Phase == DodgePhase.Airborne && _machine.Progress < _data.RiseFraction;
+            var hasRisen = _machine.Phase == DodgePhase.Airborne && !isThrusting;
+            if (hasRisen && !_hasThrustEnded)
+            {
+                ThrustEnded?.Invoke();
+            }
+
+            _hasThrustEnded = hasRisen;
         }
 
         private void RaiseRefill()

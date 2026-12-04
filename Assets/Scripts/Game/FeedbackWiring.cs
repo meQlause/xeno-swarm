@@ -33,8 +33,16 @@ namespace ALS.Game
             bosses.Died += (_, _) => _hitstop.Request(_data.BossDeathHitstop);
         }
 
-        public void BindDodge(DodgeController dodge, LandingDust dust)
+        public void BindDodge(DodgeController dodge, LandingDust dust, RollFx roll)
         {
+            dodge.Launched += () => roll.Begin(dodge.Direction);
+            dodge.PhaseChanged += phase =>
+            {
+                if (phase == DodgePhase.Landing || phase == DodgePhase.Ready)
+                {
+                    roll.End();
+                }
+            };
             dodge.Landed += position =>
             {
                 dust.Play(position);
@@ -45,6 +53,7 @@ namespace ALS.Game
         public void BindJump(JumpController jump, LandingDust dust, JetFx jet)
         {
             jump.Launched += jet.Begin;
+            jump.ThrustEnded += jet.Hang;
             jump.PhaseChanged += phase =>
             {
                 if (phase == DodgePhase.Ready)
