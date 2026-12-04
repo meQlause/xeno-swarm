@@ -104,6 +104,24 @@ game, and the story actively points suspicion somewhere else.
   "Lyra is dead"; the real one is "Kai is".
 - The soul lore (the hive keeps the dead) is aimed at Lyra: every log and sighting makes the player fear the hive
   has her soul. Nothing links it to Kai until the cockpit opens; the swarms on Kai keep their reactor cover story.
+- Soul thread (user, 2026-12-04: during play the player must be steered to believe Lyra is dead and the hive holds
+  her soul). Every beat has a second meaning revealed in Ch8:
+  - Ch1: pale soul motes drift from the wreckage of the old colony into the hive spire. Kai: "Whatever dies here
+    goes down there." The first Ember he picks up feels warm; Kai: "...Lyra?" (player: Ember is pieces of Lyra;
+    truth: pieces of Kai).
+  - Ch2: drone log on the lost colonists: "Their signals never stopped. Something down there keeps answering for
+    them." Kai hears the beacon loop and fears it is the hive answering for Lyra.
+  - Ch3: Lyra's voice from every direction in the fog; Kai: "It's holding her. It's using her voice." (truth: hive
+    echoes plus the real, living Lyra searching for him).
+  - Ch5: a wall of soul cocoons in the tunnels, one wearing Lyra's expedition patch (an empty suit she lost; the
+    helmet beside it). Kai: "I'll get you out." The player now expects to free her soul at the end.
+  - Ch6: the Mimic wears Lyra: proof, for the player, that the hive has her.
+  - Ch7: The Rememberer: "She is ours. She's not coming back for you." Killing it drops a large Ember; Kai holds it:
+    "A piece of her."
+  - Ch8: objective text "Free Lyra"; Kai believes the Heart holds her soul and fights it to set her free. The reveal
+    turns it around: the Heart was holding HIM, every Ember was his own soul, and the living Lyra sets him free.
+- Ember wording before the reveal stays neutral ("Ember", "warm light"); Kai's lines link it to Lyra, the UI never
+  does, so the reveal re-reads it fairly.
 - Kai looks and plays like a normal living hero: shadow, footprints, a beating HUD heart, healing, hurt sounds.
   Nothing on screen marks him as a ghost.
 - Fair clues, each with a cover:
