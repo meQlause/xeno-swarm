@@ -1,0 +1,122 @@
+using System;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace ALS.Streaming
+{
+    public class ZoneStreamer : MonoBehaviour
+    {
+        [SerializeField]
+        private ChapterLayout _layout;
+
+        private StreamingPlan _plan;
+        private Transform _player;
+        private bool[] _loaded;
+        private AsyncOperation _operation;
+        private WaitUntil _settled;
+        private int _pendingArea;
+        private bool _isPendingLoad;
+        private int _current = -1;
+        private bool _isPinned;
+
+        public event Action<int> AreaLoaded;
+
+        public event Action<int> AreaUnloaded;
+
+        public ChapterLayout Layout => _layout;
+
+        public WaitUntil Settled => _settled;
+
+        public bool IsSettled => _operation == null && !_plan.TryNext(_current, _loaded, out _, out _);
+
+        public void Bind(Transform player)
+        {
+            _player = player;
+            _plan = new StreamingPlan(_layout.Behind, _layout.Ahead);
+            _loaded = new bool[_layout.Count];
+            _settled = new WaitUntil(() => IsSettled);
+            _current = _layout.AreaAt(player.position, -1);
+            for (var index = 0; index < _loaded.Length; index++)
+            {
+                MarkAlreadyOpen(index);
+            }
+        }
+
+        public void Focus(string checkpointId, Vector3 fallbackPosition)
+        {
+            var area = _layout.AreaOfCheckpoint(checkpointId);
+            _current = area >= 0 ? area : _layout.AreaAt(fallbackPosition, _current);
+            _isPinned = true;
+        }
+
+        public void Follow()
+        {
+            _isPinned = false;
+        }
+
+        private void MarkAlreadyOpen(int index)
+        {
+            if (SceneManager.GetSceneByName(_layout.Area(index).SceneName).isLoaded)
+            {
+                _loaded[index] = true;
+                AreaLoaded?.Invoke(index);
+            }
+        }
+
+        private void Update()
+        {
+            if (_plan == null)
+            {
+                return;
+            }
+
+            if (!_isPinned)
+            {
+                _current = _layout.AreaAt(_player.position, _current);
+            }
+
+            if (_operation != null && !FinishOperation())
+            {
+                return;
+            }
+
+            if (_plan.TryNext(_current, _loaded, out _pendingArea, out _isPendingLoad))
+            {
+                StartOperation();
+            }
+        }
+
+        private bool FinishOperation()
+        {
+            if (!_operation.isDone)
+            {
+                return false;
+            }
+
+            _operation = null;
+            _loaded[_pendingArea] = _isPendingLoad;
+            if (_isPendingLoad)
+            {
+                AreaLoaded?.Invoke(_pendingArea);
+            }
+            else
+            {
+                AreaUnloaded?.Invoke(_pendingArea);
+            }
+
+            return true;
+        }
+
+        private void StartOperation()
+        {
+            var sceneName = _layout.Area(_pendingArea).SceneName;
+            if (_isPendingLoad)
+            {
+                _operation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+                return;
+            }
+
+            _operation = SceneManager.UnloadSceneAsync(sceneName);
+        }
+    }
+}

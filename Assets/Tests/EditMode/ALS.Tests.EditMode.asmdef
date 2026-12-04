@@ -12,6 +12,8 @@
         "ALS.Map",
         "ALS.Feedback",
         "ALS.Atmosphere",
+        "ALS.Streaming",
+        "ALS.Editor",
         "ALS.Critters",
         "ALS.Game",
         "UnityEngine.TestRunner",
