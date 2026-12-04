@@ -32,6 +32,9 @@ namespace ALS.Weapons
         private float _boltHeight = 0.4f;
 
         [SerializeField]
+        private float _visualEaseDistance = 1.5f;
+
+        [SerializeField]
         private int _poolSize = 32;
 
         [SerializeField]
@@ -69,6 +72,8 @@ namespace ALS.Weapons
         public float BoltRadius => _boltRadius;
 
         public float BoltHeight => _boltHeight;
+
+        public float VisualEaseDistance => _visualEaseDistance;
 
         public int PoolSize => _poolSize;
 

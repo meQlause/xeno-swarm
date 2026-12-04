@@ -71,12 +71,11 @@ namespace ALS.Weapons
         {
             var aimed = SpreadRules.Apply(_aim.AimDirection, _data.SpreadDegrees, _services.Random);
             var origin = _muzzle.position;
-            var boltOrigin = new Vector3(origin.x, _data.BoltHeight, origin.z);
             var count = 1 + _services.Stats.ExtraBolts;
             for (var index = 0; index < count; index++)
             {
                 var direction = SpreadRules.Fan(aimed, index, count, _data.MultiBoltSpreadDegrees);
-                _bolts.Get().Launch(boltOrigin, direction);
+                _bolts.Get().Launch(origin, direction);
             }
 
             _muzzleEffects.Play(origin, Quaternion.LookRotation(aimed));

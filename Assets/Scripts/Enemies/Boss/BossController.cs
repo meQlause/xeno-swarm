@@ -42,6 +42,7 @@ namespace ALS.Enemies
         private BossContext _context;
         private BossBrain _brain;
         private AcidSpitter _spitter;
+        private ObstacleAvoidance _avoidance;
         private HitFlash _flash;
         private BossAttack _lastAttack;
         private float _corpseRemaining;
@@ -63,6 +64,7 @@ namespace ALS.Enemies
         {
             _data = data;
             _context = context;
+            _avoidance = new ObstacleAvoidance(data.ToProbe());
             _spitter = new AcidSpitter(data.Spit, context, _globPrefab, spawner);
             _flash = new HitFlash(_renderer, data.FlashColor, data.HitFlashSeconds);
             var diameter = data.Stomp.Radius * 2f;
@@ -90,7 +92,7 @@ namespace ALS.Enemies
             _brain.StompTelegraphed += ShowWarning;
             _brain.Stomped += Stomp;
             _brain.Spat += Spit;
-            _brain.Spawned += RaiseSummoned;
+            _brain.Spawned += () => Summoned?.Invoke(transform.position);
             _lastAttack = _brain.CurrentAttack;
             _animator.Play(_clipIds[(int)_lastAttack], 0, 0f);
         }
@@ -105,13 +107,13 @@ namespace ALS.Enemies
             }
 
             _flash.Tick(deltaTime);
-            var toTarget = _context.Target.position - transform.position;
-            toTarget.y = 0f;
+            var toTarget = Vector3.ProjectOnPlane(_context.Target.position - transform.position, Vector3.up);
             _brain.Tick(deltaTime, toTarget.magnitude);
             PlayClip();
             if (_brain.IsMoving && toTarget.magnitude > _data.StopDistance)
             {
-                transform.position += toTarget.normalized * (_data.Speed * deltaTime);
+                transform.position +=
+                    _avoidance.Apply(transform.position, toTarget.normalized * _data.Speed) * deltaTime;
             }
 
             Turn(toTarget, deltaTime);
@@ -158,14 +160,8 @@ namespace ALS.Enemies
         private void Spit()
         {
             Spat?.Invoke(_muzzle.position);
-            var aim = _context.Target.position - _muzzle.position;
-            aim.y = 0f;
+            var aim = Vector3.ProjectOnPlane(_context.Target.position - _muzzle.position, Vector3.up);
             _spitter.Fire(_muzzle.position, aim.normalized);
-        }
-
-        private void RaiseSummoned()
-        {
-            Summoned?.Invoke(transform.position);
         }
 
         private void TickCorpse(float deltaTime)

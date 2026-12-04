@@ -2,13 +2,13 @@ using UnityEngine;
 
 namespace ALS.Enemies
 {
-    public class CrawlerAvoidance
+    public class ObstacleAvoidance
     {
-        private readonly EnemyData _data;
+        private readonly ProbeSettings _probe;
 
-        public CrawlerAvoidance(EnemyData data)
+        public ObstacleAvoidance(ProbeSettings probe)
         {
-            _data = data;
+            _probe = probe;
         }
 
         public static Vector3 Deflect(Vector3 velocity, Vector3 normal, Vector3 slide, float closeness)
@@ -29,18 +29,18 @@ namespace ALS.Enemies
             normal.Normalize();
             var slide = Vector3.Cross(Vector3.up, normal);
             slide *= Mathf.Sign(Vector3.Dot(slide, hit.point - hit.collider.bounds.center));
-            return Deflect(velocity, normal, slide, 1f - (hit.distance / _data.LookAhead));
+            return Deflect(velocity, normal, slide, 1f - (hit.distance / _probe.LookAhead));
         }
 
         private bool Probe(Vector3 position, Vector3 velocity, out RaycastHit hit)
         {
             return Physics.SphereCast(
-                position + (Vector3.up * _data.ProbeHeight),
-                _data.ProbeRadius,
+                position + (Vector3.up * _probe.Height),
+                _probe.Radius,
                 velocity.normalized,
                 out hit,
-                _data.LookAhead,
-                _data.ObstacleMask,
+                _probe.LookAhead,
+                _probe.Mask,
                 QueryTriggerInteraction.Ignore
             );
         }

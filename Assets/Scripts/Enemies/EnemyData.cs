@@ -91,12 +91,9 @@ namespace ALS.Enemies
 
         public Color FlashColor => _flashColor;
 
-        public LayerMask ObstacleMask => _obstacleMask;
-
-        public float LookAhead => _lookAhead;
-
-        public float ProbeRadius => _probeRadius;
-
-        public float ProbeHeight => _probeHeight;
+        public ProbeSettings ToProbe()
+        {
+            return new ProbeSettings(_obstacleMask, _lookAhead, _probeRadius, _probeHeight);
+        }
     }
 }

@@ -21,6 +21,7 @@ MonoBehaviour:
   _critMultiplier: 2
   _boltRadius: 0.1
   _boltHeight: 0.4
+  _visualEaseDistance: 1.5
   _poolSize: 32
   _hitMask:
     serializedVersion: 2
