@@ -91,3 +91,23 @@ The four SDF assets were Dynamic with a nearly empty atlas, so every play sessio
 Android uses quality level `Mobile` which uses `Mobile_RPAsset`. Values: HDR on (kept, Bloom and the HDR particle tints above 1 need it), HDR precision 32 bit, MSAA off, render scale 0.8, main light shadow map 1024, 1 cascade, soft shadows off, additional lights per vertex without shadows. Changed: shadow distance 50 to 35 m. PC asset untouched.
 
 Development build: Android, IL2CPP, ARM64, Development Build on, Autoconnect Profiler off, scenes CrashSite then SampleScene, to `D:\game\Builds\XenoSwarm-dev.apk` (outside the repo). Build time 12 min 14 s (733.7 s, incremental IL2CPP, 0 errors, 8 warnings: TMP large-method notes, pre-baked collision on `Ground_Crater`, Unity Services notices). APK size 56.2 MB (54.7 MiB). Not run on a device in this task.
+
+## After follow-up 2 (2026-12-04)
+
+### 1. XP orb draw cost
+`VFX_XPOrb` had 4 active particle renderers (Core, Halo, Sparkle, Trail) on 3 additive materials (cyan glow, green glow, white star). Now: `Core` removed (a small brighter copy of the halo, added little), `Halo`, `Sparkle` and `Trail` use `VFX_Atlas_Add` with Texture Sheet Animation (grid 4x2, glow tile 0 for Halo and Trail, spark tile 2 for Sparkle), same sorting order, sizes and start colors rescaled to the atlas tint. The atlas and the material are unchanged. The orb is now a single hue (green) because the shared material carries the green tint; the old cyan core and cyan-to-green sparkles are gone.
+
+Setup: play mode in `CrashSite`, player HP raised, `BurrowSpawner` and `XpOrbField` disabled, `XpOrbField.Drop` called 200 times on a ring of 2 to 12 m around the player (orbs never collected), 300 frames sampled after a 30 frame warmup (`ProfilerRecorder`, Render category).
+
+| Metric | Before | After |
+|---|---|---|
+| SetPass calls avg / p95 / max | 521 / 531 / 540 | 45.7 / 47 / 47 |
+| Draw calls avg / p95 | 854 / 858 | 681 / 685 |
+
+Idle scene with no effects is about 37 SetPass, so 200 orbs now cost about 9 SetPass instead of about 485. Screenshots: `orbs_before.png`, `orbs_after.png` in the scratchpad.
+
+### 2. AcidGlob MissingReferenceException on play exit
+Not reproduced. Forced a boss (wave 5 by setting the director wave, and by invoking `BossSpawner.Emerge` directly), player HP raised, 3 attempts; each exited play mode with 3 globs in flight and the console stayed empty (no exception). Code read: `AcidGlob`, `AcidSpitter` (ObjectPool, release lambda), `BossController`, `BossSpawner`, `EffectPool`, `PrefabSpawner`. Globs have no OnDisable/OnDestroy, no tweens and no events; every release path runs from a live glob's `Update`, and the pool only calls `Destroy` on overflow. No evident root cause in the code, so nothing was changed. The in-flight count never exceeded 3 in the runs (pool size 9).
+
+### 3. Development APK
+Android, IL2CPP, ARM64, Development Build on, Autoconnect Profiler off, scenes CrashSite then SampleScene, `D:\game\Builds\XenoSwarm-dev.apk`. Build time 34.7 s (IL2CPP cache warm after the previous build, no C# change), 0 errors, 3 warnings (Ground_Crater pre-baked collision and two Unity Services notices). APK size 56.4 MB (53.7 MiB). The build rewrote `GraphicsSettings.asset`, `ProjectSettings.asset` (preloadedAssets), `UnityConnectSettings.asset` and the URP global settings; reverted with git checkout. Not run on a device.
