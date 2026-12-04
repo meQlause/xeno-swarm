@@ -47,18 +47,6 @@ namespace ALS.Enemies
         private LayerMask _neighbourMask;
 
         [SerializeField]
-        private LayerMask _obstacleMask;
-
-        [SerializeField]
-        private float _lookAhead = 1.5f;
-
-        [SerializeField]
-        private float _probeRadius = 0.4f;
-
-        [SerializeField]
-        private float _probeHeight = 0.4f;
-
-        [SerializeField]
         private Color _flashColor = Color.white;
 
         public float AttackRange => _attackRange;
@@ -90,10 +78,5 @@ namespace ALS.Enemies
         public LayerMask NeighbourMask => _neighbourMask;
 
         public Color FlashColor => _flashColor;
-
-        public ProbeSettings ToProbe()
-        {
-            return new ProbeSettings(_obstacleMask, _lookAhead, _probeRadius, _probeHeight);
-        }
     }
 }

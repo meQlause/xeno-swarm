@@ -53,7 +53,7 @@ Editor ──> any runtime module      Tests ──> the module under test
 | Combat | `ALS.Combat` | health, damage, hit info, damage rules |
 | Player | `ALS.Player` | input reading, movement, aim, locomotion animation |
 | Weapons | `ALS.Weapons` | weapon data, firing, projectiles, upgrades applied to weapons |
-| Enemies | `ALS.Enemies` | crawler swarm sim (Jobs/Burst, flow field, VAT), boss, spawners, waves |
+| Enemies | `ALS.Enemies` | crawler swarm, boss, spawners, waves, grid flow field navigation (`Enemies/Navigation`, namespace `ALS.Navigation`) |
 | Progression | `ALS.Progression` | XP, levels, upgrade card rolls |
 | Map | `ALS.Map` | destructible props, burrows, arena bounds |
 | Feedback | `ALS.Feedback` | camera impulse, hitstop, VFX pool, juice timing |

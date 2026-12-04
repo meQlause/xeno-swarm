@@ -1,6 +1,7 @@
 using System;
 using ALS.Combat;
 using ALS.Core;
+using ALS.Navigation;
 using UnityEngine;
 
 namespace ALS.Enemies
@@ -43,7 +44,7 @@ namespace ALS.Enemies
         private BossContext _context;
         private BossBrain _brain;
         private AcidSpitter _spitter;
-        private ObstacleAvoidance _avoidance;
+        private FlowLayer _flow;
         private HitFlash _flash;
         private BossAttack _lastAttack;
         private float _corpseRemaining;
@@ -61,11 +62,11 @@ namespace ALS.Enemies
 
         public Health Health => _healthComponent.Health;
 
-        public void Initialize(BossData data, BossContext context, ISpawner spawner)
+        public void Initialize(BossData data, BossContext context, FlowLayer flow, ISpawner spawner)
         {
             _data = data;
             _context = context;
-            _avoidance = new ObstacleAvoidance(data.ToProbe());
+            _flow = flow;
             _spitter = new AcidSpitter(data.Spit, context, _globPrefab, spawner);
             _flash = new HitFlash(_renderer, data.FlashColor, data.HitFlashSeconds);
             var diameter = data.Stomp.Radius * 2f;
@@ -113,8 +114,8 @@ namespace ALS.Enemies
             PlayClip();
             if (_brain.IsMoving && toTarget.magnitude > _data.StopDistance)
             {
-                transform.position +=
-                    _avoidance.Apply(transform.position, toTarget.normalized * _data.Speed) * deltaTime;
+                var heading = _flow.Heading(transform.position, _context.Target.position);
+                transform.position += heading * (_data.Speed * deltaTime);
             }
 
             Turn(toTarget, deltaTime);

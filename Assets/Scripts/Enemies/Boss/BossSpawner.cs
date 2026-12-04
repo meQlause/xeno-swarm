@@ -1,6 +1,7 @@
 using System;
 using ALS.Combat;
 using ALS.Core;
+using ALS.Navigation;
 using UnityEngine;
 
 namespace ALS.Enemies
@@ -9,6 +10,9 @@ namespace ALS.Enemies
     {
         [SerializeField]
         private BossData _data;
+
+        [SerializeField]
+        private FlowFieldService _flow;
 
         [SerializeField]
         private BossController _bossPrefab;
@@ -85,7 +89,7 @@ namespace ALS.Enemies
         private BossController CreateBoss()
         {
             var boss = _spawner.Spawn(_bossPrefab);
-            boss.Initialize(_data, _context, _spawner);
+            boss.Initialize(_data, _context, _flow.BossLayer, _spawner);
             boss.Summoned += SummonCrawlers;
             boss.Damaged += RaiseDamaged;
             boss.Stomped += RaiseStomped;

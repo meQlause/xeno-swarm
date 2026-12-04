@@ -2699,6 +2699,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.BurrowSpawner
   _data: {fileID: 11400000, guid: 6deda90814570104ca18ecb1d0753c1a, type: 2}
+  _flow: {fileID: 1718943367}
   _crawlerPrefab: {fileID: 5458227044218026032, guid: 47fe960e3324a834dbad1dab904a612a, type: 3}
   _deathEffectPrefab: {fileID: 2813628392439339302, guid: d1361bde2172e014685cee57fcac79b9, type: 3}
   _gibsPrefab: {fileID: 7406295022883412117, guid: 6cb2929f208ec1e4fbe8e709cad61d2a, type: 3}
@@ -5383,6 +5384,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1718943366
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1718943368}
+  - component: {fileID: 1718943367}
+  m_Layer: 0
+  m_Name: FlowField
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1718943367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718943366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33f2d92cc218a56419825641b20d070e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Navigation::ALS.Navigation.FlowFieldService
+  _settings: {fileID: 11400000, guid: 093ef20ff00cd2949ad3e1512d3231c2, type: 2}
+--- !u!4 &1718943368
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718943366}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1752899929
 GameObject:
   m_ObjectHideFlags: 0
@@ -6491,6 +6537,7 @@ MonoBehaviour:
   _regen: {fileID: 2087299650}
   _orbs: {fileID: 1711792180}
   _props: {fileID: 914465320}
+  _navigation: {fileID: 1718943367}
   _progression: {fileID: 11400000, guid: 0afc604087642ed48a72343f93d6e74d, type: 2}
   _waves: {fileID: 11400000, guid: 6fa30837f01ba7845b5023fa0829e937, type: 2}
   _burrows: {fileID: 824318680}
@@ -6898,6 +6945,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.BossSpawner
   _data: {fileID: 11400000, guid: e3ab69d8542ac734696223b5485eaafb, type: 2}
+  _flow: {fileID: 1718943367}
   _bossPrefab: {fileID: 3152298730511335336, guid: 850b169658775dd499dfcac2c6a36632, type: 3}
   _stompPrefab: {fileID: 3850968880605972524, guid: f289b847e9411254f8e8f3cd6e2e775a, type: 3}
   _deathPrefab: {fileID: 4933372144465505813, guid: a6c04fb935c93b24889f027187ce7e64, type: 3}
@@ -7275,3 +7323,4 @@ SceneRoots:
   - {fileID: 2071056881}
   - {fileID: 1075509465}
   - {fileID: 1838207773}
+  - {fileID: 1718943368}

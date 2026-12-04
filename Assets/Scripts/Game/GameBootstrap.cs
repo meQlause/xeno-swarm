@@ -4,6 +4,7 @@ using ALS.Core;
 using ALS.Enemies;
 using ALS.Feedback;
 using ALS.Map;
+using ALS.Navigation;
 using ALS.Player;
 using ALS.Progression;
 using ALS.UI;
@@ -31,6 +32,9 @@ namespace ALS.Game
 
         [SerializeField]
         private PropField _props;
+
+        [SerializeField]
+        private FlowFieldService _navigation;
 
         [SerializeField]
         private ProgressionData _progression;
@@ -76,6 +80,8 @@ namespace ALS.Game
             var settings = _waves.ToSettings();
             var rules = new WaveRules(settings);
             var director = new WaveDirector(rules, settings);
+            _navigation.Bind(_player.transform);
+            new NavigationWiring(_navigation).Bind(_props);
             _burrows.Bind(director, rules, _player.transform, spawner);
             _bosses.Bind(new WaveContext(director, rules), _burrows, _player.transform, spawner);
             _props.Bind(_player.transform, _playerHealth, spawner);

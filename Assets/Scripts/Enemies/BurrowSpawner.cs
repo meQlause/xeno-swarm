@@ -1,6 +1,7 @@
 using System;
 using ALS.Combat;
 using ALS.Core;
+using ALS.Navigation;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -12,6 +13,9 @@ namespace ALS.Enemies
 
         [SerializeField]
         private EnemyData _data;
+
+        [SerializeField]
+        private FlowFieldService _flow;
 
         [SerializeField]
         private CrawlerController _crawlerPrefab;
@@ -87,7 +91,7 @@ namespace ALS.Enemies
         private CrawlerController CreateCrawler(CrawlerContext context, ISpawner spawner)
         {
             var crawler = spawner.Spawn(_crawlerPrefab);
-            crawler.Initialize(_data, context, spent => _crawlers.Release(spent));
+            crawler.Initialize(_data, context, _flow.CrawlerLayer, spent => _crawlers.Release(spent));
             crawler.Died += RaiseCrawlerDied;
             crawler.Damaged += RaiseCrawlerDamaged;
             crawler.Attacked += RaiseCrawlerAttacked;

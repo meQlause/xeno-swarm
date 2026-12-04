@@ -50,6 +50,7 @@ Rapid Fire raises shots per s but not heat per shot, so it overheats sooner (tra
 **Xeno Crawler** — data `EnemyData`
 - HP `20 × (1 + 0.15 × (wave − 1))`. Speed `3.5 × (1 + 0.02 × (wave − 1))`, max 5.5 m/s.
 - Seeks the player, keeps 0.8 m apart from other crawlers, walks around props.
+- Navigation (`Enemies/Navigation`, namespace `ALS.Navigation`, data `NavSettings`): a grid flow field. `NavGrid` 0.5 m cells over a 37 m square, baked at start with `Physics.CheckBox` on the Props layer, obstacles inflated by the agent radius (crawler 0.35 m, boss 1.2 m, two layers). `FlowField` (8-neighbour, 10/14 costs, no corner cutting, ring-buffer queue, zero allocation) is rebuilt toward the player's cell at most every 0.2 s, only when the player changes cell or a prop breaks. A crawler or the boss walks along the direction of its cell; within 2 m with a clear grid line of sight it seeks the player directly. Breaking a barricade, barrel or crystal re-bakes only the cells around it. Unreachable cells point straight at the player; a blocked target uses the nearest walkable cell; a blocked cell points to its best walkable neighbour, so knockback cannot trap a crawler.
 - Attack: in range 1.2 m → 0.4 s wind-up (Attack clip) → 10 damage → 1 s cooldown.
 - Hit: white flash 0.06 s + knockback. Death: gibs + `VFX_CrawlerDeath`, drops 1 XP orb.
 

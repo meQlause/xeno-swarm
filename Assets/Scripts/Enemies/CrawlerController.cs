@@ -1,5 +1,6 @@
 using System;
 using ALS.Combat;
+using ALS.Navigation;
 using UnityEngine;
 
 namespace ALS.Enemies
@@ -29,10 +30,9 @@ namespace ALS.Enemies
         private Action<CrawlerController> _release;
         private CrawlerSteering _steering;
         private CrawlerAttack _attack;
-        private ObstacleAvoidance _avoidance;
+        private FlowLayer _flow;
         private MaterialPropertyBlock _flashBlock;
-        private Collider[] _hits;
-        private Vector3[] _neighbours;
+        private NeighbourSensor _sensor;
         private Vector3 _kick;
         private AttackPhase _lastPhase;
         private float _speed;
@@ -46,16 +46,20 @@ namespace ALS.Enemies
 
         public event Action<Vector3> Attacked;
 
-        public void Initialize(EnemyData data, CrawlerContext context, Action<CrawlerController> release)
+        public void Initialize(
+            EnemyData data,
+            CrawlerContext context,
+            FlowLayer flow,
+            Action<CrawlerController> release
+        )
         {
             _data = data;
             _context = context;
+            _flow = flow;
             _release = release;
             _steering = new CrawlerSteering(data.SeparationRadius, data.SeparationWeight);
             _attack = new CrawlerAttack(data.WindUpSeconds, data.CooldownSeconds);
-            _avoidance = new ObstacleAvoidance(data.ToProbe());
-            _hits = new Collider[data.NeighbourCapacity];
-            _neighbours = new Vector3[data.NeighbourCapacity];
+            _sensor = new NeighbourSensor(data.SeparationRadius, data.NeighbourMask, data.NeighbourCapacity);
             _flashBlock = new MaterialPropertyBlock();
             _flashBlock.SetColor(_baseColorId, data.FlashColor);
             _healthComponent.Health.Damaged += OnDamaged;
@@ -116,19 +120,9 @@ namespace ALS.Enemies
         private Vector3 Walk(float deltaTime)
         {
             var position = transform.position;
-            var count = Physics.OverlapSphereNonAlloc(position, _data.SeparationRadius, _hits, _data.NeighbourMask);
-            var neighbourCount = 0;
-            for (var index = 0; index < count; index++)
-            {
-                if (_hits[index] != _body)
-                {
-                    _neighbours[neighbourCount++] = _hits[index].transform.position;
-                }
-            }
-
-            var neighbours = new ReadOnlySpan<Vector3>(_neighbours, 0, neighbourCount);
-            var velocity = _steering.Compute(position, _context.Target.position, neighbours, _speed);
-            velocity = _avoidance.Apply(position, velocity);
+            var neighbours = _sensor.Gather(position, _body);
+            var goal = position + _flow.Heading(position, _context.Target.position);
+            var velocity = _steering.Compute(position, goal, neighbours, _speed);
             transform.position = position + (velocity * deltaTime);
             return velocity;
         }

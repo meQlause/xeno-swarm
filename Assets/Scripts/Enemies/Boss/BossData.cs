@@ -47,18 +47,6 @@ namespace ALS.Enemies
         private int _effectPoolSize = 2;
 
         [SerializeField]
-        private LayerMask _obstacleMask;
-
-        [SerializeField]
-        private float _lookAhead = 3f;
-
-        [SerializeField]
-        private float _probeRadius = 1.2f;
-
-        [SerializeField]
-        private float _probeHeight = 1f;
-
-        [SerializeField]
         private BossStompData _stomp;
 
         [SerializeField]
@@ -89,11 +77,6 @@ namespace ALS.Enemies
         public BossStompData Stomp => _stomp;
 
         public BossSpitData Spit => _spit;
-
-        public ProbeSettings ToProbe()
-        {
-            return new ProbeSettings(_obstacleMask, _lookAhead, _probeRadius, _probeHeight);
-        }
 
         public BossSettings ToSettings()
         {

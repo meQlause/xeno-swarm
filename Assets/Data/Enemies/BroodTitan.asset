@@ -26,12 +26,6 @@ MonoBehaviour:
   _corpseSeconds: 4
   _orbCount: 20
   _effectPoolSize: 2
-  _obstacleMask:
-    serializedVersion: 2
-    m_Bits: 512
-  _lookAhead: 3
-  _probeRadius: 1.2
-  _probeHeight: 1
   _stomp:
     _range: 5
     _telegraphSeconds: 0.8
