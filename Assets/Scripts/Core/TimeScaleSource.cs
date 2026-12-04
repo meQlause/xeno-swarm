@@ -4,6 +4,7 @@ namespace ALS.Core
     {
         Pause,
         LevelUp,
+        Workbench,
         Hitstop,
         Death,
     }

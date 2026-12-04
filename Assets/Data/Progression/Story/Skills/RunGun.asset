@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6d4610fd7003d84385ac2c94e209e27, type: 3}
+  m_Name: RunGun
+  m_EditorClassIdentifier: ALS.Progression::ALS.Progression.SkillNode
+  _id: run_and_gun
+  _title: 'Run & Gun'
+  _description: 'Capstone: while moving, fire rate +25% and heat -30%. Standing still loses the bonus.'
+  _branch: 1
+  _emberCost: 22
+  _position: {x: -2, y: 4}
+  _effects:
+  - _effect: 20
+    _amount: 1

@@ -105,5 +105,23 @@ namespace ALS.Tests.EditMode
             Assert.AreEqual(5, phases);
             Assert.AreEqual(DodgePhase.Ready, _machine.Phase);
         }
+
+        [Test]
+        public void CooldownReductionShortensTheCooldown()
+        {
+            _machine.SetCooldownReduction(0.9f);
+            _machine.TryStart();
+            _machine.Tick(0.04f + 0.45f + 0.12f + 1.15f);
+            Assert.AreEqual(DodgePhase.Ready, _machine.Phase);
+        }
+
+        [Test]
+        public void CooldownReductionNeverRemovesTheCooldownEntirely()
+        {
+            _machine.SetCooldownReduction(10f);
+            _machine.TryStart();
+            _machine.Tick(0.04f + 0.45f + 0.12f + 0.01f);
+            Assert.AreEqual(DodgePhase.Cooldown, _machine.Phase);
+        }
     }
 }

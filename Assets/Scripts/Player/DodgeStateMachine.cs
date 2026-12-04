@@ -5,8 +5,11 @@ namespace ALS.Player
 {
     public class DodgeStateMachine
     {
+        private const float MinimumCooldown = 0.1f;
+
         private readonly DodgeTiming _timing;
         private float _elapsed;
+        private float _cooldownReduction;
 
         public DodgeStateMachine(DodgeTiming timing)
         {
@@ -28,10 +31,17 @@ namespace ALS.Player
                 return Phase switch
                 {
                     DodgePhase.Ready => 0f,
-                    DodgePhase.Cooldown => 1f - Mathf.Clamp01(_elapsed / _timing.Cooldown),
+                    DodgePhase.Cooldown => 1f - Mathf.Clamp01(_elapsed / CooldownSeconds),
                     _ => 1f,
                 };
             }
+        }
+
+        private float CooldownSeconds => Mathf.Max(MinimumCooldown, _timing.Cooldown - _cooldownReduction);
+
+        public void SetCooldownReduction(float seconds)
+        {
+            _cooldownReduction = Mathf.Max(0f, seconds);
         }
 
         public bool TryStart()
@@ -74,7 +84,7 @@ namespace ALS.Player
                 DodgePhase.Anticipation => _timing.Anticipation,
                 DodgePhase.Airborne => _timing.Airborne,
                 DodgePhase.Landing => _timing.Landing,
-                _ => _timing.Cooldown,
+                _ => CooldownSeconds,
             };
         }
 

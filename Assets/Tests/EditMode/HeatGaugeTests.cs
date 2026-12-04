@@ -117,6 +117,15 @@ namespace ALS.Tests.EditMode
             Assert.AreEqual(0, raised);
         }
 
+        [Test]
+        public void HeatScaleReducesHeatPerShot()
+        {
+            var gauge = Create();
+            gauge.SetHeatScale(0.5f);
+            gauge.AddShot();
+            Assert.AreEqual(PerShot * 0.5f, gauge.Value, 0.0001f);
+        }
+
         private static HeatGauge Create()
         {
             return new HeatGauge(PerShot, Delay, CoolRate, LockedSeconds);

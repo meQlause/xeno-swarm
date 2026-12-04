@@ -4,6 +4,8 @@
     "references": [
         "ALS.Core",
         "ALS.UI",
+        "ALS.Progression",
+        "ALS.Game",
         "Unity.TextMeshPro",
         "Unity.InputSystem",
         "UnityEngine.UI"

@@ -23,10 +23,15 @@ namespace ALS.Game
 
         public Vector3 RespawnPosition => _respawnPoint.position;
 
+        public bool Contains(Vector3 position)
+        {
+            var offset = position - transform.position;
+            return (offset.x * offset.x) + (offset.z * offset.z) <= _radius * _radius;
+        }
+
         public void Tick(Vector3 playerPosition)
         {
-            var offset = playerPosition - transform.position;
-            var isInside = (offset.x * offset.x) + (offset.z * offset.z) <= _radius * _radius;
+            var isInside = Contains(playerPosition);
             if (isInside && !_isInside)
             {
                 Reached?.Invoke(this);

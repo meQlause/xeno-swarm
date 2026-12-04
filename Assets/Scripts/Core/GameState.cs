@@ -5,6 +5,7 @@ namespace ALS.Core
         Playing,
         Paused,
         LevelUp,
+        Workbench,
         GameOver,
     }
 }

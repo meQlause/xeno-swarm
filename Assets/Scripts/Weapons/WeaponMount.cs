@@ -58,6 +58,7 @@ namespace ALS.Weapons
             _timer.SetRate(_data.FireRate * (1f + _services.Stats.FireRateBonus));
             _muzzleEffects.Recycle();
             _hitEffects.Recycle();
+            _heat.SetHeatScale(1f - _services.Stats.HeatReduction);
             _heat.Tick(Time.deltaTime);
             if (_timer.TryFire(Time.deltaTime, _aim.IsAiming && !_heat.IsLocked))
             {

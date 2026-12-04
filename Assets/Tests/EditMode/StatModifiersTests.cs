@@ -62,5 +62,28 @@ namespace ALS.Tests.EditMode
             _stats.Apply(UpgradeEffect.Explosive, 1f);
             Assert.IsTrue(_stats.HasExplosion);
         }
+
+        [Test]
+        public void ResetClearsEverything()
+        {
+            _stats.Apply(UpgradeEffect.Armor, 0.15f);
+            _stats.Apply(UpgradeEffect.Siege, 1f);
+            _stats.Reset();
+            Assert.AreEqual(0f, _stats.Armor);
+            Assert.IsFalse(_stats.IsActive(UpgradeEffect.Siege));
+        }
+
+        [Test]
+        public void StoryStatsAccumulate()
+        {
+            _stats.Apply(UpgradeEffect.RollCooldown, 0.9f);
+            _stats.Apply(UpgradeEffect.ScrapGain, 0.25f);
+            _stats.Apply(UpgradeEffect.HeatReduction, 0.1f);
+            _stats.Apply(UpgradeEffect.HeatReduction, 0.1f);
+            Assert.AreEqual(0.9f, _stats.RollCooldownReduction, 0.0001f);
+            Assert.AreEqual(0.25f, _stats.ScrapGainBonus, 0.0001f);
+            Assert.AreEqual(0.2f, _stats.HeatReduction, 0.0001f);
+            Assert.IsTrue(_stats.IsActive(UpgradeEffect.ScrapGain));
+        }
     }
 }

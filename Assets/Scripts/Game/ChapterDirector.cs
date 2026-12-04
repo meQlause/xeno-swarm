@@ -42,6 +42,8 @@ namespace ALS.Game
 
         public event Action Respawned;
 
+        public StoryProgress Progress => _progress;
+
         public void Bind(FlowFieldService flow, BurrowSpawner spawner, BannerView banner, string bannerText)
         {
             _flow = flow;
@@ -59,6 +61,11 @@ namespace ALS.Game
             {
                 checkpoint.Reached += OnCheckpointReached;
             }
+        }
+
+        public void SaveProgress()
+        {
+            _file.Write(_progress.ToSave(_chapterId, _track.Current));
         }
 
         public void RespawnPlayer()
@@ -111,15 +118,8 @@ namespace ALS.Game
 
         private Vector3 RespawnPoint()
         {
-            foreach (var checkpoint in _checkpoints)
-            {
-                if (checkpoint.CheckpointId == _track.Current)
-                {
-                    return checkpoint.RespawnPosition;
-                }
-            }
-
-            return _startPosition;
+            var found = Array.Find(_checkpoints, checkpoint => checkpoint.CheckpointId == _track.Current);
+            return found != null ? found.RespawnPosition : _startPosition;
         }
 
         private void Update()
@@ -161,7 +161,7 @@ namespace ALS.Game
 
             _player.Refill();
             _banner.Show(_bannerText);
-            _file.Write(_progress.ToSave(_chapterId, _track.Current));
+            SaveProgress();
         }
 
         private void OnZoneEntered(ChapterZone zone)

@@ -64,7 +64,7 @@ Every number below is a starting value, stored in a ScriptableObject under `Asse
 - Explosions (the explosion upgrade) also hurt Kai: `BlastMask` covers the `Enemy` layer and `Default`, the layer of the player, so a blast within 1.5 m of Kai damages him for the blast fraction (40% of a bolt) through the normal damage path, i-frames from a roll still protect him. Barrels, barricades and crystals are on the `Props` layer and are not part of the mask, so nothing chain-reacts from bolt blasts.
 Bolts are pooled; hit = `VFX_PlasmaHit`, muzzle = `VFX_MuzzleFlash`, shell = `ShellEject`. Bolts stop at barricades and at every solid scenery object (rocks, ship, debris, damaged barricades).
 
-**Overheat (no ammo)** — pure rule `HeatGauge`, numbers in `WeaponData`
+**Overheat (no ammo)** ï¿½ pure rule `HeatGauge`, numbers in `WeaponData`
 | Rule | Value |
 |------|-------|
 | Heat per shot (a multi-bolt volley counts once) | 0.045 of the bar, so 23 shots fill it, about 2.8 s of continuous fire at 8 shots per s |
@@ -168,6 +168,79 @@ Ambient wildlife on the CraterKit critter prefabs (no colliders, never block bol
   `CalmSeconds`, then wanders again.
 - Beyond `CullDistance` (40 m) from Kai a critter does not update. Pure rules in `CritterRules` and `FleeTimer`.
 
+## 9c. Story progression (`ALS.Progression`, `ALS.Game`, `ALS.UI`) - Scrap, Ember, "Last Light" skill tree
+Story mode only (a `ChapterDirector` is present). Wiring: one `StoryKit` prefab (`Assets/Prefabs/Progression/StoryKit.prefab`)
+referenced by `GameBootstrap._storyKit`; Survival leaves it empty.
+
+**Currencies.** `Wallet` (pure) wraps a `StoryInventory` (Core, serializable): Scrap and Ember balances, `Add`, `TrySpend`
+(never negative, ignores non-positive adds), `Changed(currency, balance)`. `StorySave` has a new `_inventory` field
+(scrap, ember, owned skill ids, bought weapon tiers); old saves without it load as an empty inventory (tested).
+`StoryProgress` owns the inventory, `ChapterDirector.SaveProgress()` writes it (at a checkpoint reached and when the
+workbench screen closes). Money earned since the last save is lost on quit, like all progress.
+
+**Pickups.** `PickupField` (one per currency, pooled via `OrbLedger` slots like `XpOrbField`) magnet-pulls drops to the
+player (`PickupData`: prefab, cap, height, pull radius/speed, contact distance; Scavenger widens the radius through the
+`PickupRadius` stat). `PickupMagnet.Classify` (pure) decides idle/pulling/touching. `PlacedPickup` is the same magnet for
+fixed objects: its unique `_id` is saved in `StoryProgress` as `pickup:<id>` so collected ones stay gone after a reload
+(an empty or duplicate id breaks this: give every placed instance its own id).
+- Scrap drop: each killed crawler rolls `StoryEconomyData` (25%, 1 to 3 Scrap; `PickupRules.RollScrapDrop`, tested).
+  Scrap collected is scaled by the `ScrapGain` stat (`PickupRules.Scaled`, rounds up so +25% helps on a 1-Scrap drop).
+- Ember: each boss death drops `BossEmberDrop` (12) Ember through the Ember field; secrets and Lyra memories are placed
+  prefabs.
+- Placeable prefabs (`Assets/Prefabs/Progression/`): `ScrapCrate` (6 Scrap), `WreckCache` (15 Scrap), `EmberShard`
+  (3 Ember, secrets), `MemoryShard` (5 Ember, Lyra memories). Set `_id` per instance; change `_amount` per instance.
+
+**Skill tree** (data `Assets/Data/Progression/Story/`): one `SkillNode` SO per node (id, title, description, branch,
+Ember cost, graph position, effects list of `UpgradeEffect` + amount), one `SkillTree` SO (root CORE, all nodes, the
+edge list, `EmberBudget`). Pure rules: `SkillGraph` (defs + links), `SkillLedger`:
+- `CanUnlock`: not owned and connected to an owned node (CORE is always owned). A **Hybrid** node needs an owned
+  neighbour in EVERY branch it touches (Blitz: Phantom + Instinct, Rampage: Juggernaut + Instinct, Bullet Dancer:
+  Phantom + Juggernaut, Unstoppable: both capstones). `StateOf` gives Owned / Available / Locked.
+- `TryUnlock` spends Ember; `Respec` refunds every owned node in full (free, only offered at a workbench) and drops
+  saved ids that no longer exist.
+- Effects are rebuilt from scratch by `StoryStats.Apply()` after every unlock, respec or weapon purchase: reset
+  `StatModifiers`, add all owned node effects and weapon tiers, then max HP = (base + flat) x (1 + percent) and armour.
+- Graph (edges): CORE-Quick Step-Ghost Roll-{Flicker, Hunter's Eye}; Hunter's Eye-Glass Cannon; {Flicker, Hunter's Eye}-
+  Run & Gun. CORE-Heavy Frame-Stagger Shot-{Iron Skin, Brace}; Iron Skin-Big Bore; {Iron Skin, Brace}-Siege.
+  CORE-Sixth Sense-Scavenger-Perfect Dodge-{Shockwave, Echo}-Last Breath. Blitz: Quick Step + Sixth Sense. Rampage: Heavy
+  Frame + Sixth Sense. Bullet Dancer: Hunter's Eye + Iron Skin. Unstoppable: Run & Gun + Siege.
+- Ember costs (total 279): Phantom 67 (Quick Step 5, Ghost Roll 8, Flicker 12, Hunter's Eye 10, Glass Cannon 10,
+  Run & Gun 22); Juggernaut 67 (Heavy Frame 5, Stagger Shot 8, Iron Skin 10, Brace 12, Big Bore 10, Siege 22);
+  Instinct 77 (Sixth Sense 5, Scavenger 8, Perfect Dodge 12, Shockwave 14, Echo 14, Last Breath 24); hybrids 68
+  (Blitz 14, Rampage 14, Bullet Dancer 12, Unstoppable 28).
+- Ember budget for one playthrough (design numbers, STORY.md gives none): 6 bosses x 12 = 72, 8 chapters x 3 Lyra
+  memories x 2 = 48, 8 chapters x 2 secrets x 3 = 48, total 168 = 60% of 279 (`SkillTree._emberBudget`; a test keeps the
+  ratio within 55 to 65%). Retune costs or the placed amounts together.
+
+**Implemented effects** (stats via `StatModifiers`): Quick Step move +12%; Ghost Roll roll cooldown -0.9 s (2.5 to 1.6 s,
+`DodgeStateMachine.SetCooldownReduction`, never below 0.1 s); Hunter's Eye crit +15% (base crit x2); Glass Cannon crit
+multiplier +1 (x3) and max HP -20%; Heavy Frame damage +30%, move -10%; Iron Skin max HP +40 and armour 15%
+(`Health.SetArmor`, damage x (1 - armour), at least 1, capped 90%); Big Bore pierce +2 and fire rate -20% (the "bigger
+bolts" visual is not built); Scavenger Scrap +25% and pickup radius +50%. Weapon tracks use fire rate, damage and heat
+(`HeatGauge.SetHeatScale`).
+
+**TODO (effect id exists in `UpgradeEffect`, no mechanic yet, node unlocks and applies the flag only):**
+Flicker (`FlickerRoll`, two rolls in a row), Stagger Shot (`StaggerShot`, bolt knockback and slow; enemies have no
+knockback), Brace (`Brace`, stand still 1 s for damage +25% and no knockback), Siege (`Siege`, plant: no move, damage
+x2, explosive bolts), Run & Gun (`RunAndGun`, moving: fire rate +25%, heat -30%), Sixth Sense (`SixthSense`, ambush
+warning), Perfect Dodge (`PerfectDodge`, slow time 1 s), Shockwave (`Shockwave`, active, 6 m push, 1 s stun), Echo
+(`Echo`, active decoy), Last Breath (`LastBreath`, one revive per checkpoint), Blitz (`Blitz`, blast at roll start),
+Rampage (`Rampage`, kills cut the active cooldown 1 s), Bullet Dancer (`BulletDancer`, 3 shots after a roll x2),
+Unstoppable (`Unstoppable`). The equipped-active-skill HUD button is not built. Weapons other than the Plasma Blaster do
+not exist yet, so the three tracks (below) apply to the blaster only. No pickup sound or collect VFX yet.
+
+**Workbench and weapon upgrades.** `Workbench` prefab = art + `Checkpoint` (save point, refills on first reach, must
+also be added to `ChapterDirector._checkpoints` with a unique id) + `Workbench` (presence check against the
+checkpoint radius). Standing inside shows the WORKBENCH button (`StoryHudView`); tapping it enters
+`GameState.Workbench` (time scale 0, `TimeScaleSource.Workbench`), opens `SkillTreeScreen` and `WorkbenchFlow` saves on
+close. The screen (ALS.UI, `StoryUi` prefab inside `StoryKit`) has a SKILLS tab (scrollable graph of `SkillNodeButton`s;
+colour = branch, dimmed = available/locked, cost under the name; tap a node for the detail panel with UNLOCK), a WEAPON
+tab (three `UpgradeRow`s), RESPEC, CLOSE and an Ember/Scrap line. `GameBootstrap` passes the data; UI never sees
+Progression types (`SkillNodeData`, `UpgradeRowData`, `SkillLinkData` view classes).
+Weapon tracks (`WeaponUpgradeTrack` SO, Scrap, bought in order, not refundable): Plasma Damage +15% per tier (30/60/100),
+Cycle Rate +10% fire rate per tier (40/80/120), Heat Sink -10% heat per shot per tier (30/60/100); total 620 Scrap.
+Rebuild the prefabs after changing the UI code: menu `ALS/Story/Build Progression Prefabs`
+(`StoryPrefabBuilder`); the SO assets under `Assets/Data/Progression/Story/` are authored directly.
 ## 10. Implementation tasks (one agent each, run in order, each ends with `lint.ps1` green + play-test)
 | # | Task | Module | Done when |
 |---|------|--------|-----------|

@@ -1,5 +1,6 @@
 using System;
 using ALS.Combat;
+using ALS.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -27,6 +28,7 @@ namespace ALS.Player
         private InputAction _rollInput;
         private DodgeStateMachine _machine;
         private Vector3 _direction;
+        private StatModifiers _stats;
         private float _lastFill;
 
         public event Action Launched;
@@ -48,6 +50,11 @@ namespace ALS.Player
         public float Tuck => IsAirborne ? DodgeRules.TuckScale(_machine.Progress, _data.TuckScale, _data.TuckEdge) : 1f;
 
         public Vector3 PivotOffset => Vector3.up * _data.RollPivotHeight;
+
+        public void Bind(StatModifiers stats)
+        {
+            _stats = stats;
+        }
 
         public void Halt()
         {
@@ -86,6 +93,7 @@ namespace ALS.Player
                 _direction = DodgeRules.ResolveDirection(_player.WorldStick, transform.forward, _data.StickThreshold);
             }
 
+            _machine.SetCooldownReduction(_stats.RollCooldownReduction);
             _machine.Tick(deltaTime);
             RaiseCooldown();
         }

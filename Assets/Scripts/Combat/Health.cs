@@ -20,7 +20,14 @@ namespace ALS.Combat
 
         public int Max { get; private set; }
 
+        public float Armor { get; private set; }
+
         public bool IsDead => Current <= 0;
+
+        public void SetArmor(float fraction)
+        {
+            Armor = Math.Clamp(fraction, 0f, 0.9f);
+        }
 
         public void Damage(DamageInfo info)
         {
@@ -29,7 +36,7 @@ namespace ALS.Combat
                 return;
             }
 
-            Current = Math.Max(0, Current - info.Amount);
+            Current = Math.Max(0, Current - Mitigated(info.Amount));
             Damaged?.Invoke(info);
             Changed?.Invoke(Current, Max);
             if (IsDead)
@@ -63,6 +70,11 @@ namespace ALS.Combat
             Current = fillDifference && !IsDead ? Current + difference : Current;
             Current = Math.Clamp(Current, IsDead ? 0 : 1, Max);
             Changed?.Invoke(Current, Max);
+        }
+
+        private int Mitigated(int amount)
+        {
+            return Armor <= 0f ? amount : Math.Max(1, (int)Math.Round(amount * (1f - Armor)));
         }
     }
 }
