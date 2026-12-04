@@ -54,6 +54,9 @@ Varyings EnvironmentVertex(Attributes input)
     output.normalWS = normalInput.normalWS;
     output.positionCS = vertexInput.positionCS;
     output.colorHeight = half4(input.color.rgb, vertexInput.positionWS.y - UNITY_MATRIX_M._m13);
+#ifdef ALS_SWAY
+    output.colorHeight.rgb *= InstanceTint(float2(UNITY_MATRIX_M._m03, UNITY_MATRIX_M._m23));
+#endif
     half3 vertexLight = 0;
 #ifdef _ADDITIONAL_LIGHTS_VERTEX
     vertexLight = VertexLighting(vertexInput.positionWS, normalInput.normalWS);
@@ -66,6 +69,12 @@ Varyings EnvironmentVertex(Attributes input)
 half4 EnvironmentFragment(Varyings input) : SV_Target
 {
     UNITY_SETUP_INSTANCE_ID(input);
+#ifdef ALS_SWAY
+    if (_FoliageFade > 0.5)
+    {
+        clip(FoliageFadeClipValue(input.positionWS, input.positionCS.xy));
+    }
+#endif
     half3 normalWS = normalize(input.normalWS);
     half noise = GrungeNoise(input.positionWS, normalWS);
     half3 albedo = SampleAlbedoAlpha(input.uv, TEXTURE2D_ARGS(_BaseMap, sampler_BaseMap)).rgb;
@@ -74,6 +83,9 @@ half4 EnvironmentFragment(Varyings input) : SV_Target
     albedo *= 1 - _GrimeStrength * saturate(1 - input.colorHeight.a / _GrimeHeight) * (0.6 + noise * 0.8);
     half dust = smoothstep(0.5, 0.9, normalWS.y) * saturate(_DustAmount * (0.5 + noise));
     albedo = lerp(albedo, _DustColor.rgb, dust);
+#ifdef ALS_SWAY
+    albedo = lerp(albedo, _RootColor.rgb, _RootStrength * saturate(1 - input.colorHeight.a / _RootHeight));
+#endif
 
     InputData inputData = (InputData)0;
     inputData.positionWS = input.positionWS;

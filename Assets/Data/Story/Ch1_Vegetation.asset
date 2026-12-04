@@ -1,0 +1,558 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cce5ab033c15d7d4ab74a787e176d3ca, type: 3}
+  m_Name: Ch1_Vegetation
+  m_EditorClassIdentifier: ALS.Atmosphere::ALS.Atmosphere.VegetationSettings
+  _areaData:
+  - {fileID: 4900000, guid: a133c0ed1c40e9f4f96e5920fe4fd8bb, type: 3}
+  - {fileID: 4900000, guid: 4014f83599d171b49afce13abdb62fec, type: 3}
+  - {fileID: 4900000, guid: c8bcd82b17d736f4eb7e348b705a0da0, type: 3}
+  - {fileID: 4900000, guid: aa04d4958a4a27d40b81fad3e1d893f8, type: 3}
+  - {fileID: 4900000, guid: ef59c3209d86a8844a39d7adbfdec14e, type: 3}
+  - {fileID: 4900000, guid: cf57744499cb57b4a9d2ceb97b087ae1, type: 3}
+  - {fileID: 4900000, guid: 837aa26cb1ec2b0478c5b0b09a05da32, type: 3}
+  _pieces:
+  - _mesh: {fileID: -2432083307995865173, guid: eab3e4b13eeabbd43ab695bafc8ebde9, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 75ff22ff63d42284b8bcc39b87cdf860, type: 2}
+    - {fileID: 2100000, guid: 7a33118ece0ffa54b876ec3f7a4e5855, type: 2}
+    - {fileID: 2100000, guid: 9115df4aba6402b41add769ddbf1c1d1, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 32
+  - _mesh: {fileID: 4133199246830091606, guid: 01955d2a9333809429d6f844f764b3fc, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 75ff22ff63d42284b8bcc39b87cdf860, type: 2}
+    - {fileID: 2100000, guid: 9115df4aba6402b41add769ddbf1c1d1, type: 2}
+    - {fileID: 2100000, guid: 6fffd1ddcbc4fd24e8d8fc1b42d80fbd, type: 2}
+    - {fileID: 2100000, guid: 7a33118ece0ffa54b876ec3f7a4e5855, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 32
+  - _mesh: {fileID: 6877780521761636353, guid: 3cb0f34608236df40b96faa1d176bc24, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 75ff22ff63d42284b8bcc39b87cdf860, type: 2}
+    - {fileID: 2100000, guid: 7a33118ece0ffa54b876ec3f7a4e5855, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 32
+  - _mesh: {fileID: 4269032392211319415, guid: f3354b2eaf6e8f24298954d30973e878, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 9115df4aba6402b41add769ddbf1c1d1, type: 2}
+    - {fileID: 2100000, guid: 75ff22ff63d42284b8bcc39b87cdf860, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 32
+  - _mesh: {fileID: 5425794647829589548, guid: 37c0600d34a90db42bd61a57ba316da9, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 7a33118ece0ffa54b876ec3f7a4e5855, type: 2}
+    - {fileID: 2100000, guid: 6fffd1ddcbc4fd24e8d8fc1b42d80fbd, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 32
+  - _mesh: {fileID: -7153445264593240420, guid: ce93363ab2aad1545b38f638379987fd, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 6fc91989ef27f5f4498dec2522d735b9, type: 2}
+    - {fileID: 2100000, guid: 6fffd1ddcbc4fd24e8d8fc1b42d80fbd, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 32
+  - _mesh: {fileID: -2233560686112302034, guid: 1de2c24ec91910e4d943ebdc23f5e895, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 6b49bc802919762489a8f1e402333f5a, type: 2}
+    - {fileID: 2100000, guid: 6fffd1ddcbc4fd24e8d8fc1b42d80fbd, type: 2}
+    - {fileID: 2100000, guid: 6fc91989ef27f5f4498dec2522d735b9, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 32
+  - _mesh: {fileID: 3869111212918208376, guid: 377196790efaed245be78a4e24f9de31, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: a5e065977222c3f42b350ab9695b0fc0, type: 2}
+    - {fileID: 2100000, guid: 089af8ae58678224b92490dce309636b, type: 2}
+    - {fileID: 2100000, guid: 6fffd1ddcbc4fd24e8d8fc1b42d80fbd, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 32
+  - _mesh: {fileID: 4598284287323101652, guid: d77538064d282864b8b0b3a02298bb21, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 7a33118ece0ffa54b876ec3f7a4e5855, type: 2}
+    - {fileID: 2100000, guid: 75ff22ff63d42284b8bcc39b87cdf860, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  - _mesh: {fileID: 5372518405961990122, guid: 62311931fa517de4c9101dbfcdb3c236, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 9115df4aba6402b41add769ddbf1c1d1, type: 2}
+    - {fileID: 2100000, guid: 7a33118ece0ffa54b876ec3f7a4e5855, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  - _mesh: {fileID: 4503405582438506628, guid: e8efa43ec99593647bfc6be782cbae4c, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 6fffd1ddcbc4fd24e8d8fc1b42d80fbd, type: 2}
+    - {fileID: 2100000, guid: 9115df4aba6402b41add769ddbf1c1d1, type: 2}
+    - {fileID: 2100000, guid: 7a33118ece0ffa54b876ec3f7a4e5855, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  - _mesh: {fileID: -8396444678209564494, guid: 9909f7f91b1d7b9449be23d08622eb9f, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 9115df4aba6402b41add769ddbf1c1d1, type: 2}
+    - {fileID: 2100000, guid: 75ff22ff63d42284b8bcc39b87cdf860, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  - _mesh: {fileID: -5700389746294643700, guid: 46a218b448d20d6478eb85ad46e11230, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 7a33118ece0ffa54b876ec3f7a4e5855, type: 2}
+    - {fileID: 2100000, guid: 9115df4aba6402b41add769ddbf1c1d1, type: 2}
+    - {fileID: 2100000, guid: 6b49bc802919762489a8f1e402333f5a, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  - _mesh: {fileID: -4238995032061572929, guid: f5e1edbb7275a824cb09351aa7b47a61, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 6fffd1ddcbc4fd24e8d8fc1b42d80fbd, type: 2}
+    - {fileID: 2100000, guid: 9115df4aba6402b41add769ddbf1c1d1, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  - _mesh: {fileID: 6235424303154694765, guid: 58faba51312428841beaa710d20da072, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 6fc91989ef27f5f4498dec2522d735b9, type: 2}
+    - {fileID: 2100000, guid: 6fffd1ddcbc4fd24e8d8fc1b42d80fbd, type: 2}
+    - {fileID: 2100000, guid: a5e065977222c3f42b350ab9695b0fc0, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  - _mesh: {fileID: 3192098479213796554, guid: f16add6a5f9d54c40a234ca51b29391f, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 089af8ae58678224b92490dce309636b, type: 2}
+    - {fileID: 2100000, guid: 6fc91989ef27f5f4498dec2522d735b9, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  - _mesh: {fileID: 7273157851596448130, guid: 5f2b215cafc09ba44a9057c6e5d2da5e, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 917ad456a59361b4abb70b487965b915, type: 2}
+    - {fileID: 2100000, guid: ed25b1ba9726d7b46b0484028e58440f, type: 2}
+    - {fileID: 2100000, guid: c3181d6df3a07fb419e460fd05306b8f, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  - _mesh: {fileID: -4143681610186072682, guid: 98d929e11da8a804c89e5fd3f452a4ed, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 917ad456a59361b4abb70b487965b915, type: 2}
+    - {fileID: 2100000, guid: ed25b1ba9726d7b46b0484028e58440f, type: 2}
+    - {fileID: 2100000, guid: a5e065977222c3f42b350ab9695b0fc0, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  - _mesh: {fileID: 7785346383631516443, guid: 503ee5117096fd74ea39e70dc176acae, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 6fffd1ddcbc4fd24e8d8fc1b42d80fbd, type: 2}
+    - {fileID: 2100000, guid: c3181d6df3a07fb419e460fd05306b8f, type: 2}
+    - {fileID: 2100000, guid: a5e065977222c3f42b350ab9695b0fc0, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  - _mesh: {fileID: -6869251369248574562, guid: 2d40b86c8bbb4f5488243c2c0501ab8f, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: e123f0c8fefd3774fbda0bc98c0aa171, type: 2}
+    - {fileID: 2100000, guid: 6fffd1ddcbc4fd24e8d8fc1b42d80fbd, type: 2}
+    - {fileID: 2100000, guid: 6b49bc802919762489a8f1e402333f5a, type: 2}
+    - {fileID: 2100000, guid: ed25b1ba9726d7b46b0484028e58440f, type: 2}
+    - {fileID: 2100000, guid: a5e065977222c3f42b350ab9695b0fc0, type: 2}
+    - {fileID: 2100000, guid: 9115df4aba6402b41add769ddbf1c1d1, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  - _mesh: {fileID: 3123150420483369515, guid: 772059c08178c1a4c934f68c01a7a3dd, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: e123f0c8fefd3774fbda0bc98c0aa171, type: 2}
+    - {fileID: 2100000, guid: ed25b1ba9726d7b46b0484028e58440f, type: 2}
+    - {fileID: 2100000, guid: a5e065977222c3f42b350ab9695b0fc0, type: 2}
+    - {fileID: 2100000, guid: 9115df4aba6402b41add769ddbf1c1d1, type: 2}
+    - {fileID: 2100000, guid: c3181d6df3a07fb419e460fd05306b8f, type: 2}
+    - {fileID: 2100000, guid: 817b41a82cf084b4a86ec60495744fe9, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  - _mesh: {fileID: -5147249129848058390, guid: 98eb67726a25ee749881c69ac742b251, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 75ff22ff63d42284b8bcc39b87cdf860, type: 2}
+    - {fileID: 2100000, guid: 9115df4aba6402b41add769ddbf1c1d1, type: 2}
+    - {fileID: 2100000, guid: a5e065977222c3f42b350ab9695b0fc0, type: 2}
+    - {fileID: 2100000, guid: 6b49bc802919762489a8f1e402333f5a, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  - _mesh: {fileID: -8282904704715407863, guid: d88ce712c3dbdec439ab5bc4bb2db50e, type: 3}
+    _materials:
+    - {fileID: 2100000, guid: 6fffd1ddcbc4fd24e8d8fc1b42d80fbd, type: 2}
+    - {fileID: 2100000, guid: 9115df4aba6402b41add769ddbf1c1d1, type: 2}
+    - {fileID: 2100000, guid: 75ff22ff63d42284b8bcc39b87cdf860, type: 2}
+    - {fileID: 2100000, guid: 6b49bc802919762489a8f1e402333f5a, type: 2}
+    - {fileID: 2100000, guid: a5e065977222c3f42b350ab9695b0fc0, type: 2}
+    _meshOffset:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -0.00000011920929
+      e12: 0.99999994
+      e13: 0
+      e20: 0
+      e21: -0.99999994
+      e22: -0.00000011920929
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _drawRadius: 38
+  _instanceCapacity: 6000
+  _cullMargin: 2
+  _heightPadding: 3
+  _rotationThresholdDegrees: 1
+  _boundsHeight: 400

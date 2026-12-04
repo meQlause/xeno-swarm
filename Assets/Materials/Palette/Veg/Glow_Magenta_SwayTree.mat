@@ -37,6 +37,7 @@ Material:
     - _Cull: 2
     - _Cutoff: 0.5
     - _DustAmount: 0.35
+    - _FoliageFade: 1
     - _GrimeHeight: 1.2
     - _GrimeStrength: 0.45
     - _GrungeScale: 0.18
@@ -44,6 +45,7 @@ Material:
     - _Metallic: 0
     - _Parallax: 0.012
     - _Smoothness: 0.6
+    - _TintVariation: 0
     m_Colors:
     - _BaseColor: {r: 0.8235294, g: 0.23529407, b: 1, a: 1}
     - _DustColor: {r: 0.62, g: 0.52, b: 0.47999996, a: 1}

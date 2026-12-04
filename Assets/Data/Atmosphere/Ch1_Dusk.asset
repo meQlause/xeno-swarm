@@ -39,5 +39,5 @@ MonoBehaviour:
     _headingDegrees: 60
     _strength: 1
     _speed: 1.4
-  _skybox: {fileID: 2100000, guid: c1ab1c50cbebcc84daf9b55714012647, type: 2}
+  _skybox: {fileID: 2100000, guid: 28726be57a2f3224eaa29fa064cef4fc, type: 2}
   _postProcess: {fileID: 11400000, guid: 75e0efa773a5e0948b7f3aec909df752, type: 2}

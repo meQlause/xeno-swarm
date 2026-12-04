@@ -15,6 +15,11 @@ Shader "ALS/Vegetation Sway"
         _GrimeStrength("Grime Strength", Range(0, 1)) = 0.45
         _DustColor("Dust Colour", Color) = (0.62, 0.52, 0.48, 1)
         _DustAmount("Dust Amount", Range(0, 1)) = 0.35
+        _TintVariation("Per-instance tint variation", Range(0, 0.6)) = 0
+        _FoliageFade("Fade when covering the player (0/1)", Range(0, 1)) = 0
+        _RootColor("Root blend colour (terrain)", Color) = (0.1, 0.13, 0.07, 1)
+        _RootHeight("Root blend height (m)", Range(0.05, 1)) = 0.3
+        _RootStrength("Root blend strength", Range(0, 1)) = 0
         _Parallax("Sway (metres per square metre of height)", Range(0, 1)) = 0.2
         [Enum(UnityEngine.Rendering.CullMode)] _Cull("Cull", Float) = 2
     }
@@ -75,9 +80,21 @@ Shader "ALS/Vegetation Sway"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/ShadowCasterPass.hlsl"
             #include "VegetationSway.hlsl"
 
-            Varyings SwayShadowVertex(Attributes input)
+            struct SwayShadowAttributes
             {
-                input.positionOS.xyz = ApplySway(input.positionOS.xyz);
+                float4 positionOS : POSITION;
+                float3 normalOS : NORMAL;
+                float2 texcoord : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            Varyings SwayShadowVertex(SwayShadowAttributes swayInput)
+            {
+                Attributes input = (Attributes)0;
+                input.positionOS = float4(ApplySway(swayInput.positionOS.xyz), 1);
+                input.normalOS = swayInput.normalOS;
+                input.texcoord = swayInput.texcoord;
+                UNITY_TRANSFER_INSTANCE_ID(swayInput, input);
                 return ShadowPassVertex(input);
             }
             ENDHLSL
@@ -101,9 +118,19 @@ Shader "ALS/Vegetation Sway"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthOnlyPass.hlsl"
             #include "VegetationSway.hlsl"
 
-            Varyings SwayDepthVertex(Attributes input)
+            struct SwayDepthAttributes
             {
-                input.position.xyz = ApplySway(input.position.xyz);
+                float4 position : POSITION;
+                float2 texcoord : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            Varyings SwayDepthVertex(SwayDepthAttributes swayInput)
+            {
+                Attributes input = (Attributes)0;
+                input.position = float4(ApplySway(swayInput.position.xyz), 1);
+                input.texcoord = swayInput.texcoord;
+                UNITY_TRANSFER_INSTANCE_ID(swayInput, input);
                 return DepthOnlyVertex(input);
             }
             ENDHLSL

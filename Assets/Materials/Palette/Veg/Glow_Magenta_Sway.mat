@@ -37,16 +37,21 @@ Material:
     - _Cull: 2
     - _Cutoff: 0.5
     - _DustAmount: 0.35
+    - _FoliageFade: 0
     - _GrimeHeight: 1.2
     - _GrimeStrength: 0.45
     - _GrungeScale: 0.18
     - _GrungeStrength: 0.7
     - _Metallic: 0
     - _Parallax: 0.4
+    - _RootHeight: 0.3
+    - _RootStrength: 0.8
     - _Smoothness: 0.6
+    - _TintVariation: 0.28
     m_Colors:
     - _BaseColor: {r: 0.8235294, g: 0.23529407, b: 1, a: 1}
     - _DustColor: {r: 0.62, g: 0.52, b: 0.47999996, a: 1}
     - _EmissionColor: {r: 1.3176471, g: 0.3764706, b: 1.6, a: 1.6}
+    - _RootColor: {r: 0.16901433, g: 0.25697246, b: 0.15430965, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

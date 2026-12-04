@@ -12,10 +12,15 @@ CBUFFER_START(UnityPerMaterial)
     half4 _BaseColor;
     half4 _EmissionColor;
     half4 _DustColor;
+    half4 _RootColor;
+    half _RootHeight;
+    half _RootStrength;
     half _Cutoff;
     half _Smoothness;
     half _Metallic;
     half _Parallax;
+    half _TintVariation;
+    half _FoliageFade;
     half _GrungeScale;
     half _GrungeStrength;
     half _GrimeHeight;
