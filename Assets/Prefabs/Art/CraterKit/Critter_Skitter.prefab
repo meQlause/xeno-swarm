@@ -399,6 +399,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+  - component: {fileID: 7300000000000000001}
   - component: {fileID: 6954133684272627738}
   - component: {fileID: 1060250559113812650}
   m_Layer: 0
@@ -478,3 +479,16 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2575083513468864868}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7300000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8004120479306668256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa70cb3ebd30485f8692baad0478f439, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Critters::ALS.Critters.SkitterCritter
+  _data: {fileID: 11400000, guid: 6b0f3c1e2a4d4f7e9c58d1a3b7e20f41, type: 2}
