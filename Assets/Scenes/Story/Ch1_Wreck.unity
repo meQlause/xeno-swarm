@@ -14058,6 +14058,7 @@ MonoBehaviour:
   - {fileID: 1948821810}
   - {fileID: 1941052679}
   - {fileID: 1742239525}
+  _nests: []
   _isExit: 0
   _recentresFlow: 0
 --- !u!65 &193780839
@@ -19520,6 +19521,39 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2901557609856898812, guid: e8967f5c420c84a4582acef94e01ff3c, type: 3}
   m_PrefabInstance: {fileID: 267101463}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &267789536
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 267789537}
+  m_Layer: 0
+  m_Name: Nests
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &267789537
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267789536}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1757904958}
+  - {fileID: 407290308}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &267996392
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20903,6 +20937,7 @@ MonoBehaviour:
   - {fileID: 1440208422}
   - {fileID: 1738708068}
   - {fileID: 601927449}
+  _nests: []
   _isExit: 0
   _recentresFlow: 0
 --- !u!65 &282472760
@@ -27104,6 +27139,7 @@ MonoBehaviour:
   _id: Zone_A5
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _nests: []
   _isExit: 0
   _recentresFlow: 1
 --- !u!65 &387899905
@@ -28869,6 +28905,83 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6931415319143743099, guid: 65d71282a45084d45b406cb80334ff9d, type: 3}
   m_PrefabInstance: {fileID: 407139647}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &407290307
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 267789537}
+    m_Modifications:
+    - target: {fileID: 7945076135973327181, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: _id
+      value: nest_E4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 328.89
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6.3205385
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -206.26337
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9396927
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.34202015
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8610307492001929472, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_Name
+      value: Nest_E4
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+--- !u!4 &407290308 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+  m_PrefabInstance: {fileID: 407290307}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &407290309 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7945076135973327181, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+  m_PrefabInstance: {fileID: 407290307}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73ec017e7bc3c5644ab81bc2a3a97a48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Map::ALS.Map.Breakable
 --- !u!1001 &407539315
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42590,6 +42703,7 @@ MonoBehaviour:
   _id: Zone_A1
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _nests: []
   _isExit: 0
   _recentresFlow: 1
 --- !u!65 &593926834
@@ -49511,6 +49625,7 @@ MonoBehaviour:
   - {fileID: 852030689}
   - {fileID: 939345874}
   - {fileID: 86916193}
+  _nests: []
   _isExit: 0
   _recentresFlow: 0
 --- !u!65 &711205333
@@ -70334,6 +70449,7 @@ MonoBehaviour:
   - {fileID: 1569843473}
   - {fileID: 1695502366}
   - {fileID: 1684058886}
+  _nests: []
   _isExit: 0
   _recentresFlow: 0
 --- !u!65 &1035939251
@@ -70553,6 +70669,7 @@ MonoBehaviour:
   _id: Zone_A3
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _nests: []
   _isExit: 0
   _recentresFlow: 1
 --- !u!65 &1037281437
@@ -78143,6 +78260,7 @@ MonoBehaviour:
   _id: Zone_A2
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _nests: []
   _isExit: 0
   _recentresFlow: 1
 --- !u!65 &1134002741
@@ -82153,6 +82271,19 @@ MonoBehaviour:
   - {fileID: 1083148284}
   - {fileID: 2119790976}
   - {fileID: 1682713362}
+  _nests:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 407290309}
+  - {fileID: 407290309}
+  - {fileID: 407290309}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _isExit: 0
   _recentresFlow: 0
 --- !u!65 &1185059113
@@ -83419,6 +83550,7 @@ MonoBehaviour:
   - {fileID: 995990183}
   - {fileID: 99435062}
   - {fileID: 1079829802}
+  _nests: []
   _isExit: 0
   _recentresFlow: 0
 --- !u!65 &1207228551
@@ -86653,6 +86785,31 @@ MonoBehaviour:
   - {fileID: 449516748}
   - {fileID: 513809458}
   - {fileID: 181188936}
+  _nests:
+  - {fileID: 1757904959}
+  - {fileID: 1757904959}
+  - {fileID: 1757904959}
+  - {fileID: 1757904959}
+  - {fileID: 1757904959}
+  - {fileID: 1757904959}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _isExit: 0
   _recentresFlow: 0
 --- !u!65 &1250580934
@@ -87743,6 +87900,7 @@ MonoBehaviour:
   _id: Zone_A6
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _nests: []
   _isExit: 0
   _recentresFlow: 1
 --- !u!65 &1262927752
@@ -88247,6 +88405,7 @@ MonoBehaviour:
   - {fileID: 2142831152}
   - {fileID: 359751058}
   - {fileID: 1195215202}
+  _nests: []
   _isExit: 0
   _recentresFlow: 0
 --- !u!65 &1271737232
@@ -93207,6 +93366,7 @@ MonoBehaviour:
   - {fileID: 1072637282}
   - {fileID: 1773408755}
   - {fileID: 1223810949}
+  _nests: []
   _isExit: 0
   _recentresFlow: 0
 --- !u!65 &1359456820
@@ -97604,6 +97764,7 @@ MonoBehaviour:
   _id: Exit
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _nests: []
   _isExit: 1
   _recentresFlow: 0
 --- !u!65 &1434631292
@@ -101923,6 +102084,7 @@ MonoBehaviour:
   - {fileID: 1885967463}
   - {fileID: 1677127666}
   - {fileID: 125544958}
+  _nests: []
   _isExit: 0
   _recentresFlow: 0
 --- !u!65 &1486556330
@@ -108773,6 +108935,7 @@ MonoBehaviour:
   _id: Zone_A7
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _nests: []
   _isExit: 0
   _recentresFlow: 1
 --- !u!65 &1599263931
@@ -112701,6 +112864,7 @@ MonoBehaviour:
   - {fileID: 244990929}
   - {fileID: 1044727976}
   - {fileID: 386222430}
+  _nests: []
   _isExit: 0
   _recentresFlow: 0
 --- !u!65 &1654666771
@@ -116482,6 +116646,7 @@ MonoBehaviour:
   - {fileID: 1546202595}
   - {fileID: 804907617}
   - {fileID: 432333873}
+  _nests: []
   _isExit: 0
   _recentresFlow: 0
 --- !u!65 &1708620611
@@ -119183,6 +119348,83 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6931415319143743099, guid: 65d71282a45084d45b406cb80334ff9d, type: 3}
   m_PrefabInstance: {fileID: 1757212562}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1757904957
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 267789537}
+    m_Modifications:
+    - target: {fileID: 7945076135973327181, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: _id
+      value: nest_E9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 14.109985
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.1554077
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -619.57825
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9396927
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.34202015
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8610307492001929472, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+      propertyPath: m_Name
+      value: Nest_E9
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+--- !u!4 &1757904958 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8000031478593701744, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+  m_PrefabInstance: {fileID: 1757904957}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1757904959 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7945076135973327181, guid: 0d5a735751f9ba147b0415be2d6106db, type: 3}
+  m_PrefabInstance: {fileID: 1757904957}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73ec017e7bc3c5644ab81bc2a3a97a48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Map::ALS.Map.Breakable
 --- !u!1001 &1758426750
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -134058,6 +134300,7 @@ MonoBehaviour:
   _id: Zone_A4
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _nests: []
   _isExit: 0
   _recentresFlow: 1
 --- !u!65 &1953318334
@@ -147483,3 +147726,4 @@ SceneRoots:
   - {fileID: 831225243}
   - {fileID: 859679183}
   - {fileID: 2063649211}
+  - {fileID: 267789537}

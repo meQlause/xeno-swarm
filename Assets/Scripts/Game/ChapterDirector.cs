@@ -175,7 +175,6 @@ namespace ALS.Game
                 return;
             }
 
-            _player.Refill();
             _banner.Show(_bannerText);
             SaveProgress();
             CheckpointReached?.Invoke();

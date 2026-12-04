@@ -1,5 +1,6 @@
 using System;
 using ALS.Enemies;
+using ALS.Map;
 using UnityEngine;
 
 namespace ALS.Game
@@ -17,12 +18,16 @@ namespace ALS.Game
         private Transform[] _spawnPoints;
 
         [SerializeField]
+        private Breakable[] _nests;
+
+        [SerializeField]
         private bool _isExit;
 
         [SerializeField]
         private bool _recentresFlow;
 
         private BoxCollider _area;
+        private bool[] _isSealed;
         private bool _isEncounterSpent;
         private bool _isInside;
 
@@ -51,9 +56,16 @@ namespace ALS.Game
             return _encounter;
         }
 
-        public Vector3 SpawnPointAt(int index)
+        public bool TrySpawnPoint(int index, out Vector3 position)
         {
-            return _spawnPoints[index % _spawnPoints.Length].position;
+            for (var slot = 0; slot < _isSealed.Length; slot++)
+            {
+                _isSealed[slot] = slot < _nests.Length && _nests[slot] != null && _nests[slot].IsFinished;
+            }
+
+            var open = SpawnSlots.Pick(index, _isSealed);
+            position = open < 0 ? default : _spawnPoints[open].position;
+            return open >= 0;
         }
 
         public void Tick(Vector3 playerPosition)
@@ -72,6 +84,7 @@ namespace ALS.Game
         private void Awake()
         {
             _area = GetComponent<BoxCollider>();
+            _isSealed = new bool[_spawnPoints.Length];
         }
     }
 }

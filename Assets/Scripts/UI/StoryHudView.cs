@@ -32,9 +32,20 @@ namespace ALS.UI
         [SerializeField]
         private Sprite _echoIcon;
 
+        [SerializeField]
+        private Button _medkit;
+
+        [SerializeField]
+        private ActionButton _medkitRing;
+
+        [SerializeField]
+        private TMP_Text _medkitCount;
+
         public event Action InteractPressed;
 
         public event Action ActivePressed;
+
+        public event Action MedkitPressed;
 
         public void SetScrap(int amount)
         {
@@ -61,6 +72,17 @@ namespace ALS.UI
             _activeRing.SetFill(fill);
         }
 
+        public void SetMedkits(int count, bool canHeal)
+        {
+            _medkitCount.text = count.ToString();
+            _medkit.interactable = count > 0 && canHeal;
+        }
+
+        public void SetMedkitFill(float fill)
+        {
+            _medkitRing.SetFill(fill);
+        }
+
         public void ShowInteract(bool isVisible)
         {
             _interact.gameObject.SetActive(isVisible);
@@ -70,6 +92,7 @@ namespace ALS.UI
         {
             _interact.onClick.AddListener(() => InteractPressed?.Invoke());
             _active.onClick.AddListener(() => ActivePressed?.Invoke());
+            _medkit.onClick.AddListener(() => MedkitPressed?.Invoke());
         }
     }
 }

@@ -1,12 +1,13 @@
 using ALS.UI;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 
 namespace ALS.Editor
 {
     public static class UpgradePageBuilder
     {
-        private const int RowCount = 3;
+        public const int RowCount = 4;
         private const float RowHeight = 120f;
 
         public static UpgradePage Build(Transform page)
@@ -21,6 +22,17 @@ namespace ALS.Editor
             UiFactory.WireAll(upgradePage, "_rows", rows);
             page.gameObject.SetActive(false);
             return upgradePage;
+        }
+
+        public static void AddRow(UpgradePage page)
+        {
+            var serialized = new SerializedObject(page);
+            var rows = serialized.FindProperty("_rows");
+            var index = rows.arraySize;
+            var row = BuildRow(page.transform, index);
+            rows.arraySize = index + 1;
+            rows.GetArrayElementAtIndex(index).objectReferenceValue = row;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static UpgradeRow BuildRow(Transform page, int index)

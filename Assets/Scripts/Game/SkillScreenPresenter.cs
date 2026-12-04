@@ -7,6 +7,9 @@ namespace ALS.Game
 {
     public class SkillScreenPresenter
     {
+        private const string MedkitRowId = "medkit";
+        private const string MedkitTitle = "Medkit";
+
         private readonly SkillTreeScreen _screen;
         private readonly StoryDefinitions _defs;
         private readonly StoryLedgers _ledgers;
@@ -26,15 +29,16 @@ namespace ALS.Game
             _ledgers = ledgers;
             _stats = stats;
             _nodes = BuildNodes(defs.Tree.Nodes);
-            _rows = BuildRows(defs.Tracks);
+            _rows = BuildRows(defs.Tracks, defs.Economy.MedkitMax);
             screen.Build(_nodes, BuildLinks(defs.Tree));
             screen.UnlockRequested += id => _ledgers.Skills.TryUnlock(id);
-            screen.UpgradeRequested += id => _ledgers.Upgrades.TryBuy(id);
+            screen.UpgradeRequested += OnUpgradeRequested;
             screen.RespecRequested += () => _ledgers.Skills.Respec();
             screen.ActivePicked += OnActivePicked;
             ledgers.Wallet.Changed += (_, _) => Refresh();
             ledgers.Skills.Changed += Refresh;
             ledgers.Upgrades.Changed += Refresh;
+            ledgers.Medkits.Changed += Refresh;
         }
 
         public void Refresh()
@@ -44,12 +48,16 @@ namespace ALS.Game
                 data.State = _ledgers.Skills.StateOf(data.NodeId);
             }
 
-            for (var index = 0; index < _rows.Length; index++)
+            for (var index = 0; index < _defs.Tracks.Length; index++)
             {
                 var track = _defs.Tracks[index];
                 _rows[index].Tier = _ledgers.Upgrades.Tier(track.TrackId);
                 _rows[index].NextCost = _ledgers.Upgrades.NextCost(track.TrackId);
             }
+
+            var medkits = _ledgers.Medkits;
+            _rows[_defs.Tracks.Length].Tier = medkits.Count;
+            _rows[_defs.Tracks.Length].NextCost = medkits.Price;
 
             _screen.Refresh(_rows, _ledgers.Wallet.Balance(Currency.Ember), _ledgers.Wallet.Balance(Currency.Scrap));
             RefreshActivePicker();
@@ -74,10 +82,16 @@ namespace ALS.Game
             return data;
         }
 
-        private static UpgradeRowData[] BuildRows(WeaponUpgradeTrack[] tracks)
+        private static UpgradeRowData[] BuildRows(WeaponUpgradeTrack[] tracks, int medkitMax)
         {
-            var rows = new UpgradeRowData[tracks.Length];
-            for (var index = 0; index < rows.Length; index++)
+            var rows = new UpgradeRowData[tracks.Length + 1];
+            rows[tracks.Length] = new UpgradeRowData
+            {
+                TrackId = MedkitRowId,
+                Title = MedkitTitle,
+                TierCount = medkitMax,
+            };
+            for (var index = 0; index < tracks.Length; index++)
             {
                 rows[index] = new UpgradeRowData
                 {
@@ -113,6 +127,17 @@ namespace ALS.Game
             var hasEcho = _stats.IsActive(UpgradeEffect.Echo);
             var equipped = ActiveSlot.Resolve(_ledgers.Inventory.ActiveSkill, hasShockwave, hasEcho);
             _screen.ShowActivePicker(hasShockwave && hasEcho, equipped == ActiveKind.Echo ? 1 : 0);
+        }
+
+        private void OnUpgradeRequested(string trackId)
+        {
+            if (trackId == MedkitRowId)
+            {
+                _ledgers.Medkits.TryBuy();
+                return;
+            }
+
+            _ledgers.Upgrades.TryBuy(trackId);
         }
 
         private void OnActivePicked(int index)

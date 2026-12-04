@@ -64,6 +64,7 @@ namespace ALS.Map
             _context.Effects.Play(center, Quaternion.identity);
             HurtEnemies(center);
             ChainBarrels(center);
+            HurtBreakables(center);
             HurtPlayer(center);
             Exploded?.Invoke(center);
             gameObject.SetActive(false);
@@ -89,6 +90,19 @@ namespace ALS.Map
                 if (_hits[index].TryGetComponent<Barrel>(out var other))
                 {
                     other._health.ReceiveDamage(BlastInfo(_data.EnemyDamage, center, other.transform.position));
+                }
+            }
+        }
+
+        private void HurtBreakables(Vector3 center)
+        {
+            var count = Physics.OverlapSphereNonAlloc(center, _data.BlastRadius, _hits, _data.BreakableMask);
+            for (var index = 0; index < count; index++)
+            {
+                var isBarrel = _hits[index].TryGetComponent<Barrel>(out _);
+                if (!isBarrel && _hits[index].TryGetComponent<IDamageable>(out var target))
+                {
+                    target.ReceiveDamage(BlastInfo(_data.EnemyDamage, center, _hits[index].transform.position));
                 }
             }
         }

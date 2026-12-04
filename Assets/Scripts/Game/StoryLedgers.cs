@@ -17,6 +17,7 @@ namespace ALS.Game
             }
 
             Upgrades = new UpgradeLedger(tracks, inventory, Wallet);
+            Medkits = new MedkitStock(inventory, Wallet, defs.Economy.MedkitMax, defs.Economy.MedkitPrice);
         }
 
         public StoryInventory Inventory { get; }
@@ -26,5 +27,7 @@ namespace ALS.Game
         public SkillLedger Skills { get; }
 
         public UpgradeLedger Upgrades { get; }
+
+        public MedkitStock Medkits { get; }
     }
 }

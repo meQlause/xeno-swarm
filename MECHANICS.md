@@ -257,7 +257,7 @@ sfx, shaker, HUD) and ticks from `StoryKit.Update`. Skills are Story only.
 **TODO (not built):** the "bigger bolts" visual of Big Bore, all skills play-tested (hologram look and skill sounds especially). Weapons other than the Plasma Blaster do not exist yet, so
 the three tracks (below) apply to the blaster only. No pickup sound or collect VFX yet.
 
-**Workbench and weapon upgrades.** `Workbench` prefab = art + `Checkpoint` (save point, refills on first reach, must
+**Workbench and weapon upgrades.** `Workbench` prefab = art + `Checkpoint` (save point, heals 30% of max HP on first reach (see 9e), must
 also be added to `ChapterDirector._checkpoints` with a unique id) + `Workbench` (presence check against the
 checkpoint radius). Standing inside shows the WORKBENCH button (`StoryHudView`); tapping it enters
 `GameState.Workbench` (time scale 0, `TimeScaleSource.Workbench`), opens `SkillTreeScreen` and `WorkbenchFlow` saves on
@@ -269,6 +269,33 @@ Weapon tracks (`WeaponUpgradeTrack` SO, Scrap, bought in order, not refundable):
 Cycle Rate +10% fire rate per tier (40/80/120), Heat Sink -10% heat per shot per tier (30/60/100); total 620 Scrap.
 Rebuild the prefabs after changing the UI code: menu `ALS/Story/Build Progression Prefabs`
 (`StoryPrefabBuilder`); the SO assets under `Assets/Data/Progression/Story/` are authored directly.
+## 9e. Loot, breakables and healing (`ALS.Map`, `ALS.Progression`, `ALS.Game`) - story mode only, Survival unchanged
+**Health.** No regeneration in story. First reach of a checkpoint heals +30% of max HP (`_checkpointHealFraction`, capped;
+`HealthWiring`). Respawn gives full HP and the medkit count saved at the checkpoint (`StoryProgress.MedkitsAtSave`).
+**Medkits** (`MedkitStock`, `StoryEconomyData`): carry max 2, price 25 Scrap, heal 40% of max HP, 3 s cooldown; HUD button
+with count and cooldown ring (disabled at full HP or 0 kits, `MedkitKit`); bought as the 4th row of the workbench WEAPON tab.
+Saved in `StoryInventory._medkits` (old saves load 0). Small medkit pickup (`HealPickupData`, `HealPickupField`) heals 15%.
+`HealRules.Amount` = ceil(max * fraction), at least 1.
+**Breakables.** One `Breakable` component + `BreakableData` SO (health, kind, debris prefab, `DropTable`). Bolts and blasts
+both damage it (`BoltBlast` mask now includes Props; Barrel blasts use `PropData._breakableMask`); bolts stay blocked by
+non-breakable props. Persistence key `brk:<id>` in `StoryProgress`; bound at runtime by `LootWiring` as area scenes stream in
+(area scenes hold only prefab and SO refs). Prefabs in `Assets/Prefabs/Progression/Loot/`, data in `Assets/Data/Map/Loot/`.
+- Supply crate (hp 20, Scrap 0-10, 8% small medkit) and cargo container (hp 45, Scrap 6-20, 20% medkit).
+- Fuel barrel: `Barrel` + `BarrelLeak` (sparks on first non-lethal hit); blast radius 5, 70 to enemies, 25 to Kai, chain delay
+  0.3 s, also breaks crates. Not persisted (respawns when its area reloads).
+- Egg sac (hp 15): Kai within 9 m and not destroyed in 4 s hatches 2-3 crawlers (`EggSac`); destroyed drops 2-4 Scrap, never
+  Ember (Ch1 Ember budget stays 12).
+- Nest mouth (hp 150, Scrap 25-40, 50% medkit): destroying it seals its spawn slots in its `ChapterZone._nests`
+  (`SpawnSlots.Pick`, `EncounterTracker`). Ch1: E4 (3 of 12 slots), E9 (6 of 24).
+- Locked cache: shoot the lock (hp 12) to open; 60-90 Scrap.
+- Heavy-ammo pickup (`AmmoPickupData`, `AmmoPickup`, prefab) calls `IAmmoReceiver.AddAmmoShare(float)` (ALS.Core); no
+  weapon implements it yet, so it is not placed.
+**Ch1 population** (area scenes A1..A7, `A#/Loot`): 34 crates, 6 containers, 12 fuel barrels, 6 egg sacs, 3 caches, 2 nests,
+ids unique (`crate_A1_00`), grounded by raycast, kept off checkpoints, paths and dense foliage.
+`PlasmaBlaster.asset` `_blastMask` changed 257 to 769 (adds Props): a one-bit weapon-data merge point.
+Rebuild UI additions with menu `ALS/Story/Patch Loot Prefabs`. Skipped: dedicated sounds (existing ids reused), optional
+"Nests destroyed x/y" HUD text.
+
 ## 9d. Zone streaming (`ALS.Streaming`, `ALS.Game`) - data `ChapterLayout`
 Chapters are streamed area by area: `ZoneStreamer` keeps the current area plus `Ahead`/`Behind` neighbours loaded (default
 1 and 1) as additive scenes, `StreamingPlan` (pure, tested) decides the next load or unload, and respawn loads the checkpoint's

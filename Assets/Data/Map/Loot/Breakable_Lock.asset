@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f35ddc7bb73af0242b4e67a8a6a988e5, type: 3}
+  m_Name: Breakable_Lock
+  m_EditorClassIdentifier: ALS.Map::ALS.Map.BreakableData
+  _health: 12
+  _kind: 4
+  _debrisPrefab: {fileID: 4858828897795941622, guid: 52c298fab1443a34daf727bffe555be5, type: 3}
+  _drops: {fileID: 11400000, guid: 765670f31bf28d04a94c1b6aab1054e0, type: 2}
+  _poolSize: 3

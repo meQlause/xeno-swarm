@@ -42,7 +42,7 @@ MonoBehaviour:
   _blastCapacity: 32
   _blastMask:
     serializedVersion: 2
-    m_Bits: 257
+    m_Bits: 769
   _heatPerShot: 0.045
   _coolDelay: 0.25
   _coolRate: 0.6

@@ -34,6 +34,9 @@ namespace ALS.Map
         [SerializeField]
         private int _orbCount = 3;
 
+        [SerializeField]
+        private LayerMask _breakableMask;
+
         public int Health => _health;
 
         public float DamagedFraction => _damagedFraction;
@@ -53,5 +56,7 @@ namespace ALS.Map
         public LayerMask PropMask => _propMask;
 
         public int OrbCount => _orbCount;
+
+        public LayerMask BreakableMask => _breakableMask;
     }
 }

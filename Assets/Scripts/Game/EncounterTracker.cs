@@ -49,7 +49,10 @@ namespace ALS.Game
             var first = encounter.Run.Spawned - due;
             for (var offset = 0; offset < due; offset++)
             {
-                _spawner.SpawnAt(encounter.Zone.SpawnPointAt(first + offset));
+                if (encounter.Zone.TrySpawnPoint(first + offset, out var point))
+                {
+                    _spawner.SpawnAt(point);
+                }
             }
         }
     }

@@ -22,6 +22,15 @@ namespace ALS.Core
         [SerializeField]
         private ActiveKind _activeSkill;
 
+        [SerializeField]
+        private int _medkits;
+
+        public int Medkits
+        {
+            get => _medkits;
+            set => _medkits = value;
+        }
+
         public ActiveKind ActiveSkill
         {
             get => _activeSkill;
