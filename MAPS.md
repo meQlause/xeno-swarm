@@ -85,3 +85,46 @@ small puzzles, workbenches (checkpoint + save + upgrades) and a boss arena. Stor
 - Back to the Ch1 crater, wrecked and full of every alien type.
 - First a wave defence (Survival mode woven into the story), then the descent under the ship.
 - Final boss arena: Heart of the Hive in the cave beneath the crater, roots around the cockpit. Then the reveal.
+
+## Zone streaming (all chapters)
+Every story chapter is one main scene plus one additive scene per area, loaded in turn. Module `ALS.Streaming`; a chapter only
+supplies data and area roots, no chapter-specific code.
+
+How it works
+- `ChapterLayout` (SO, `Assets/Data/Story/<Ch#>_Layout.asset`): ordered areas (id `A1..`, additive scene name, XZ bounds,
+  vegetation data `.bytes`, ids of the checkpoints inside) plus tunables `Behind` (1), `Ahead` (1), `FadeSeconds`, `HoldSeconds`.
+- `ZoneStreamer` (main scene): the current area is the one whose bounds contain Kai (nearest bounds in the gaps; ties keep the
+  current area, so no flicker on overlaps). It keeps current-Behind .. current+Ahead loaded and unloads the rest, one
+  `LoadSceneAsync(Additive)` or `UnloadSceneAsync` at a time (the next step is recomputed by the pure `StreamingPlan`, so there
+  is no queue allocation). The current area is never unloaded; if it is missing it loads first, otherwise unloads run before
+  loads so the peak is the window size. Area change is by player position against the bounds, not by `ChapterZone` triggers,
+  so it works for any chapter layout.
+- Respawn and continue: `ChapterDirector` fades to black, focuses the streamer on the checkpoint's area (`AreaOfCheckpoint`),
+  waits until the window is loaded, holds `HoldSeconds`, recentres the flow field, places Kai and fades in. The same path runs
+  at scene start, so the start area is loaded before Kai is placed. A chapter without a streamer keeps the instant respawn.
+- Vegetation: `VegetationRenderer.Add/Remove` is called by `StreamingWiring` when an area loads or unloads, so only loaded
+  areas' `.bytes` are parsed and drawn (draw arrays are reused; a new area allocates its parsed index once, at load time).
+- Encounters: `ChapterZone` triggers, spawn points, `EncounterData`, checkpoints, pickups and secrets live in the MAIN scene and
+  crawlers come from the main-scene pool, so an encounter never holds a reference into an area scene. Decision: an encounter
+  that started keeps running to its end when Kai leaves its area (nothing dangles); only a respawn cancels encounters
+  (`ReleaseAll` + tracker clear). Never put anything that holds scene references in an area scene.
+
+Authoring a chapter for streaming
+1. Scene `Assets/Scenes/Story/<Ch#_Name>.unity` with a root `Ch#_Map` and area roots `Ch#_Map/A1 .. An` that hold only static
+   dressing, critters and local lights. Terrain, mountains, backdrop, player, camera, systems, `Ch#_Map/Zones`, `Checkpoints`,
+   `Pickups`, `Secrets`, `ChapterDirector` and `Vegetation` stay outside the A# roots.
+2. Per-area vegetation data named `<Ch#>_Veg_A#.bytes` anywhere under Assets (found by name).
+3. With the chapter scene active and saved run `ALS/Streaming/Split Chapter Into Areas (Dry Run)` (read the Console log), then
+   `ALS/Streaming/Split Chapter Into Areas`. The tool scans for references between objects of different areas or between an
+   area and the main scene (WARNING lines: fix them, a split would null them); moves each `A#` into
+   `Assets/Scenes/Story/<Scene>/<Scene>_A#.unity`; creates or updates `Assets/Data/Story/<Ch#>_Layout.asset` (bounds from the
+   renderers, vegetation by name, checkpoints by position); adds the area scenes to Build Settings; adds a `Streaming` object
+   with `ZoneStreamer` and assigns `ChapterDirector._streamer` and `_vegetation`; saves the main scene. Re-running is safe:
+   once the roots are gone it reports "nothing to split" and changes nothing.
+4. Check the bounds in the layout asset (they are the dressing's renderer bounds; widen them if an area should own the open
+   ground around it) and the checkpoint ids per area.
+
+Memory expectations: at most `Behind + 1 + Ahead` areas are resident (3 by default) instead of all of them, so dressing,
+colliders and the vegetation index of the other areas are not in memory. Terrain, mountains and systems stay resident.
+Colliders of an area exist only while it is loaded: the nav grid bakes after the area is loaded (respawn flow) and zones only
+recentre the flow field inside the current area. Device memory before/after is not measured yet.

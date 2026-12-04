@@ -6,6 +6,8 @@
         "ALS.UI",
         "ALS.Progression",
         "ALS.Game",
+        "ALS.Streaming",
+        "ALS.Atmosphere",
         "Unity.TextMeshPro",
         "Unity.InputSystem",
         "UnityEngine.UI"
