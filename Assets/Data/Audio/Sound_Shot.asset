@@ -13,8 +13,11 @@ MonoBehaviour:
   m_Name: Sound_Shot
   m_EditorClassIdentifier: ALS.Audio::ALS.Audio.SoundData
   _clips:
-  - {fileID: 8300000, guid: 6f5fc728e82563740ac82451013d3d5b, type: 3}
-  _volume: 0.5
+  - {fileID: 8300000, guid: 71086691b35d4a739c5253c020d558eb, type: 3}
+  - {fileID: 8300000, guid: 01a8195ed61b4da08a58c7eee5c76fc2, type: 3}
+  - {fileID: 8300000, guid: 4568ef66724943a294a2958166607350, type: 3}
+  - {fileID: 8300000, guid: d2745b1d0a984ad48d0619a1aa7a6d2d, type: 3}
+  _volume: 0.7
   _pitch: 1
   _pitchJitter: 0.06
   _cooldown: 0.03

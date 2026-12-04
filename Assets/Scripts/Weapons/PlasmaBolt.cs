@@ -20,7 +20,6 @@ namespace ALS.Weapons
         private Action<PlasmaBolt> _release;
         private Vector3 _direction;
         private float _travelled;
-        private float _startDrop;
         private int _pierceLeft;
 
         public void Initialize(
@@ -41,11 +40,10 @@ namespace ALS.Weapons
         {
             _direction = direction;
             _travelled = 0f;
-            _startDrop = origin.y - _data.BoltHeight;
             _pierceLeft = _services.Stats.Pierce;
             var gameplayOrigin = new Vector3(origin.x, _data.BoltHeight, origin.z);
             transform.SetPositionAndRotation(gameplayOrigin, Quaternion.LookRotation(direction));
-            ApplyVisualHeight();
+            _visual.localPosition = new Vector3(0f, origin.y - _data.BoltHeight, 0f);
             _trail.Clear();
         }
 
@@ -71,17 +69,10 @@ namespace ALS.Weapons
 
             transform.position = origin + (_direction * distance);
             _travelled += distance;
-            ApplyVisualHeight();
             if (_travelled >= _data.Range)
             {
                 _release(this);
             }
-        }
-
-        private void ApplyVisualHeight()
-        {
-            var height = BoltVisualRules.Drop(_startDrop, _travelled, _data.VisualEaseDistance);
-            _visual.localPosition = new Vector3(0f, height, 0f);
         }
 
         private void Strike(RaycastHit hit)
