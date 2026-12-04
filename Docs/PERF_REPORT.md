@@ -114,3 +114,16 @@ Android, IL2CPP, ARM64, Development Build on, Autoconnect Profiler off, scenes C
 
 ## Addendum: grid flow field navigation (2026-12-04)
 `ObstacleAvoidance` (one sphere cast per crawler per frame) was replaced by `ALS.Navigation`. Editor (Mono) numbers: 74x74 cells at 0.5 m; bake of the whole grid about 5 ms once at start (two layers); `FlowField.Rebuild` 0.35 to 0.39 ms per layer, run at most every 0.2 s and only when the player changes cell or a prop breaks (two layers, crawler and boss, about 0.7 ms per rebuild). With 166 crawlers alive: `BehaviourUpdate` 1.66 ms average (was 1.78 ms with the sphere cast), 987 of 992 frames with 0 B managed allocation in the player loop. Play test: 40 crawlers from the far side of the ship reached the player parked behind it (36 within 2 m after 15 s, all within 4 m, 0 stuck); a second wave of 40 into the pocket between ship and boulder: 0 stuck; the boss reached 3 m (its stop distance) around the ship; a broken barricade opened the gap in the next field rebuild (path cost 578 to 120).
+
+## Addendum: crawler feel (2026-12-04)
+Pose springs, attack lunge, hit punch, turn roll and emerge (`CrawlerPose`, `CrawlerLocomotion`) run in the crawler's Update and LateUpdate. Harness: play mode in `CrashSite`, `BurrowSpawner` disabled, player HP raised, 150 crawlers spawned on a ring of 14 m (157 to 162 active, they converge and attack in a clump), `ScriptRunBehaviourUpdate` and `ScriptRunBehaviourLateUpdate` bracketed with a stopwatch through `PlayerLoop`, Mono used size bracketed around the player loop, about 2500 frames after a 400 frame warmup, editor on desktop, same harness before and after.
+
+| Metric | Before | After |
+|---|---|---|
+| BehaviourUpdate avg / max (ms) | 1.57 / 4.05 | 1.67 / 5.65 |
+| LateUpdate avg (ms) | 0.11 | 0.40 |
+| Update + LateUpdate (ms) | 1.68 | 2.07 (+0.39, +23 percent) |
+| Frames with 0 B managed allocation | 2760 of 2767 | 2573 of 2588 |
+| Largest non-zero frame | 16 KB (GC heap growth) | 16 KB (same) |
+
+The extra 0.4 ms is the worst case where every crawler is attacking (attack offset keeps the pose active, so each LateUpdate writes the armature transform). Settled crawlers skip the springs and the transform write (the emerge spring runs 1.2 s, the punch spring 1.2 s per hit, roll only while turning). No per-frame allocation was added; non-zero frames are the same sparse heap-growth steps as before.

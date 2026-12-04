@@ -242,3 +242,9 @@ MonoBehaviour:
   _animator: {fileID: 4099778879579333214}
   _body: {fileID: 5325541832138330212}
   _renderer: {fileID: 1985293538212132271}
+  _armature: {fileID: 6878238270160997606}
+--- !u!4 &6878238270160997606 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8879528566716807029, guid: ce1f368f03e77fb42aa41b6aaa4d1420, type: 3}
+  m_PrefabInstance: {fileID: 2616034395725183891}
+  m_PrefabAsset: {fileID: 0}

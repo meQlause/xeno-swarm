@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace ALS.Audio
@@ -8,6 +9,8 @@ namespace ALS.Audio
         private SoundId _sound;
 
         private SfxPlayer _sfx;
+
+        public event Action Stepped;
 
         public void Bind(SfxPlayer sfx)
         {
@@ -20,6 +23,8 @@ namespace ALS.Audio
             {
                 _sfx.Play(_sound, transform.position);
             }
+
+            Stepped?.Invoke();
         }
     }
 }

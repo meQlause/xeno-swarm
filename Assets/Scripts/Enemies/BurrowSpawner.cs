@@ -10,6 +10,7 @@ namespace ALS.Enemies
     public class BurrowSpawner : MonoBehaviour
     {
         private const int BossBurrowIndex = 0;
+        private readonly IRandomSource _random = new UnityRandomSource();
 
         [SerializeField]
         private EnemyData _data;
@@ -77,7 +78,8 @@ namespace ALS.Enemies
         {
             var wave = _director.Wave;
             var hp = Mathf.RoundToInt(_rules.CrawlerHp(wave));
-            _crawlers.Get().Activate(position, hp, _rules.CrawlerSpeed(wave));
+            var variation = CrawlerVariation.Roll(_random, _data.Feel);
+            _crawlers.Get().Activate(position, hp, _rules.CrawlerSpeed(wave), variation);
         }
 
         private void Update()

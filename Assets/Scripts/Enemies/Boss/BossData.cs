@@ -47,6 +47,9 @@ namespace ALS.Enemies
         private int _effectPoolSize = 2;
 
         [SerializeField]
+        private BossFeelData _feel;
+
+        [SerializeField]
         private BossStompData _stomp;
 
         [SerializeField]
@@ -73,6 +76,8 @@ namespace ALS.Enemies
         public int OrbCount => _orbCount;
 
         public int EffectPoolSize => _effectPoolSize;
+
+        public BossFeelData Feel => _feel;
 
         public BossStompData Stomp => _stomp;
 

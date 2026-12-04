@@ -22,3 +22,6 @@ MonoBehaviour:
   _stompImpulse: 0.8
   _roarImpulse: 0.6
   _shakeSeconds: 0.35
+  _landImpulse: 0.25
+  _bossStepImpulse: 0.12
+  _dustPoolSize: 4

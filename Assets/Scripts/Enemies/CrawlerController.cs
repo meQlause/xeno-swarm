@@ -7,11 +7,10 @@ namespace ALS.Enemies
 {
     public class CrawlerController : MonoBehaviour
     {
-        private const float MinHeadingSqr = 0.0001f;
-        private static readonly int _baseColorId = Shader.PropertyToID("_BaseColor");
         private static readonly int _attackId = Animator.StringToHash("Attack");
         private static readonly int _hitId = Animator.StringToHash("Hit");
         private static readonly int _deathId = Animator.StringToHash("Death");
+        private static readonly int _walkId = Animator.StringToHash("Walk");
 
         [SerializeField]
         private HealthComponent _healthComponent;
@@ -25,18 +24,24 @@ namespace ALS.Enemies
         [SerializeField]
         private Renderer _renderer;
 
+        [SerializeField]
+        private Transform _armature;
+
         private EnemyData _data;
         private CrawlerContext _context;
         private Action<CrawlerController> _release;
         private CrawlerSteering _steering;
         private CrawlerAttack _attack;
+        private CrawlerLocomotion _locomotion;
+        private CrawlerPose _pose;
         private FlowLayer _flow;
-        private MaterialPropertyBlock _flashBlock;
+        private HitFlash _flash;
+        private ArmatureRig _rig;
         private NeighbourSensor _sensor;
-        private Vector3 _kick;
         private AttackPhase _lastPhase;
         private float _speed;
-        private float _flashRemaining;
+        private float _bodyScale;
+        private float _yawRate;
         private float _corpseRemaining;
         private bool _isDead;
 
@@ -59,24 +64,29 @@ namespace ALS.Enemies
             _release = release;
             _steering = new CrawlerSteering(data.SeparationRadius, data.SeparationWeight);
             _attack = new CrawlerAttack(data.WindUpSeconds, data.CooldownSeconds);
+            _locomotion = new CrawlerLocomotion(data.Feel, data.TurnSpeed, data.Knockback, data.HitFlashSeconds);
+            _pose = new CrawlerPose(data.Feel, data.WindUpSeconds);
             _sensor = new NeighbourSensor(data.SeparationRadius, data.NeighbourMask, data.NeighbourCapacity);
-            _flashBlock = new MaterialPropertyBlock();
-            _flashBlock.SetColor(_baseColorId, data.FlashColor);
+            _flash = new HitFlash(_renderer, data.FlashColor, data.HitFlashSeconds);
+            _rig = new ArmatureRig(_armature);
             _healthComponent.Health.Damaged += OnDamaged;
             _healthComponent.Health.Died += OnDied;
         }
 
-        public void Activate(Vector3 position, int hp, float speed)
+        public void Activate(Vector3 position, int hp, float speed, CrawlerVariation variation)
         {
             transform.position = new Vector3(position.x, _data.GroundHeight, position.z);
-            _speed = speed;
+            _speed = speed * variation.Speed;
+            _bodyScale = variation.Scale;
             _isDead = false;
             _corpseRemaining = _data.CorpseSeconds;
-            _kick = Vector3.zero;
             _lastPhase = AttackPhase.Chase;
-            _flashRemaining = 0f;
-            _renderer.SetPropertyBlock(null);
+            _flash.Clear();
             _attack.Reset();
+            _locomotion.Reset();
+            _pose.Begin();
+            _animator.speed = _speed / _data.Feel.ClipSpeed;
+            _animator.Play(_walkId, 0, variation.CycleOffset);
             _body.enabled = true;
             _healthComponent.ResetHealth(hp);
         }
@@ -90,15 +100,26 @@ namespace ALS.Enemies
                 return;
             }
 
-            TickFlash(deltaTime);
+            _flash.Tick(deltaTime);
             var toTarget = _context.Target.position - transform.position;
             toTarget.y = 0f;
             var isInRange = toTarget.sqrMagnitude <= _data.AttackRange * _data.AttackRange;
             var phase = _attack.Tick(deltaTime, isInRange);
             React(phase, toTarget);
-            var heading = isInRange || phase == AttackPhase.WindUp ? toTarget : Walk(deltaTime);
-            ApplyKick(deltaTime);
-            Turn(heading, deltaTime);
+            var isAttacking = isInRange || phase == AttackPhase.WindUp;
+            var heading = isAttacking ? _locomotion.Hold(toTarget) : Walk(deltaTime);
+            transform.position += _locomotion.KickStep(deltaTime);
+            _yawRate = _locomotion.Turn(transform, heading, deltaTime);
+        }
+
+        private void LateUpdate()
+        {
+            _pose.Step(Time.deltaTime, _yawRate, _attack.Phase);
+            if (_pose.NeedsApply)
+            {
+                var euler = new Vector3(_pose.SpinDegrees, 0f, _pose.RollDegrees);
+                _rig.Apply(_pose.Offset, euler, _bodyScale * _pose.Scale.x);
+            }
         }
 
         private void React(AttackPhase phase, Vector3 toTarget)
@@ -122,71 +143,52 @@ namespace ALS.Enemies
             var position = transform.position;
             var neighbours = _sensor.Gather(position, _body);
             var goal = position + _flow.Heading(position, _context.Target.position);
-            var velocity = _steering.Compute(position, goal, neighbours, _speed);
+            var desired = _steering.Compute(position, goal, neighbours, _speed);
+            var velocity = _locomotion.Advance(deltaTime, desired);
             transform.position = position + (velocity * deltaTime);
             return velocity;
-        }
-
-        private void Turn(Vector3 heading, float deltaTime)
-        {
-            if (heading.sqrMagnitude < MinHeadingSqr)
-            {
-                return;
-            }
-
-            var goal = Quaternion.LookRotation(heading);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, goal, _data.TurnSpeed * deltaTime);
-        }
-
-        private void ApplyKick(float deltaTime)
-        {
-            var step = Vector3.ClampMagnitude(_kick, _data.Knockback * deltaTime / _data.HitFlashSeconds);
-            transform.position += step;
-            _kick -= step;
-        }
-
-        private void TickFlash(float deltaTime)
-        {
-            if (_flashRemaining <= 0f)
-            {
-                return;
-            }
-
-            _flashRemaining -= deltaTime;
-            if (_flashRemaining <= 0f)
-            {
-                _renderer.SetPropertyBlock(null);
-            }
         }
 
         private void TickCorpse(float deltaTime)
         {
             _corpseRemaining -= deltaTime;
+            if (_pose.HasLaunchEnded)
+            {
+                BurstIntoGibs();
+            }
+
             if (_corpseRemaining <= 0f)
             {
                 _release(this);
             }
         }
 
+        private void BurstIntoGibs()
+        {
+            var visual = transform.position + transform.TransformVector(_pose.Offset);
+            _pose.Land();
+            _context.DeathEffects.Play(visual, Quaternion.identity);
+            _context.Gibs.Play(visual, Quaternion.identity);
+        }
+
         private void OnDamaged(DamageInfo info)
         {
             Damaged?.Invoke(info);
-            _flashRemaining = _data.HitFlashSeconds;
-            _renderer.SetPropertyBlock(_flashBlock);
+            _flash.Start();
             _animator.Play(_hitId, 0, 0f);
+            _pose.Punch(info.IsCrit);
             var direction = info.Direction;
             direction.y = 0f;
-            _kick = direction.normalized * _data.Knockback;
+            _locomotion.Hit(direction);
         }
 
         private void OnDied()
         {
             _isDead = true;
             _body.enabled = false;
-            _renderer.SetPropertyBlock(null);
+            _flash.Clear();
             _animator.Play(_deathId, 0, 0f);
-            _context.DeathEffects.Play(transform.position, Quaternion.identity);
-            _context.Gibs.Play(transform.position, Quaternion.identity);
+            _pose.Launch(transform.InverseTransformDirection(_locomotion.Kick));
             Died?.Invoke(transform.position);
         }
     }

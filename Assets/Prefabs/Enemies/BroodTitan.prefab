@@ -314,6 +314,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8344161527624261669, guid: cb352619b29220d418310322c4741a6a, type: 3}
   m_PrefabInstance: {fileID: 6310171535667881414}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &3217918397636760243 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8879528566716807029, guid: cb352619b29220d418310322c4741a6a, type: 3}
+  m_PrefabInstance: {fileID: 6310171535667881414}
+  m_PrefabAsset: {fileID: 0}
 --- !u!137 &3299268070929303368 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8816747626197443214, guid: cb352619b29220d418310322c4741a6a, type: 3}
@@ -404,6 +409,7 @@ MonoBehaviour:
   _animator: {fileID: 6924670983729583805}
   _body: {fileID: 5020153187558289433}
   _renderer: {fileID: 3299268070929303368}
+  _armature: {fileID: 3217918397636760243}
   _muzzle: {fileID: 2620621261352830435}
   _warningRing: {fileID: 8901575325030917467}
   _globPrefab: {fileID: 3778006914352182484, guid: 3cdcabc915ee02547b32cee484985a96, type: 3}

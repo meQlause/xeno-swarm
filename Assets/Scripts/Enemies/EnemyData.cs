@@ -32,7 +32,7 @@ namespace ALS.Enemies
         private float _corpseSeconds = 3f;
 
         [SerializeField]
-        private float _turnSpeed = 720f;
+        private float _turnSpeed = 360f;
 
         [SerializeField]
         private float _groundHeight;
@@ -48,6 +48,9 @@ namespace ALS.Enemies
 
         [SerializeField]
         private Color _flashColor = Color.white;
+
+        [SerializeField]
+        private CrawlerFeelData _feel;
 
         public float AttackRange => _attackRange;
 
@@ -78,5 +81,7 @@ namespace ALS.Enemies
         public LayerMask NeighbourMask => _neighbourMask;
 
         public Color FlashColor => _flashColor;
+
+        public CrawlerFeelData Feel => _feel;
     }
 }

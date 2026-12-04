@@ -8,7 +8,6 @@ namespace ALS.Enemies
 {
     public class BossController : MonoBehaviour
     {
-        private const float MinHeadingSqr = 0.0001f;
         private static readonly int _deathId = Animator.StringToHash("Death");
         private static readonly int[] _clipIds =
         {
@@ -32,6 +31,9 @@ namespace ALS.Enemies
         private Renderer _renderer;
 
         [SerializeField]
+        private Transform _armature;
+
+        [SerializeField]
         private Transform _muzzle;
 
         [SerializeField]
@@ -46,6 +48,8 @@ namespace ALS.Enemies
         private AcidSpitter _spitter;
         private FlowLayer _flow;
         private HitFlash _flash;
+        private BossPose _pose;
+        private ArmatureRig _rig;
         private BossAttack _lastAttack;
         private float _corpseRemaining;
         private bool _isDead;
@@ -69,6 +73,7 @@ namespace ALS.Enemies
             _flow = flow;
             _spitter = new AcidSpitter(data.Spit, context, _globPrefab, spawner);
             _flash = new HitFlash(_renderer, data.FlashColor, data.HitFlashSeconds);
+            _rig = new ArmatureRig(_armature);
             var diameter = data.Stomp.Radius * 2f;
             _warningRing.localScale = new Vector3(diameter, 1f, diameter);
             Health.Damaged += OnDamaged;
@@ -81,6 +86,7 @@ namespace ALS.Enemies
             gameObject.SetActive(true);
             _isDead = false;
             _corpseRemaining = _data.CorpseSeconds;
+            _pose = new BossPose(_data.Feel);
             _flash.Clear();
             _warningRing.gameObject.SetActive(false);
             _body.enabled = true;
@@ -118,7 +124,13 @@ namespace ALS.Enemies
                 transform.position += heading * (_data.Speed * deltaTime);
             }
 
-            Turn(toTarget, deltaTime);
+            HeadingTurn.Apply(transform, toTarget, _data.TurnSpeed * deltaTime);
+        }
+
+        private void LateUpdate()
+        {
+            _pose.Step(Time.deltaTime, _brain.CurrentAttack);
+            _rig.Apply(Vector3.up * _pose.Lift, Vector3.right * _pose.Pitch, 1f);
         }
 
         private void PlayClip()
@@ -130,17 +142,6 @@ namespace ALS.Enemies
             }
         }
 
-        private void Turn(Vector3 heading, float deltaTime)
-        {
-            if (heading.sqrMagnitude < MinHeadingSqr)
-            {
-                return;
-            }
-
-            var goal = Quaternion.LookRotation(heading);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, goal, _data.TurnSpeed * deltaTime);
-        }
-
         private void ShowWarning()
         {
             _warningRing.gameObject.SetActive(true);
@@ -148,6 +149,7 @@ namespace ALS.Enemies
 
         private void Stomp()
         {
+            _pose.Slam();
             _warningRing.gameObject.SetActive(false);
             _context.Effects.Stomp.Play(transform.position, Quaternion.identity);
             Stomped?.Invoke();

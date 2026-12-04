@@ -1,3 +1,4 @@
+using ALS.Audio;
 using ALS.Combat;
 using ALS.Enemies;
 using ALS.Feedback;
@@ -27,6 +28,7 @@ namespace ALS.Game
             player.Damaged += _ => Hit(_data.PlayerHurtHitstop, _data.PlayerHurtImpulse);
             props.BarrelExploded += _ => Hit(_data.BarrelHitstop, _data.ExplosionImpulse);
             bosses.Spawned += _ => _shaker.Shake(_data.RoarImpulse);
+            bosses.Created += boss => boss.GetComponent<Footsteps>().Stepped += BossStep;
             bosses.Stomped += () => _shaker.Shake(_data.StompImpulse);
             bosses.Died += (_, _) => _hitstop.Request(_data.BossDeathHitstop);
         }
@@ -38,6 +40,11 @@ namespace ALS.Game
                 dust.Play(position);
                 _shaker.Shake(_data.LandImpulse);
             };
+        }
+
+        private void BossStep()
+        {
+            _shaker.Shake(_data.BossStepImpulse);
         }
 
         private void Hit(float hitstopSeconds, float impulse)

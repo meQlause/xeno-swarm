@@ -26,6 +26,7 @@ MonoBehaviour:
   _corpseSeconds: 4
   _orbCount: 20
   _effectPoolSize: 2
+  _feel: {fileID: 11400000, guid: 6595c192ea849e047a16dcd202197116, type: 2}
   _stomp:
     _range: 5
     _telegraphSeconds: 0.8

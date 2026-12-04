@@ -63,6 +63,14 @@ Rapid Fire raises shots per s but not heat per shot, so it overheats sooner (tra
 - Navigation (`Enemies/Navigation`, namespace `ALS.Navigation`, data `NavSettings`): a grid flow field. `NavGrid` 0.5 m cells over a 37 m square, baked at start with `Physics.CheckBox` on the Props layer, obstacles inflated by the agent radius (crawler 0.35 m, boss 1.2 m, two layers). `FlowField` (8-neighbour, 10/14 costs, no corner cutting, ring-buffer queue, zero allocation) is rebuilt toward the player's cell at most every 0.2 s, only when the player changes cell or a prop breaks. A crawler or the boss walks along the direction of its cell; within 2 m with a clear grid line of sight it seeks the player directly. Breaking a barricade, barrel or crystal re-bakes only the cells around it. Unreachable cells point straight at the player; a blocked target uses the nearest walkable cell; a blocked cell points to its best walkable neighbour, so knockback cannot trap a crawler.
 - Attack: in range 1.2 m → 0.4 s wind-up (Attack clip) → 10 damage → 1 s cooldown.
 - Hit: white flash 0.06 s + knockback. Death: gibs + `VFX_CrawlerDeath`, drops 1 XP orb.
+- Feel (visual only on the `Armature` child, `CrawlerPose` springs = `SecondOrderDynamics` in LateUpdate, data `CrawlerFeelData`; colliders, hit test and flow-field movement unchanged except where stated):
+  - Per individual at spawn (`CrawlerVariation`): speed +-10 percent (gameplay), scale +-8 percent, random animation cycle offset, animator speed = actual speed / 3.5 m/s.
+  - Turning: max 360 deg/s (`EnemyData.TurnSpeed`) and velocity acceleration limit 25 m/s^2 (`CrawlerLocomotion`); body rolls into turns up to 12 degrees (full at 360 deg/s), spring f 4 Hz, zeta 0.7.
+  - Emerge: visual y -0.6 m to 0 with overshoot, spring f 2.5 Hz, zeta 0.5 (about 0.4 s to first reach 0); gameplay unchanged.
+  - Attack: wind-up backs the visual off 0.2 m (smoothstep over 0.4 s); strike lunges 0.6 m in 0.12 s (ease-in cubic from the back-off), recovers in 0.3 s. The hit test stays at range 1.2 m.
+  - Hit: scale punch 1 to 1.15 and back (spring f 5 Hz, zeta 0.4; crit x2 = 1.3), stagger speed x0.4 for 0.15 s (gameplay), knockback as before.
+  - Death: visual launched along the hit direction plus up at 4 m/s with gravity 9.81 and spin 720 deg/s for 0.15 s, then `VFX_CrawlerDeath` and gibs play at the visual position (Died event, XP and kill count fire immediately).
+  - Poses stop updating and writing transforms once settled (`CrawlerPose.NeedsApply`).
 
 **Waves** — data `WaveTable` (plain C# `WaveRules`, tested first)
 - Crawlers in wave `n`: `12 + 6 × (n − 1)`. Spawn rate `min(4 + 0.5 × (n − 1), 12)` per s. Alive cap 150.
@@ -75,6 +83,7 @@ Rapid Fire raises shots per s but not heat per shot, so it overheats sooner (tra
 - Player within 5 m → Stomp: 0.8 s red ring warning, 25 damage in 4 m, `VFX_BossStomp`.
 - Otherwise every 3 s, alternating: Spit (3 `AcidGlob`, 20° fan, 15 damage each, `VFX_AcidHit`) or Spawn (8 crawlers).
 - Death: `BroodTitan_Gibs` + `VFX_BossDeath` + long hitstop.
+- Heavy feel (visual only on the `Armature` child, `BossPose` spring f 1.4 Hz, zeta 0.55, data `BossFeelData`; attack timings unchanged): during the 1.5 s roar the body rears up (pitch -22 degrees, lift 0.35 m); during the 0.8 s stomp telegraph it rises 0.5 m and leans back 12 degrees, the stomp slams it down (kick 9 degrees, 0.3 m). Every footstep (`Footsteps.Step` animation event) gives a camera impulse 0.12 (`FeedbackData.BossStepImpulse`).
 
 ## 5. Progression (`ALS.Progression`, plain C#, tested first) — data `ProgressionData`, `UpgradeData`
 - XP orbs (`VFX_XPOrb`): pulled in within 3 m at 15 m/s, `pickup_xp`. Cap 200 orbs on the ground (oldest merges).
