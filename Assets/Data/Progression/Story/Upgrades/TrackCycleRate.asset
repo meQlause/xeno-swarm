@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c7e720cb8364a24b978c460f8e22c36, type: 3}
   m_Name: TrackCycleRate
   m_EditorClassIdentifier: ALS.Progression::ALS.Progression.WeaponUpgradeTrack
-  _id: fire_rate
+  _id: pistol.fire_rate
+  _weaponId: pistol
   _title: 'Cycle Rate'
   _effect: 1
   _scrapCosts:

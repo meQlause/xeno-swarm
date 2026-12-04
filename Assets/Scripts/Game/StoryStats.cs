@@ -33,16 +33,37 @@ namespace ALS.Game
                 }
             }
 
+            ApplyTracks();
+            ApplyHealth();
+            ApplyAmmo();
+        }
+
+        private void ApplyTracks()
+        {
+            var loadout = _ledgers.Loadout;
             foreach (var track in _defs.Tracks)
             {
+                if (!TrackScope.Applies(track.WeaponId, track.Effect, loadout.ActiveWeaponId, loadout.HeavyId))
+                {
+                    continue;
+                }
+
                 var tier = _ledgers.Upgrades.Tier(track.TrackId);
                 for (var index = 0; index < tier; index++)
                 {
                     _stats.Apply(track.Effect, track.AmountAt(index));
                 }
             }
+        }
 
-            ApplyHealth();
+        private void ApplyAmmo()
+        {
+            var data = _defs.Catalog.Find(_ledgers.Loadout.HeavyId);
+            if (data != null)
+            {
+                var reserve = Mathf.RoundToInt(data.MaxReserve * (1f + _stats.AmmoCapacityBonus));
+                _ledgers.Loadout.SetCapacity(data.MagazineSize, reserve);
+            }
         }
 
         private void ApplyNode(SkillEffectEntry[] effects)

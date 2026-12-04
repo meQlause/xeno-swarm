@@ -254,8 +254,8 @@ sfx, shaker, HUD) and ticks from `StoryKit.Update`. Skills are Story only.
 - **Unstoppable**: while planted, move scale 0.35 instead of 0; Run & Gun keeps working because it reads real speed.
 - Effects reused: Shockwave VFX_BossStomp, Echo VFX_ElectricSparks and VFX_BarrelExplosion, Blitz VFX_PlasmaHit, Last Breath VFX_LevelUp. Every skill has its own `SoundId` with 3 generated variations (Shockwave, EchoDeploy, EchoBlast, SiegePlant, SiegeUnplant, BraceReady, PerfectDodge, LastBreath, SixthSense, FlickerRoll, DancerShot, BlitzPunch).
 
-**TODO (not built):** the "bigger bolts" visual of Big Bore, all skills play-tested (hologram look and skill sounds especially). Weapons other than the Plasma Blaster do not exist yet, so
-the three tracks (below) apply to the blaster only. No pickup sound or collect VFX yet.
+**TODO (not built):** the "bigger bolts" visual of Big Bore, all skills play-tested (hologram look and skill sounds especially). Heavy weapons: see 9f. The
+pistol tracks below stay as they were. No pickup sound or collect VFX yet.
 
 **Workbench and weapon upgrades.** `Workbench` prefab = art + `Checkpoint` (save point, refills on first reach, must
 also be added to `ChapterDirector._checkpoints` with a unique id) + `Workbench` (presence check against the
@@ -265,7 +265,7 @@ close. The screen (ALS.UI, `StoryUi` prefab inside `StoryKit`) has a SKILLS tab 
 colour = branch, dimmed = available/locked, cost under the name; tap a node for the detail panel with UNLOCK), a WEAPON
 tab (three `UpgradeRow`s), RESPEC, CLOSE and an Ember/Scrap line. `GameBootstrap` passes the data; UI never sees
 Progression types (`SkillNodeData`, `UpgradeRowData`, `SkillLinkData` view classes).
-Weapon tracks (`WeaponUpgradeTrack` SO, Scrap, bought in order, not refundable): Plasma Damage +15% per tier (30/60/100),
+Weapon tracks (section 9f replaces the global tracks with per-weapon ones; the pistol keeps these numbers): Plasma Damage +15% per tier (30/60/100),
 Cycle Rate +10% fire rate per tier (40/80/120), Heat Sink -10% heat per shot per tier (30/60/100); total 620 Scrap.
 Rebuild the prefabs after changing the UI code: menu `ALS/Story/Build Progression Prefabs`
 (`StoryPrefabBuilder`); the SO assets under `Assets/Data/Progression/Story/` are authored directly.
@@ -274,6 +274,80 @@ Chapters are streamed area by area: `ZoneStreamer` keeps the current area plus `
 1 and 1) as additive scenes, `StreamingPlan` (pure, tested) decides the next load or unload, and respawn loads the checkpoint's
 area before placing Kai behind a short fade. Full description, authoring steps and the
 `ALS/Streaming/Split Chapter Into Areas` tool: `MAPS.md`, section "Zone streaming (all chapters)".
+
+## 9f. Weapons, ammo and upgrades (`ALS.Weapons`, `ALS.Game`, `ALS.UI`) - data `HeavyWeaponData`, `WeaponCatalog`
+Story mode only (Survival keeps the single Plasma Blaster and the card upgrades). Replaces the global weapon tracks of 9c.
+
+**Loadout** (`WeaponLoadout`, pure, state lives in `StoryInventory`: `HeavyId`, `HeavyMagazine`, `HeavyReserve`, `Weapons`).
+- Slot 1 is always the plasma pistol (unlimited, overheats through `HeatGauge`, numbers unchanged from section 3).
+- Slot 2 holds at most one heavy weapon with limited ammo (magazine + reserve). `Equip` swaps: the old heavy is raised
+  through `Displaced(HeavyStack)` and `HeavyPickups` drops it as a world pickup with its ammo. Equipping the same weapon id
+  adds the ammo to the reserve instead (capped at max, a full weapon ignores the pickup).
+- `Toggle()` switches slots (refused without a heavy or with an empty one). An empty heavy (magazine and reserve 0)
+  auto-switches to the pistol on the last shot. Events: `ActiveChanged` (slot or heavy), `AmmoChanged`, `Displaced`.
+  The HUD swap button only has to call `WeaponLoadout.Toggle()` (NOT built, see TODO).
+- Magazine empty with reserve left: automatic reload (`ReloadSeconds`), no firing meanwhile. Persisted with the save.
+- The pistol is suppressed (`WeaponMount.IsSuppressed`) while slot 2 is active; heat keeps cooling.
+
+**Heavy weapons** (data-driven `HeavyWeaponData` SOs in `Assets/Data/Weapons/Heavy/`, each with a `WeaponData` bolt asset
+reused by the bolt/blast systems). Three firing strategies behind `IHeavyFire`: `VolleyFire` (pooled `PlasmaBolt`s, N
+pellets fanned + random spread), `LobFire` (pooled `PlasmaGrenade`, ballistic arc `LobRules`, `BoltBlast` on impact, the
+blast also hurts Kai through `BlastMask`), `ConeFire` (cone test `Cone` on the ground plane + `FlameBurn` damage over time
+through `BurnLedger`). `HeavyMount` owns trigger, charge (`ChargeTimer`, charge time shortens with fire rate bonus), reload.
+| Weapon | Behaviour | Damage | Rate | Magazine / reserve | Notes | Price / refill |
+|--------|-----------|--------|------|--------------------|-------|----------------|
+| Assault Rifle (`rifle`) | single bolt, 0.8 deg spread, 24 m, 55 m/s | 14 | 10/s | 30 / 150 | fast, accurate | 200 / 60 |
+| Shotgun (`shotgun`) | 8 pellets fanned 4.5 deg apart + 3 deg spread, 9 m | 9 x 8 | 1.6/s | 6 / 36 | every pellet pushes 1.5 m (`AlwaysStagger`) | 250 / 50 |
+| Plasma Grenade Launcher (`launcher`) | lobbed 14 m in 0.8 s, blast 3.5 m | 60 blast | 1.2/s | 4 / 16 | hurts Kai like other blasts | 350 / 90 |
+| Railgun (`railgun`) | hold 1.2 s to charge, 140 m/s, 40 m, pierces every enemy | 90 | 1 charge | 3 / 15 | blocked by terrain and props (`PiercesEnemiesOnly`) | 600 / 100 |
+| Flamer (`flamer`) | cone 5.5 m, 20 deg half angle | 5 per tick + burn 2 per 0.5 s for 3 s | 12/s | 100 / 300 | short range | 400 / 70 |
+Chapter plan: Ch1 rifle (locked cache, placed `Pickup_rifle`) and shotgun (`IsListedInShop`, buyable at the workbench);
+launcher Ch3, flamer Ch4, railgun Ch6 as chapter finds (placed pickups). A weapon that is not listed and not owned does not
+appear at the workbench; set `IsListedInShop` (or find it) when the chapter opens. A lost weapon can be bought back at its
+price once owned. Pickup reserve of a placed heavy = `PickupReserveShare` (50%) of its max reserve.
+
+**Ammo.** `IAmmoReceiver` (Core): `bool AddAmmoShare(float share)`. `WeaponLoadout` implements it: adds
+`ceil(maxReserve x share)` to the current heavy reserve, returns false (pickup stays in the world) without a heavy, with a
+full reserve or a share <= 0. An ammo pickup prefab only needs a reference to the receiver (given by `GameBootstrap` /
+`StoryKit`: `StoryLedgers.Loadout`) and a share (suggested 25%). Refills at the workbench cost Scrap in proportion to the
+missing rounds (`AmmoPricing.RefillCost`, at least 1, full price in `HeavyWeaponData.RefillPrice`).
+
+**Upgrades.** One `WeaponUpgradeTrack` per weapon and stat (`_weaponId`, ids `<weapon>.<stat>`), tiers bought in order for
+Scrap, 3 tiers each, 9 per weapon:
+| Weapon | Damage +15% / tier | Fire rate +10% / tier | Third track | Costs (damage = fire rate, ammo x0.75) |
+|--------|--------------------|-----------------------|-------------|----------------------------------------|
+| Pistol | 30/60/100 | 40/80/120 | Heat Sink -10% heat / tier, 30/60/100 | existing prices (620 total) |
+| Rifle, Shotgun | 40/80/140 | | Ammo Capacity +25% max reserve / tier, 30/60/105 | 260 + 260 + 195 |
+| Launcher | 60/120/200 | | ammo 45/90/150 | |
+| Railgun | 70/140/240 | | ammo 50/105/180 | |
+| Flamer | 50/100/170 | | ammo 40/75/130 | |
+`StoryStats.Apply` applies the tiers of the ACTIVE weapon only (`TrackScope`), plus the Ammo Capacity tiers of the held
+heavy at all times (`UpgradeEffect.AmmoCapacity`, `StatModifiers.AmmoCapacityBonus`, sets `WeaponLoadout.SetCapacity`).
+It reruns on every `ActiveChanged`, so skills, crits and stance still stack on top. Old saves: `UpgradeIdMigration`
+rewrites the legacy global ids `damage`, `fire_rate`, `heat` to `pistol.<id>` when `StoryProgress` loads (idempotent,
+tested); old saves without weapon fields load with only the pistol owned.
+`StoryInventory` (save): `Weapons` (owned ids, the pistol is implicit), `HeavyId`, `HeavyMagazine`, `HeavyReserve`.
+Ownership: found or bought (`Equip` adds it). `WeaponShop.TryBuy` costs `ScrapPrice`, equips with full ammo (drops the old
+heavy), refused for a weapon already held, not listed and not owned, or without enough Scrap.
+
+**Signature mods** (design + data in `SignatureInfo` on every `HeavyWeaponData` and `WeaponCatalog._pistolSignature`; unlocked
+when all 9 tiers of that weapon are bought, `WeaponInfo.IsSignatureUnlocked`, shown on the workbench page). Effects are NOT built:
+pistol Charged Shot (hold fire to charge one heavy piercing shot; next step: reuse `ChargeTimer` in `WeaponMount` and a
+piercing `PlasmaBolt` with `BasePierce`, it needs a pistol hold input state so it was left out), rifle Piercing Rounds
+(pierce 2), shotgun Incendiary Pellets (`FlameBurn` on pellet hits), launcher Cluster Bomblets (child blasts on impact),
+railgun Chain Arc (lightning to enemies near each pierced target), flamer Lingering Fire (burning ground patches).
+
+**Workbench UI.** The WEAPON page has a weapon selector (pistol, owned and listed heavies), the selected weapon's three
+upgrade rows, and a panel with ammo, signature status and the BUY or REFILL button. `WeaponPagePresenter` (Game) builds the
+data (`WeaponPageData`, `WeaponTabData`, `WeaponPanelData`), UI never sees `ALS.Weapons` or `ALS.Progression` types.
+Authoring: menu `ALS/Story/Build Weapon Assets` creates the data (`HeavySpecs` is the source table), menu
+`ALS/Story/Build Progression Prefabs` rebuilds `StoryKit` (HeavyMount, tracks, catalog, drop prefab), the workbench UI,
+`PlasmaGrenade` and the `Pickup_<weapon>` placeables. Placeables need a unique `_id` per instance (saved as `pickup:<id>`).
+
+**TODO (not built):** HUD swap button, heavy ammo and charge HUD, weapon world models (pickups are cyan placeholder
+boxes, the player has no heavy model), heavy-specific shot sounds, recoil and shake (heavy reuses the pistol Shot sound),
+reload sound, the locked cache that holds the Ch1 rifle, the signature effects, flame cone line-of-sight against walls,
+ammo pickup prefab (`IAmmoReceiver` consumer).
 
 ## 10. Implementation tasks (one agent each, run in order, each ends with `lint.ps1` green + play-test)
 | # | Task | Module | Done when |

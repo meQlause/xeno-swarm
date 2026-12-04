@@ -1,5 +1,6 @@
 using ALS.Core;
 using ALS.Progression;
+using ALS.Weapons;
 
 namespace ALS.Game
 {
@@ -17,6 +18,8 @@ namespace ALS.Game
             }
 
             Upgrades = new UpgradeLedger(tracks, inventory, Wallet);
+            Loadout = new WeaponLoadout(inventory);
+            Shop = new WeaponShop(defs.Catalog, inventory, Wallet, Loadout);
         }
 
         public StoryInventory Inventory { get; }
@@ -26,5 +29,9 @@ namespace ALS.Game
         public SkillLedger Skills { get; }
 
         public UpgradeLedger Upgrades { get; }
+
+        public WeaponLoadout Loadout { get; }
+
+        public WeaponShop Shop { get; }
     }
 }

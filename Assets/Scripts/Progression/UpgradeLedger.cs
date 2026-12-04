@@ -34,6 +34,19 @@ namespace ALS.Progression
             return Math.Min(count, _costs[trackId].Length);
         }
 
+        public bool AreMaxed(IEnumerable<string> trackIds)
+        {
+            foreach (var trackId in trackIds)
+            {
+                if (!IsMaxed(trackId))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
         public bool IsMaxed(string trackId)
         {
             return Tier(trackId) >= _costs[trackId].Length;

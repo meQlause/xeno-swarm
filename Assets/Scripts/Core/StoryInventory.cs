@@ -22,6 +22,18 @@ namespace ALS.Core
         [SerializeField]
         private ActiveKind _activeSkill;
 
+        [SerializeField]
+        private List<string> _weapons = new List<string>();
+
+        [SerializeField]
+        private string _heavyId;
+
+        [SerializeField]
+        private int _heavyMagazine;
+
+        [SerializeField]
+        private int _heavyReserve;
+
         public ActiveKind ActiveSkill
         {
             get => _activeSkill;
@@ -40,8 +52,41 @@ namespace ALS.Core
             set => _ember = value;
         }
 
+        public string HeavyId
+        {
+            get => _heavyId ?? string.Empty;
+            set => _heavyId = value;
+        }
+
+        public int HeavyMagazine
+        {
+            get => _heavyMagazine;
+            set => _heavyMagazine = value;
+        }
+
+        public int HeavyReserve
+        {
+            get => _heavyReserve;
+            set => _heavyReserve = value;
+        }
+
         public List<string> Skills => _skills ??= new List<string>();
 
         public List<string> Upgrades => _upgrades ??= new List<string>();
+
+        public List<string> Weapons => _weapons ??= new List<string>();
+
+        public bool OwnsWeapon(string weaponId)
+        {
+            return weaponId == WeaponIds.Pistol || Weapons.Contains(weaponId);
+        }
+
+        public void AddWeapon(string weaponId)
+        {
+            if (!OwnsWeapon(weaponId))
+            {
+                Weapons.Add(weaponId);
+            }
+        }
     }
 }

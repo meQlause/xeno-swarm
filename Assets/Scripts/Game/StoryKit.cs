@@ -2,6 +2,7 @@ using ALS.Combat;
 using ALS.Core;
 using ALS.Progression;
 using ALS.UI;
+using ALS.Weapons;
 using UnityEngine;
 
 namespace ALS.Game
@@ -13,6 +14,15 @@ namespace ALS.Game
 
         [SerializeField]
         private WeaponUpgradeTrack[] _tracks;
+
+        [SerializeField]
+        private WeaponCatalog _catalog;
+
+        [SerializeField]
+        private HeavyMount _heavy;
+
+        [SerializeField]
+        private HeavyPickup _dropPrefab;
 
         [SerializeField]
         private StoryEconomyData _economy;
@@ -36,6 +46,9 @@ namespace ALS.Game
         private SkillFx _fx;
 
         private StoryPickups _pickups;
+        private HeavyPickups _heavyPickups;
+        private StoryLedgers _ledgers;
+        private StoryProgress _progress;
         private SkillKit _skills;
         private SessionServices _services;
         private TimeScaleController _scale;
@@ -48,12 +61,15 @@ namespace ALS.Game
         )
         {
             _services = services;
-            var defs = new StoryDefinitions(_tree, _tracks, _economy);
+            var defs = new StoryDefinitions(_tree, _tracks, _economy, _catalog);
             var ledgers = new StoryLedgers(defs, chapter.Progress.Inventory);
             var stats = new StoryStats(defs, ledgers, services.Stats, player.Health);
             stats.Apply();
             ledgers.Skills.Changed += stats.Apply;
             ledgers.Upgrades.Changed += stats.Apply;
+            ledgers.Loadout.ActiveChanged += stats.Apply;
+            _ledgers = ledgers;
+            _progress = chapter.Progress;
             var presenter = new SkillScreenPresenter(_ui.Screen, defs, ledgers, services.Stats);
             var flow = new WorkbenchFlow(states, _ui, chapter, presenter);
             flow.Bind(FindObjectsByType<Workbench>(), player.transform);
@@ -69,6 +85,7 @@ namespace ALS.Game
             var feedback = new SkillFeedback(outputs.Sfx, outputs.Shaker, outputs.Banner, _fx);
             _skills = new SkillKit(new SkillRig(_services.Stats, scene, world, feedback), _tuning, _active, _ui.Hud);
             _skills.Bind();
+            BindHeavy(scene, outputs);
         }
 
         private void Update()
@@ -77,6 +94,17 @@ namespace ALS.Game
             {
                 _skills.Tick(Time.deltaTime, _scale.Current > 0f ? Time.unscaledDeltaTime : 0f);
             }
+        }
+
+        private void BindHeavy(SkillScene scene, SkillOutputs outputs)
+        {
+            var random = _services.Random;
+            var weapons = new WeaponServices(new DamageRules(random), random, _services.Stats, Camera.main.transform);
+            var rig = new HeavyRig(scene.Player, weapons, _services.Spawner, scene.Weapon.Muzzle);
+            _heavy.Bind(rig, _ledgers.Loadout);
+            HeavyWiring.Bind(_ledgers.Loadout, scene.Weapon, _heavy, outputs.Sfx);
+            _heavyPickups = new HeavyPickups(_catalog, _ledgers.Loadout, _dropPrefab, _services.Spawner);
+            _heavyPickups.BindPlaced(FindObjectsByType<HeavyPickup>(), _progress, scene.Player.transform);
         }
 
         private void BindPickups(StoryDefinitions defs, Wallet wallet, SessionServices services, Transform player)

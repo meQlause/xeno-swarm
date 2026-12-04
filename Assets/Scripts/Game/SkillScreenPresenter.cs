@@ -8,10 +8,9 @@ namespace ALS.Game
     public class SkillScreenPresenter
     {
         private readonly SkillTreeScreen _screen;
-        private readonly StoryDefinitions _defs;
         private readonly StoryLedgers _ledgers;
         private readonly SkillNodeData[] _nodes;
-        private readonly UpgradeRowData[] _rows;
+        private readonly WeaponPagePresenter _weapons;
         private readonly StatModifiers _stats;
 
         public SkillScreenPresenter(
@@ -22,15 +21,16 @@ namespace ALS.Game
         )
         {
             _screen = screen;
-            _defs = defs;
             _ledgers = ledgers;
             _stats = stats;
             _nodes = BuildNodes(defs.Tree.Nodes);
-            _rows = BuildRows(defs.Tracks);
+            _weapons = new WeaponPagePresenter(defs, ledgers);
             screen.Build(_nodes, BuildLinks(defs.Tree));
             screen.UnlockRequested += id => _ledgers.Skills.TryUnlock(id);
             screen.UpgradeRequested += id => _ledgers.Upgrades.TryBuy(id);
             screen.RespecRequested += () => _ledgers.Skills.Respec();
+            screen.WeaponPicked += OnWeaponPicked;
+            screen.WeaponActionPressed += OnWeaponAction;
             screen.ActivePicked += OnActivePicked;
             ledgers.Wallet.Changed += (_, _) => Refresh();
             ledgers.Skills.Changed += Refresh;
@@ -44,14 +44,11 @@ namespace ALS.Game
                 data.State = _ledgers.Skills.StateOf(data.NodeId);
             }
 
-            for (var index = 0; index < _rows.Length; index++)
-            {
-                var track = _defs.Tracks[index];
-                _rows[index].Tier = _ledgers.Upgrades.Tier(track.TrackId);
-                _rows[index].NextCost = _ledgers.Upgrades.NextCost(track.TrackId);
-            }
-
-            _screen.Refresh(_rows, _ledgers.Wallet.Balance(Currency.Ember), _ledgers.Wallet.Balance(Currency.Scrap));
+            _screen.Refresh(
+                _weapons.Build(),
+                _ledgers.Wallet.Balance(Currency.Ember),
+                _ledgers.Wallet.Balance(Currency.Scrap)
+            );
             RefreshActivePicker();
         }
 
@@ -72,22 +69,6 @@ namespace ALS.Game
             }
 
             return data;
-        }
-
-        private static UpgradeRowData[] BuildRows(WeaponUpgradeTrack[] tracks)
-        {
-            var rows = new UpgradeRowData[tracks.Length];
-            for (var index = 0; index < rows.Length; index++)
-            {
-                rows[index] = new UpgradeRowData
-                {
-                    TrackId = tracks[index].TrackId,
-                    Title = tracks[index].Title,
-                    TierCount = tracks[index].TierCount,
-                };
-            }
-
-            return rows;
         }
 
         private static SkillLinkData[] BuildLinks(SkillTree tree)
@@ -113,6 +94,18 @@ namespace ALS.Game
             var hasEcho = _stats.IsActive(UpgradeEffect.Echo);
             var equipped = ActiveSlot.Resolve(_ledgers.Inventory.ActiveSkill, hasShockwave, hasEcho);
             _screen.ShowActivePicker(hasShockwave && hasEcho, equipped == ActiveKind.Echo ? 1 : 0);
+        }
+
+        private void OnWeaponPicked(int index)
+        {
+            _weapons.Select(index);
+            Refresh();
+        }
+
+        private void OnWeaponAction()
+        {
+            _weapons.Act();
+            Refresh();
         }
 
         private void OnActivePicked(int index)

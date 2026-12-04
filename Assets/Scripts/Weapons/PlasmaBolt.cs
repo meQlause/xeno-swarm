@@ -48,10 +48,10 @@ namespace ALS.Weapons
         {
             _shooter = shooter;
             _travelled = 0f;
-            _pierceLeft = _services.Stats.Pierce;
+            _pierceLeft = _data.BasePierce + _services.Stats.Pierce;
             _damageBonus = _services.Stats.DamageBonus;
             _isExplosive = _services.Stats.HasExplosion;
-            _isStaggering = _services.Stats.IsActive(UpgradeEffect.StaggerShot);
+            _isStaggering = _data.AlwaysStagger || _services.Stats.IsActive(UpgradeEffect.StaggerShot);
             _direction = BoltRules.FlightDirection(aim, FlightSlope(shooter.position, aim));
             var flightHeight =
                 Mathf.Max(shooter.position.y, _ground.Height(origin, shooter.position.y)) + _data.BoltHeight;
@@ -113,7 +113,7 @@ namespace ALS.Weapons
 
             _hitEffects.Play(point, Quaternion.LookRotation(hit.Normal));
             Splash(hit);
-            if (isDamageable && _pierceLeft > 0)
+            if (isDamageable && _pierceLeft > 0 && CanPierce(hit.Collider))
             {
                 _pierceLeft--;
                 transform.position += hit.Travel;
@@ -138,6 +138,12 @@ namespace ALS.Weapons
 
             var push = new Vector3(_direction.x, 0f, _direction.z).normalized * _data.StaggerDistance;
             target.Stagger(new StaggerImpulse(push, _data.StaggerSlowScale, _data.StaggerSeconds));
+        }
+
+        private bool CanPierce(Collider struck)
+        {
+            var isEnemy = (_data.EnemyMask.value & (1 << struck.gameObject.layer)) != 0;
+            return BoltRules.CanPierce(isEnemy, _data.PiercesEnemiesOnly);
         }
 
         private Vector3 ImpactPoint(BoltHit hit)

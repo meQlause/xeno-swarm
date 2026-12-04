@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c7e720cb8364a24b978c460f8e22c36, type: 3}
   m_Name: TrackHeatSink
   m_EditorClassIdentifier: ALS.Progression::ALS.Progression.WeaponUpgradeTrack
-  _id: heat
+  _id: pistol.heat
+  _weaponId: pistol
   _title: 'Heat Sink'
   _effect: 13
   _scrapCosts:

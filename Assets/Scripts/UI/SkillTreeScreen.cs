@@ -54,6 +54,10 @@ namespace ALS.UI
 
         public event Action<int> ActivePicked;
 
+        public event Action<int> WeaponPicked;
+
+        public event Action WeaponActionPressed;
+
         public event Action Closed;
 
         public void Build(SkillNodeData[] nodes, SkillLinkData[] links)
@@ -79,11 +83,11 @@ namespace ALS.UI
             _popup.Hide();
         }
 
-        public void Refresh(UpgradeRowData[] rows, int ember, int scrap)
+        public void Refresh(WeaponPageData page, int ember, int scrap)
         {
             _ember = ember;
             _wallet.text = string.Format(_walletFormat, ember, scrap);
-            _upgrades.Refresh(rows, scrap);
+            _upgrades.Refresh(page, scrap);
             ShowDetail(_graph.SelectedIndex);
         }
 
@@ -114,6 +118,8 @@ namespace ALS.UI
             _graph.Selected += ShowDetail;
             _detail.UnlockPressed += OnUnlock;
             _upgrades.BuyPressed += trackId => UpgradeRequested?.Invoke(trackId);
+            _upgrades.WeaponPicked += index => WeaponPicked?.Invoke(index);
+            _upgrades.WeaponActionPressed += () => WeaponActionPressed?.Invoke();
             _skillsTab.onClick.AddListener(() => ShowSkills(true));
             _weaponTab.onClick.AddListener(() => ShowSkills(false));
             _activePicker.Picked += index => ActivePicked?.Invoke(index);

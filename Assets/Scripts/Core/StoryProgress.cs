@@ -9,6 +9,7 @@ namespace ALS.Core
         public StoryProgress(StorySave save)
         {
             Inventory = save?.Inventory ?? new StoryInventory();
+            UpgradeIdMigration.Apply(Inventory);
             if (save == null)
             {
                 return;

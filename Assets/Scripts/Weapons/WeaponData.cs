@@ -83,6 +83,15 @@ namespace ALS.Weapons
         private float _staggerSeconds = 1.5f;
 
         [SerializeField]
+        private bool _alwaysStagger;
+
+        [SerializeField]
+        private int _basePierce;
+
+        [SerializeField]
+        private bool _piercesEnemiesOnly;
+
+        [SerializeField]
         [Range(0.001f, 1f)]
         private float _heatPerShot = 0.045f;
 
@@ -146,6 +155,12 @@ namespace ALS.Weapons
         public float StaggerSlowScale => _staggerSlowScale;
 
         public float StaggerSeconds => _staggerSeconds;
+
+        public bool AlwaysStagger => _alwaysStagger;
+
+        public int BasePierce => _basePierce;
+
+        public bool PiercesEnemiesOnly => _piercesEnemiesOnly;
 
         public float HeatPerShot => _heatPerShot;
 

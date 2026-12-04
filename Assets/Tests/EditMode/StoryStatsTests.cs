@@ -75,9 +75,9 @@ namespace ALS.Tests.EditMode
         [Test]
         public void WeaponTiersStackAndSurviveRespec()
         {
-            _ledgers.Upgrades.TryBuy("damage");
-            _ledgers.Upgrades.TryBuy("damage");
-            _ledgers.Upgrades.TryBuy("heat");
+            _ledgers.Upgrades.TryBuy("pistol.damage");
+            _ledgers.Upgrades.TryBuy("pistol.damage");
+            _ledgers.Upgrades.TryBuy("pistol.heat");
             _ledgers.Skills.Respec();
             Assert.AreEqual(0.3f, _stats.DamageBonus, 0.0001f);
             Assert.AreEqual(0.1f, _stats.HeatReduction, 0.0001f);

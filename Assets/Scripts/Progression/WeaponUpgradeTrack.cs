@@ -13,6 +13,9 @@ namespace ALS.Progression
         private string _title;
 
         [SerializeField]
+        private string _weaponId = WeaponIds.Pistol;
+
+        [SerializeField]
         private UpgradeEffect _effect;
 
         [SerializeField]
@@ -24,6 +27,8 @@ namespace ALS.Progression
         public string TrackId => _id;
 
         public string Title => _title;
+
+        public string WeaponId => _weaponId;
 
         public UpgradeEffect Effect => _effect;
 

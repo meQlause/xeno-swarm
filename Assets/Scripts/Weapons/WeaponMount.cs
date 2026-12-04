@@ -34,6 +34,10 @@ namespace ALS.Weapons
 
         public HeatGauge Heat => _heat;
 
+        public Transform Muzzle => _muzzle;
+
+        public bool IsSuppressed { get; set; }
+
         public void Bind(IAimSource aim, WeaponServices services, ISpawner spawner)
         {
             _aim = aim;
@@ -60,7 +64,7 @@ namespace ALS.Weapons
             _hitEffects.Recycle();
             _heat.SetHeatScale(1f - _services.Stats.HeatReduction);
             _heat.Tick(Time.deltaTime);
-            if (_timer.TryFire(Time.deltaTime, _aim.IsAiming && !_heat.IsLocked))
+            if (_timer.TryFire(Time.deltaTime, _aim.IsAiming && !_heat.IsLocked && !IsSuppressed))
             {
                 Fire();
             }

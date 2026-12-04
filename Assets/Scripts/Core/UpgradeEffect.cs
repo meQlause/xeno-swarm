@@ -32,5 +32,6 @@ namespace ALS.Core
         Rampage,
         BulletDancer,
         Unstoppable,
+        AmmoCapacity,
     }
 }
