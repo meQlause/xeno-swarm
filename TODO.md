@@ -19,3 +19,11 @@
 ## Story follow-ups (from the checkpoint work)
 - [ ] Story mode: stop level-up cards (XP orbs) in Story; progression there is Scrap + Ember.
 - [ ] Checkpoint: own sound, screen fade on death/respawn, respawn facing the path, tunables into a ScriptableObject.
+
+## Imperfection / texture pass (user 2026-12-04: nothing perfect, symmetric or AI-looking)
+- [ ] Re-run CraterKit and CanyonKit with the ART_SPEC "Imperfection rules" (vertex jitter, no symmetry, baked vertex
+      colour detail) after the MarshKit agent proves the approach; re-import into Unity.
+- [ ] Unity environment shader: palette colour x vertex colour + small triplanar grunge noise, base grime, top dust;
+      apply to environment materials (and the vegetation sway shader).
+- [ ] Ground detail: decals/patches (cracks, stains, scorch, sand drifts) scattered irregularly.
+
