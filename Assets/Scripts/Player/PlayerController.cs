@@ -50,6 +50,8 @@ namespace ALS.Player
 
         public Vector3 AimDirection => _aimDirection;
 
+        public Transform Body => transform;
+
         public Vector3 Velocity => _velocity;
 
         public Vector3 WorldStick => _worldStick;

@@ -80,7 +80,7 @@ namespace ALS.Weapons
             for (var index = 0; index < count; index++)
             {
                 var direction = SpreadRules.Fan(aimed, index, count, _data.MultiBoltSpreadDegrees);
-                _bolts.Get().Launch(origin, direction, _muzzle.root);
+                _bolts.Get().Launch(origin, direction, _aim.Body);
             }
 
             _muzzleEffects.Play(origin, Quaternion.LookRotation(aimed));

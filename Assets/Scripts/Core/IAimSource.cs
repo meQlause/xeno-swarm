@@ -7,5 +7,7 @@ namespace ALS.Core
         bool IsAiming { get; }
 
         Vector3 AimDirection { get; }
+
+        Transform Body { get; }
     }
 }
