@@ -103,13 +103,36 @@ game, and the story actively points suspicion somewhere else.
 - **Scrap** (crates, drones, wreckage, aliens) buys weapon upgrades at **workbenches** (also checkpoint and save).
 - **Ember** (bosses, hidden secrets, Lyra memory collectibles) unlocks the **skill tree**. After the reveal, Ember is
   understood as what is left of Kai's soul ("Last Light").
-- Skill tree, three branches of about 6 nodes plus a capstone:
-  - Gunner: heat capacity, faster cooling, crit, pierce, bonus shot after a roll. Capstone Overdrive (5 s no heat).
-  - Survivor: max HP, regen out of combat, double roll, longer roll, longer invulnerability. Capstone Last Breath
-    (on death, time slows and Kai recovers once per checkpoint).
-  - Instinct: reveal Stalkers and Burrowers, slow-mo after a perfect dodge, Scrap pull radius. Capstone Echo
-    (hologram decoy).
-- One equipped active skill on a second HUD button (Shockwave or Echo), with cooldown.
+- Skill tree "Last Light": a branching graph, not cards. Kai starts at CORE and unlocks any node connected to one he
+  owns. Hybrid nodes need nodes in both neighbouring branches, so playstyles combine. Nodes marked (trade-off) give
+  one thing and cost another. About 60% of the tree is affordable in one playthrough; respec is free at workbenches.
+  ```
+                        PHANTOM (agile)                    JUGGERNAUT (heavy)
+                     Quick Step                              Heavy Frame
+                     Ghost Roll                              Stagger Shot
+                Flicker   Hunter's Eye                  Brace     Iron Skin
+                     RUN & GUN -------- [ CORE ] -------- SIEGE
+                          \                |                /
+                           <BLITZ>          |         <RAMPAGE>
+                                        INSTINCT (utility)
+                              Sixth Sense, Scavenger, Perfect Dodge, Shockwave, Echo, LAST BREATH
+  ```
+  - PHANTOM (fast, agile): Quick Step (move +12%), Ghost Roll (roll cooldown 2 to 1.3 s), Flicker (two rolls in a
+    row), Hunter's Eye (15% crit, x2), Glass Cannon (trade-off: crit x3, max HP -20%). Capstone Run & Gun: while
+    moving, fire rate +25% and heat -30%; standing still loses the bonus.
+  - JUGGERNAUT (slow, big damage): Heavy Frame (trade-off: damage +30%, move -10%), Stagger Shot (bolts knock back
+    and slow), Iron Skin (HP +40, armour 15%), Brace (stand still 1 s: damage +25%, no knockback), Big Bore
+    (trade-off: bigger bolts pierce 2, fire rate -20%). Capstone Siege: hold roll to plant; cannot move, damage x2,
+    bolts explode.
+  - INSTINCT (utility and actives): Sixth Sense (warning before Burrower/Stalker ambushes), Scavenger (Scrap +25%,
+    wider pickup pull), Perfect Dodge (a last-moment roll slows time 1 s), Shockwave (active: 6 m push, 1 s stun),
+    Echo (active: exploding hologram decoy). Capstone Last Breath: once per checkpoint Kai gets back up when HP runs out.
+  - Hybrids: Blitz (Phantom + Instinct: every roll leaves a small blast at its start point), Rampage (Juggernaut +
+    Instinct: each kill cuts the active skill cooldown by 1 s), Bullet Dancer (Phantom + Juggernaut, both halfway:
+    the 3 shots after a roll deal x2), Unstoppable (both capstones: move slowly while in Siege and keep Run & Gun).
+  - Example builds: Ghost (full Phantom + Blitz), Fortress (full Juggernaut + Siege), Brawler (both halfway +
+    Bullet Dancer).
+- One equipped active skill (Shockwave or Echo) on a second HUD button, with cooldown.
 - Weapons, each with 3 upgrade tiers: Plasma Blaster (Ch1, heat), Shotgun (Ch2, close range, knockback),
   Laser (Ch4, piercing beam, heats fast), Rocket (Ch6, area blast, limited ammo).
 - Survival mode keeps the random level-up cards and its own progress.
