@@ -162,7 +162,7 @@ namespace ALS.Game
             _chapter.Bind(_navigation, _burrows, _hud.Banner, _data.CheckpointBanner);
             _flow.BindStory(_chapter, scale);
             _storyKit.Bind(_chapter, services, states, _playerHealth);
-            _storyKit.BindDrops(_burrows, _bosses);
+            _storyKit.BindWorld(_burrows, _bosses, scale);
         }
 
         private void BindAudio(GameStateMachine states, WaveDirector director, IRandomSource random)

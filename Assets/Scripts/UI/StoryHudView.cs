@@ -16,7 +16,15 @@ namespace ALS.UI
         [SerializeField]
         private Button _interact;
 
+        [SerializeField]
+        private Button _active;
+
+        [SerializeField]
+        private ActionButton _activeRing;
+
         public event Action InteractPressed;
+
+        public event Action ActivePressed;
 
         public void SetScrap(int amount)
         {
@@ -28,6 +36,16 @@ namespace ALS.UI
             _ember.text = amount.ToString();
         }
 
+        public void ShowActive(bool isVisible)
+        {
+            _active.gameObject.SetActive(isVisible);
+        }
+
+        public void SetActiveFill(float fill)
+        {
+            _activeRing.SetFill(fill);
+        }
+
         public void ShowInteract(bool isVisible)
         {
             _interact.gameObject.SetActive(isVisible);
@@ -36,6 +54,7 @@ namespace ALS.UI
         private void Awake()
         {
             _interact.onClick.AddListener(() => InteractPressed?.Invoke());
+            _active.onClick.AddListener(() => ActivePressed?.Invoke());
         }
     }
 }

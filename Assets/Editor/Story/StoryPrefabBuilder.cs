@@ -108,6 +108,7 @@ namespace ALS.Editor
                     Load<WeaponUpgradeTrack>("Upgrades/TrackHeatSink"),
                 }
             );
+            SkillKitWiring.Wire(kit);
             GraphBuilder.SaveTo(root, Folder, "StoryKit");
         }
 
