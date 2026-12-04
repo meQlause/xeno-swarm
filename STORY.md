@@ -1,4 +1,4 @@
-# STORY — Xeno Swarm: Last Light (draft 3, 2026-12-04)
+# STORY — Xeno Swarm: Last Light (approved 2026-12-04)
 
 Single-player Story mode (adventure, several maps). The wave game stays as a separate Survival mode.
 Dialogue: on-screen text and radio logs, no voice. Cutscenes: real-time (Timeline + Cinemachine).
