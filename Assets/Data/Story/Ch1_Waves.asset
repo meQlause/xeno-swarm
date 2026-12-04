@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6692228fe5984f54785e820a7b704385, type: 3}
+  m_Name: Ch1_Waves
+  m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.WaveData
+  _baseCount: 12
+  _countPerWave: 6
+  _baseHp: 20
+  _hpGrowth: 0.15
+  _baseSpeed: 3.5
+  _speedGrowth: 0.02
+  _maxSpeed: 5.5
+  _baseRate: 4
+  _rateGrowth: 0.5
+  _maxRate: 12
+  _aliveCap: 150
+  _breakSeconds: 1000000
+  _telegraphSeconds: 1
+  _baseBurrows: 2
+  _maxBurrows: 6
+  _burrowWaveDivisor: 2
+  _bossInterval: 5
+  _bossCrawlerDivisor: 2
+  _bossBaseHp: 1500
+  _bossHpGrowth: 0.5

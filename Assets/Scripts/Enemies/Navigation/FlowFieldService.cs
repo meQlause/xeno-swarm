@@ -12,6 +12,7 @@ namespace ALS.Navigation
         private Bounds _dirty;
         private bool _isDirty;
         private float _timer;
+        private Vector3 _center;
         private int _lastCell = -1;
 
         public FlowLayer CrawlerLayer { get; private set; }
@@ -26,9 +27,16 @@ namespace ALS.Navigation
             var origin = new Vector3(-_settings.HalfExtent, 0f, -_settings.HalfExtent);
             CrawlerLayer = CreateLayer(origin, cells, _settings.CrawlerRadius);
             BossLayer = CreateLayer(origin, cells, _settings.BossRadius);
-            var everything = new Bounds(Vector3.zero, Vector3.one * _settings.HalfExtent * 2f);
-            _baker.Bake(CrawlerLayer, everything);
-            _baker.Bake(BossLayer, everything);
+            BakeEverything();
+            Rebuild();
+        }
+
+        public void Recentre(Vector3 center)
+        {
+            _center = center;
+            CrawlerLayer.Grid.Recentre(center);
+            BossLayer.Grid.Recentre(center);
+            BakeEverything();
             Rebuild();
         }
 
@@ -64,6 +72,13 @@ namespace ALS.Navigation
             }
 
             Rebuild();
+        }
+
+        private void BakeEverything()
+        {
+            var everything = new Bounds(_center, Vector3.one * _settings.HalfExtent * 2f);
+            _baker.Bake(CrawlerLayer, everything);
+            _baker.Bake(BossLayer, everything);
         }
 
         private FlowLayer CreateLayer(Vector3 origin, int cells, float radius)

@@ -59,6 +59,22 @@ namespace ALS.Tests.EditMode
             Assert.IsFalse(_grid.HasLineOfSight(new Vector3(-4f, 0f, 0.1f), new Vector3(4f, 0f, 0.1f)));
         }
 
+        [Test]
+        public void RecentreMovesTheGridToTheNewCenter()
+        {
+            _grid.Recentre(new Vector3(20f, 0f, 30f));
+            Assert.AreEqual(new Vector3(15.5f, 0f, 25.5f), _grid.CellCenter(0));
+            Assert.AreEqual(55, _grid.ToCell(new Vector3(20.2f, 0f, 30.2f)));
+        }
+
+        [Test]
+        public void RecentreOnZeroRestoresTheOriginalGrid()
+        {
+            _grid.Recentre(new Vector3(20f, 0f, 30f));
+            _grid.Recentre(Vector3.zero);
+            Assert.AreEqual(new Vector3(-4.5f, 0f, -4.5f), _grid.CellCenter(0));
+        }
+
         private void Block(params int[] cells)
         {
             foreach (var cell in cells)

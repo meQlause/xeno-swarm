@@ -61,6 +61,9 @@ namespace ALS.Game
         private BossSpawner _bosses;
 
         [SerializeField]
+        private ChapterDirector _chapter;
+
+        [SerializeField]
         private HudRoot _hud;
 
         [SerializeField]
@@ -96,6 +99,11 @@ namespace ALS.Game
             _navigation.Bind(_player.transform);
             new NavigationWiring(_navigation).Bind(_props);
             _burrows.Bind(director, rules, _player.transform, spawner);
+            if (_chapter != null)
+            {
+                _chapter.Bind(_navigation, _burrows, _player.transform);
+            }
+
             _bosses.Bind(new WaveContext(director, rules), _burrows, _player.transform, spawner);
             _props.Bind(_player.transform, _playerHealth, spawner);
             BindSession(director, new SessionServices(stats, random, spawner));

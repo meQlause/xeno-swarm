@@ -5,8 +5,8 @@ namespace ALS.Navigation
     public class NavGrid
     {
         private readonly bool[] _blocked;
-        private readonly float _originX;
-        private readonly float _originZ;
+        private float _originX;
+        private float _originZ;
 
         public NavGrid(Vector3 origin, float cellSize, int width, int height)
         {
@@ -25,6 +25,12 @@ namespace ALS.Navigation
         public int Height { get; }
 
         public int Count => _blocked.Length;
+
+        public void Recentre(Vector3 center)
+        {
+            _originX = center.x - (Width * CellSize * 0.5f);
+            _originZ = center.z - (Height * CellSize * 0.5f);
+        }
 
         public int CellX(int cell)
         {
