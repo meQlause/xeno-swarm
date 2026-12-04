@@ -15,6 +15,9 @@ namespace ALS.Player
         private DodgeController _dodge;
 
         [SerializeField]
+        private JumpController _jump;
+
+        [SerializeField]
         private HealthComponent _health;
 
         [SerializeField]
@@ -40,6 +43,7 @@ namespace ALS.Player
             _animator.Rebind();
             _controller.enabled = true;
             _dodge.enabled = true;
+            _jump.enabled = true;
             Refill();
             _health.GrantInvulnerability(_graceSeconds);
         }

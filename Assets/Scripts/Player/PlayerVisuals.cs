@@ -14,6 +14,9 @@ namespace ALS.Player
         private DodgeController _dodge;
 
         [SerializeField]
+        private JumpController _jump;
+
+        [SerializeField]
         private Transform _armature;
 
         [SerializeField]
@@ -88,7 +91,7 @@ namespace ALS.Player
         {
             var lean = Quaternion.Euler(_pose.LeanEuler) * Quaternion.Euler(0f, _pose.YawOffset, 0f);
             _armature.SetLocalPositionAndRotation(
-                _armaturePosition + (Vector3.up * _dodge.Height),
+                _armaturePosition + (Vector3.up * _jump.Height),
                 lean * _armatureRotation
             );
             var tucked = _pose.Scale;

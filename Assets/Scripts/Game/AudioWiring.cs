@@ -33,8 +33,14 @@ namespace ALS.Game
 
         public void BindDodge(DodgeController dodge)
         {
-            dodge.Launched += () => _sfx.Play(SoundId.JumpWhoosh);
-            dodge.Landed += position => _sfx.Play(SoundId.LandThud, position);
+            dodge.Launched += () => _sfx.Play(SoundId.Roll);
+        }
+
+        public void BindJump(JumpController jump)
+        {
+            jump.Launched += () => _sfx.Play(SoundId.JumpStart);
+            jump.Landed += position => _sfx.Play(SoundId.JumpLand, position);
+            jump.Refilled += () => _sfx.Play(SoundId.JumpReady);
         }
 
         public void BindCrawlers(BurrowSpawner burrows, WaveDirector director)

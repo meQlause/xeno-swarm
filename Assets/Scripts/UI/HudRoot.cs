@@ -38,7 +38,10 @@ namespace ALS.UI
         private BossBar _boss;
 
         [SerializeField]
-        private DodgeButton _dodge;
+        private ActionButton _dodge;
+
+        [SerializeField]
+        private ActionButton _jump;
 
         [SerializeField]
         private OverheatLabel _overheat;
@@ -65,7 +68,9 @@ namespace ALS.UI
 
         public BossBar Boss => _boss;
 
-        public DodgeButton Dodge => _dodge;
+        public ActionButton Dodge => _dodge;
+
+        public ActionButton Jump => _jump;
 
         public OverheatLabel Overheat => _overheat;
     }

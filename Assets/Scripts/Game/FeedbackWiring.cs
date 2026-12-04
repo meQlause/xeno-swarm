@@ -42,6 +42,25 @@ namespace ALS.Game
             };
         }
 
+        public void BindJump(JumpController jump, LandingDust dust, JetFx jet)
+        {
+            jump.Launched += jet.Begin;
+            jump.PhaseChanged += phase =>
+            {
+                if (phase == DodgePhase.Ready)
+                {
+                    jet.End();
+                }
+            };
+            jump.Landed += position =>
+            {
+                jet.End();
+                jet.Puff(position);
+                dust.Play(position);
+                _shaker.Shake(_data.LandImpulse);
+            };
+        }
+
         private void BossStep()
         {
             _shaker.Shake(_data.BossStepImpulse);

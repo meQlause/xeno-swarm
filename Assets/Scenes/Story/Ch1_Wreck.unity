@@ -309812,6 +309812,8 @@ MonoBehaviour:
   _weapon: {fileID: 1457303132}
   _regen: {fileID: 2087299650}
   _dodge: {fileID: 2087299652}
+  _jump: {fileID: 2087299655}
+  _jetFx: {fileID: 2087299654}
   _visuals: {fileID: 2087299651}
   _landingDust: {fileID: 621426536}
   _heatFx: {fileID: 1457303133}
@@ -321588,6 +321590,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9063038282621028139, guid: 0ed7fabd49781ba45ad0a0cacb521808, type: 3}
   m_PrefabInstance: {fileID: 2071529632}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &2072049792 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1726565272081129344, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+  m_PrefabInstance: {fileID: 2087299639}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2072049793 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -1612579447705068246, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+  m_PrefabInstance: {fileID: 2087299639}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2075172615
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -323625,6 +323637,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2087299653}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2087299655}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2087299654}
   m_SourcePrefab: {fileID: 100100000, guid: 6e69868244841e046b6cf0946047ced8, type: 3}
 --- !u!4 &2087299640 stripped
 Transform:
@@ -323750,6 +323768,7 @@ MonoBehaviour:
   _animator: {fileID: 2087299643}
   _controller: {fileID: 2087299644}
   _dodge: {fileID: 2087299652}
+  _jump: {fileID: 2087299655}
   _visuals: {fileID: 2087299651}
 --- !u!114 &2087299650
 MonoBehaviour:
@@ -323779,6 +323798,7 @@ MonoBehaviour:
   _data: {fileID: 11400000, guid: bfa0a806ecc02bb4cb70803e34ea9bc7, type: 2}
   _controller: {fileID: 2087299644}
   _dodge: {fileID: 2087299652}
+  _jump: {fileID: 2087299655}
   _armature: {fileID: 455583325}
   _spine: {fileID: 455583324}
   _gunArm: {fileID: 1690525613}
@@ -323798,6 +323818,7 @@ MonoBehaviour:
   _controls: {fileID: -944628639613478452, guid: ab2111bd39f25404bbe3ed5fa7b16d83, type: 3}
   _player: {fileID: 2087299644}
   _health: {fileID: 2087299648}
+  _jump: {fileID: 2087299655}
 --- !u!114 &2087299653
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -323812,9 +323833,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: ALS.Player::ALS.Player.PlayerRespawn
   _controller: {fileID: 2087299644}
   _dodge: {fileID: 2087299652}
+  _jump: {fileID: 2087299655}
   _health: {fileID: 2087299648}
   _animator: {fileID: 2087299643}
   _graceSeconds: 1.5
+--- !u!114 &2087299654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087299642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ed695177884c88449f3bdfd33793d86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Feedback::ALS.Feedback.JetFx
+  _plumePrefab: {fileID: 8332843247158628487, guid: dc0668cddc84e454fb0840ccf31f4354, type: 3}
+  _puffPrefab: {fileID: 5399116700501663128, guid: cdc31d251217db740a2c6f8c490cdc16, type: 3}
+  _leftFoot: {fileID: 2072049793}
+  _rightFoot: {fileID: 2072049792}
+--- !u!114 &2087299655
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087299642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83f4e712b6b6e8949870b54ab120cb1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Player::ALS.Player.JumpController
+  _data: {fileID: 11400000, guid: cb70ab9e94a8a6c47b4008ed4f0a9e3e, type: 2}
+  _controls: {fileID: -944628639613478452, guid: ab2111bd39f25404bbe3ed5fa7b16d83, type: 3}
+  _player: {fileID: 2087299644}
+  _roll: {fileID: 2087299652}
 --- !u!1001 &2087685068
 PrefabInstance:
   m_ObjectHideFlags: 0

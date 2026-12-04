@@ -13,11 +13,13 @@ namespace ALS.Game
             _hud = hud;
         }
 
-        public void Bind(WeaponMount weapon, PlayerVisuals visuals, DodgeController dodge)
+        public void Bind(WeaponMount weapon, PlayerVisuals visuals, DodgeController dodge, JumpController jump)
         {
             weapon.Fired += visuals.Recoil;
             dodge.PhaseChanged += visuals.OnPhase;
-            dodge.CooldownChanged += _hud.Dodge.SetCooldown;
+            dodge.CooldownChanged += _hud.Dodge.SetFill;
+            jump.PhaseChanged += visuals.OnPhase;
+            jump.RefillChanged += _hud.Jump.SetFill;
         }
     }
 }

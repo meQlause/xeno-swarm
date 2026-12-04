@@ -21,6 +21,9 @@ namespace ALS.Player
         private DodgeController _dodge;
 
         [SerializeField]
+        private JumpController _jump;
+
+        [SerializeField]
         private PlayerVisuals _visuals;
 
         private void Start()
@@ -42,6 +45,7 @@ namespace ALS.Player
             _animator.SetTrigger(_deathId);
             _controller.Halt();
             _dodge.Halt();
+            _jump.Halt();
         }
     }
 }
