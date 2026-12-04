@@ -19,6 +19,9 @@ namespace ALS.Game
         [SerializeField]
         private bool _isExit;
 
+        [SerializeField]
+        private bool _recentresFlow;
+
         private BoxCollider _area;
         private bool _isEncounterSpent;
         private bool _isInside;
@@ -28,6 +31,8 @@ namespace ALS.Game
         public string ZoneId => _id;
 
         public bool IsExit => _isExit;
+
+        public bool RecentresFlow => _recentresFlow;
 
         public void Restore(bool isCompleted)
         {

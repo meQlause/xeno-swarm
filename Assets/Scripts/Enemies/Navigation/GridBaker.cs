@@ -22,18 +22,40 @@ namespace ALS.Navigation
             {
                 for (var cellX = grid.CellX(first); cellX <= grid.CellX(last); cellX++)
                 {
-                    var cell = (cellZ * grid.Width) + cellX;
-                    var center = grid.CellCenter(cell) + (Vector3.up * _settings.ProbeHeight);
-                    var isBlocked = Physics.CheckBox(
-                        center,
-                        extents,
-                        Quaternion.identity,
-                        _settings.ObstacleMask,
-                        QueryTriggerInteraction.Ignore
-                    );
-                    grid.SetBlocked(cell, isBlocked);
+                    BakeCell(grid, (cellZ * grid.Width) + cellX, extents);
                 }
             }
+        }
+
+        private void BakeCell(NavGrid grid, int cell, Vector3 extents)
+        {
+            var column = grid.CellCenter(cell);
+            var start = column + (Vector3.up * _settings.GroundProbeTop);
+            var hasGround = Physics.Raycast(
+                start,
+                Vector3.down,
+                out var hit,
+                _settings.GroundProbeRange,
+                _settings.GroundMask,
+                QueryTriggerInteraction.Ignore
+            );
+            if (!hasGround)
+            {
+                grid.SetBlocked(cell, true);
+                return;
+            }
+
+            grid.SetGround(cell, hit.point.y);
+            var center = new Vector3(column.x, hit.point.y + _settings.ProbeHeight, column.z);
+            var isSteep = hit.normal.y < _settings.MinGroundNormal;
+            var isObstructed = Physics.CheckBox(
+                center,
+                extents,
+                Quaternion.identity,
+                _settings.ObstacleMask,
+                QueryTriggerInteraction.Ignore
+            );
+            grid.SetBlocked(cell, isSteep || isObstructed);
         }
     }
 }

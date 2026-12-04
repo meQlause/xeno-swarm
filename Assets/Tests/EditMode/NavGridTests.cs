@@ -75,6 +75,14 @@ namespace ALS.Tests.EditMode
             Assert.AreEqual(new Vector3(-4.5f, 0f, -4.5f), _grid.CellCenter(0));
         }
 
+        [Test]
+        public void GroundHeightInterpolatesBetweenCellCentres()
+        {
+            _grid.SetGround(_grid.ToCell(new Vector3(0.5f, 0f, 0.5f)), 2f);
+            _grid.SetGround(_grid.ToCell(new Vector3(1.5f, 0f, 0.5f)), 4f);
+            Assert.AreEqual(3f, _grid.GroundHeight(new Vector3(1f, 0f, 0.5f)), 0.001f);
+        }
+
         private void Block(params int[] cells)
         {
             foreach (var cell in cells)

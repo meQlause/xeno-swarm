@@ -5,6 +5,7 @@ namespace ALS.Navigation
     public class NavGrid
     {
         private readonly bool[] _blocked;
+        private readonly float[] _ground;
         private float _originX;
         private float _originZ;
 
@@ -16,6 +17,7 @@ namespace ALS.Navigation
             Width = width;
             Height = height;
             _blocked = new bool[width * height];
+            _ground = new float[width * height];
         }
 
         public float CellSize { get; }
@@ -56,6 +58,25 @@ namespace ALS.Navigation
                 0f,
                 _originZ + ((CellZ(cell) + 0.5f) * CellSize)
             );
+        }
+
+        public void SetGround(int cell, float height)
+        {
+            _ground[cell] = height;
+        }
+
+        public float GroundHeight(Vector3 world)
+        {
+            var gridX = ((world.x - _originX) / CellSize) - 0.5f;
+            var gridZ = ((world.z - _originZ) / CellSize) - 0.5f;
+            var cellX = Mathf.Clamp(Mathf.FloorToInt(gridX), 0, Width - 2);
+            var cellZ = Mathf.Clamp(Mathf.FloorToInt(gridZ), 0, Height - 2);
+            var first = (cellZ * Width) + cellX;
+            var second = first + Width;
+            var fracX = Mathf.Clamp01(gridX - cellX);
+            var near = Mathf.Lerp(_ground[first], _ground[first + 1], fracX);
+            var far = Mathf.Lerp(_ground[second], _ground[second + 1], fracX);
+            return Mathf.Lerp(near, far, Mathf.Clamp01(gridZ - cellZ));
         }
 
         public bool IsBlocked(int cell)

@@ -14,6 +14,19 @@ namespace ALS.Navigation
         private LayerMask _obstacleMask;
 
         [SerializeField]
+        private LayerMask _groundMask;
+
+        [SerializeField]
+        private float _groundProbeTop = 45f;
+
+        [SerializeField]
+        private float _groundProbeRange = 70f;
+
+        [SerializeField]
+        [Range(0f, 1f)]
+        private float _minGroundNormal = 0.7f;
+
+        [SerializeField]
         private float _probeHeight = 0.75f;
 
         [SerializeField]
@@ -39,6 +52,14 @@ namespace ALS.Navigation
         public float HalfExtent => _halfExtent;
 
         public LayerMask ObstacleMask => _obstacleMask;
+
+        public LayerMask GroundMask => _groundMask;
+
+        public float GroundProbeTop => _groundProbeTop;
+
+        public float GroundProbeRange => _groundProbeRange;
+
+        public float MinGroundNormal => _minGroundNormal;
 
         public float ProbeHeight => _probeHeight;
 

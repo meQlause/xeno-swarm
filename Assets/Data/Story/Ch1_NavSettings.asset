@@ -12,11 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 099db6189b97e8844bebbdaebef40125, type: 3}
   m_Name: Ch1_NavSettings
   m_EditorClassIdentifier: ALS.Navigation::ALS.Navigation.NavSettings
-  _cellSize: 0.5
-  _halfExtent: 26
+  _cellSize: 2
+  _halfExtent: 115
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 512
+  _groundMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  _groundProbeTop: 45
+  _groundProbeRange: 70
+  _minGroundNormal: 0.7
   _probeHeight: 0.75
   _probeHalfHeight: 0.5
   _crawlerRadius: 0.35

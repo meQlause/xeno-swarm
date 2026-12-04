@@ -20,6 +20,12 @@ namespace ALS.Navigation
 
         public float Radius { get; }
 
+        public Vector3 Grounded(Vector3 position, float offset)
+        {
+            position.y = Grid.GroundHeight(position) + offset;
+            return position;
+        }
+
         public Vector3 Heading(Vector3 position, Vector3 target)
         {
             var flat = new Vector3(target.x - position.x, 0f, target.z - position.z);

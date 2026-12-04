@@ -166,7 +166,11 @@ namespace ALS.Game
 
         private void OnZoneEntered(ChapterZone zone)
         {
-            _flow.Recentre(zone.transform.position);
+            if (zone.RecentresFlow)
+            {
+                _flow.Recentre(zone.transform.position);
+            }
+
             if (zone.IsExit)
             {
                 Debug.Log(_completeMessage);

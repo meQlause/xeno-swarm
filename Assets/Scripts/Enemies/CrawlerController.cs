@@ -75,7 +75,7 @@ namespace ALS.Enemies
 
         public void Activate(Vector3 position, int hp, float speed, CrawlerVariation variation)
         {
-            transform.position = new Vector3(position.x, _data.GroundHeight, position.z);
+            transform.position = _flow.Grounded(position, _data.GroundHeight);
             _speed = speed * variation.Speed;
             _bodyScale = variation.Scale;
             _isDead = false;
@@ -108,7 +108,10 @@ namespace ALS.Enemies
             React(phase, toTarget);
             var isAttacking = isInRange || phase == AttackPhase.WindUp;
             var heading = isAttacking ? _locomotion.Hold(toTarget) : Walk(deltaTime);
-            transform.position += _locomotion.KickStep(deltaTime);
+            transform.position = _flow.Grounded(
+                transform.position + _locomotion.KickStep(deltaTime),
+                _data.GroundHeight
+            );
             _yawRate = _locomotion.Turn(transform, heading, deltaTime);
         }
 

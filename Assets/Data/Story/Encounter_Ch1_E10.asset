@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7c049e0f7242d7419e0a92b58e787ed, type: 3}
-  m_Name: Encounter_Ch1_Slope
+  m_Name: Encounter_Ch1_E10
   m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.EncounterData
-  _count: 6
-  _intervalSeconds: 0.8
+  _count: 16
+  _intervalSeconds: 0.5
