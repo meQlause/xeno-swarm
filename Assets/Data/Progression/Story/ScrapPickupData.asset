@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72423e6b7f9e427498ec41ad6b0f6184, type: 3}
+  m_Name: ScrapPickupData
+  m_EditorClassIdentifier: ALS.Progression::ALS.Progression.PickupData
+  _currency: 0
+  _prefab: {fileID: 6152295205830954596, guid: fb179a67b31c0c042a6f26d3cd7cc624, type: 3}
+  _cap: 48
+  _height: 0.5
+  _pullRadius: 4
+  _pullSpeed: 12
+  _contactDistance: 0.6

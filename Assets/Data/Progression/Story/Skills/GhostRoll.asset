@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6d4610fd7003d84385ac2c94e209e27, type: 3}
+  m_Name: GhostRoll
+  m_EditorClassIdentifier: ALS.Progression::ALS.Progression.SkillNode
+  _id: ghost_roll
+  _title: 'Ghost Roll'
+  _description: 'Roll cooldown 2.5 s down to 1.6 s.'
+  _branch: 1
+  _emberCost: 8
+  _position: {x: -2, y: 2}
+  _effects:
+  - _effect: 12
+    _amount: 0.9

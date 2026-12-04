@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6d4610fd7003d84385ac2c94e209e27, type: 3}
+  m_Name: BigBore
+  m_EditorClassIdentifier: ALS.Progression::ALS.Progression.SkillNode
+  _id: big_bore
+  _title: 'Big Bore'
+  _description: 'Trade-off: bolts pierce 2 enemies, fire rate -20%.'
+  _branch: 2
+  _emberCost: 10
+  _position: {x: 1, y: 4}
+  _effects:
+  - _effect: 6
+    _amount: 2
+  - _effect: 1
+    _amount: -0.2

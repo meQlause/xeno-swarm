@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6d4610fd7003d84385ac2c94e209e27, type: 3}
+  m_Name: QuickStep
+  m_EditorClassIdentifier: ALS.Progression::ALS.Progression.SkillNode
+  _id: quick_step
+  _title: 'Quick Step'
+  _description: 'Move speed +12%.'
+  _branch: 1
+  _emberCost: 5
+  _position: {x: -1, y: 1}
+  _effects:
+  - _effect: 2
+    _amount: 0.12
