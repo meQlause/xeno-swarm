@@ -23,8 +23,9 @@ Full rules: `CODING_STANDARDS.md`. Gameplay spec and task list: `MECHANICS.md`. 
 - No screenshots or temp files left under `Assets/`.
 
 ## Working with the Unity Editor
-- Unity only compiles and advances play mode while its window is focused. Focus it from PowerShell:
-  `$p=Get-Process Unity | Where-Object MainWindowTitle | Select-Object -First 1; (New-Object -ComObject WScript.Shell).AppActivate($p.MainWindowTitle)`
+- Never bring the Unity window to the front (no AppActivate/focus tricks): the user works on this machine.
+  The editor runs unthrottled and `Run In Background` is on, so play mode advances unfocused; trigger compiles with
+  the MCP `refresh_unity` tool (it compiles and waits) instead of focusing the window.
 - Only one agent may use the Editor at a time. Pure C# work can run in parallel in a git worktree.
 - Virtual gamepad for play tests: `InputSystem.AddDevice<Gamepad>()` + `InputSystem.QueueStateEvent`; set `InputSystem.settings.backgroundBehavior = IgnoreFocus` while testing and restore `ResetAndDisableNonBackgroundDevices` after.
 - Renamed serialized fields: add `[FormerlySerializedAs]`, reserialize the assets, then remove the attribute.
