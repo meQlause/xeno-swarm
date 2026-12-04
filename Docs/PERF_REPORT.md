@@ -60,3 +60,34 @@ Criterion: scripts + physics + animation under about 6 ms in the editor and 0 B 
 
 ## Android build configuration
 Android module installed, active build target Android, IL2CPP backend, 2 scenes in Build Settings, Development Build currently off. No build was run in this task.
+
+## After follow-up (2026-12-04)
+
+### 1. Death VFX draw cost
+`VFX_CrawlerDeath` now uses 2 materials instead of 8: `VFX_Atlas_Add` (additive) and `VFX_Atlas_Alpha` (alpha blend), both sampling one 1024x512 atlas `Assets/VFX/Textures/VFX_Atlas.png` (glow, ring, spark, goo splat, droplet, smoke tiles). Each particle system picks its tile with Texture Sheet Animation (Grid 4x2, fixed start frame, no animation) and its old per-material brightness through start color (the green tints share one hue, so only the HDR magnitude differs: the material holds the largest tint, start color scales it down). Alpha systems sort at order 0, additive at 1, so all instances batch their material runs across the whole screen. The 0.08 s white `Core` flash system was dropped (it only existed to use the white glow material). `CrawlerGibs` is already one renderer with one Lit material and was left alone.
+
+Same harness as above, 150 crawlers topped up, weapon firing, then measured frames 600 on (3400 frames), XP orbs hidden (see the finding below):
+
+| Metric | Before | After |
+|---|---|---|
+| SetPass avg / p95 / max | 63.8 / 76 / 93 | 55.7 / 63 / 68 |
+| Draw calls avg / p95 | 1192 / 1211 | 1194 / 1210 |
+| Death VFX materials | 8 | 2 |
+
+The saving is about 8 SetPass on average (30 percent of the above-idle excess over 37). Draw calls are unchanged: particle renderers are not SRP-batched either way; the gain is fewer state changes. Screenshots: `perf_before_*.png`, `perf_after_*.png` in the scratchpad. The splat, burst, sparks and droplets read the same.
+
+Finding that dominates the earlier 150/218 figure: every XP orb (`VFX_XPOrb`) has 3 particle renderers on 3 different additive materials (cyan glow, green glow, white star). With the orb field disabled the 200 orbs pile up and the swarm test shows SetPass 180 to 290 average, p95 500 to 590 (before and after the VFX change alike). In real play the player collects orbs, but a field of uncollected orbs is the real draw call risk. Next step: give the orb the same atlas treatment (one additive material for glow and star), or draw orbs with a single quad mesh.
+
+### 2. DamageNumbers allocation
+`DamageNumbers` no longer uses DOTween. Pooled labels are animated by one `Update` over a list of small structs (scale pop with out-back easing, rise with out-cubic, fade), and the text is set with `SetText("{0}", amount)`. Measured with the Mono-used-size bracket on a warm pool: `Show` x100 = 0 B, `Update` x100 with 100 active labels = 0 B (was about 1 KB per `Show`). Note a cold pool allocates when it instantiates new labels (about 9 KB each, once per pool slot).
+
+### 3. Animator culling
+`XenoCrawler.prefab` Animator is now `CullUpdateTransforms` (was `AlwaysAnimate`). Verified in play: off-screen crawlers still move toward the player (movement is script driven, root motion is off), the state machine and the `Footsteps.Step` animation event keep running, only skinned transform writes are skipped while the renderer is invisible. `BroodTitan` stays `AlwaysAnimate` (one large, nearly always visible animator; its attack timing is not worth the risk). With all 150 on screen there is no change in the editor numbers; the saving is for crawlers off screen.
+
+### 4. TMP font churn
+The four SDF assets were Dynamic with a nearly empty atlas, so every play session added glyphs and rewrote them. Each atlas now holds ASCII 32 to 126 (96 characters, one 1024x1024 page each) and is `Static`. No non-ASCII character is used by any script, prefab, asset or scene. A 45 s play session (wave 1 to 5 incl. boss, damage numbers, wave banners, 4 level-up cards, pause menu, game over) left all four font files byte identical (md5 before and after), and no missing-glyph warnings. The diff of the fonts is large (the atlas bytes are now serialized once).
+
+### 5. Android quality and build
+Android uses quality level `Mobile` which uses `Mobile_RPAsset`. Values: HDR on (kept, Bloom and the HDR particle tints above 1 need it), HDR precision 32 bit, MSAA off, render scale 0.8, main light shadow map 1024, 1 cascade, soft shadows off, additional lights per vertex without shadows. Changed: shadow distance 50 to 35 m. PC asset untouched.
+
+Development build: Android, IL2CPP, ARM64, Development Build on, Autoconnect Profiler off, scenes CrashSite then SampleScene, to `D:\game\Builds\XenoSwarm-dev.apk` (outside the repo). Build time 12 min 14 s (733.7 s, incremental IL2CPP, 0 errors, 8 warnings: TMP large-method notes, pre-baked collision on `Ground_Crater`, Unity Services notices). APK size 56.2 MB (54.7 MiB). Not run on a device in this task.
