@@ -1,11 +1,12 @@
 using System;
 using ALS.Combat;
+using ALS.Core;
 using ALS.Navigation;
 using UnityEngine;
 
 namespace ALS.Enemies
 {
-    public class CrawlerController : MonoBehaviour
+    public class CrawlerController : MonoBehaviour, IStaggerable, ILurable
     {
         private static readonly int _attackId = Animator.StringToHash("Attack");
         private static readonly int _hitId = Animator.StringToHash("Hit");
@@ -34,6 +35,8 @@ namespace ALS.Enemies
         private CrawlerAttack _attack;
         private CrawlerLocomotion _locomotion;
         private CrawlerPose _pose;
+        private CrawlerStatus _status;
+        private CrawlerCorpse _corpse;
         private FlowLayer _flow;
         private HitFlash _flash;
         private ArmatureRig _rig;
@@ -42,7 +45,6 @@ namespace ALS.Enemies
         private float _speed;
         private float _bodyScale;
         private float _yawRate;
-        private float _corpseRemaining;
         private bool _isDead;
 
         public event Action<DamageInfo> Damaged;
@@ -66,6 +68,8 @@ namespace ALS.Enemies
             _attack = new CrawlerAttack(data.WindUpSeconds, data.CooldownSeconds);
             _locomotion = new CrawlerLocomotion(data.Feel, data.TurnSpeed, data.Knockback, data.HitFlashSeconds);
             _pose = new CrawlerPose(data.Feel, data.WindUpSeconds);
+            _status = new CrawlerStatus();
+            _corpse = new CrawlerCorpse(_pose, context.Effects, data.CorpseSeconds);
             _sensor = new NeighbourSensor(data.SeparationRadius, data.NeighbourMask, data.NeighbourCapacity);
             _flash = new HitFlash(_renderer, data.FlashColor, data.HitFlashSeconds);
             _rig = new ArmatureRig(_armature);
@@ -79,7 +83,8 @@ namespace ALS.Enemies
             _speed = speed * variation.Speed;
             _bodyScale = variation.Scale;
             _isDead = false;
-            _corpseRemaining = _data.CorpseSeconds;
+            _status.Reset();
+            _corpse.Begin();
             _lastPhase = AttackPhase.Chase;
             _flash.Clear();
             _attack.Reset();
@@ -91,20 +96,35 @@ namespace ALS.Enemies
             _healthComponent.ResetHealth(hp);
         }
 
+        public void Stagger(StaggerImpulse impulse)
+        {
+            _status.Apply(impulse);
+            _locomotion.Push(impulse.Push);
+        }
+
+        public void Lure(Vector3 point, float seconds) => _status.Lure(point, seconds);
+
         private void Update()
         {
             var deltaTime = Time.deltaTime;
             if (_isDead)
             {
-                TickCorpse(deltaTime);
+                if (_corpse.Tick(deltaTime, transform))
+                {
+                    _release(this);
+                }
+
                 return;
             }
 
             _flash.Tick(deltaTime);
+            _status.Tick(deltaTime);
             var toTarget = _context.Target.position - transform.position;
             toTarget.y = 0f;
             var isInRange =
-                !_context.Reach.IsOutOfReach && toTarget.sqrMagnitude <= _data.AttackRange * _data.AttackRange;
+                !_status.IsStunned
+                && !_context.Reach.IsOutOfReach
+                && toTarget.sqrMagnitude <= _data.AttackRange * _data.AttackRange;
             var phase = _attack.Tick(deltaTime, isInRange);
             React(phase, toTarget);
             var isAttacking = isInRange || phase == AttackPhase.WindUp;
@@ -146,33 +166,12 @@ namespace ALS.Enemies
         {
             var position = transform.position;
             var neighbours = _sensor.Gather(position, _body);
-            var goal = position + _flow.Heading(position, _context.Target.position);
-            var desired = _steering.Compute(position, goal, neighbours, _speed);
+            var target = _status.HasLure ? _status.LurePoint : _context.Target.position;
+            var goal = position + _flow.Heading(position, target);
+            var desired = _steering.Compute(position, goal, neighbours, _speed * _status.SpeedScale);
             var velocity = _locomotion.Advance(deltaTime, desired);
             transform.position = position + (velocity * deltaTime);
             return velocity;
-        }
-
-        private void TickCorpse(float deltaTime)
-        {
-            _corpseRemaining -= deltaTime;
-            if (_pose.HasLaunchEnded)
-            {
-                BurstIntoGibs();
-            }
-
-            if (_corpseRemaining <= 0f)
-            {
-                _release(this);
-            }
-        }
-
-        private void BurstIntoGibs()
-        {
-            var visual = transform.position + transform.TransformVector(_pose.Offset);
-            _pose.Land();
-            _context.Effects.Death.Play(visual, Quaternion.identity);
-            _context.Effects.Gibs.Play(visual, Quaternion.identity);
         }
 
         private void OnDamaged(DamageInfo info)

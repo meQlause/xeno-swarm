@@ -23,7 +23,10 @@ namespace ALS.Weapons
         private Action<PlasmaBolt> _release;
         private Vector3 _direction;
         private float _travelled;
+        private float _damageBonus;
         private int _pierceLeft;
+        private bool _isExplosive;
+        private bool _isStaggering;
 
         public void Initialize(
             WeaponData data,
@@ -46,6 +49,9 @@ namespace ALS.Weapons
             _shooter = shooter;
             _travelled = 0f;
             _pierceLeft = _services.Stats.Pierce;
+            _damageBonus = _services.Stats.DamageBonus;
+            _isExplosive = _services.Stats.HasExplosion;
+            _isStaggering = _services.Stats.IsActive(UpgradeEffect.StaggerShot);
             _direction = BoltRules.FlightDirection(aim, FlightSlope(shooter.position, aim));
             var flightHeight = shooter.position.y + _data.BoltHeight;
             var gameplayOrigin = new Vector3(origin.x, flightHeight, origin.z);
@@ -97,7 +103,7 @@ namespace ALS.Weapons
             {
                 var hitStats = new HitStats(
                     _data.Damage,
-                    stats.DamageBonus,
+                    _damageBonus,
                     _data.CritChance + stats.CritChanceBonus,
                     _data.CritMultiplier + stats.CritMultiplierBonus
                 );
@@ -105,11 +111,7 @@ namespace ALS.Weapons
             }
 
             _hitEffects.Play(point, Quaternion.LookRotation(hit.Normal));
-            if (stats.HasExplosion)
-            {
-                _blast.Detonate(hit.Point, stats.DamageBonus);
-            }
-
+            Splash(hit);
             if (isDamageable && _pierceLeft > 0)
             {
                 _pierceLeft--;
@@ -119,6 +121,22 @@ namespace ALS.Weapons
             }
 
             Release();
+        }
+
+        private void Splash(BoltHit hit)
+        {
+            if (_isExplosive)
+            {
+                _blast.Detonate(hit.Point, _damageBonus);
+            }
+
+            if (!_isStaggering || !hit.Collider.TryGetComponent<IStaggerable>(out var target))
+            {
+                return;
+            }
+
+            var push = new Vector3(_direction.x, 0f, _direction.z).normalized * _data.StaggerDistance;
+            target.Stagger(new StaggerImpulse(push, _data.StaggerSlowScale, _data.StaggerSeconds));
         }
 
         private Vector3 ImpactPoint(BoltHit hit)

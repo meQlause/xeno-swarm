@@ -54,6 +54,8 @@ namespace ALS.Enemies
 
         public event Action<Vector3> BossEmerged;
 
+        public event Action<Vector3> RumbleStarted;
+
         public int AliveCount => _live.Count;
 
         public void Bind(WaveDirector director, WaveRules rules, Transform target, ISpawner spawner)
@@ -131,15 +133,9 @@ namespace ALS.Enemies
             CrawlerDied?.Invoke(position);
         }
 
-        private void RaiseCrawlerAttacked(Vector3 position)
-        {
-            CrawlerAttacked?.Invoke(position);
-        }
+        private void RaiseCrawlerAttacked(Vector3 position) => CrawlerAttacked?.Invoke(position);
 
-        private void RaiseCrawlerDamaged(DamageInfo info)
-        {
-            CrawlerDamaged?.Invoke(info);
-        }
+        private void RaiseCrawlerDamaged(DamageInfo info) => CrawlerDamaged?.Invoke(info);
 
         private void CreateRumbles(ISpawner spawner)
         {
@@ -158,6 +154,7 @@ namespace ALS.Enemies
         {
             _pendingRumbles[burrow]++;
             _rumbles[burrow].Play(true);
+            RumbleStarted?.Invoke(_burrows[burrow].Rumble.position);
         }
 
         private void StopRumble(int burrow)

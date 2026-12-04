@@ -9,6 +9,7 @@ namespace ALS.Enemies
         private readonly float _knockback;
         private readonly float _knockSeconds;
         private Vector3 _kick;
+        private float _kickSpeed;
         private float _staggerRemaining;
 
         public CrawlerLocomotion(CrawlerFeelData feel, float turnSpeed, float knockback, float knockSeconds)
@@ -27,13 +28,19 @@ namespace ALS.Enemies
         {
             Velocity = Vector3.zero;
             _kick = Vector3.zero;
+            _kickSpeed = 0f;
             _staggerRemaining = 0f;
         }
 
         public void Hit(Vector3 direction)
         {
-            _kick = direction.normalized * _knockback;
+            StartKick(direction.normalized * _knockback, _knockSeconds);
             _staggerRemaining = _feel.StaggerSeconds;
+        }
+
+        public void Push(Vector3 displacement)
+        {
+            StartKick(displacement, _feel.PushSeconds);
         }
 
         public Vector3 Hold(Vector3 heading)
@@ -52,7 +59,7 @@ namespace ALS.Enemies
 
         public Vector3 KickStep(float deltaTime)
         {
-            var step = Vector3.ClampMagnitude(_kick, _knockback * deltaTime / _knockSeconds);
+            var step = Vector3.ClampMagnitude(_kick, _kickSpeed * deltaTime);
             _kick -= step;
             return step;
         }
@@ -66,6 +73,12 @@ namespace ALS.Enemies
             }
 
             return Mathf.DeltaAngle(before, body.eulerAngles.y) / deltaTime;
+        }
+
+        private void StartKick(Vector3 displacement, float seconds)
+        {
+            _kick = displacement;
+            _kickSpeed = displacement.magnitude / seconds;
         }
     }
 }

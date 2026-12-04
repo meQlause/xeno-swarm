@@ -62,6 +62,33 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
+        public void PushCoversItsDistanceInPushSecondsThenStops()
+        {
+            _locomotion.Push(Vector3.forward * 3f);
+            var travelled = Vector3.zero;
+            for (var index = 0; index < 25; index++)
+            {
+                travelled += _locomotion.KickStep(Step);
+            }
+
+            Assert.AreEqual(3f, travelled.z, 0.05f);
+            Assert.AreEqual(Vector3.zero, _locomotion.KickStep(Step));
+        }
+
+        [Test]
+        public void HitStillKicksTheKnockbackDistance()
+        {
+            _locomotion.Hit(Vector3.forward);
+            var travelled = Vector3.zero;
+            for (var index = 0; index < 10; index++)
+            {
+                travelled += _locomotion.KickStep(Step);
+            }
+
+            Assert.AreEqual(0.5f, travelled.z, 0.01f);
+        }
+
+        [Test]
         public void TurnIsCappedAtTurnSpeedAndReportsYawRate()
         {
             var body = new GameObject("Body").transform;
