@@ -10,6 +10,7 @@ namespace ALS.Core
         {
             Inventory = save?.Inventory ?? new StoryInventory();
             MedkitsAtSave = Inventory.Medkits;
+            UpgradeIdMigration.Apply(Inventory);
             if (save == null)
             {
                 return;

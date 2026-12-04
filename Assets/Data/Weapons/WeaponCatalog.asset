@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a235f289071372449c23a8bd2ab8762, type: 3}
+  m_Name: WeaponCatalog
+  m_EditorClassIdentifier: ALS.Weapons::ALS.Weapons.WeaponCatalog
+  _pistolTitle: Plasma Pistol
+  _pistolSignature:
+    _mod: 1
+    _title: Charged Shot
+    _description: Hold fire to charge one heavy, piercing plasma shot. Designed, not built yet.
+  _heavies:
+  - {fileID: 11400000, guid: 21b4c935b3f0db2428f6d4a2059ae02d, type: 2}
+  - {fileID: 11400000, guid: cd17b98d75f86e2488620560f7360166, type: 2}
+  - {fileID: 11400000, guid: a9436b4509f13c240b7f9569491d8b9c, type: 2}
+  - {fileID: 11400000, guid: 18ae2f0f9606f43498bf80f5a771293f, type: 2}
+  - {fileID: 11400000, guid: 1d9b6f7837982a84f93ee2d345b39c56, type: 2}

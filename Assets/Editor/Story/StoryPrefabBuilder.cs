@@ -98,17 +98,8 @@ namespace ALS.Editor
             UiFactory.Wire(kit, "_emberField", BuildField("EmberField", root.transform, ember));
             UiFactory.Wire(kit, "_tree", Load<SkillTree>("SkillTree"));
             UiFactory.Wire(kit, "_economy", Load<StoryEconomyData>("StoryEconomy"));
-            UiFactory.WireAll(
-                kit,
-                "_tracks",
-                new Object[]
-                {
-                    Load<WeaponUpgradeTrack>("Upgrades/TrackPlasmaDamage"),
-                    Load<WeaponUpgradeTrack>("Upgrades/TrackCycleRate"),
-                    Load<WeaponUpgradeTrack>("Upgrades/TrackHeatSink"),
-                }
-            );
             SkillKitWiring.Wire(kit);
+            WeaponKitWiring.Wire(kit, WeaponDataBuilder.Build());
             GraphBuilder.SaveTo(root, Folder, "StoryKit");
         }
 

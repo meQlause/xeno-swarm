@@ -38,6 +38,8 @@ namespace ALS.Core
 
         public float ScrapGainBonus => Total(UpgradeEffect.ScrapGain);
 
+        public float AmmoCapacityBonus => Total(UpgradeEffect.AmmoCapacity);
+
         public bool HasExplosion => Total(UpgradeEffect.Explosive) > 0f || Stance.IsExplosive;
 
         public void Apply(UpgradeEffect effect, float amount)

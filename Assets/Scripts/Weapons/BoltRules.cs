@@ -15,6 +15,11 @@ namespace ALS.Weapons
             return new Vector3(flat.x, slope, flat.z).normalized;
         }
 
+        public static bool CanPierce(bool isEnemy, bool piercesEnemiesOnly)
+        {
+            return isEnemy || !piercesEnemiesOnly;
+        }
+
         public static bool IsEnemyFirst(float enemyFraction, float blockerFraction)
         {
             return enemyFraction <= blockerFraction;

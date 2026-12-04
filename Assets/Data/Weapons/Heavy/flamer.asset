@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c13424a0c7d58ab438341e11b2320339, type: 3}
+  m_Name: flamer
+  m_EditorClassIdentifier: ALS.Weapons::ALS.Weapons.HeavyWeaponData
+  _id: flamer
+  _title: Flamer
+  _style: 2
+  _bolt: {fileID: 11400000, guid: 7477ec859cf792d43baae3854fc5f2fa, type: 2}
+  _fireRate: 12
+  _magazineSize: 100
+  _maxReserve: 300
+  _reloadSeconds: 3
+  _ammoPerShot: 1
+  _pellets: 1
+  _pelletFanDegrees: 4
+  _chargeSeconds: 0
+  _lobRange: 14
+  _lobSeconds: 0.8
+  _lobGravity: 20
+  _coneRange: 5.5
+  _coneHalfAngle: 20
+  _burnSeconds: 3
+  _burnTickSeconds: 0.5
+  _burnDamagePerTick: 2
+  _burnCapacity: 32
+  _scrapPrice: 400
+  _refillPrice: 70
+  _isListedInShop: 0
+  _pickupReserveShare: 0.5
+  _signature:
+    _mod: 6
+    _title: Lingering Fire
+    _description: Flames leave burning patches on the ground.

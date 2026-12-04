@@ -19,6 +19,7 @@ namespace ALS.Editor
             }
 
             var upgradePage = page.gameObject.AddComponent<UpgradePage>();
+            WeaponPageBuilder.Add(upgradePage, page);
             UiFactory.WireAll(upgradePage, "_rows", rows);
             page.gameObject.SetActive(false);
             return upgradePage;
@@ -39,7 +40,7 @@ namespace ALS.Editor
         {
             var panel = UiFactory.Panel("Row" + index, page, new Color(0.08f, 0.14f, 0.16f, 1f));
             var rect = panel.rectTransform;
-            var offset = new Vector2(0f, -((RowHeight + 16f) * index) - 10f);
+            var offset = new Vector2(0f, -((RowHeight + 16f) * index) - WeaponPageBuilder.SelectorHeight - 20f);
             UiFactory.Place(rect, new Vector2(0.5f, 1f), new Vector2(1500f, RowHeight), offset);
             var row = panel.gameObject.AddComponent<UpgradeRow>();
             UiFactory.Wire(row, "_title", Cell(rect, "Title", new Vector2(0f, 0.5f), 60f));

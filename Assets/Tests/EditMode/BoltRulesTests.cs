@@ -40,5 +40,13 @@ namespace ALS.Tests.EditMode
             Assert.IsTrue(BoltRules.IsEnemyFirst(0.3f, 0.6f));
             Assert.IsFalse(BoltRules.IsEnemyFirst(0.7f, 0.6f));
         }
+
+        [Test]
+        public void PiercingOnlyEnemiesStopsAtProps()
+        {
+            Assert.IsTrue(BoltRules.CanPierce(true, true));
+            Assert.IsFalse(BoltRules.CanPierce(false, true));
+            Assert.IsTrue(BoltRules.CanPierce(false, false));
+        }
     }
 }

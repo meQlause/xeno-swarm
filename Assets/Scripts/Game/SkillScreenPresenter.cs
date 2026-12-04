@@ -7,14 +7,10 @@ namespace ALS.Game
 {
     public class SkillScreenPresenter
     {
-        private const string MedkitRowId = "medkit";
-        private const string MedkitTitle = "Medkit";
-
         private readonly SkillTreeScreen _screen;
-        private readonly StoryDefinitions _defs;
         private readonly StoryLedgers _ledgers;
         private readonly SkillNodeData[] _nodes;
-        private readonly UpgradeRowData[] _rows;
+        private readonly WeaponPagePresenter _weapons;
         private readonly StatModifiers _stats;
 
         public SkillScreenPresenter(
@@ -25,15 +21,16 @@ namespace ALS.Game
         )
         {
             _screen = screen;
-            _defs = defs;
             _ledgers = ledgers;
             _stats = stats;
             _nodes = BuildNodes(defs.Tree.Nodes);
-            _rows = BuildRows(defs.Tracks, defs.Economy.MedkitMax);
+            _weapons = new WeaponPagePresenter(defs, ledgers);
             screen.Build(_nodes, BuildLinks(defs.Tree));
             screen.UnlockRequested += id => _ledgers.Skills.TryUnlock(id);
             screen.UpgradeRequested += OnUpgradeRequested;
             screen.RespecRequested += () => _ledgers.Skills.Respec();
+            screen.WeaponPicked += OnWeaponPicked;
+            screen.WeaponActionPressed += OnWeaponAction;
             screen.ActivePicked += OnActivePicked;
             ledgers.Wallet.Changed += (_, _) => Refresh();
             ledgers.Skills.Changed += Refresh;
@@ -48,18 +45,11 @@ namespace ALS.Game
                 data.State = _ledgers.Skills.StateOf(data.NodeId);
             }
 
-            for (var index = 0; index < _defs.Tracks.Length; index++)
-            {
-                var track = _defs.Tracks[index];
-                _rows[index].Tier = _ledgers.Upgrades.Tier(track.TrackId);
-                _rows[index].NextCost = _ledgers.Upgrades.NextCost(track.TrackId);
-            }
-
-            var medkits = _ledgers.Medkits;
-            _rows[_defs.Tracks.Length].Tier = medkits.Count;
-            _rows[_defs.Tracks.Length].NextCost = medkits.Price;
-
-            _screen.Refresh(_rows, _ledgers.Wallet.Balance(Currency.Ember), _ledgers.Wallet.Balance(Currency.Scrap));
+            _screen.Refresh(
+                _weapons.Build(),
+                _ledgers.Wallet.Balance(Currency.Ember),
+                _ledgers.Wallet.Balance(Currency.Scrap)
+            );
             RefreshActivePicker();
         }
 
@@ -80,28 +70,6 @@ namespace ALS.Game
             }
 
             return data;
-        }
-
-        private static UpgradeRowData[] BuildRows(WeaponUpgradeTrack[] tracks, int medkitMax)
-        {
-            var rows = new UpgradeRowData[tracks.Length + 1];
-            rows[tracks.Length] = new UpgradeRowData
-            {
-                TrackId = MedkitRowId,
-                Title = MedkitTitle,
-                TierCount = medkitMax,
-            };
-            for (var index = 0; index < tracks.Length; index++)
-            {
-                rows[index] = new UpgradeRowData
-                {
-                    TrackId = tracks[index].TrackId,
-                    Title = tracks[index].Title,
-                    TierCount = tracks[index].TierCount,
-                };
-            }
-
-            return rows;
         }
 
         private static SkillLinkData[] BuildLinks(SkillTree tree)
@@ -131,13 +99,25 @@ namespace ALS.Game
 
         private void OnUpgradeRequested(string trackId)
         {
-            if (trackId == MedkitRowId)
+            if (trackId == WeaponPagePresenter.MedkitRowId)
             {
                 _ledgers.Medkits.TryBuy();
                 return;
             }
 
             _ledgers.Upgrades.TryBuy(trackId);
+        }
+
+        private void OnWeaponPicked(int index)
+        {
+            _weapons.Select(index);
+            Refresh();
+        }
+
+        private void OnWeaponAction()
+        {
+            _weapons.Act();
+            Refresh();
         }
 
         private void OnActivePicked(int index)
