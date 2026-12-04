@@ -44,6 +44,12 @@ namespace ALS.Weapons
 
         public event Action Fired;
 
+        public bool IsReloadingNow => _reloadLeft > 0f;
+
+        public bool IsChargeShown => _loadout.IsHeavyActive && _data != null && _data.IsCharged;
+
+        public float ChargeFraction => IsChargeShown ? _charge.Progress(ChargeSeconds()) : 0f;
+
         public void Bind(HeavyRig rig, WeaponLoadout loadout)
         {
             _rig = rig;
@@ -105,15 +111,19 @@ namespace ALS.Weapons
             return true;
         }
 
+        private float ChargeSeconds()
+        {
+            return _data.ChargeSeconds / (1f + _rig.Services.Stats.FireRateBonus);
+        }
+
         private bool IsTriggerPulled(float deltaTime)
         {
-            var bonus = 1f + _rig.Services.Stats.FireRateBonus;
             if (_data.IsCharged)
             {
-                return _charge.Tick(deltaTime, _rig.Aim.IsAiming, _data.ChargeSeconds / bonus);
+                return _charge.Tick(deltaTime, _rig.Aim.IsAiming, ChargeSeconds());
             }
 
-            _timer.SetRate(_data.FireRate * bonus);
+            _timer.SetRate(_data.FireRate * (1f + _rig.Services.Stats.FireRateBonus));
             return _timer.TryFire(deltaTime, _rig.Aim.IsAiming);
         }
 

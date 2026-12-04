@@ -175,7 +175,7 @@ Transform:
   - {fileID: 6006117988396316070}
   - {fileID: 4895224954177753229}
   - {fileID: 133289217105648302}
-  - {fileID: 1295774987521664658}
+  - {fileID: 1285826511816064622}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9158845682034269039
@@ -213,13 +213,15 @@ MonoBehaviour:
   _catalog: {fileID: 11400000, guid: deeed2507163f51409302cbd02be17dc, type: 2}
   _heavy: {fileID: 5248150928081200173}
   _dropPrefab: {fileID: 2117310041382024273, guid: de9305f667d5687459a2669c22dc65a2, type: 3}
+  _ammoPrefab: {fileID: 1708458311427280928, guid: f98b7c55b31874b45b4ea8b4f62e9322, type: 3}
+  _heavyFeel: {fileID: 11400000, guid: 70cee26359459af4b878e9e1a837a62a, type: 2}
   _economy: {fileID: 11400000, guid: 4cef55bc2500e405e008f637f353fd50, type: 2}
   _scrapField: {fileID: 9171563238071229604}
   _emberField: {fileID: 1505982096556686722}
   _ui: {fileID: 6119433866354004458}
   _tuning: {fileID: 11400000, guid: fd4ea6216d83f0440ad1a1c432fa0b0f, type: 2}
   _active: {fileID: 11400000, guid: 0121c8c1ab2a1ba4990a7cabea37fdef, type: 2}
-  _healField: {fileID: 2692110255782211288}
+  _healField: {fileID: 3399200724258102794}
   _barrelBlast: {fileID: 6596769134763192564, guid: 9ae14d5d58345584ea77b867be995312, type: 3}
   _hatchBurst: {fileID: 2813628392439339302, guid: d1361bde2172e014685cee57fcac79b9, type: 3}
   _fx:
@@ -231,7 +233,7 @@ MonoBehaviour:
     _plantDust: {fileID: 7041674520857806457, guid: 6c935cdc2784ac6449f1cacbfacf67d6, type: 3}
     _releasePuff: {fileID: 8577384219515330402, guid: 73d0f86d76a552d45b3e18d04248cf88, type: 3}
     _hologram: {fileID: 2100000, guid: b0ee22fc232124b44827b24a94fbb44c, type: 2}
---- !u!1 &8211909287199297230
+--- !u!1 &8701255510663394726
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -239,8 +241,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1295774987521664658}
-  - component: {fileID: 2692110255782211288}
+  - component: {fileID: 1285826511816064622}
+  - component: {fileID: 3399200724258102794}
   m_Layer: 0
   m_Name: HealField
   m_TagString: Untagged
@@ -248,13 +250,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1295774987521664658
+--- !u!4 &1285826511816064622
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8211909287199297230}
+  m_GameObject: {fileID: 8701255510663394726}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -263,13 +265,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3340996661973048127}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2692110255782211288
+--- !u!114 &3399200724258102794
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8211909287199297230}
+  m_GameObject: {fileID: 8701255510663394726}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4f76a54a99d6fce41927f09c8ee568dd, type: 3}

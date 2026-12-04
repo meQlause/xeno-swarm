@@ -1,4 +1,5 @@
 using ALS.Game;
+using ALS.Progression;
 using ALS.UI;
 using UnityEditor;
 using UnityEngine;
@@ -9,6 +10,7 @@ namespace ALS.Editor
     {
         private const string KitPath = "Assets/Prefabs/Progression/StoryKit.prefab";
         private const string LootData = "Assets/Data/Map/Loot/";
+        private const string LootFolder = "Assets/Prefabs/Progression/Loot/";
         private const string FxFolder = "Assets/VFX/Prefabs/";
 
         [MenuItem("ALS/Story/Patch Loot Prefabs")]
@@ -20,6 +22,11 @@ namespace ALS.Editor
             if (new SerializedObject(hud).FindProperty("_medkit").objectReferenceValue == null)
             {
                 MedkitButtonBuilder.Add(hud);
+            }
+
+            if (new SerializedObject(hud).FindProperty("_heavy").objectReferenceValue == null)
+            {
+                HeavyHudBuilder.Add(hud);
             }
 
             var page = ui.GetComponentInChildren<UpgradePage>(true);
@@ -48,6 +55,12 @@ namespace ALS.Editor
             UiFactory.Wire(kit, "_healField", field);
             UiFactory.Wire(kit, "_barrelBlast", Particle("VFX_BarrelExplosion"));
             UiFactory.Wire(kit, "_hatchBurst", Particle("VFX_CrawlerDeath"));
+            UiFactory.Wire(kit, "_heavyFeel", HeavyAudioBuilder.Build());
+            UiFactory.Wire(
+                kit,
+                "_ammoPrefab",
+                AssetDatabase.LoadAssetAtPath<AmmoPickup>(LootFolder + "AmmoPickup.prefab")
+            );
         }
 
         private static ParticleSystem Particle(string name)

@@ -1,3 +1,4 @@
+using System;
 using ALS.Core;
 using UnityEngine;
 
@@ -10,6 +11,8 @@ namespace ALS.Progression
 
         private IAmmoReceiver _receiver;
         private Transform _player;
+
+        public event Action<AmmoPickup> Collected;
 
         public void Bind(IAmmoReceiver receiver, Transform player)
         {
@@ -26,6 +29,7 @@ namespace ALS.Progression
             if (state == MagnetState.Touching && _receiver.AddAmmoShare(_data.AmmoShare))
             {
                 gameObject.SetActive(false);
+                Collected?.Invoke(this);
             }
             else if (state == MagnetState.Pulling)
             {

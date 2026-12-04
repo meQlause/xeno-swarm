@@ -288,8 +288,7 @@ non-breakable props. Persistence key `brk:<id>` in `StoryProgress`; bound at run
 - Nest mouth (hp 150, Scrap 25-40, 50% medkit): destroying it seals its spawn slots in its `ChapterZone._nests`
   (`SpawnSlots.Pick`, `EncounterTracker`). Ch1: E4 (3 of 12 slots), E9 (6 of 24).
 - Locked cache: shoot the lock (hp 12) to open; 60-90 Scrap.
-- Heavy-ammo pickup (`AmmoPickupData`, `AmmoPickup`, prefab) calls `IAmmoReceiver.AddAmmoShare(float)` (ALS.Core); no
-  weapon implements it yet, so it is not placed.
+- Heavy-ammo pickup (`AmmoPickupData`, `AmmoPickup`, prefab) calls `IAmmoReceiver.AddAmmoShare(float)` (ALS.Core), implemented by `WeaponLoadout` (see 9f).
 **Ch1 population** (area scenes A1..A7, `A#/Loot`): 34 crates, 6 containers, 12 fuel barrels, 6 egg sacs, 3 caches, 2 nests,
 ids unique (`crate_A1_00`), grounded by raycast, kept off checkpoints, paths and dense foliage.
 `PlasmaBlaster.asset` `_blastMask` changed 257 to 769 (adds Props): a one-bit weapon-data merge point.
@@ -312,7 +311,7 @@ Story mode only (Survival keeps the single Plasma Blaster and the card upgrades)
   adds the ammo to the reserve instead (capped at max, a full weapon ignores the pickup).
 - `Toggle()` switches slots (refused without a heavy or with an empty one). An empty heavy (magazine and reserve 0)
   auto-switches to the pistol on the last shot. Events: `ActiveChanged` (slot or heavy), `AmmoChanged`, `Displaced`.
-  The HUD swap button only has to call `WeaponLoadout.Toggle()` (NOT built, see TODO).
+  The HUD swap button (`HeavyHudView`, left of the medkit button) calls `Toggle()`; it also shows magazine / reserve, RELOADING and a railgun charge bar.
 - Magazine empty with reserve left: automatic reload (`ReloadSeconds`), no firing meanwhile. Persisted with the save.
 - The pistol is suppressed (`WeaponMount.IsSuppressed`) while slot 2 is active; heat keeps cooling.
 
@@ -371,10 +370,20 @@ Authoring: menu `ALS/Story/Build Weapon Assets` creates the data (`HeavySpecs` i
 `ALS/Story/Build Progression Prefabs` rebuilds `StoryKit` (HeavyMount, tracks, catalog, drop prefab), the workbench UI,
 `PlasmaGrenade` and the `Pickup_<weapon>` placeables. Placeables need a unique `_id` per instance (saved as `pickup:<id>`).
 
-**TODO (not built):** HUD swap button, heavy ammo and charge HUD, weapon world models (pickups are cyan placeholder
-boxes, the player has no heavy model), heavy-specific shot sounds, recoil and shake (heavy reuses the pistol Shot sound),
-reload sound, the locked cache that holds the Ch1 rifle, the signature effects, flame cone line-of-sight against walls,
-ammo pickup prefab (`IAmmoReceiver` consumer).
+**Wiring (built).** `HeavyKit` (Game, made by `StoryKit.BindHeavy`) binds `HeavyMount`, `HeavyHud`, `HeavyPresentation` (held model through
+`HeavyModels` under the player's WeaponSocket, pistol parts hidden while a heavy is active; shot sound and camera shake per weapon from
+`HeavyFeel` SO, sounds `RifleShot`..`FlamerShot` built from existing blaster/shotgun/overheat clips pitched down or up), `HeavyPickups`
+and `AmmoPickups`, both bound to every scene as it streams in (`SceneManager.sceneLoaded`), so pickups inside area scenes work.
+Ch1: `Pickup_rifle` (id `rifle_cache_A3`) sits inside the A3 locked cache (appears when the lock is shot; the lock must be shot from its
+open side, bolts fly 0.4 m above the feet and the crate body blocks them), the shotgun is `IsListedInShop`. Pickup visuals reuse the art
+prefabs LaserRifle, Shotgun and RocketLauncher on a flat cyan plate (flamer uses the launcher model, railgun the rifle model).
+**Ammo drops.** `DropTable._ammoChance` (crate 20%, container 30%, nest 50%) rolls `LootDrop.HasAmmo`; the drop is skipped while Kai has no
+heavy. `AmmoPickupData._ammoShare` is 25% of max reserve. Four placed `AmmoPickup` instances in A3..A6 (not persisted).
+Workbench rows: 3 weapon rows + Medkit, row height 90 so the info panel does not overlap.
+**Readability.** `GlowPulse` (Map) pulses the emission of egg sacs and nests; the nest has a dark pit with a glowing orange rim.
+
+**TODO (not built):** drop prefab shows a generic box (displaced weapons), reload sound, the signature effects, flame cone
+line-of-sight against walls, persisted world ammo pickups, a separate survival-mode weapon bar still shows locked slots.
 
 ## 10. Implementation tasks (one agent each, run in order, each ends with `lint.ps1` green + play-test)
 | # | Task | Module | Done when |

@@ -4,10 +4,11 @@ namespace ALS.Map
 {
     public static class LootRoller
     {
-        public static LootDrop Roll(IRandomSource random, ScrapOption[] options, float medkitChance)
+        public static LootDrop Roll(IRandomSource random, ScrapOption[] options, float medkitChance, float ammoChance)
         {
             var scrap = PickScrap(random, options);
-            return new LootDrop(scrap, random.NextValue() < medkitChance);
+            var hasMedkit = random.NextValue() < medkitChance;
+            return new LootDrop(scrap, hasMedkit, random.NextValue() < ammoChance);
         }
 
         public static int Between(IRandomSource random, int minimum, int maximum)

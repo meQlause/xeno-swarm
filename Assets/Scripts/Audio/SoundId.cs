@@ -41,5 +41,10 @@ namespace ALS.Audio
         FlickerRoll,
         DancerShot,
         BlitzPunch,
+        RifleShot,
+        ShotgunShot,
+        LauncherShot,
+        RailgunShot,
+        FlamerShot,
     }
 }

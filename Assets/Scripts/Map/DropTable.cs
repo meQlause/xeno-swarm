@@ -13,9 +13,13 @@ namespace ALS.Map
         [Range(0f, 1f)]
         private float _medkitChance;
 
+        [SerializeField]
+        [Range(0f, 1f)]
+        private float _ammoChance;
+
         public LootDrop Roll(IRandomSource random)
         {
-            return LootRoller.Roll(random, _scrap, _medkitChance);
+            return LootRoller.Roll(random, _scrap, _medkitChance, _ammoChance);
         }
     }
 }

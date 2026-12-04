@@ -18,15 +18,22 @@ namespace ALS.Tests.EditMode
         [TestCase(0.99f, 20)]
         public void ScrapFollowsTheWeights(float roll, int expected)
         {
-            var loot = LootRoller.Roll(new SequenceRandom(roll, 0.9f), _options, 0.5f);
+            var loot = LootRoller.Roll(new SequenceRandom(roll, 0.9f, 0.9f), _options, 0.5f, 0.25f);
             Assert.AreEqual(expected, loot.Scrap);
         }
 
         [Test]
         public void MedkitDropsOnlyBelowTheChance()
         {
-            Assert.IsTrue(LootRoller.Roll(new SequenceRandom(0.1f, 0.2f), _options, 0.25f).HasMedkit);
-            Assert.IsFalse(LootRoller.Roll(new SequenceRandom(0.1f, 0.3f), _options, 0.25f).HasMedkit);
+            Assert.IsTrue(LootRoller.Roll(new SequenceRandom(0.1f, 0.2f, 0.9f), _options, 0.25f, 0.25f).HasMedkit);
+            Assert.IsFalse(LootRoller.Roll(new SequenceRandom(0.1f, 0.3f, 0.9f), _options, 0.25f, 0.25f).HasMedkit);
+        }
+
+        [Test]
+        public void AmmoDropsOnlyBelowTheChance()
+        {
+            Assert.IsTrue(LootRoller.Roll(new SequenceRandom(0.1f, 0.9f, 0.2f), _options, 0.25f, 0.25f).HasAmmo);
+            Assert.IsFalse(LootRoller.Roll(new SequenceRandom(0.1f, 0.9f, 0.3f), _options, 0.25f, 0.25f).HasAmmo);
         }
 
         [TestCase(0f, 2)]

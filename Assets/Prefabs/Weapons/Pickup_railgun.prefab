@@ -27,8 +27,8 @@ Transform:
   m_GameObject: {fileID: 2265248112516042897}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.4, z: 0}
-  m_LocalScale: {x: 0.9, y: 0.25, z: 0.3}
+  m_LocalPosition: {x: 0, y: 0.05, z: 0}
+  m_LocalScale: {x: 0.9, y: 0.04, z: 0.9}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2244053205196780118}
@@ -121,6 +121,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6908824350426042263}
+  - {fileID: 2647370996854342047}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5999860577690929590
@@ -139,3 +140,77 @@ MonoBehaviour:
   _weaponId: railgun
   _contactDistance: 1.2
   _rearmDistance: 2.4
+--- !u!1001 &4015523728213544588
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2244053205196780118}
+    m_Modifications:
+    - target: {fileID: 1371161828402319123, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371161828402319123, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371161828402319123, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371161828402319123, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371161828402319123, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371161828402319123, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371161828402319123, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371161828402319123, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371161828402319123, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371161828402319123, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371161828402319123, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371161828402319123, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371161828402319123, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750924745933493673, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+      propertyPath: m_Name
+      value: LaserRifle
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+--- !u!4 &2647370996854342047 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1371161828402319123, guid: cfe5caebd2f8c7d4d8efac49621b73f6, type: 3}
+  m_PrefabInstance: {fileID: 4015523728213544588}
+  m_PrefabAsset: {fileID: 0}

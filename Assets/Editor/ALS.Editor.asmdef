@@ -3,6 +3,8 @@
     "rootNamespace": "",
     "references": [
         "ALS.Core",
+        "ALS.Audio",
+        "ALS.Map",
         "ALS.UI",
         "ALS.Progression",
         "ALS.Weapons",

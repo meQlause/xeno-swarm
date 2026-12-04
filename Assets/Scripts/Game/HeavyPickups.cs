@@ -2,6 +2,7 @@ using ALS.Core;
 using ALS.Weapons;
 using UnityEngine;
 using UnityEngine.Pool;
+using UnityEngine.SceneManagement;
 
 namespace ALS.Game
 {
@@ -27,19 +28,42 @@ namespace ALS.Game
             loadout.Displaced += Drop;
         }
 
-        public void BindPlaced(HeavyPickup[] placed, StoryProgress progress, Transform player)
+        public void Bind(StoryProgress progress, Transform player)
         {
             _progress = progress;
             _player = player;
+            for (var index = 0; index < SceneManager.sceneCount; index++)
+            {
+                BindScene(SceneManager.GetSceneAt(index), LoadSceneMode.Additive);
+            }
+
+            SceneManager.sceneLoaded += BindScene;
+        }
+
+        public void Release()
+        {
+            SceneManager.sceneLoaded -= BindScene;
+        }
+
+        private void BindScene(Scene scene, LoadSceneMode mode)
+        {
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                BindPlaced(root.GetComponentsInChildren<HeavyPickup>(true));
+            }
+        }
+
+        private void BindPlaced(HeavyPickup[] placed)
+        {
             foreach (var pickup in placed)
             {
-                if (progress.IsCompleted(KeyPrefix + pickup.PickupId))
+                if (_progress.IsCompleted(KeyPrefix + pickup.PickupId))
                 {
                     pickup.gameObject.SetActive(false);
                     continue;
                 }
 
-                pickup.Bind(player);
+                pickup.Bind(_player);
                 pickup.Touched += Collect;
             }
         }

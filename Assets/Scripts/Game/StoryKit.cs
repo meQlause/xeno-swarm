@@ -26,6 +26,12 @@ namespace ALS.Game
         private HeavyPickup _dropPrefab;
 
         [SerializeField]
+        private AmmoPickup _ammoPrefab;
+
+        [SerializeField]
+        private HeavyFeel _heavyFeel;
+
+        [SerializeField]
         private StoryEconomyData _economy;
 
         [SerializeField]
@@ -56,7 +62,8 @@ namespace ALS.Game
         private SkillFx _fx;
 
         private StoryPickups _pickups;
-        private HeavyPickups _heavyPickups;
+        private HeavyKit _heavyKit;
+        private StoryDefinitions _defs;
         private StoryLedgers _ledgers;
         private StoryProgress _progress;
         private SkillKit _skills;
@@ -75,6 +82,7 @@ namespace ALS.Game
         {
             _services = services;
             var defs = new StoryDefinitions(_tree, _tracks, _economy, _catalog);
+            _defs = defs;
             var ledgers = new StoryLedgers(defs, chapter.Progress.Inventory);
             var stats = new StoryStats(defs, ledgers, services.Stats, player.Health);
             stats.Apply();
@@ -99,8 +107,8 @@ namespace ALS.Game
             _skills = new SkillKit(new SkillRig(_services.Stats, scene, world, feedback), _tuning, _active, _ui.Hud);
             _skills.Bind();
             BindHealing(scene, world, outputs);
-            BindLoot(scene, world, outputs);
             BindHeavy(scene, outputs);
+            BindLoot(scene, world, outputs);
         }
 
         private void Update()
@@ -115,6 +123,8 @@ namespace ALS.Game
                 _medkits.Tick(Time.deltaTime);
                 _breakables.Recycle();
             }
+
+            _heavyKit?.Tick();
         }
 
         private void BindHealing(SkillScene scene, SkillWorld world, SkillOutputs outputs)
@@ -132,7 +142,7 @@ namespace ALS.Game
             _healField.Bind(scene.Health.Health, player, _services.Spawner);
             _breakables = new BreakableEffects(_services.Spawner, outputs.Sfx, _barrelBlast, _hatchBurst);
             var actors = new LootActors(player, scene.Health, _services.Random, world.Burrows);
-            var drops = new LootDrops(_scrapField, _healField);
+            var drops = new LootDrops(_scrapField, _healField, _heavyKit.DropAmmo);
             _loot = new LootWiring(world.Chapter.Progress, actors, _breakables, drops);
             _loot.Bind();
         }
@@ -140,17 +150,15 @@ namespace ALS.Game
         private void OnDestroy()
         {
             _loot?.Release();
+            _heavyKit?.Release();
         }
 
         private void BindHeavy(SkillScene scene, SkillOutputs outputs)
         {
-            var random = _services.Random;
-            var weapons = new WeaponServices(new DamageRules(random), random, _services.Stats, Camera.main.transform);
-            var rig = new HeavyRig(scene.Player, weapons, _services.Spawner, scene.Weapon.Muzzle);
-            _heavy.Bind(rig, _ledgers.Loadout);
-            HeavyWiring.Bind(_ledgers.Loadout, scene.Weapon, _heavy, outputs.Sfx);
-            _heavyPickups = new HeavyPickups(_catalog, _ledgers.Loadout, _dropPrefab, _services.Spawner);
-            _heavyPickups.BindPlaced(FindObjectsByType<HeavyPickup>(), _progress, scene.Player.transform);
+            var assets = new HeavyAssets(_heavy, _dropPrefab, _ammoPrefab, _heavyFeel);
+            var hud = new HeavyHud(_ui.Hud.Heavy, _ledgers.Loadout, _heavy);
+            _heavyKit = new HeavyKit(assets, _defs, _ledgers, hud);
+            _heavyKit.Bind(scene, outputs, _services, _progress);
         }
 
         private void BindPickups(StoryDefinitions defs, Wallet wallet, SessionServices services, Transform player)

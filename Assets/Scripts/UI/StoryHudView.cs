@@ -41,11 +41,16 @@ namespace ALS.UI
         [SerializeField]
         private TMP_Text _medkitCount;
 
+        [SerializeField]
+        private HeavyHudView _heavy;
+
         public event Action InteractPressed;
 
         public event Action ActivePressed;
 
         public event Action MedkitPressed;
+
+        public HeavyHudView Heavy => _heavy;
 
         public void SetScrap(int amount)
         {

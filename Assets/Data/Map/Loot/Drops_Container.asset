@@ -22,3 +22,4 @@ MonoBehaviour:
   - _amount: 20
     _weight: 1
   _medkitChance: 0.2
+  _ammoChance: 0.3
