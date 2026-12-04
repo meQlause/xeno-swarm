@@ -10,6 +10,10 @@ small puzzles, workbenches (checkpoint + save + upgrades) and a boss arena. Stor
   straight or parallel corridor. Dense dressing: wreckage, rocks, alien grass and trees, smoke, alien growth, scatter.
 - No black void: everything the camera can see is finished terrain. Outside the playable path the ground continues
   (backdrop ground tiles, mesas, outer cliffs), distance fog hides the far edge, and the camera never looks past it.
+- The world feels alive: grass and trees sway in the wind, dust and spores drift in the air, smoke rises from
+  wreckage, sparks and flickering lights on the ship debris, ambient wildlife (small scavengers that flee, flocks of
+  flyers circling, glowing floaters, a big docile grazer in the distance), gusts of dust, positional ambient sounds
+  (wind, creaks, distant calls, sparking cables), and light changes between zones.
 - Checkpoints: 3 to 4 workbenches per chapter (refill HP, save, respawn point; death respawns there in Story mode).
 - Same top-down follow camera. Cliffs and walls bound the path; big landmarks show the direction.
 - One scene per chapter, split into zones loaded in turn so phones stay light.
