@@ -1,0 +1,3263 @@
+{
+ "meta": {
+  "chapter": "Ch1 Wreck",
+  "units": "metres",
+  "axes": "Unity: x right, z forward, y up; start crater at origin; north = +z",
+  "mainPathLengthM": 2112,
+  "note": "Positions are [x,z]; y comes from groundHeightProfile / heightFeatures. Camera sees ~30x18 m; all spawns lie inside their area nav box and the playable region."
+ },
+ "mainPath": {
+  "polyline": [
+   [
+    0,
+    0
+   ],
+   [
+    40,
+    -10
+   ],
+   [
+    95,
+    -35
+   ],
+   [
+    150,
+    -20
+   ],
+   [
+    205,
+    -75
+   ],
+   [
+    265,
+    -60
+   ],
+   [
+    320,
+    -130
+   ],
+   [
+    310,
+    -215
+   ],
+   [
+    360,
+    -290
+   ],
+   [
+    345,
+    -380
+   ],
+   [
+    290,
+    -440
+   ],
+   [
+    225,
+    -520
+   ],
+   [
+    250,
+    -600
+   ],
+   [
+    170,
+    -640
+   ],
+   [
+    90,
+    -600
+   ],
+   [
+    20,
+    -650
+   ],
+   [
+    -60,
+    -600
+   ],
+   [
+    -130,
+    -560
+   ],
+   [
+    -190,
+    -480
+   ],
+   [
+    -250,
+    -390
+   ],
+   [
+    -300,
+    -320
+   ],
+   [
+    -260,
+    -250
+   ],
+   [
+    -200,
+    -160
+   ],
+   [
+    -190,
+    -60
+   ],
+   [
+    -240,
+    20
+   ],
+   [
+    -300,
+    60
+   ]
+  ],
+  "lengthM": 2112,
+  "turnsDeg": [
+   -10,
+   40,
+   -60,
+   59,
+   -66,
+   -45,
+   40,
+   -43,
+   -33,
+   3,
+   56,
+   -81,
+   -53,
+   62,
+   -68,
+   2,
+   -23,
+   -3,
+   2,
+   -65,
+   -4,
+   28,
+   38,
+   24
+  ],
+  "groundHeightProfile": [
+   {
+    "s": 0,
+    "y": 0
+   },
+   {
+    "s": 55,
+    "y": 0
+   },
+   {
+    "s": 85,
+    "y": 5
+   },
+   {
+    "s": 115,
+    "y": 0
+   },
+   {
+    "s": 410,
+    "y": 1
+   },
+   {
+    "s": 450,
+    "y": -6
+   },
+   {
+    "s": 515,
+    "y": -6
+   },
+   {
+    "s": 560,
+    "y": 0
+   },
+   {
+    "s": 780,
+    "y": 1
+   },
+   {
+    "s": 830,
+    "y": 4
+   },
+   {
+    "s": 960,
+    "y": 4
+   },
+   {
+    "s": 1010,
+    "y": -1
+   },
+   {
+    "s": 1490,
+    "y": -1
+   },
+   {
+    "s": 1690,
+    "y": 14
+   },
+   {
+    "s": 2010,
+    "y": 14
+   },
+   {
+    "s": 2112,
+    "y": 8
+   }
+  ],
+  "widthM": 100,
+  "note": "Playable corridor is a 50 m radius capsule around the polyline (not a corridor: it is the open connector field)."
+ },
+ "areas": [
+  {
+   "id": "A1",
+   "name": "Impact Crater",
+   "centre": [
+    0,
+    0
+   ],
+   "size": [
+    170,
+    150
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 0,
+   "rimHeightM": 5,
+   "outline": [
+    [
+     85.3,
+     0.0
+    ],
+    [
+     82.9,
+     14.5
+    ],
+    [
+     81.5,
+     29.8
+    ],
+    [
+     70.5,
+     41.6
+    ],
+    [
+     63.2,
+     55.7
+    ],
+    [
+     47.2,
+     62.4
+    ],
+    [
+     32.8,
+     69.9
+    ],
+    [
+     16.7,
+     74.3
+    ],
+    [
+     0.0,
+     74.4
+    ],
+    [
+     -17.1,
+     75.7
+    ],
+    [
+     -31.1,
+     66.2
+    ],
+    [
+     -48.0,
+     63.5
+    ],
+    [
+     -61.1,
+     53.9
+    ],
+    [
+     -69.5,
+     41.0
+    ],
+    [
+     -77.0,
+     28.1
+    ],
+    [
+     -87.6,
+     15.4
+    ],
+    [
+     -83.2,
+     0.0
+    ],
+    [
+     -85.3,
+     -15.0
+    ],
+    [
+     -78.1,
+     -28.6
+    ],
+    [
+     -72.4,
+     -42.7
+    ],
+    [
+     -60.6,
+     -53.5
+    ],
+    [
+     -49.3,
+     -65.1
+    ],
+    [
+     -30.9,
+     -65.8
+    ],
+    [
+     -17.1,
+     -75.7
+    ],
+    [
+     -0.0,
+     -79.4
+    ],
+    [
+     17.6,
+     -77.9
+    ],
+    [
+     33.2,
+     -70.7
+    ],
+    [
+     45.8,
+     -60.5
+    ],
+    [
+     58.6,
+     -51.7
+    ],
+    [
+     70.8,
+     -41.8
+    ],
+    [
+     77.3,
+     -28.2
+    ],
+    [
+     81.8,
+     -14.4
+    ]
+   ],
+   "mood": "Dusk dust-haze, warm orange emergency flicker from the ship, cold teal sky. Low sun behind the east rim.",
+   "memorable": "The crashed ship still smouldering in a scorched bowl (r 16), debris trail fanning east, rim ridge ringing the crater at r 70-85 (+5 m).",
+   "lightSources": "Ship cabin strobes (Glow_Orange/Glow_Red), 2 Floodlight_Post on the ship, 5 Smoke_Column_Base fires, Glow_Cyan beacon pulse from the ship.",
+   "boundaries": "Rim ridge crest is a rock rim: Cliff_Wall_Straight/Corner ring at r 95-105 broken by the east lip ramp (the only way out); Cliff_Low_B rubble skirts in front. Beyond the ring: Backdrop ground and mesas.",
+   "livingWorld": "6 Critter_Skitter near wreck piles that flee when the player is within 8 m, 1 Critter_Flyer flock (6) circling over the rim, 6 Critter_Floater low in the east dust, sparks on 3 cable piles, dust gust every ~30 s, Alien_Grass swaying on the east slope.",
+   "dressing": {
+    "Wreck_Fuselage_Chunk": 8,
+    "Wreck_Wing": 3,
+    "Wreck_Engine": 1,
+    "Wreck_Cargo_Container": 4,
+    "Wreck_Panel_A": 18,
+    "Wreck_Panel_B": 18,
+    "Wreck_Cable_Pile": 10,
+    "Wreck_Seat": 4,
+    "Supply_Crate": 6,
+    "Supply_Barrel": 5,
+    "Debris_Scrap_A": 30,
+    "Debris_Scrap_B": 30,
+    "Rock_Small_A": 40,
+    "Rock_Small_B": 30,
+    "Rock_Small_C": 22,
+    "Pebbles_Cluster": 40,
+    "Dead_Shrub_A": 14,
+    "Dead_Shrub_B": 14,
+    "Bones_Small": 4,
+    "Alien_Grass_A": 30,
+    "Alien_Grass_C": 20,
+    "Ground_Patch_A": 10,
+    "Ground_Patch_B": 8,
+    "Ramp_Rock_8m": 3,
+    "Cliff_Wall_Straight_A": 22,
+    "Cliff_Wall_Straight_B": 22,
+    "Cliff_Wall_Corner_Out": 6,
+    "Cliff_Wall_Corner_In": 6,
+    "Cliff_Low_B": 14,
+    "Rock_Spire_Tall": 3,
+    "Smoke_Column_Base": 5,
+    "Smoke_Puff_A": 14,
+    "Smoke_Puff_B": 14,
+    "Floodlight_Post": 4,
+    "Emergency_Crate": 1,
+    "Checkpoint_Workbench": 1,
+    "Black_Box": 1
+   },
+   "navBounds": {
+    "centre": [
+     0,
+     0
+    ],
+    "halfExtents": [
+     95,
+     85
+    ]
+   }
+  },
+  {
+   "id": "A2",
+   "name": "Wing Graveyard Field",
+   "centre": [
+    205,
+    -60
+   ],
+   "size": [
+    150,
+    90
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": -15,
+   "groundHeightM": 1,
+   "rimHeightM": 0,
+   "outline": [
+    [
+     281.3,
+     -80.5
+    ],
+    [
+     276.1,
+     -70.2
+    ],
+    [
+     273.4,
+     -61.2
+    ],
+    [
+     273.7,
+     -51.8
+    ],
+    [
+     264.1,
+     -43.1
+    ],
+    [
+     255.6,
+     -34.3
+    ],
+    [
+     243.2,
+     -27.5
+    ],
+    [
+     229.1,
+     -23.4
+    ],
+    [
+     216.4,
+     -17.6
+    ],
+    [
+     202.3,
+     -13.3
+    ],
+    [
+     187.1,
+     -9.7
+    ],
+    [
+     174.3,
+     -12.8
+    ],
+    [
+     162.4,
+     -16.0
+    ],
+    [
+     153.0,
+     -21.0
+    ],
+    [
+     141.3,
+     -24.7
+    ],
+    [
+     133.0,
+     -31.2
+    ],
+    [
+     136.1,
+     -41.5
+    ],
+    [
+     133.0,
+     -49.6
+    ],
+    [
+     134.3,
+     -58.7
+    ],
+    [
+     139.3,
+     -67.9
+    ],
+    [
+     148.1,
+     -76.3
+    ],
+    [
+     157.5,
+     -84.1
+    ],
+    [
+     165.0,
+     -94.0
+    ],
+    [
+     179.3,
+     -99.1
+    ],
+    [
+     194.0,
+     -100.9
+    ],
+    [
+     207.8,
+     -107.9
+    ],
+    [
+     221.5,
+     -106.2
+    ],
+    [
+     237.2,
+     -109.5
+    ],
+    [
+     247.3,
+     -103.8
+    ],
+    [
+     260.5,
+     -101.6
+    ],
+    [
+     266.7,
+     -94.2
+    ],
+    [
+     270.6,
+     -86.3
+    ]
+   ],
+   "mood": "Long cold teal shadows, dusk rim light from the west, thin dust, a few fires.",
+   "memorable": "Dozens of torn wings and fins stand upright like tombstones; one wing hangs from a leaning spire (falling debris, roll tutorial).",
+   "lightSources": "4 Floodlight_Post (dying, flickering), Glow_Orange coals in 3 Wreck_Engine halves, Alien_Flower_Glow clusters in the lee of wings.",
+   "boundaries": "North: Cliff_Wall chain 60-70 m off the main line broken by Rock_Spire_Tall clusters (spire garden B2 behind a rubble gap); south: rough rock field (Rock_Small piles, Cliff_Low) then the central massif. East: low talus slope up to Cliff_Wall at the A3 approach.",
+   "livingWorld": "8 Critter_Skitter between wings, 2 Critter_Flyer flocks (8) circling the spire garden, 10 Critter_Floater, sparks on cut cables, grass sway, creak of loose wing panels.",
+   "dressing": {
+    "Wreck_Wing": 16,
+    "Wreck_Fuselage_Chunk": 7,
+    "Wreck_Engine": 3,
+    "Wreck_Cargo_Container": 5,
+    "Wreck_Panel_A": 20,
+    "Wreck_Panel_B": 20,
+    "Wreck_Cable_Pile": 8,
+    "Wreck_Seat": 3,
+    "Supply_Crate": 4,
+    "Supply_Barrel": 4,
+    "Debris_Scrap_A": 40,
+    "Debris_Scrap_B": 40,
+    "Rock_Small_A": 50,
+    "Rock_Small_B": 40,
+    "Rock_Small_C": 24,
+    "Pebbles_Cluster": 40,
+    "Dead_Shrub_A": 18,
+    "Dead_Shrub_B": 18,
+    "Bones_Small": 6,
+    "Alien_Grass_A": 40,
+    "Alien_Grass_B": 24,
+    "Alien_Grass_C": 24,
+    "Alien_Grass_Patch_Large": 10,
+    "Alien_Flower_Glow": 16,
+    "Alien_Bush_A": 10,
+    "Ground_Patch_A": 10,
+    "Ground_Patch_C": 10,
+    "Rock_Spire_Tall": 9,
+    "Cliff_Wall_Straight_A": 24,
+    "Cliff_Wall_Straight_B": 24,
+    "Cliff_Wall_Corner_Out": 6,
+    "Cliff_Wall_Corner_In": 4,
+    "Cliff_Wall_End": 4,
+    "Cliff_Low_A": 14,
+    "Ramp_Rock_8m": 2,
+    "Smoke_Column_Base": 3,
+    "Smoke_Puff_B": 16,
+    "Smoke_Puff_C": 10,
+    "Floodlight_Post": 4,
+    "Checkpoint_Workbench": 0,
+    "Memory_Shard": 1,
+    "Ember_Orb": 1
+   },
+   "navBounds": {
+    "centre": [
+     215,
+     -30
+    ],
+    "halfExtents": [
+     95,
+     85
+    ]
+   }
+  },
+  {
+   "id": "A3",
+   "name": "Smoking Engine Crater",
+   "centre": [
+    335,
+    -215
+   ],
+   "size": [
+    120,
+    120
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": -6,
+   "rimHeightM": 0,
+   "outline": [
+    [
+     392.1,
+     -215.0
+    ],
+    [
+     395.3,
+     -203.0
+    ],
+    [
+     393.7,
+     -190.7
+    ],
+    [
+     383.1,
+     -182.9
+    ],
+    [
+     375.3,
+     -174.7
+    ],
+    [
+     366.4,
+     -168.0
+    ],
+    [
+     359.1,
+     -156.9
+    ],
+    [
+     346.5,
+     -157.2
+    ],
+    [
+     335.0,
+     -158.2
+    ],
+    [
+     323.8,
+     -158.7
+    ],
+    [
+     311.1,
+     -157.4
+    ],
+    [
+     301.2,
+     -164.4
+    ],
+    [
+     293.6,
+     -173.6
+    ],
+    [
+     282.7,
+     -180.0
+    ],
+    [
+     279.0,
+     -191.8
+    ],
+    [
+     275.4,
+     -203.1
+    ],
+    [
+     277.9,
+     -215.0
+    ],
+    [
+     274.0,
+     -227.1
+    ],
+    [
+     282.7,
+     -236.6
+    ],
+    [
+     284.8,
+     -248.5
+    ],
+    [
+     293.0,
+     -257.0
+    ],
+    [
+     299.9,
+     -267.5
+    ],
+    [
+     311.4,
+     -271.9
+    ],
+    [
+     323.8,
+     -271.1
+    ],
+    [
+     335.0,
+     -277.4
+    ],
+    [
+     346.8,
+     -274.1
+    ],
+    [
+     359.3,
+     -273.6
+    ],
+    [
+     367.9,
+     -264.2
+    ],
+    [
+     376.5,
+     -256.5
+    ],
+    [
+     383.8,
+     -247.6
+    ],
+    [
+     393.2,
+     -239.1
+    ],
+    [
+     390.9,
+     -226.1
+    ]
+   ],
+   "mood": "Orange fire glow under grey smoke, low ground fog filling the bowl, the sky dimmer; heavier and warmer than A2.",
+   "memorable": "A secondary impact bowl (-6 m) around a half-buried burning engine with a tall smoke column; the path descends in and climbs out (two elevation changes).",
+   "lightSources": "Burning engine Glow_Orange point lights (flicker), 3 Smoke_Column_Base fires, Spore_Vent green accents on the rim, 2 Floodlight_Post askew.",
+   "boundaries": "Bowl walls are Cliff_Wall (steep, 5+ m) all around except the two 24 m ramps; rim rock field beyond; deep smoke hides the far rim; central massif to the west.",
+   "livingWorld": "6 Critter_Skitter fleeing the smoke, 1 Critter_Flyer flock (10) circling the smoke column, ember sparks rising, ground fog layer in the bowl, hissing engine audio, 4 Critter_Floater near the vents.",
+   "dressing": {
+    "Wreck_Engine": 3,
+    "Wreck_Fuselage_Chunk": 6,
+    "Wreck_Panel_A": 16,
+    "Wreck_Panel_B": 14,
+    "Wreck_Cable_Pile": 8,
+    "Wreck_Cargo_Container": 3,
+    "Supply_Barrel": 8,
+    "Debris_Scrap_A": 30,
+    "Debris_Scrap_B": 30,
+    "Rock_Small_A": 40,
+    "Rock_Small_B": 36,
+    "Rock_Small_C": 20,
+    "Pebbles_Cluster": 30,
+    "Dead_Shrub_A": 8,
+    "Dead_Shrub_B": 8,
+    "Bones_Small": 4,
+    "Alien_Grass_A": 14,
+    "Ground_Patch_A": 10,
+    "Ground_Patch_B": 10,
+    "Ground_Patch_C": 6,
+    "Ramp_Rock_8m": 8,
+    "Plateau_Rock_8x8": 4,
+    "Rock_Arch": 1,
+    "Rock_Spire_Tall": 4,
+    "Cliff_Wall_Straight_A": 26,
+    "Cliff_Wall_Straight_B": 26,
+    "Cliff_Wall_Corner_In": 8,
+    "Cliff_Wall_Corner_Out": 6,
+    "Cliff_Wall_End": 4,
+    "Cliff_Low_A": 10,
+    "Smoke_Column_Base": 6,
+    "Smoke_Puff_A": 20,
+    "Smoke_Puff_B": 20,
+    "Smoke_Puff_C": 16,
+    "Spore_Vent": 4,
+    "Hive_Tendrils": 2,
+    "Floodlight_Post": 2,
+    "Ember_Orb": 1
+   },
+   "navBounds": {
+    "centre": [
+     320,
+     -215
+    ],
+    "halfExtents": [
+     100,
+     90
+    ]
+   }
+  },
+  {
+   "id": "A4",
+   "name": "Alien Forest Edge",
+   "centre": [
+    260,
+    -500
+   ],
+   "size": [
+    130,
+    150
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 20,
+   "groundHeightM": 4,
+   "rimHeightM": 0,
+   "outline": [
+    [
+     319.8,
+     -478.2
+    ],
+    [
+     315.7,
+     -463.9
+    ],
+    [
+     304.8,
+     -454.3
+    ],
+    [
+     295.9,
+     -443.4
+    ],
+    [
+     284.5,
+     -435.8
+    ],
+    [
+     272.4,
+     -430.5
+    ],
+    [
+     259.7,
+     -422.0
+    ],
+    [
+     247.2,
+     -429.1
+    ],
+    [
+     235.6,
+     -432.9
+    ],
+    [
+     223.0,
+     -435.3
+    ],
+    [
+     212.9,
+     -443.3
+    ],
+    [
+     205.5,
+     -454.4
+    ],
+    [
+     198.1,
+     -465.6
+    ],
+    [
+     198.5,
+     -480.5
+    ],
+    [
+     194.9,
+     -493.7
+    ],
+    [
+     195.4,
+     -508.0
+    ],
+    [
+     195.5,
+     -523.5
+    ],
+    [
+     204.1,
+     -536.2
+    ],
+    [
+     214.7,
+     -546.1
+    ],
+    [
+     221.8,
+     -560.2
+    ],
+    [
+     234.7,
+     -566.3
+    ],
+    [
+     247.1,
+     -572.6
+    ],
+    [
+     260.3,
+     -576.2
+    ],
+    [
+     273.1,
+     -572.5
+    ],
+    [
+     284.7,
+     -568.0
+    ],
+    [
+     295.0,
+     -561.2
+    ],
+    [
+     307.5,
+     -557.1
+    ],
+    [
+     314.1,
+     -545.3
+    ],
+    [
+     319.8,
+     -533.3
+    ],
+    [
+     327.8,
+     -521.6
+    ],
+    [
+     325.7,
+     -506.4
+    ],
+    [
+     321.4,
+     -492.4
+    ]
+   ],
+   "mood": "Darker, teal-green bioluminescent glow, drifting spores, cooler fog; the quiet before the bigger fights.",
+   "memorable": "A wall of alien trees on a 4 m terrace; glowing flowers and egg clusters at the tree line; the glade branch glows deeper in.",
+   "lightSources": "Alien_Flower_Glow carpets, Glow_Green/Glow_Spore on Hive_Pod_Tall and Spore_Vent, 1 Floodlight_Post (last human light) at the checkpoint, flashlight cone gets stronger here.",
+   "boundaries": "West and north: dense Alien_Tree wall (3-deep) with Alien_Bush undergrowth; south and east: Cliff_Wall chain above a drop; beyond the trees the forest continues as backdrop (dark tile ground + tree silhouettes).",
+   "livingWorld": "10 Critter_Skitter in the undergrowth, 3 Critter_Flyer flocks over the canopy, 25 Critter_Floater drifting, 1 Critter_Grazer far in the forest clearing (> 100 m), grass and canopy swaying, distant calls.",
+   "dressing": {
+    "Alien_Tree_A": 30,
+    "Alien_Tree_B": 30,
+    "Alien_Tree_C": 30,
+    "Alien_Bush_A": 40,
+    "Alien_Bush_B": 40,
+    "Alien_Grass_A": 60,
+    "Alien_Grass_B": 40,
+    "Alien_Grass_C": 40,
+    "Alien_Grass_Patch_Large": 16,
+    "Alien_Flower_Glow": 50,
+    "Hive_Egg_Cluster": 8,
+    "Hive_Tendrils": 6,
+    "Hive_Pod_Tall": 4,
+    "Spore_Vent": 6,
+    "Rock_Small_A": 30,
+    "Rock_Small_B": 24,
+    "Pebbles_Cluster": 20,
+    "Dead_Shrub_B": 8,
+    "Bones_Small": 6,
+    "Wreck_Panel_B": 4,
+    "Ramp_Rock_8m": 4,
+    "Plateau_Rock_8x8": 6,
+    "Cliff_Low_A": 16,
+    "Cliff_Wall_Straight_A": 18,
+    "Cliff_Wall_Straight_B": 18,
+    "Cliff_Wall_Corner_Out": 4,
+    "Cliff_Wall_Corner_In": 4,
+    "Rock_Spire_Tall": 3,
+    "Rock_Arch": 1,
+    "Smoke_Puff_C": 6,
+    "Floodlight_Post": 1,
+    "Checkpoint_Workbench": 0,
+    "Memory_Shard": 1,
+    "Ember_Orb": 0
+   },
+   "navBounds": {
+    "centre": [
+     225,
+     -490
+    ],
+    "halfExtents": [
+     105,
+     105
+    ]
+   }
+  },
+  {
+   "id": "A5",
+   "name": "Bone Plain",
+   "centre": [
+    60,
+    -615
+   ],
+   "size": [
+    160,
+    110
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 10,
+   "groundHeightM": -1,
+   "rimHeightM": 0,
+   "outline": [
+    [
+     142.6,
+     -600.4
+    ],
+    [
+     130.9,
+     -592.2
+    ],
+    [
+     131.0,
+     -580.5
+    ],
+    [
+     119.5,
+     -573.9
+    ],
+    [
+     106.3,
+     -569.5
+    ],
+    [
+     94.7,
+     -563.9
+    ],
+    [
+     80.9,
+     -560.8
+    ],
+    [
+     65.9,
+     -559.8
+    ],
+    [
+     50.4,
+     -560.5
+    ],
+    [
+     35.7,
+     -565.5
+    ],
+    [
+     21.2,
+     -570.5
+    ],
+    [
+     9.8,
+     -578.8
+    ],
+    [
+     -5.6,
+     -585.1
+    ],
+    [
+     -14.2,
+     -595.6
+    ],
+    [
+     -16.5,
+     -607.1
+    ],
+    [
+     -17.2,
+     -618.0
+    ],
+    [
+     -16.9,
+     -628.6
+    ],
+    [
+     -14.3,
+     -638.8
+    ],
+    [
+     -9.5,
+     -648.7
+    ],
+    [
+     2.2,
+     -655.0
+    ],
+    [
+     13.5,
+     -660.7
+    ],
+    [
+     23.3,
+     -669.0
+    ],
+    [
+     39.0,
+     -669.6
+    ],
+    [
+     53.7,
+     -673.5
+    ],
+    [
+     69.0,
+     -666.1
+    ],
+    [
+     83.8,
+     -663.6
+    ],
+    [
+     99.5,
+     -660.3
+    ],
+    [
+     112.8,
+     -653.1
+    ],
+    [
+     124.0,
+     -644.2
+    ],
+    [
+     133.0,
+     -634.1
+    ],
+    [
+     136.3,
+     -622.9
+    ],
+    [
+     138.7,
+     -612.0
+    ]
+   ],
+   "mood": "Cool violet, widest and emptiest area, soft ground haze, big sky; pause and awe.",
+   "memorable": "The ribcage and spine of a giant beast (scaled Alien_Skeleton_Big x3, ribs 10 m tall) spanning the plain; the skull cavern branch lies to the south.",
+   "lightSources": "Glow_Spore on bone joints (dim), Alien_Flower_Glow around the skull, Hive_Pod_Tall glow in the south forest strip, 2 Floodlight_Post at CP2 (no CP here, only dim).",
+   "boundaries": "North: low Cliff_Wall and the central massif; south: dense forest strip and Cliff_Wall; west: rock field; east: tree line. All 60+ m from the main line, the plain's open centre has no wall.",
+   "livingWorld": "6 Critter_Skitter, 3 Critter_Flyer flocks (12) high over the skeleton, 15 Critter_Floater, 1 Critter_Grazer docile far north-west (> 120 m) walking, wind carrying dust ribbons, deep wind ambience.",
+   "dressing": {
+    "Alien_Skeleton_Big": 5,
+    "Bones_Small": 50,
+    "Hive_Egg_Cluster": 6,
+    "Hive_Tendrils": 4,
+    "Hive_Pod_Tall": 4,
+    "Spore_Vent": 4,
+    "Rock_Small_A": 40,
+    "Rock_Small_B": 40,
+    "Rock_Small_C": 24,
+    "Pebbles_Cluster": 50,
+    "Dead_Shrub_A": 24,
+    "Dead_Shrub_B": 24,
+    "Wreck_Panel_B": 4,
+    "Alien_Grass_A": 60,
+    "Alien_Grass_B": 40,
+    "Alien_Grass_C": 40,
+    "Alien_Grass_Patch_Large": 14,
+    "Alien_Flower_Glow": 24,
+    "Alien_Tree_A": 10,
+    "Alien_Tree_B": 10,
+    "Alien_Bush_A": 16,
+    "Ground_Patch_A": 12,
+    "Ground_Patch_C": 12,
+    "Cliff_Wall_Straight_A": 18,
+    "Cliff_Wall_Straight_B": 18,
+    "Cliff_Wall_Corner_Out": 4,
+    "Cliff_Wall_Corner_In": 4,
+    "Cliff_Low_A": 14,
+    "Cliff_Low_B": 10,
+    "Rock_Spire_Tall": 4,
+    "Rock_Arch": 2,
+    "Smoke_Puff_C": 4,
+    "Floodlight_Post": 2,
+    "Checkpoint_Workbench": 0,
+    "Ember_Orb": 1,
+    "Supply_Crate": 2
+   },
+   "navBounds": {
+    "centre": [
+     65,
+     -660
+    ],
+    "halfExtents": [
+     110,
+     115
+    ]
+   }
+  },
+  {
+   "id": "A6",
+   "name": "Rim Rise",
+   "centre": [
+    -240,
+    -380
+   ],
+   "size": [
+    110,
+    150
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": -55,
+   "groundHeightM": 7,
+   "rimHeightM": 14,
+   "outline": [
+    [
+     -207.2,
+     -426.9
+    ],
+    [
+     -197.8,
+     -415.2
+    ],
+    [
+     -187.7,
+     -405.0
+    ],
+    [
+     -181.8,
+     -393.1
+    ],
+    [
+     -173.7,
+     -381.5
+    ],
+    [
+     -174.1,
+     -369.7
+    ],
+    [
+     -167.7,
+     -356.4
+    ],
+    [
+     -172.9,
+     -346.2
+    ],
+    [
+     -175.3,
+     -334.7
+    ],
+    [
+     -183.7,
+     -326.9
+    ],
+    [
+     -196.3,
+     -324.2
+    ],
+    [
+     -206.1,
+     -318.5
+    ],
+    [
+     -219.7,
+     -320.1
+    ],
+    [
+     -232.5,
+     -321.5
+    ],
+    [
+     -245.6,
+     -322.0
+    ],
+    [
+     -258.7,
+     -328.1
+    ],
+    [
+     -272.4,
+     -333.7
+    ],
+    [
+     -282.9,
+     -344.3
+    ],
+    [
+     -292.2,
+     -355.0
+    ],
+    [
+     -297.5,
+     -367.1
+    ],
+    [
+     -302.4,
+     -378.6
+    ],
+    [
+     -306.6,
+     -390.4
+    ],
+    [
+     -312.4,
+     -403.7
+    ],
+    [
+     -304.8,
+     -412.6
+    ],
+    [
+     -303.4,
+     -424.4
+    ],
+    [
+     -294.9,
+     -431.7
+    ],
+    [
+     -285.1,
+     -437.5
+    ],
+    [
+     -274.1,
+     -441.8
+    ],
+    [
+     -260.1,
+     -439.3
+    ],
+    [
+     -248.2,
+     -443.9
+    ],
+    [
+     -234.6,
+     -435.9
+    ],
+    [
+     -220.8,
+     -433.3
+    ]
+   ],
+   "mood": "Warm amber dust, wind gusts, the beacon's red and white pulse; slope-lit, long lit ramps; rising tension.",
+   "memorable": "A long switchback ramp (0 to +14 m) up to the crater rim; the Signal_Beacon_Tower stands on the plateau with a red/white pulse seen from the whole climb.",
+   "lightSources": "Signal_Beacon_Tower (Glow_Red/Glow_White pulse), 3 Floodlight_Post along the ramp, ember glints in dust, Glow_Orange sunset on the ridge.",
+   "boundaries": "Left of the ramp: Cliff_Wall face rising 14 m (the rim); right: steep Cliff_Wall drop and rock fields; plateau lip ringed with Cliff_Low and spires. The ramp itself is 40 m wide (5 Ramp_Rock_8m abreast).",
+   "livingWorld": "6 Critter_Skitter on the lower slope, 2 Critter_Flyer flocks riding the rim updraft, 6 Critter_Floater, wind gusts with dust ribbons, loose pebbles trickling, beacon tower hum.",
+   "dressing": {
+    "Ramp_Rock_8m": 14,
+    "Plateau_Rock_8x8": 10,
+    "Rock_Arch": 1,
+    "Rock_Spire_Tall": 8,
+    "Cliff_Wall_Straight_A": 30,
+    "Cliff_Wall_Straight_B": 30,
+    "Cliff_Wall_Corner_In": 8,
+    "Cliff_Wall_Corner_Out": 8,
+    "Cliff_Wall_End": 4,
+    "Cliff_Low_A": 18,
+    "Cliff_Low_B": 14,
+    "Wreck_Panel_A": 10,
+    "Wreck_Panel_B": 10,
+    "Wreck_Cable_Pile": 6,
+    "Debris_Scrap_A": 20,
+    "Debris_Scrap_B": 20,
+    "Supply_Crate": 4,
+    "Supply_Barrel": 4,
+    "Rock_Small_A": 50,
+    "Rock_Small_B": 40,
+    "Rock_Small_C": 24,
+    "Pebbles_Cluster": 40,
+    "Dead_Shrub_A": 20,
+    "Dead_Shrub_B": 20,
+    "Bones_Small": 4,
+    "Alien_Grass_A": 30,
+    "Alien_Grass_C": 20,
+    "Alien_Bush_B": 10,
+    "Ground_Patch_A": 10,
+    "Ground_Patch_B": 10,
+    "Signal_Beacon_Tower": 1,
+    "Floodlight_Post": 4,
+    "Smoke_Puff_A": 6,
+    "Spore_Vent": 2,
+    "Ember_Orb": 2,
+    "Checkpoint_Workbench": 0
+   },
+   "navBounds": {
+    "centre": [
+     -240,
+     -380
+    ],
+    "halfExtents": [
+     100,
+     110
+    ]
+   }
+  },
+  {
+   "id": "A7",
+   "name": "Rim Overlook",
+   "centre": [
+    -200,
+    -55
+   ],
+   "size": [
+    120,
+    150
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 14,
+   "rimHeightM": 14,
+   "outline": [
+    [
+     -138.1,
+     -55.0
+    ],
+    [
+     -142.4,
+     -40.7
+    ],
+    [
+     -142.2,
+     -25.1
+    ],
+    [
+     -152.7,
+     -15.5
+    ],
+    [
+     -158.3,
+     -2.8
+    ],
+    [
+     -165.2,
+     10.0
+    ],
+    [
+     -176.0,
+     17.3
+    ],
+    [
+     -188.9,
+     14.8
+    ],
+    [
+     -200.0,
+     18.1
+    ],
+    [
+     -211.9,
+     19.9
+    ],
+    [
+     -223.0,
+     14.4
+    ],
+    [
+     -232.0,
+     4.8
+    ],
+    [
+     -243.4,
+     -0.7
+    ],
+    [
+     -249.9,
+     -13.3
+    ],
+    [
+     -254.6,
+     -26.7
+    ],
+    [
+     -259.6,
+     -40.2
+    ],
+    [
+     -263.5,
+     -55.0
+    ],
+    [
+     -259.3,
+     -69.8
+    ],
+    [
+     -252.6,
+     -82.2
+    ],
+    [
+     -252.6,
+     -99.0
+    ],
+    [
+     -242.4,
+     -108.0
+    ],
+    [
+     -235.2,
+     -120.8
+    ],
+    [
+     -222.2,
+     -122.0
+    ],
+    [
+     -212.3,
+     -132.0
+    ],
+    [
+     -200.0,
+     -131.1
+    ],
+    [
+     -188.5,
+     -127.5
+    ],
+    [
+     -176.5,
+     -126.0
+    ],
+    [
+     -168.3,
+     -114.3
+    ],
+    [
+     -156.0,
+     -110.0
+    ],
+    [
+     -152.0,
+     -95.1
+    ],
+    [
+     -142.5,
+     -84.8
+    ],
+    [
+     -137.9,
+     -70.4
+    ]
+   ],
+   "mood": "Last light: red-orange low sun rim light across the crater, long shadows, wind-blown dust, the sky darkest purple; the Ch1 finale.",
+   "memorable": "A plateau on the crater rim looking down the 190 m slope to the crashed ship; the cliff gap exit in the north-west corner.",
+   "lightSources": "Low sun glow (Directional rim light), 4 Floodlight_Post on the ledge, ship strobes visible far away, swarm silhouette, Ember_Orb glow at the ledge.",
+   "boundaries": "East: crater-side slope edge as Cliff_Wall drop (visible as dark crater, no void: crater floor and ship are finished terrain); north and west: Cliff_Wall chain; the cliff gap (3-4 m wide, 30 m long) at the north-west is the dramatic exit.",
+   "livingWorld": "4 Critter_Skitter, 2 Critter_Flyer flocks circling the crater below, 6 Critter_Floater, strong wind and dust gusts, distant crawler shrieks growing from the crater.",
+   "dressing": {
+    "Ramp_Rock_8m": 3,
+    "Plateau_Rock_8x8": 8,
+    "Rock_Arch": 1,
+    "Rock_Spire_Tall": 8,
+    "Cliff_Wall_Straight_A": 34,
+    "Cliff_Wall_Straight_B": 34,
+    "Cliff_Wall_Corner_In": 8,
+    "Cliff_Wall_Corner_Out": 8,
+    "Cliff_Wall_End": 6,
+    "Cliff_Low_A": 16,
+    "Cliff_Low_B": 12,
+    "Wreck_Panel_A": 6,
+    "Wreck_Seat": 2,
+    "Debris_Scrap_A": 16,
+    "Debris_Scrap_B": 16,
+    "Supply_Crate": 2,
+    "Rock_Small_A": 40,
+    "Rock_Small_B": 36,
+    "Rock_Small_C": 20,
+    "Pebbles_Cluster": 30,
+    "Dead_Shrub_A": 14,
+    "Dead_Shrub_B": 14,
+    "Bones_Small": 3,
+    "Alien_Grass_A": 20,
+    "Alien_Grass_C": 16,
+    "Ground_Patch_A": 8,
+    "Ground_Patch_C": 8,
+    "Floodlight_Post": 4,
+    "Smoke_Puff_A": 6,
+    "Checkpoint_Workbench": 1,
+    "Ember_Orb": 0
+   },
+   "navBounds": {
+    "centre": [
+     -205,
+     -45
+    ],
+    "halfExtents": [
+     100,
+     110
+    ]
+   }
+  }
+ ],
+ "navGrids": [
+  {
+   "area": "A1",
+   "centre": [
+    0,
+    0
+   ],
+   "halfExtents": [
+    95,
+    85
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A2",
+   "centre": [
+    215,
+    -30
+   ],
+   "halfExtents": [
+    95,
+    85
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A3",
+   "centre": [
+    320,
+    -215
+   ],
+   "halfExtents": [
+    100,
+    90
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A4",
+   "centre": [
+    225,
+    -490
+   ],
+   "halfExtents": [
+    105,
+    105
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A5",
+   "centre": [
+    65,
+    -660
+   ],
+   "halfExtents": [
+    110,
+    115
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A6",
+   "centre": [
+    -240,
+    -380
+   ],
+   "halfExtents": [
+    100,
+    110
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A7",
+   "centre": [
+    -205,
+    -45
+   ],
+   "halfExtents": [
+    100,
+    110
+   ],
+   "cellSizeSuggestion": 2.0
+  }
+ ],
+ "playableRegion": {
+  "rule": "union of: area outlines, 50 m capsule around mainPath.polyline, branch capsules (radius per branch). Invisible colliders on the union boundary, rock/tree/cliff dressing visible within 8 m outside; backdrop continues >= 60 m beyond.",
+  "mainCapsuleRadiusM": 50,
+  "branchCapsuleRadiiM": {
+   "B1": 22,
+   "B2": 22,
+   "B3": 22,
+   "B4": 24,
+   "B5": 24,
+   "L1": 24
+  }
+ },
+ "branches": [
+  {
+   "id": "B1",
+   "name": "Severed Tail Section",
+   "area": "A1",
+   "polyline": [
+    [
+     57.1,
+     -17.8
+    ],
+    [
+     74,
+     22
+    ],
+    [
+     66,
+     60
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Black_Box (story log, Ember hint) + 1 Scrap cache",
+   "note": "Short climb over the rim to the tail; ship's black box.",
+   "startPathS": 60
+  },
+  {
+   "id": "B2",
+   "name": "Spire Garden",
+   "area": "A2",
+   "polyline": [
+    [
+     252.1,
+     -63.2
+    ],
+    [
+     262,
+     -20
+    ],
+    [
+     250,
+     25
+    ],
+    [
+     285,
+     48
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Memory_Shard 1 (Lyra) + Ember_Orb",
+   "note": "Winding spire garden north of the wing field; shard glows between spires.",
+   "startPathS": 285
+  },
+  {
+   "id": "B3",
+   "name": "Arch Hollow",
+   "area": "A3",
+   "polyline": [
+    [
+     313.3,
+     -187.3
+    ],
+    [
+     270,
+     -185
+    ],
+    [
+     245,
+     -215
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Ember_Orb + 2 Scrap caches",
+   "note": "Rock_Arch alcove west of the bowl, behind a burning wreck.",
+   "startPathS": 445
+  },
+  {
+   "id": "B4",
+   "name": "Glow Glade",
+   "area": "A4",
+   "polyline": [
+    [
+     249.4,
+     -489.9
+    ],
+    [
+     215,
+     -460
+    ],
+    [
+     190,
+     -440
+    ],
+    [
+     160,
+     -430
+    ]
+   ],
+   "capsuleRadiusM": 24,
+   "reward": "Memory_Shard 2 (Lyra) + Ember_Orb optional",
+   "note": "Bioluminescent glade; guarded by 6 hidden crawlers (secret guard, not counted in main encounters).",
+   "startPathS": 800
+  },
+  {
+   "id": "B5",
+   "name": "Skull Cavern",
+   "area": "A5",
+   "polyline": [
+    [
+     50.5,
+     -628.2
+    ],
+    [
+     40,
+     -700
+    ],
+    [
+     70,
+     -745
+    ]
+   ],
+   "capsuleRadiusM": 24,
+   "reward": "Ember_Orb + 3 Scrap caches",
+   "note": "Under the giant skull: bone cave with a hidden stash.",
+   "startPathS": 1150
+  }
+ ],
+ "optionalLoop": {
+  "id": "L1",
+  "name": "Ridge Loop (optional)",
+  "polyline": [
+   [
+    -101.8,
+    -576.1
+   ],
+   [
+    -170,
+    -620
+   ],
+   [
+    -270,
+    -590
+   ],
+   [
+    -340,
+    -500
+   ],
+   [
+    -340,
+    -410
+   ],
+   [
+    -299.8,
+    -319.7
+   ]
+  ],
+  "capsuleRadiusM": 24,
+  "startPathS": 1330,
+  "rejoinPathS": 1657,
+  "reward": "2 Ember_Orb + 1 Scrap cache + Fallen Beacon vista",
+  "note": "Optional detour around the outer ridge rejoining the main line at the foot of the plateau."
+ },
+ "checkpoints": [
+  {
+   "id": "CP0",
+   "name": "CP0 Start workbench",
+   "pos": [
+    -14,
+    12
+   ],
+   "pathS": 0,
+   "area": "A1"
+  },
+  {
+   "id": "CP1",
+   "name": "CP1 Wing Field exit",
+   "pos": [
+    365.0,
+    -283.0
+   ],
+   "pathS": 560,
+   "area": "A3"
+  },
+  {
+   "id": "CP2",
+   "name": "CP2 Bone Plain exit",
+   "pos": [
+    -29.3,
+    -629.8
+   ],
+   "pathS": 1240,
+   "area": "A5"
+  },
+  {
+   "id": "CP3",
+   "name": "CP3 Overlook foot",
+   "pos": [
+    -206.5,
+    -144.7
+   ],
+   "pathS": 1860,
+   "area": "A7"
+  }
+ ],
+ "encounters": [
+  {
+   "id": "E1",
+   "name": "Slope Welcome",
+   "area": "A1",
+   "pathS": 70,
+   "trigger": [
+    66.2,
+    -21.9
+   ],
+   "triggerRadius": 14,
+   "enemy": "Crawler",
+   "count": 3,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "pos": [
+      78.4,
+      -38.5
+     ],
+     "count": 1
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      89.5,
+      -23.7
+     ],
+     "count": 1
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      89.9,
+      -32.7
+     ],
+     "count": 1
+    }
+   ],
+   "pacing": "shoot tutorial: 3 slow crawlers climb the lip; quiet after (walk the crest)."
+  },
+  {
+   "id": "E2",
+   "name": "Under the Wing",
+   "area": "A2",
+   "pathS": 165,
+   "trigger": [
+    154.5,
+    -24.5
+   ],
+   "triggerRadius": 16,
+   "enemy": "Crawler",
+   "count": 5,
+   "spawns": [
+    {
+     "kind": "wreck",
+     "pos": [
+      154.5,
+      -44.3
+     ],
+     "count": 2
+    },
+    {
+     "kind": "wreck",
+     "pos": [
+      177.1,
+      -30.1
+     ],
+     "count": 2
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      175.7,
+      -45.7
+     ],
+     "count": 1
+    }
+   ],
+   "pacing": "roll tutorial: debris drops from the hanging wing at s 150, crawlers then pour from under wreckage."
+  },
+  {
+   "id": "E3",
+   "name": "Overheat",
+   "area": "A2",
+   "pathS": 215,
+   "trigger": [
+    189.8,
+    -59.8
+   ],
+   "triggerRadius": 18,
+   "enemy": "Crawler",
+   "count": 8,
+   "spawns": [
+    {
+     "kind": "wreck",
+     "pos": [
+      187.0,
+      -88.1
+     ],
+     "count": 3
+    },
+    {
+     "kind": "wreck",
+     "pos": [
+      216.7,
+      -49.9
+     ],
+     "count": 3
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      214.6,
+      -84.6
+     ],
+     "count": 2
+    }
+   ],
+   "pacing": "overheat tutorial: 8 crawlers in 2 waves (5+3, 6 s apart) so the heat bar fills; quiet after, then CP-ward walk and the spire garden."
+  },
+  {
+   "id": "E4",
+   "name": "Into the Bowl",
+   "area": "A3",
+   "pathS": 440,
+   "trigger": [
+    313.8,
+    -182.3
+   ],
+   "triggerRadius": 18,
+   "enemy": "Crawler",
+   "count": 12,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "pos": [
+      293.4,
+      -202.1
+     ],
+     "count": 3
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      329.1,
+      -206.3
+     ],
+     "count": 3
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      299.9,
+      -214.9
+     ],
+     "count": 3
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      319.8,
+      -217.3
+     ],
+     "count": 3
+    }
+   ],
+   "pacing": "descending the ramp into fog: 12 crawlers burst from the bowl floor in 2 waves (6+6)."
+  },
+  {
+   "id": "E5",
+   "name": "Engine Flank",
+   "area": "A3",
+   "pathS": 525,
+   "trigger": [
+    338.9,
+    -258.4
+   ],
+   "triggerRadius": 18,
+   "enemy": "Crawler",
+   "count": 10,
+   "spawns": [
+    {
+     "kind": "wreck",
+     "pos": [
+      340.6,
+      -235.6
+     ],
+     "count": 5
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      324.5,
+      -280.0
+     ],
+     "count": 5
+    }
+   ],
+   "pacing": "as the player climbs out, 5 crawlers come from under the engine behind and 5 from the side; CP1 right after."
+  },
+  {
+   "id": "E6",
+   "name": "Tree Line",
+   "area": "A4",
+   "pathS": 745,
+   "trigger": [
+    284.1,
+    -447.2
+   ],
+   "triggerRadius": 20,
+   "enemy": "Crawler",
+   "count": 16,
+   "spawns": [
+    {
+     "kind": "forest_edge",
+     "pos": [
+      248.2,
+      -443.8
+     ],
+     "count": 6
+    },
+    {
+     "kind": "forest_edge",
+     "pos": [
+      291.0,
+      -486.3
+     ],
+     "count": 6
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      275.3,
+      -458.1
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "2 waves (10+6) from the tree line while crossing the terrace ramp."
+  },
+  {
+   "id": "E7",
+   "name": "The Terrace",
+   "area": "A4",
+   "pathS": 815,
+   "trigger": [
+    240.0,
+    -501.6
+   ],
+   "triggerRadius": 20,
+   "enemy": "Crawler",
+   "count": 20,
+   "spawns": [
+    {
+     "kind": "forest_edge",
+     "pos": [
+      199.7,
+      -497.2
+     ],
+     "count": 5
+    },
+    {
+     "kind": "forest_edge",
+     "pos": [
+      252.5,
+      -540.1
+     ],
+     "count": 5
+    },
+    {
+     "kind": "forest_edge",
+     "pos": [
+      217.3,
+      -529.5
+     ],
+     "count": 5
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      233.7,
+      -509.3
+     ],
+     "count": 5
+    }
+   ],
+   "pacing": "on the +4 m terrace: 20 crawlers (12+8), kite space on both sides."
+  },
+  {
+   "id": "E8",
+   "name": "Under the Ribs",
+   "area": "A5",
+   "pathS": 1070,
+   "trigger": [
+    118.1,
+    -614.1
+   ],
+   "triggerRadius": 20,
+   "enemy": "Crawler",
+   "count": 20,
+   "spawns": [
+    {
+     "kind": "wreck",
+     "pos": [
+      100.2,
+      -605.1
+     ],
+     "count": 6
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      119.0,
+      -585.4
+     ],
+     "count": 7
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      95.8,
+      -632.0
+     ],
+     "count": 7
+    }
+   ],
+   "pacing": "20 crawlers from under the rib cage and burrows, open plain to kite; vantage was the skeleton silhouette."
+  },
+  {
+   "id": "E9",
+   "name": "The Big Plain",
+   "area": "A5",
+   "pathS": 1150,
+   "trigger": [
+    50.5,
+    -628.2
+   ],
+   "triggerRadius": 22,
+   "enemy": "Crawler",
+   "count": 24,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "pos": [
+      14.7,
+      -619.4
+     ],
+     "count": 6
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      47.2,
+      -665.0
+     ],
+     "count": 6
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      12.1,
+      -643.3
+     ],
+     "count": 6
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      24.9,
+      -661.2
+     ],
+     "count": 6
+    }
+   ],
+   "pacing": "largest open fight (24 in 2 waves 10+14), full 150 m kiting; CP2 after the walk out."
+  },
+  {
+   "id": "E10",
+   "name": "Foot of the Rise",
+   "area": "A6",
+   "pathS": 1480,
+   "trigger": [
+    -199.7,
+    -465.4
+   ],
+   "triggerRadius": 18,
+   "enemy": "Crawler",
+   "count": 16,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "pos": [
+      -192.0,
+      -441.0
+     ],
+     "count": 6
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      -225.3,
+      -463.2
+     ],
+     "count": 6
+    },
+    {
+     "kind": "rim_drop",
+     "pos": [
+      -216.4,
+      -440.4
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "short sharp 16 after the long quiet connector walk; breather on the ramp base."
+  },
+  {
+   "id": "E11",
+   "name": "Down the Slope",
+   "area": "A6",
+   "pathS": 1595,
+   "trigger": [
+    -264.2,
+    -370.1
+   ],
+   "triggerRadius": 22,
+   "enemy": "Crawler",
+   "count": 28,
+   "spawns": [
+    {
+     "kind": "rim_drop",
+     "pos": [
+      -269.3,
+      -332.0
+     ],
+     "count": 10
+    },
+    {
+     "kind": "rim_drop",
+     "pos": [
+      -298.6,
+      -352.9
+     ],
+     "count": 10
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      -271.2,
+      -360.4
+     ],
+     "count": 8
+    }
+   ],
+   "pacing": "on the long ramp: 28 crawlers (14+14) flow down toward the player; beacon tower is the goal."
+  },
+  {
+   "id": "E12",
+   "name": "The Swarm Runs",
+   "area": "A7",
+   "pathS": 1960,
+   "trigger": [
+    -197.5,
+    -48.1
+   ],
+   "triggerRadius": 20,
+   "enemy": "Crawler",
+   "count": 40,
+   "spawns": [
+    {
+     "kind": "rim_drop",
+     "pos": [
+      -150,
+      -70
+     ],
+     "count": 14
+    },
+    {
+     "kind": "rim_drop",
+     "pos": [
+      -145,
+      -30
+     ],
+     "count": 13
+    },
+    {
+     "kind": "rim_drop",
+     "pos": [
+      -146,
+      -100
+     ],
+     "count": 13
+    }
+   ],
+   "pacing": "after the ship cutscene: 40 crawlers pour up the crater slope behind the player (20+20); the player runs 150 m to the cliff gap."
+  }
+ ],
+ "secrets": [
+  {
+   "id": "S1",
+   "type": "black_box",
+   "piece": "Black_Box",
+   "pos": [
+    66,
+    60
+   ],
+   "branch": "B1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S2",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    58,
+    52
+   ],
+   "branch": "B1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S3",
+   "type": "memory_shard",
+   "piece": "Memory_Shard 1",
+   "pos": [
+    285,
+    48
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S4",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    240,
+    20
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S5",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    245,
+    -215
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S6",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    255,
+    -200
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S7",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    265,
+    -228
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S8",
+   "type": "memory_shard",
+   "piece": "Memory_Shard 2",
+   "pos": [
+    160,
+    -430
+   ],
+   "branch": "B4",
+   "guardCrawlers": 6
+  },
+  {
+   "id": "S9",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    172,
+    -452
+   ],
+   "branch": "B4",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S10",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    70,
+    -745
+   ],
+   "branch": "B5",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S11",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    55,
+    -725
+   ],
+   "branch": "B5",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S12",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    82,
+    -735
+   ],
+   "branch": "B5",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S13",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    60,
+    -760
+   ],
+   "branch": "B5",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S14",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    -270,
+    -590
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S15",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    -340,
+    -460
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S16",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    -340,
+    -410
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S17",
+   "type": "scrap_cache",
+   "piece": "Scrap cache (on path)",
+   "pos": [
+    210.9,
+    -42.6
+   ],
+   "branch": "A2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S18",
+   "type": "scrap_cache",
+   "piece": "Scrap cache (on path)",
+   "pos": [
+    207.6,
+    -558.2
+   ],
+   "branch": "A4",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S19",
+   "type": "scrap_cache",
+   "piece": "Scrap cache (on path)",
+   "pos": [
+    -265.8,
+    -413.2
+   ],
+   "branch": "A6",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S20",
+   "type": "ember",
+   "piece": "Ember_Orb (on path, plateau)",
+   "pos": [
+    -290.6,
+    -275.4
+   ],
+   "branch": "A6",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S21",
+   "type": "ember",
+   "piece": "Ember_Orb (ledge)",
+   "pos": [
+    -170,
+    -80
+   ],
+   "branch": "A7",
+   "guardCrawlers": 0
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "LM1",
+   "type": "ship",
+   "name": "Crashed ship",
+   "pos": [
+    0,
+    0
+   ],
+   "note": "Smoke column + cabin strobes, seen from the whole crater",
+   "area": "A1"
+  },
+  {
+   "id": "LM2",
+   "type": "wing_fin",
+   "name": "Leaning Wing Spire",
+   "pos": [
+    150,
+    -20
+   ],
+   "note": "Tallest wing/spire with hanging wing; first leading light east",
+   "area": "A2"
+  },
+  {
+   "id": "LM3",
+   "type": "smoke",
+   "name": "Engine smoke column",
+   "pos": [
+    345,
+    -195
+   ],
+   "note": "60 m column + orange glow visible from A2 east",
+   "area": "A3"
+  },
+  {
+   "id": "LM4",
+   "type": "tree_glow",
+   "name": "Glowing great tree",
+   "pos": [
+    235,
+    -545
+   ],
+   "note": "Bioluminescent tree silhouette on the terrace",
+   "area": "A4"
+  },
+  {
+   "id": "LM5",
+   "type": "skeleton",
+   "name": "Giant beast skeleton",
+   "pos": [
+    60,
+    -615
+   ],
+   "note": "Ribs 10 m tall, readable from the forest exit",
+   "area": "A5"
+  },
+  {
+   "id": "LM6",
+   "type": "spire",
+   "name": "Twin Spires gate",
+   "pos": [
+    -130,
+    -560
+   ],
+   "note": "Two Rock_Spire_Tall framing the way west",
+   "area": "A5"
+  },
+  {
+   "id": "LM7",
+   "type": "beacon",
+   "name": "Signal_Beacon_Tower",
+   "pos": [
+    -285,
+    -300
+   ],
+   "note": "Red/white pulse on the rim plateau; the goal of the climb",
+   "area": "A6"
+  },
+  {
+   "id": "LM8",
+   "type": "overlook",
+   "name": "Overlook ledge floodlights",
+   "pos": [
+    -190,
+    -60
+   ],
+   "note": "Lit ledge above the crater",
+   "area": "A7"
+  },
+  {
+   "id": "LM9",
+   "type": "gap",
+   "name": "Cliff Gap exit",
+   "pos": [
+    -270,
+    40
+   ],
+   "note": "3-4 m wide, 30 m long rock gap; one short dramatic moment, then level end",
+   "area": "A7"
+  }
+ ],
+ "heightFeatures": [
+  {
+   "id": "H1",
+   "name": "Crater lip ramp (A1)",
+   "pos": [
+    79.8,
+    -28.1
+   ],
+   "desc": "ramp up +5 then down to 0 over 60 m, 3 Ramp_Rock_8m abreast (24 m wide)",
+   "pathRange": "path s 55-115"
+  },
+  {
+   "id": "H2",
+   "name": "Bowl descent (A3)",
+   "pos": [
+    316.2,
+    -162.5
+   ],
+   "desc": "ramp down 0 to -6 over 40 m, 3 abreast; vantage on the rim reveals the smoke bowl",
+   "pathRange": "s 410-450"
+  },
+  {
+   "id": "H3",
+   "name": "Bowl climb (A3)",
+   "pos": [
+    350.0,
+    -275.0
+   ],
+   "desc": "ramp up -6 to 0 over 40 m, 3 abreast",
+   "pathRange": "s 515-560"
+  },
+  {
+   "id": "H4",
+   "name": "Forest terrace (A4)",
+   "pos": [
+    255.7,
+    -482.2
+   ],
+   "desc": "step 0 to +4 via 2 ramps + Plateau_Rock_8x8 row; vantage over the plain beyond",
+   "pathRange": "s 780-830"
+  },
+  {
+   "id": "H5",
+   "name": "Rim rise (A6)",
+   "pos": [
+    -244.1,
+    -398.8
+   ],
+   "desc": "switchback ramp 0 to +14 over 150 m, 5 Ramp_Rock_8m abreast (40 m); beacon on top",
+   "pathRange": "s 1490-1690"
+  },
+  {
+   "id": "H6",
+   "name": "Overlook plateau (A7)",
+   "pos": [
+    -192.2,
+    -56.5
+   ],
+   "desc": "plateau at +14 with a drop edge to the crater; vantage reveals the ship and the swarm",
+   "pathRange": "s 1880-2010"
+  },
+  {
+   "id": "H4b",
+   "name": "Terrace descent (A4/A5)",
+   "pos": [
+    194.2,
+    -627.9
+   ],
+   "desc": "ramp down +4 to -1 over 50 m, 3 abreast",
+   "pathRange": "s 960-1010"
+  }
+ ],
+ "storyBeats": [
+  {
+   "id": "SB1",
+   "pathS": 0,
+   "pos": [
+    0,
+    0
+   ],
+   "text": "Wake in the crater; tutorial prompt: move. Suit HUD runs damage warnings in order: HULL, COMMS, NAV, BIO-MONITOR OFFLINE (crash damage), then clears (shown once, one of many)."
+  },
+  {
+   "id": "SB2",
+   "pathS": 3,
+   "pos": [
+    -4,
+    6
+   ],
+   "text": "Jammed cockpit: interact prompt, 'cockpit's jammed - got out through the cargo hatch'."
+  },
+  {
+   "id": "SB3",
+   "pathS": 22,
+   "pos": [
+    14,
+    -14
+   ],
+   "text": "Kai's reactor log at the leaking reactor: 'Reactor's cracked. Anything out here will be drawn to the core.'"
+  },
+  {
+   "id": "SB4",
+   "pathS": 38,
+   "pos": [
+    34.4,
+    -18.9
+   ],
+   "text": "Emergency_Crate: opens, Plasma Blaster; tutorial: aim and shoot, then radio picks up the looping beacon (volume grows along the route)."
+  },
+  {
+   "id": "SB5",
+   "pathS": 100,
+   "pos": [
+    82,
+    18
+   ],
+   "text": "The silhouette on the rim: a woman turns, a dust gust, gone (camera nudge 2 s). After E1."
+  },
+  {
+   "id": "SB6",
+   "pathS": 150,
+   "pos": [
+    141.6,
+    -22.3
+   ],
+   "text": "Roll tutorial: spar and debris fall from the hanging wing; prompt 'roll'."
+  },
+  {
+   "id": "SB7",
+   "pathS": 330,
+   "pos": [
+    284.6,
+    -84.9
+   ],
+   "text": "Quiet stretch (330-420): walk, leading smoke column, skitters flee, Kai's reactions."
+  },
+  {
+   "id": "SB8",
+   "pathS": 545,
+   "pos": [
+    350.0,
+    -275.0
+   ],
+   "text": "CP1: first workbench use (Scrap upgrade)."
+  },
+  {
+   "id": "SB9",
+   "pathS": 900,
+   "pos": [
+    243.3,
+    -578.5
+   ],
+   "text": "Quiet forest edge walk: spores, grazer silhouette far; beacon signal louder."
+  },
+  {
+   "id": "SB10",
+   "pathS": 1240,
+   "pos": [
+    -28.8,
+    -628.9
+   ],
+   "text": "CP2 after the big plain."
+  },
+  {
+   "id": "SB11",
+   "pathS": 1700,
+   "pos": [
+    -278.5,
+    -282.3
+   ],
+   "text": "Plateau reached: beacon tower lights (Kai tries the radio: static). Quiet beat, vantage to the east."
+  },
+  {
+   "id": "SB12",
+   "pathS": 1955,
+   "pos": [
+    -190,
+    -60
+   ],
+   "text": "Overlook cutscene: radio spike, a crawler mass swallows the crashed ship in the crater below (Kai blames the core); then E12 and the run to the cliff gap (exit s 2112)."
+  }
+ ],
+ "boundaries": {
+  "centralMassif": {
+   "centre": [
+    80,
+    -330
+   ],
+   "radiusM": 140,
+   "desc": "Impassable rough rock field, mesas and cliffs filling the inside of the loop; soft inner boundary."
+  },
+  "outerCliffRing": {
+   "centre": [
+    30,
+    -295
+   ],
+   "radiiM": [
+    650,
+    620
+   ],
+   "piece": "Backdrop_Cliff_Ring_Segment",
+   "segmentCount": 249,
+   "note": "Always >= 200 m from any playable point; double layer, fog hides it."
+  },
+  "perArea": {
+   "A1": "Rim ridge crest is a rock rim: Cliff_Wall_Straight/Corner ring at r 95-105 broken by the east lip ramp (the only way out); Cliff_Low_B rubble skirts in front. Beyond the ring: Backdrop ground and mesas.",
+   "A2": "North: Cliff_Wall chain 60-70 m off the main line broken by Rock_Spire_Tall clusters (spire garden B2 behind a rubble gap); south: rough rock field (Rock_Small piles, Cliff_Low) then the central massif. East: low talus slope up to Cliff_Wall at the A3 approach.",
+   "A3": "Bowl walls are Cliff_Wall (steep, 5+ m) all around except the two 24 m ramps; rim rock field beyond; deep smoke hides the far rim; central massif to the west.",
+   "A4": "West and north: dense Alien_Tree wall (3-deep) with Alien_Bush undergrowth; south and east: Cliff_Wall chain above a drop; beyond the trees the forest continues as backdrop (dark tile ground + tree silhouettes).",
+   "A5": "North: low Cliff_Wall and the central massif; south: dense forest strip and Cliff_Wall; west: rock field; east: tree line. All 60+ m from the main line, the plain's open centre has no wall.",
+   "A6": "Left of the ramp: Cliff_Wall face rising 14 m (the rim); right: steep Cliff_Wall drop and rock fields; plateau lip ringed with Cliff_Low and spires. The ramp itself is 40 m wide (5 Ramp_Rock_8m abreast).",
+   "A7": "East: crater-side slope edge as Cliff_Wall drop (visible as dark crater, no void: crater floor and ship are finished terrain); north and west: Cliff_Wall chain; the cliff gap (3-4 m wide, 30 m long) at the north-west is the dramatic exit."
+  }
+ },
+ "backdrop": {
+  "groundTile": {
+   "piece": "Backdrop_Ground_Tile_32",
+   "approxCount": 911,
+   "rule": "grid 32 m, every tile within 130 m of the playable region plus the central massif; beyond that a far ground plane with fog."
+  },
+  "mesas": [
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     477.3,
+     -21.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -463.7,
+     -151.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     156.5,
+     221.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -527.7,
+     -193.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -538.0,
+     -325.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     572.9,
+     -293.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     249.2,
+     208.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     542.0,
+     -527.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -74.6,
+     224.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -525.5,
+     -399.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -141.0,
+     -807.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     566.7,
+     -148.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     472.1,
+     -598.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     587.3,
+     -220.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -451.2,
+     -82.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     592.9,
+     -361.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     67.3,
+     239.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -128.3,
+     181.3
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -491.1,
+     -278.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -6.0,
+     226.4
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     540.2,
+     -89.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     445.6,
+     -668.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     568.6,
+     -463.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     538.6,
+     -393.4
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -465.1,
+     -217.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -206.1,
+     -789.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -505.9,
+     -471.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     458.4,
+     42.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -79.7,
+     -825.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     466.7,
+     -533.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -406.9,
+     -123.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -505.8,
+     -107.9
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -180.7,
+     211.3
+    ]
+   }
+  ],
+  "fog": {
+   "color": "#3a2f4d",
+   "startM": 40,
+   "endM": 190,
+   "note": "Thick distance fog; low ground fog volumes in A3 bowl and A4 hollows; camera far plane 260 m."
+  },
+  "skybox": "dark purple/teal dusk, low dim sun rim light from the east (A1) turning red-orange west by A7"
+ },
+ "dressingTotals": {
+  "Wreck_Fuselage_Chunk": 21,
+  "Wreck_Wing": 19,
+  "Wreck_Engine": 7,
+  "Wreck_Cargo_Container": 12,
+  "Wreck_Panel_A": 70,
+  "Wreck_Panel_B": 70,
+  "Wreck_Cable_Pile": 32,
+  "Wreck_Seat": 9,
+  "Supply_Crate": 18,
+  "Supply_Barrel": 21,
+  "Debris_Scrap_A": 136,
+  "Debris_Scrap_B": 136,
+  "Rock_Small_A": 290,
+  "Rock_Small_B": 246,
+  "Rock_Small_C": 134,
+  "Pebbles_Cluster": 250,
+  "Dead_Shrub_A": 98,
+  "Dead_Shrub_B": 106,
+  "Bones_Small": 77,
+  "Alien_Grass_A": 254,
+  "Alien_Grass_C": 160,
+  "Ground_Patch_A": 60,
+  "Ground_Patch_B": 28,
+  "Ramp_Rock_8m": 34,
+  "Cliff_Wall_Straight_A": 172,
+  "Cliff_Wall_Straight_B": 172,
+  "Cliff_Wall_Corner_Out": 42,
+  "Cliff_Wall_Corner_In": 42,
+  "Cliff_Low_B": 50,
+  "Rock_Spire_Tall": 39,
+  "Smoke_Column_Base": 14,
+  "Smoke_Puff_A": 46,
+  "Smoke_Puff_B": 50,
+  "Floodlight_Post": 21,
+  "Emergency_Crate": 1,
+  "Checkpoint_Workbench": 2,
+  "Black_Box": 1,
+  "Alien_Grass_B": 104,
+  "Alien_Grass_Patch_Large": 40,
+  "Alien_Flower_Glow": 90,
+  "Alien_Bush_A": 66,
+  "Ground_Patch_C": 36,
+  "Cliff_Wall_End": 18,
+  "Cliff_Low_A": 88,
+  "Smoke_Puff_C": 36,
+  "Memory_Shard": 2,
+  "Ember_Orb": 5,
+  "Plateau_Rock_8x8": 28,
+  "Rock_Arch": 6,
+  "Spore_Vent": 16,
+  "Hive_Tendrils": 12,
+  "Alien_Tree_A": 40,
+  "Alien_Tree_B": 40,
+  "Alien_Tree_C": 30,
+  "Alien_Bush_B": 50,
+  "Hive_Egg_Cluster": 14,
+  "Hive_Pod_Tall": 8,
+  "Alien_Skeleton_Big": 5,
+  "Signal_Beacon_Tower": 1
+ }
+}
