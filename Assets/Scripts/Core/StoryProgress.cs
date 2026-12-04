@@ -8,6 +8,7 @@ namespace ALS.Core
 
         public StoryProgress(StorySave save)
         {
+            Inventory = save?.Inventory ?? new StoryInventory();
             if (save == null)
             {
                 return;
@@ -18,6 +19,8 @@ namespace ALS.Core
                 _completed.Add(id);
             }
         }
+
+        public StoryInventory Inventory { get; }
 
         public bool IsCompleted(string id)
         {
@@ -31,7 +34,7 @@ namespace ALS.Core
 
         public StorySave ToSave(string chapterId, string checkpointId)
         {
-            return new StorySave(chapterId, checkpointId, _completed);
+            return new StorySave(chapterId, checkpointId, _completed, Inventory);
         }
     }
 }

@@ -22,11 +22,35 @@ namespace ALS.Core
 
         public int ExtraBolts => (int)Total(UpgradeEffect.ExtraBolt);
 
+        public float CritMultiplierBonus => Total(UpgradeEffect.CritMultiplier);
+
+        public float Armor => Total(UpgradeEffect.Armor);
+
+        public float RollCooldownReduction => Total(UpgradeEffect.RollCooldown);
+
+        public float HeatReduction => Total(UpgradeEffect.HeatReduction);
+
+        public float MaxHealthBonus => Total(UpgradeEffect.MaxHealth);
+
+        public float MaxHealthPercent => Total(UpgradeEffect.MaxHealthPercent);
+
+        public float ScrapGainBonus => Total(UpgradeEffect.ScrapGain);
+
         public bool HasExplosion => Total(UpgradeEffect.Explosive) > 0f;
 
         public void Apply(UpgradeEffect effect, float amount)
         {
             _totals[(int)effect] += amount;
+        }
+
+        public void Reset()
+        {
+            Array.Clear(_totals, 0, _totals.Length);
+        }
+
+        public bool IsActive(UpgradeEffect effect)
+        {
+            return Total(effect) > 0f;
         }
 
         private float Total(UpgradeEffect effect)

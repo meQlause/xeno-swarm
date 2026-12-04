@@ -115,6 +115,24 @@ namespace ALS.Tests.EditMode
             Assert.IsTrue(_health.IsDead);
         }
 
+        [Test]
+        public void ArmorReducesDamageButKeepsAtLeastOne()
+        {
+            _health.SetArmor(0.15f);
+            _health.Damage(new DamageInfo(20, false, Vector3.zero, Vector3.forward));
+            Assert.AreEqual(83, _health.Current);
+            _health.SetArmor(0.9f);
+            _health.Damage(new DamageInfo(1, false, Vector3.zero, Vector3.forward));
+            Assert.AreEqual(82, _health.Current);
+        }
+
+        [Test]
+        public void ArmorIsCappedAtNinetyPercent()
+        {
+            _health.SetArmor(5f);
+            Assert.AreEqual(0.9f, _health.Armor, 0.0001f);
+        }
+
         private static DamageInfo Hit(int amount)
         {
             return new DamageInfo(amount, false, Vector3.zero, Vector3.up);

@@ -99,7 +99,7 @@ namespace ALS.Weapons
                     _data.Damage,
                     stats.DamageBonus,
                     _data.CritChance + stats.CritChanceBonus,
-                    _data.CritMultiplier
+                    _data.CritMultiplier + stats.CritMultiplierBonus
                 );
                 target.ReceiveDamage(_services.Rules.Roll(hitStats, point, _direction));
             }

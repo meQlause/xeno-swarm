@@ -9,6 +9,7 @@ namespace ALS.Weapons
         private readonly float _coolRate;
         private readonly float _lockedCoolRate;
         private float _sinceShot;
+        private float _heatScale = 1f;
 
         public HeatGauge(float heatPerShot, float coolDelay, float coolRate, float lockedSeconds)
         {
@@ -28,10 +29,15 @@ namespace ALS.Weapons
 
         public bool IsLocked { get; private set; }
 
+        public void SetHeatScale(float scale)
+        {
+            _heatScale = Math.Max(0f, scale);
+        }
+
         public void AddShot()
         {
             _sinceShot = 0f;
-            Change(Math.Min(1f, Value + _heatPerShot));
+            Change(Math.Min(1f, Value + (_heatPerShot * _heatScale)));
             if (Value >= 1f && !IsLocked)
             {
                 IsLocked = true;
