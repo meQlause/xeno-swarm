@@ -1,0 +1,5229 @@
+{
+ "meta": {
+  "chapter": "Ch3 Spore Marsh",
+  "units": "metres",
+  "axes": "Unity: x right, z forward, y up; chapter start at origin; north = +z",
+  "mainPathLengthM": 2108,
+  "note": "Positions are [x,z]; y comes from groundHeightProfile / heightFeatures. Camera sees ~30x18 m; all spawns lie inside their area nav box and the playable region."
+ },
+ "mainPath": {
+  "polyline": [
+   [
+    0,
+    0
+   ],
+   [
+    80,
+    60
+   ],
+   [
+    180,
+    95
+   ],
+   [
+    245,
+    175
+   ],
+   [
+    235,
+    270
+   ],
+   [
+    290,
+    340
+   ],
+   [
+    270,
+    425
+   ],
+   [
+    315,
+    505
+   ],
+   [
+    290,
+    595
+   ],
+   [
+    305,
+    685
+   ],
+   [
+    280,
+    785
+   ],
+   [
+    240,
+    880
+   ],
+   [
+    180,
+    970
+   ],
+   [
+    100,
+    1030
+   ],
+   [
+    0,
+    1060
+   ],
+   [
+    -100,
+    1040
+   ],
+   [
+    -190,
+    980
+   ],
+   [
+    -250,
+    890
+   ],
+   [
+    -260,
+    810
+   ],
+   [
+    -110,
+    800
+   ],
+   [
+    0,
+    800
+   ],
+   [
+    70,
+    820
+   ]
+  ],
+  "lengthM": 2108,
+  "turnsDeg": [
+   -18,
+   32,
+   45,
+   -44,
+   51,
+   -43,
+   45,
+   -25,
+   23,
+   9,
+   11,
+   19,
+   20,
+   28,
+   22,
+   23,
+   27,
+   93,
+   4,
+   16
+  ],
+  "groundHeightProfile": [
+   {
+    "s": 0,
+    "y": 0
+   },
+   {
+    "s": 330,
+    "y": 0
+   },
+   {
+    "s": 380,
+    "y": 3
+   },
+   {
+    "s": 520,
+    "y": 3
+   },
+   {
+    "s": 570,
+    "y": -1
+   },
+   {
+    "s": 860,
+    "y": -1
+   },
+   {
+    "s": 920,
+    "y": 5
+   },
+   {
+    "s": 940,
+    "y": 5
+   },
+   {
+    "s": 990,
+    "y": -1
+   },
+   {
+    "s": 1370,
+    "y": -1
+   },
+   {
+    "s": 1440,
+    "y": 6
+   },
+   {
+    "s": 1480,
+    "y": 6
+   },
+   {
+    "s": 1530,
+    "y": 1
+   },
+   {
+    "s": 1950,
+    "y": -1
+   },
+   {
+    "s": 2000,
+    "y": 2
+   },
+   {
+    "s": 2105,
+    "y": 2
+   }
+  ],
+  "widthM": 100,
+  "note": "Playable corridor is a 50 m radius capsule around the polyline plus the area outlines (never a corridor in practice: open areas 60-150 m)."
+ },
+ "areas": [
+  {
+   "id": "A1",
+   "name": "Landing Hummock",
+   "centre": [
+    50.0,
+    50.0
+   ],
+   "size": [
+    140,
+    120
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 0,
+   "rimHeightM": 3,
+   "outline": [
+    [
+     117.0,
+     50.0
+    ],
+    [
+     117.2,
+     65.4
+    ],
+    [
+     112.6,
+     81.0
+    ],
+    [
+     100.7,
+     93.5
+    ],
+    [
+     86.0,
+     103.4
+    ],
+    [
+     68.0,
+     107.5
+    ],
+    [
+     50.0,
+     112.2
+    ],
+    [
+     31.8,
+     108.2
+    ],
+    [
+     16.8,
+     99.3
+    ],
+    [
+     0.8,
+     92.2
+    ],
+    [
+     -7.3,
+     78.4
+    ],
+    [
+     -21.1,
+     66.3
+    ],
+    [
+     -23.8,
+     50.0
+    ],
+    [
+     -16.3,
+     34.8
+    ],
+    [
+     -9.2,
+     20.7
+    ],
+    [
+     -1.1,
+     6.2
+    ],
+    [
+     16.2,
+     -0.1
+    ],
+    [
+     32.6,
+     -5.7
+    ],
+    [
+     50.0,
+     -7.8
+    ],
+    [
+     67.8,
+     -6.9
+    ],
+    [
+     85.5,
+     -2.7
+    ],
+    [
+     102.2,
+     5.2
+    ],
+    [
+     108.5,
+     21.0
+    ],
+    [
+     121.3,
+     33.6
+    ]
+   ],
+   "mood": "Sickly green dusk, the sky a smear of teal; fog is thin here (sight ~45 m) and gets thicker with every step; air hums with drifting spores.",
+   "memorable": "The canyon exit opens onto a firm mud hummock ringed by reeds and the first small mushroom clusters; a wall of fog stands 40 m out in every direction, the first sign that the world is closing in.",
+   "lightSources": "Kai's flashlight cone (strongest here, then it fights the fog), Glow_Spore motes, 1 Floodlight_Post on a leaning crate (last human light), Glow_Green drip on the first pods.",
+   "boundaries": "West and south: dense reed beds, a mud bank and Cliff_Low rubble at the canyon mouth; north and east: tall Reed_Bed and Mushroom_Medium thickets 55+ m from the line; beyond the fog the marsh continues as backdrop tiles and mushroom silhouettes.",
+   "livingWorld": "5 Critter_Skitter in the reeds, 1 Critter_Flyer flock (6) of marsh moths, 10 Critter_Floater (fireflies), reeds and moss swaying, gentle frog-like croaks from the dark, ripples on the water edge.",
+   "dressing": {
+    "Alien_Flower_Glow": 10,
+    "Alien_Grass_A": 15,
+    "Alien_Grass_B": 10,
+    "Alien_Grass_C": 10,
+    "Bones_Small": 2,
+    "Checkpoint_Workbench": 1,
+    "Cliff_Low_A": 8,
+    "Cliff_Low_B": 6,
+    "Dead_Shrub_A": 4,
+    "Dead_Shrub_B": 4,
+    "Floodlight_Post": 1,
+    "Fog_Volume_Card_Cluster": 6,
+    "Ground_Patch_A": 4,
+    "Ground_Patch_B": 4,
+    "Ground_Patch_C": 4,
+    "Marsh_Hummock": 8,
+    "Marsh_Stump": 4,
+    "Moss_Rope_Long": 6,
+    "Moss_Veil_Hanging": 8,
+    "Mud_Patch": 15,
+    "Mushroom_Giant_B": 1,
+    "Mushroom_Medium_A": 8,
+    "Mushroom_Medium_B": 6,
+    "Mushroom_Small_Cluster": 15,
+    "Pebbles_Cluster": 10,
+    "Reed_Bed_Tall": 8,
+    "Reed_Clump_A": 19,
+    "Reed_Clump_B": 19,
+    "Rock_Small_A": 8,
+    "Rock_Small_B": 6,
+    "Spore_Pod_Glow": 15,
+    "Supply_Crate": 2,
+    "Water_Bank_Edge": 10,
+    "Wreck_Panel_A": 2
+   },
+   "navBounds": {
+    "centre": [
+     49,
+     52
+    ],
+    "halfExtents": [
+     85,
+     70
+    ]
+   },
+   "pathSRange": [
+    10,
+    140
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "Fungus Wood Verge",
+   "centre": [
+    227.9,
+    194.3
+   ],
+   "size": [
+    150,
+    130
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 20,
+   "groundHeightM": 3,
+   "rimHeightM": 5,
+   "outline": [
+    [
+     299.1,
+     220.2
+    ],
+    [
+     287.9,
+     233.4
+    ],
+    [
+     280.6,
+     250.0
+    ],
+    [
+     263.8,
+     258.7
+    ],
+    [
+     243.8,
+     259.8
+    ],
+    [
+     224.6,
+     261.2
+    ],
+    [
+     206.4,
+     253.3
+    ],
+    [
+     189.5,
+     244.9
+    ],
+    [
+     174.8,
+     233.4
+    ],
+    [
+     160.8,
+     219.9
+    ],
+    [
+     158.2,
+     202.3
+    ],
+    [
+     149.9,
+     184.8
+    ],
+    [
+     161.1,
+     170.0
+    ],
+    [
+     167.9,
+     155.2
+    ],
+    [
+     180.4,
+     144.1
+    ],
+    [
+     192.7,
+     131.0
+    ],
+    [
+     212.2,
+     129.6
+    ],
+    [
+     231.1,
+     128.9
+    ],
+    [
+     249.7,
+     134.5
+    ],
+    [
+     268.3,
+     141.1
+    ],
+    [
+     281.8,
+     154.7
+    ],
+    [
+     291.2,
+     170.1
+    ],
+    [
+     299.4,
+     186.0
+    ],
+    [
+     300.0,
+     203.1
+    ]
+   ],
+   "mood": "Deep green-black, amber and green glow of mushroom gills under a ceiling of caps; fog ~35 m; spores hang like snow; wonder with unease.",
+   "memorable": "The edge of a giant fungus forest: caps 10-14 m wide form a canopy, light shafts of Glow_Spore filter down, and the Lantern Cap (a huge amber-glowing mushroom) guides the way. The first Sporelings drift between stalks.",
+   "lightSources": "Glow_Spore amber from mushroom gills and Spore_Pod_Glow, Glow_Green on Hive_Pod_Tall, the Lantern Cap pulse (landmark), 2 Floodlight_Post (dying), flashlight.",
+   "boundaries": "Dense Mushroom_Giant wall 3-deep with Mushroom_Shelf_Bracket and Alien_Bush undergrowth on the west and north; east: Marsh_Hummock banks sliding into water; south: reed beds. The forest continues as backdrop.",
+   "livingWorld": "8 Critter_Skitter between stalks, 2 Critter_Flyer flocks (8) circling the Lantern Cap, 20 Critter_Floater (spore sparks), moss veils swaying, soft popping of pods, distant calls.",
+   "dressing": {
+    "Alien_Bush_A": 16,
+    "Alien_Bush_B": 16,
+    "Alien_Flower_Glow": 11,
+    "Alien_Grass_A": 16,
+    "Alien_Grass_B": 11,
+    "Alien_Grass_C": 11,
+    "Alien_Tree_A": 5,
+    "Bones_Small": 2,
+    "Cliff_Low_A": 7,
+    "Dead_Shrub_A": 5,
+    "Dead_Shrub_B": 5,
+    "Floodlight_Post": 2,
+    "Fog_Volume_Card_Cluster": 7,
+    "Ground_Patch_A": 5,
+    "Ground_Patch_B": 5,
+    "Ground_Patch_C": 5,
+    "Hive_Egg_Cluster": 2,
+    "Hive_Pod_Tall": 2,
+    "Marsh_Hummock": 9,
+    "Marsh_Stump": 5,
+    "Moss_Rope_Long": 7,
+    "Moss_Veil_Hanging": 9,
+    "Mud_Patch": 16,
+    "Mushroom_Giant_A": 10,
+    "Mushroom_Giant_B": 12,
+    "Mushroom_Medium_A": 16,
+    "Mushroom_Medium_B": 16,
+    "Mushroom_Shelf_Bracket": 11,
+    "Mushroom_Small_Cluster": 16,
+    "Pebbles_Cluster": 11,
+    "Ramp_Rock_8m": 3,
+    "Reed_Bed_Tall": 9,
+    "Reed_Clump_A": 20,
+    "Reed_Clump_B": 20,
+    "Rock_Arch": 1,
+    "Rock_Small_A": 9,
+    "Rock_Small_B": 7,
+    "Spore_Pod_Glow": 16,
+    "Spore_Vent": 5,
+    "Water_Bank_Edge": 11
+   },
+   "navBounds": {
+    "centre": [
+     222,
+     195
+    ],
+    "halfExtents": [
+     90,
+     80
+    ]
+   },
+   "pathSRange": [
+    250,
+    390
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "Reed Flats",
+   "centre": [
+    289.2,
+    459.1
+   ],
+   "size": [
+    150,
+    120
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": -1,
+   "rimHeightM": 2,
+   "outline": [
+    [
+     361.0,
+     459.1
+    ],
+    [
+     362.7,
+     474.8
+    ],
+    [
+     351.6,
+     487.9
+    ],
+    [
+     343.6,
+     502.6
+    ],
+    [
+     327.2,
+     511.7
+    ],
+    [
+     308.3,
+     516.3
+    ],
+    [
+     289.2,
+     519.9
+    ],
+    [
+     269.6,
+     517.5
+    ],
+    [
+     253.8,
+     508.2
+    ],
+    [
+     236.0,
+     501.7
+    ],
+    [
+     223.3,
+     489.5
+    ],
+    [
+     216.6,
+     474.7
+    ],
+    [
+     210.8,
+     459.1
+    ],
+    [
+     214.7,
+     443.1
+    ],
+    [
+     225.2,
+     429.5
+    ],
+    [
+     237.9,
+     418.1
+    ],
+    [
+     253.4,
+     409.5
+    ],
+    [
+     269.1,
+     399.0
+    ],
+    [
+     289.2,
+     397.7
+    ],
+    [
+     308.9,
+     400.4
+    ],
+    [
+     326.4,
+     407.5
+    ],
+    [
+     342.2,
+     416.7
+    ],
+    [
+     352.0,
+     430.1
+    ],
+    [
+     361.9,
+     443.5
+    ]
+   ],
+   "mood": "Cold green-grey and quiet, mist on black water, fog ~28 m; reeds close in and the boardwalks glow faintly; every step sounds wet.",
+   "memorable": "A broad flat of firm islands (50-100 m across) divided by toxic channels: BW1 and BW2 boardwalks, 6 m wide with 12 m platforms, link them. Falling in costs HP; the shallows are walkable but burn.",
+   "lightSources": "Toxic_Water_Plane green glow (low emission), Pier_Lamp_Post lanterns on the boardwalks (Glow_Orange), Lily_Pad_Glow_Cluster, Glow_Spore pods, flashlight.",
+   "boundaries": "Toxic water channels and deep pools all around (edged by Water_Bank_Edge and Reed_Bed_Tall), mushroom thickets 60+ m off the line; no wall anywhere, the water and reeds are the soft boundary.",
+   "livingWorld": "6 Critter_Skitter on the islands, 2 Critter_Flyer flocks (10) low over the reeds, 15 Critter_Floater, ripples, 1 Critter_Grazer silhouette wading 90 m away in the fog (docile), water bubbles popping.",
+   "dressing": {
+    "Alien_Flower_Glow": 9,
+    "Alien_Grass_A": 12,
+    "Alien_Grass_B": 9,
+    "Alien_Grass_C": 9,
+    "Boardwalk_Corner_90": 2,
+    "Boardwalk_Piling_Group": 12,
+    "Boardwalk_Platform_12": 4,
+    "Boardwalk_Ramp_Shore": 4,
+    "Boardwalk_Straight_4m": 4,
+    "Boardwalk_Straight_8m": 10,
+    "Bones_Small": 2,
+    "Dead_Shrub_A": 3,
+    "Dead_Shrub_B": 3,
+    "Fog_Volume_Card_Cluster": 5,
+    "Ground_Patch_A": 3,
+    "Ground_Patch_B": 3,
+    "Ground_Patch_C": 3,
+    "Lily_Pad_Glow_Cluster": 12,
+    "Marsh_Dead_Tree_A": 5,
+    "Marsh_Dead_Tree_B": 5,
+    "Marsh_Hummock": 7,
+    "Marsh_Stump": 3,
+    "Moss_Rope_Long": 5,
+    "Moss_Veil_Hanging": 7,
+    "Mud_Patch": 12,
+    "Mushroom_Medium_A": 7,
+    "Mushroom_Medium_B": 5,
+    "Mushroom_Small_Cluster": 12,
+    "Pebbles_Cluster": 9,
+    "Pier_Lamp_Post": 7,
+    "Reed_Bed_Tall": 14,
+    "Reed_Clump_A": 26,
+    "Reed_Clump_B": 26,
+    "Rock_Small_A": 7,
+    "Rock_Small_B": 5,
+    "Spore_Pod_Glow": 12,
+    "Toxic_Water_Plane_32": 10,
+    "Water_Bank_Edge": 9
+   },
+   "navBounds": {
+    "centre": [
+     305,
+     485
+    ],
+    "halfExtents": [
+     105,
+     100
+    ]
+   },
+   "pathSRange": [
+    560,
+    680
+   ]
+  },
+  {
+   "id": "A4",
+   "name": "Great Cap Grove",
+   "centre": [
+    294.7,
+    726.4
+   ],
+   "size": [
+    150,
+    140
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 2,
+   "rimHeightM": 8,
+   "outline": [
+    [
+     374.0,
+     726.4
+    ],
+    [
+     366.8,
+     744.4
+    ],
+    [
+     361.4,
+     762.3
+    ],
+    [
+     349.2,
+     777.3
+    ],
+    [
+     330.9,
+     784.9
+    ],
+    [
+     313.1,
+     790.6
+    ],
+    [
+     294.7,
+     797.3
+    ],
+    [
+     276.2,
+     790.9
+    ],
+    [
+     257.7,
+     786.2
+    ],
+    [
+     239.2,
+     778.2
+    ],
+    [
+     226.8,
+     763.0
+    ],
+    [
+     225.6,
+     743.7
+    ],
+    [
+     223.5,
+     726.4
+    ],
+    [
+     224.7,
+     708.9
+    ],
+    [
+     227.2,
+     690.0
+    ],
+    [
+     244.7,
+     679.7
+    ],
+    [
+     258.4,
+     667.8
+    ],
+    [
+     276.2,
+     662.0
+    ],
+    [
+     294.7,
+     659.5
+    ],
+    [
+     314.2,
+     658.6
+    ],
+    [
+     330.8,
+     668.1
+    ],
+    [
+     347.2,
+     677.4
+    ],
+    [
+     361.5,
+     690.4
+    ],
+    [
+     369.1,
+     707.8
+    ]
+   ],
+   "mood": "Dark teal-green with warm gold gill light, spores falling like slow rain, fog ~25 m; towering giants hide the sky; reverent and dangerous.",
+   "memorable": "The tallest mushrooms of the marsh (Mushroom_Giant_A, 16 m) form a cathedral around the Great Stump (a 24 m wide cut stump, +5 m): its top rises above the fog layer and reveals the glow of the lake heart; CP1 sits at its foot.",
+   "lightSources": "Great Stump top (clear air, moonlit), Glow_Spore gills and Spore_Pod_Glow carpets, Hive_Pod_Tall, 1 Floodlight_Post (last human light) at CP1, flashlight beams catch falling spores.",
+   "boundaries": "West and north: a 3-deep wall of Mushroom_Giant with Alien_Bush undergrowth; east: Reed_Bed and marsh banks, then water; south: Marsh_Hummock banks and a toxic channel. The grove continues as backdrop silhouettes.",
+   "livingWorld": "10 Critter_Skitter in the undergrowth, 3 Critter_Flyer flocks (12) above the caps, 25 Critter_Floater, spore showers when the player runs under a cap, moss veils, 1 Critter_Grazer far in the grove (> 90 m).",
+   "dressing": {
+    "Alien_Bush_A": 17,
+    "Alien_Bush_B": 17,
+    "Alien_Flower_Glow": 11,
+    "Alien_Grass_A": 15,
+    "Alien_Grass_B": 11,
+    "Alien_Grass_C": 11,
+    "Alien_Tree_B": 4,
+    "Bones_Small": 2,
+    "Checkpoint_Workbench": 1,
+    "Cliff_Low_A": 9,
+    "Cliff_Wall_Corner_Out": 2,
+    "Cliff_Wall_Straight_A": 9,
+    "Cliff_Wall_Straight_B": 9,
+    "Dead_Shrub_A": 4,
+    "Dead_Shrub_B": 4,
+    "Floodlight_Post": 1,
+    "Fog_Volume_Card_Cluster": 7,
+    "Ground_Patch_A": 4,
+    "Ground_Patch_B": 4,
+    "Ground_Patch_C": 4,
+    "Hive_Egg_Cluster": 4,
+    "Hive_Pod_Tall": 4,
+    "Hive_Tendrils": 4,
+    "Marsh_Hummock": 9,
+    "Marsh_Stump": 4,
+    "Moss_Rope_Long": 7,
+    "Moss_Veil_Hanging": 9,
+    "Mud_Patch": 15,
+    "Mushroom_Giant_A": 15,
+    "Mushroom_Giant_B": 13,
+    "Mushroom_Medium_A": 15,
+    "Mushroom_Medium_B": 15,
+    "Mushroom_Shelf_Bracket": 13,
+    "Mushroom_Small_Cluster": 15,
+    "Mushroom_Stump_Great": 1,
+    "Pebbles_Cluster": 11,
+    "Plateau_Rock_8x8": 2,
+    "Ramp_Rock_8m": 4,
+    "Reed_Bed_Tall": 9,
+    "Reed_Clump_A": 20,
+    "Reed_Clump_B": 20,
+    "Rock_Small_A": 9,
+    "Rock_Small_B": 7,
+    "Spore_Pod_Glow": 15,
+    "Spore_Vent": 7,
+    "Water_Bank_Edge": 11
+   },
+   "navBounds": {
+    "centre": [
+     277,
+     740
+    ],
+    "halfExtents": [
+     110,
+     95
+    ]
+   },
+   "pathSRange": [
+    830,
+    970
+   ]
+  },
+  {
+   "id": "A5",
+   "name": "Wreck Shallows",
+   "centre": [
+    180.9,
+    968.6
+   ],
+   "size": [
+    150,
+    120
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": -1,
+   "rimHeightM": 2,
+   "outline": [
+    [
+     260.0,
+     968.6
+    ],
+    [
+     256.6,
+     984.8
+    ],
+    [
+     247.7,
+     999.4
+    ],
+    [
+     232.2,
+     1009.6
+    ],
+    [
+     217.6,
+     1019.5
+    ],
+    [
+     200.8,
+     1028.0
+    ],
+    [
+     180.9,
+     1030.8
+    ],
+    [
+     162.6,
+     1023.2
+    ],
+    [
+     144.9,
+     1018.5
+    ],
+    [
+     125.4,
+     1013.0
+    ],
+    [
+     118.9,
+     997.2
+    ],
+    [
+     107.1,
+     984.4
+    ],
+    [
+     107.4,
+     968.6
+    ],
+    [
+     107.2,
+     952.8
+    ],
+    [
+     113.1,
+     937.3
+    ],
+    [
+     127.3,
+     925.8
+    ],
+    [
+     143.9,
+     917.3
+    ],
+    [
+     161.9,
+     911.9
+    ],
+    [
+     180.9,
+     907.7
+    ],
+    [
+     200.6,
+     909.8
+    ],
+    [
+     218.0,
+     917.2
+    ],
+    [
+     233.7,
+     926.3
+    ],
+    [
+     246.1,
+     938.5
+    ],
+    [
+     251.2,
+     953.5
+    ]
+   ],
+   "mood": "Grey-green mist over black water, cyan beacon glints, fog ~22 m; the wrecks of old survey skiffs rot in the shallows; cold and hushed.",
+   "memorable": "A shallow bay where research skiffs sank (Sunken_Wreck_Hull_Large); the main line must cross a 45 m toxic gap on a sunken pier (BW4) that the Research_Beacon on Beacon Isle can raise; wading across is possible but costs HP.",
+   "lightSources": "Research_Beacon (Glow_Cyan/Glow_White, pulses; blinks faster when powered), Research_Sample_Marker lights, Glow_Cyan mist glow, Lily_Pad_Glow_Cluster, 2 Pier_Lamp_Post, flashlight.",
+   "boundaries": "West and east: toxic open water with Reed_Bed and Marsh_Dead_Tree rims; north: thicket and mushroom wall; south: hummock banks. Everything is shallow water or reed, no cliff.",
+   "livingWorld": "6 Critter_Skitter on the wrecks, 2 Critter_Flyer flocks (8) circling the beacon, 15 Critter_Floater, bubbles from the sunken hulls, hull creaking, 1 Critter_Grazer silhouette crossing the shallows.",
+   "dressing": {
+    "Alien_Flower_Glow": 8,
+    "Alien_Grass_A": 12,
+    "Alien_Grass_B": 8,
+    "Alien_Grass_C": 8,
+    "Boardwalk_Broken_End": 2,
+    "Boardwalk_Piling_Group": 12,
+    "Boardwalk_Platform_12": 2,
+    "Boardwalk_Ramp_Shore": 2,
+    "Boardwalk_Straight_8m": 8,
+    "Bones_Small": 2,
+    "Checkpoint_Workbench": 1,
+    "Dead_Shrub_A": 3,
+    "Dead_Shrub_B": 3,
+    "Fog_Volume_Card_Cluster": 5,
+    "Ground_Patch_A": 3,
+    "Ground_Patch_B": 3,
+    "Ground_Patch_C": 3,
+    "Lily_Pad_Glow_Cluster": 13,
+    "Marsh_Dead_Tree_A": 7,
+    "Marsh_Dead_Tree_B": 7,
+    "Marsh_Hummock": 7,
+    "Marsh_Stump": 3,
+    "Moss_Rope_Long": 5,
+    "Moss_Veil_Hanging": 7,
+    "Mud_Patch": 12,
+    "Mushroom_Small_Cluster": 12,
+    "Pebbles_Cluster": 8,
+    "Pier_Lamp_Post": 5,
+    "Reed_Bed_Tall": 12,
+    "Reed_Clump_A": 22,
+    "Reed_Clump_B": 22,
+    "Research_Beacon": 1,
+    "Research_Sample_Marker": 5,
+    "Rock_Small_A": 7,
+    "Rock_Small_B": 5,
+    "Spore_Pod_Glow": 12,
+    "Sunken_Wreck_Hull_Large": 2,
+    "Sunken_Wreck_Mast": 2,
+    "Sunken_Wreck_Ribs": 5,
+    "Supply_Barrel": 3,
+    "Supply_Crate": 3,
+    "Toxic_Water_Plane_32": 12,
+    "Water_Bank_Edge": 8,
+    "Wreck_Panel_A": 5,
+    "Wreck_Panel_B": 5
+   },
+   "navBounds": {
+    "centre": [
+     158,
+     998
+    ],
+    "halfExtents": [
+     115,
+     100
+    ]
+   },
+   "pathSRange": [
+    1110,
+    1240
+   ]
+  },
+  {
+   "id": "A6",
+   "name": "North Spore Fields",
+   "centre": [
+    -42.1,
+    1046.5
+   ],
+   "size": [
+    160,
+    120
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 1,
+   "rimHeightM": 7,
+   "outline": [
+    [
+     41.5,
+     1046.5
+    ],
+    [
+     33.8,
+     1061.7
+    ],
+    [
+     29.6,
+     1077.5
+    ],
+    [
+     17.5,
+     1091.2
+    ],
+    [
+     -3.0,
+     1097.3
+    ],
+    [
+     -20.7,
+     1106.3
+    ],
+    [
+     -42.1,
+     1105.3
+    ],
+    [
+     -62.0,
+     1102.1
+    ],
+    [
+     -81.4,
+     1097.5
+    ],
+    [
+     -100.4,
+     1090.2
+    ],
+    [
+     -108.5,
+     1075.2
+    ],
+    [
+     -120.9,
+     1062.3
+    ],
+    [
+     -120.7,
+     1046.5
+    ],
+    [
+     -116.3,
+     1031.6
+    ],
+    [
+     -110.8,
+     1016.8
+    ],
+    [
+     -97.9,
+     1004.7
+    ],
+    [
+     -81.9,
+     994.8
+    ],
+    [
+     -63.8,
+     985.9
+    ],
+    [
+     -42.1,
+     983.5
+    ],
+    [
+     -22.1,
+     990.4
+    ],
+    [
+     0.2,
+     991.5
+    ],
+    [
+     15.2,
+     1003.5
+    ],
+    [
+     31.0,
+     1014.8
+    ],
+    [
+     38.1,
+     1030.4
+    ]
+   ],
+   "mood": "Thickest fog of the marsh (sight ~20 m), sickly yellow-green, glowing pods like lanterns in a white wall, Lyra's voice strongest here; dread and longing.",
+   "memorable": "A broad field of spore pods and mid-size mushrooms; Heron Rise (+6 m) lifts you above the fog for one breath; the wedding-ring mushroom (Fungus_Ring_Perch) hides in a hollow just north of the line.",
+   "lightSources": "Spore_Pod_Glow lantern fields (Glow_Spore), Glow_Green gills, 1 Research_Sample_Marker line, flashlight cone nearly useless in the thick fog, 2 Floodlight_Post.",
+   "boundaries": "North: dense Mushroom_Giant wall and Cliff_Low hills; south: Reed_Bed and the lake's north bank; west and east: thickets. Heron Rise is a low Cliff_Wall hill; fog hides the rest, backdrop silhouettes behind.",
+   "livingWorld": "6 Critter_Skitter, 2 Critter_Flyer flocks (6), 25 Critter_Floater (dense), spore bursts popping, Lyra's voice from shifting directions, the sound of water everywhere, 1 Critter_Grazer far off.",
+   "dressing": {
+    "Alien_Bush_A": 12,
+    "Alien_Bush_B": 12,
+    "Alien_Flower_Glow": 10,
+    "Alien_Grass_A": 14,
+    "Alien_Grass_B": 10,
+    "Alien_Grass_C": 10,
+    "Bones_Small": 2,
+    "Cliff_Low_A": 8,
+    "Cliff_Low_B": 6,
+    "Cliff_Wall_Corner_In": 2,
+    "Cliff_Wall_Corner_Out": 2,
+    "Cliff_Wall_Straight_A": 8,
+    "Cliff_Wall_Straight_B": 8,
+    "Dead_Shrub_A": 4,
+    "Dead_Shrub_B": 4,
+    "Floodlight_Post": 2,
+    "Fog_Volume_Card_Cluster": 6,
+    "Fungus_Ring_Perch": 1,
+    "Ground_Patch_A": 4,
+    "Ground_Patch_B": 4,
+    "Ground_Patch_C": 4,
+    "Hive_Egg_Cluster": 4,
+    "Marsh_Hummock": 8,
+    "Marsh_Stump": 4,
+    "Moss_Rope_Long": 6,
+    "Moss_Veil_Hanging": 8,
+    "Mud_Patch": 14,
+    "Mushroom_Giant_A": 6,
+    "Mushroom_Giant_B": 8,
+    "Mushroom_Medium_A": 14,
+    "Mushroom_Medium_B": 14,
+    "Mushroom_Shelf_Bracket": 8,
+    "Mushroom_Small_Cluster": 14,
+    "Pebbles_Cluster": 10,
+    "Plateau_Rock_8x8": 3,
+    "Ramp_Rock_8m": 3,
+    "Reed_Bed_Tall": 8,
+    "Reed_Clump_A": 19,
+    "Reed_Clump_B": 19,
+    "Rock_Small_A": 8,
+    "Rock_Small_B": 6,
+    "Spore_Pod_Glow": 29,
+    "Spore_Vent": 6,
+    "Water_Bank_Edge": 10,
+    "Wedding_Ring": 1
+   },
+   "navBounds": {
+    "centre": [
+     -77,
+     1045
+    ],
+    "halfExtents": [
+     130,
+     75
+    ]
+   },
+   "pathSRange": [
+    1340,
+    1500
+   ]
+  },
+  {
+   "id": "A7",
+   "name": "Drowned Wood",
+   "centre": [
+    -249.5,
+    854.0
+   ],
+   "size": [
+    150,
+    130
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 35,
+   "groundHeightM": -1,
+   "rimHeightM": 2,
+   "outline": [
+    [
+     -186.5,
+     898.1
+    ],
+    [
+     -197.4,
+     912.0
+    ],
+    [
+     -216.9,
+     914.2
+    ],
+    [
+     -231.5,
+     925.7
+    ],
+    [
+     -251.1,
+     924.2
+    ],
+    [
+     -268.5,
+     913.2
+    ],
+    [
+     -288.2,
+     909.2
+    ],
+    [
+     -303.3,
+     895.8
+    ],
+    [
+     -310.1,
+     877.7
+    ],
+    [
+     -323.3,
+     861.6
+    ],
+    [
+     -320.2,
+     843.5
+    ],
+    [
+     -318.1,
+     826.4
+    ],
+    [
+     -312.1,
+     810.2
+    ],
+    [
+     -300.3,
+     797.4
+    ],
+    [
+     -285.1,
+     788.2
+    ],
+    [
+     -266.1,
+     787.7
+    ],
+    [
+     -247.9,
+     786.5
+    ],
+    [
+     -230.3,
+     794.2
+    ],
+    [
+     -213.2,
+     802.2
+    ],
+    [
+     -197.6,
+     813.7
+    ],
+    [
+     -189.7,
+     830.7
+    ],
+    [
+     -181.0,
+     846.9
+    ],
+    [
+     -174.9,
+     865.0
+    ],
+    [
+     -183.2,
+     880.7
+    ]
+   ],
+   "mood": "Black water and bone-pale dead trees under a green-grey fog (sight ~25 m), cold blue-green light from the lake, mournful; the voice comes from everywhere at once.",
+   "memorable": "A flooded forest of dead trees: BW5, a long boardwalk, winds between trunks; at its end the Ferry Landing (CP3) and the lit pier to the lake heart. The lake's glow pulses through the trees.",
+   "lightSources": "Pier_Lamp_Post lanterns along BW5 and BW6 (Glow_Orange), Lily_Pad_Glow_Cluster, the Lake Heart pulse (Glow_Spore) in the fog, 2 Floodlight_Post at the landing, flashlight.",
+   "boundaries": "Toxic water all round with Marsh_Dead_Tree walls and Reed_Bed_Tall; thickets on the land side; the lake itself (finished water plane with bank pieces) to the east. No cliff, soft water edges.",
+   "livingWorld": "8 Critter_Skitter on the roots, 2 Critter_Flyer flocks (10), 15 Critter_Floater, water ripples, trees creaking, 1 Critter_Grazer silhouette in the shallows, drips and distant calls.",
+   "dressing": {
+    "Alien_Flower_Glow": 9,
+    "Alien_Grass_A": 12,
+    "Alien_Grass_B": 9,
+    "Alien_Grass_C": 9,
+    "Boardwalk_Corner_90": 4,
+    "Boardwalk_Junction_T": 1,
+    "Boardwalk_Piling_Group": 16,
+    "Boardwalk_Platform_12": 3,
+    "Boardwalk_Ramp_Shore": 2,
+    "Boardwalk_Straight_4m": 4,
+    "Boardwalk_Straight_8m": 14,
+    "Bones_Small": 2,
+    "Checkpoint_Workbench": 1,
+    "Dead_Shrub_A": 4,
+    "Dead_Shrub_B": 4,
+    "Floodlight_Post": 2,
+    "Fog_Volume_Card_Cluster": 5,
+    "Ground_Patch_A": 4,
+    "Ground_Patch_B": 4,
+    "Ground_Patch_C": 4,
+    "Lily_Pad_Glow_Cluster": 11,
+    "Marsh_Dead_Tree_A": 14,
+    "Marsh_Dead_Tree_B": 14,
+    "Marsh_Hummock": 7,
+    "Marsh_Stump": 7,
+    "Moss_Rope_Long": 5,
+    "Moss_Veil_Hanging": 7,
+    "Mud_Patch": 12,
+    "Mushroom_Medium_A": 7,
+    "Mushroom_Shelf_Bracket": 7,
+    "Mushroom_Small_Cluster": 12,
+    "Pebbles_Cluster": 9,
+    "Pier_Lamp_Post": 9,
+    "Reed_Bed_Tall": 12,
+    "Reed_Clump_A": 20,
+    "Reed_Clump_B": 20,
+    "Rock_Small_A": 7,
+    "Rock_Small_B": 5,
+    "Spore_Pod_Glow": 12,
+    "Sunken_Wreck_Ribs": 4,
+    "Toxic_Water_Plane_32": 12,
+    "Water_Bank_Edge": 9
+   },
+   "navBounds": {
+    "centre": [
+     -249,
+     856
+    ],
+    "halfExtents": [
+     85,
+     80
+    ]
+   },
+   "pathSRange": [
+    1660,
+    1830
+   ]
+  },
+  {
+   "id": "A8",
+   "name": "Lake Heart (Myco Mother arena)",
+   "centre": [
+    -0.3,
+    800.0
+   ],
+   "size": [
+    150,
+    130
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 2,
+   "rimHeightM": 4,
+   "outline": [
+    [
+     72.4,
+     800.0
+    ],
+    [
+     72.9,
+     817.0
+    ],
+    [
+     68.3,
+     834.3
+    ],
+    [
+     53.7,
+     846.8
+    ],
+    [
+     37.1,
+     856.2
+    ],
+    [
+     18.7,
+     861.3
+    ],
+    [
+     -0.3,
+     862.2
+    ],
+    [
+     -20.9,
+     866.5
+    ],
+    [
+     -38.9,
+     858.0
+    ],
+    [
+     -51.7,
+     844.6
+    ],
+    [
+     -66.0,
+     832.9
+    ],
+    [
+     -74.6,
+     817.2
+    ],
+    [
+     -79.0,
+     800.0
+    ],
+    [
+     -70.8,
+     783.6
+    ],
+    [
+     -63.8,
+     768.2
+    ],
+    [
+     -51.3,
+     755.8
+    ],
+    [
+     -38.2,
+     743.1
+    ],
+    [
+     -20.7,
+     734.0
+    ],
+    [
+     -0.3,
+     733.2
+    ],
+    [
+     18.3,
+     739.9
+    ],
+    [
+     36.6,
+     744.6
+    ],
+    [
+     50.0,
+     756.4
+    ],
+    [
+     62.0,
+     768.8
+    ],
+    [
+     72.1,
+     783.2
+    ]
+   ],
+   "mood": "Green-gold glow under a bank of fog, spore rain, the sound of the water and a slow breathing pulse; the sky is hidden until the fight ends.",
+   "memorable": "A round island (124 m across, +2 m) in the middle of the toxic lake with the Myco Mother rooted at its heart; a 110 m pier leads in from the west; when the Mother dies the fog parts and the real Lyra stands on the far south shore with a flashlight.",
+   "lightSources": "Myco core Glow_Spore pulse, Glow_Weak on the cap lobes, Spore_Pod_Big glow, 4 Pier_Lamp_Post at the island, Lyra's flashlight (after the fight), flashlight.",
+   "boundaries": "Toxic lake on every side beyond the 8 m island bank (Water_Bank_Edge ring) with fog and finished water plane to the horizon; the south shore (Lyra) and the other banks are visible only after the fog parts; backdrop hills and silhouettes beyond.",
+   "livingWorld": "Sporelings stream from the pods, Critter_Floater (30) spiral in the glow, ripples from rising roots, water slaps, no wildlife (it fled): the silence is the tell.",
+   "dressing": {
+    "Alien_Flower_Glow": 10,
+    "Alien_Grass_A": 14,
+    "Alien_Grass_B": 10,
+    "Alien_Grass_C": 10,
+    "Boardwalk_Piling_Group": 10,
+    "Boardwalk_Platform_12": 1,
+    "Boardwalk_Straight_8m": 14,
+    "Bones_Small": 8,
+    "Dead_Shrub_A": 4,
+    "Dead_Shrub_B": 4,
+    "Fog_Volume_Card_Cluster": 6,
+    "Ground_Patch_A": 4,
+    "Ground_Patch_B": 4,
+    "Ground_Patch_C": 4,
+    "Hive_Egg_Cluster": 6,
+    "Hive_Tendrils": 8,
+    "Marsh_Hummock": 8,
+    "Marsh_Stump": 4,
+    "Moss_Rope_Long": 6,
+    "Moss_Veil_Hanging": 8,
+    "Mud_Patch": 14,
+    "Mushroom_Medium_A": 10,
+    "Mushroom_Medium_B": 8,
+    "Mushroom_Small_Cluster": 14,
+    "Pebbles_Cluster": 10,
+    "Pier_Lamp_Post": 4,
+    "Ramp_Rock_8m": 2,
+    "Reed_Bed_Tall": 8,
+    "Reed_Clump_A": 14,
+    "Reed_Clump_B": 14,
+    "Rock_Small_A": 8,
+    "Rock_Small_B": 6,
+    "Spore_Pod_Big": 6,
+    "Spore_Pod_Glow": 20,
+    "Sunken_Wreck_Ribs": 4,
+    "Toxic_Water_Plane_32": 10,
+    "Water_Bank_Edge": 10
+   },
+   "navBounds": {
+    "centre": [
+     -3,
+     800
+    ],
+    "halfExtents": [
+     90,
+     80
+    ]
+   },
+   "pathSRange": [
+    1960,
+    2110
+   ]
+  }
+ ],
+ "navGrids": [
+  {
+   "area": "A1",
+   "centre": [
+    49,
+    52
+   ],
+   "halfExtents": [
+    85,
+    70
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A2",
+   "centre": [
+    222,
+    195
+   ],
+   "halfExtents": [
+    90,
+    80
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A3",
+   "centre": [
+    305,
+    485
+   ],
+   "halfExtents": [
+    105,
+    100
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A4",
+   "centre": [
+    277,
+    740
+   ],
+   "halfExtents": [
+    110,
+    95
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A5",
+   "centre": [
+    158,
+    998
+   ],
+   "halfExtents": [
+    115,
+    100
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A6",
+   "centre": [
+    -77,
+    1045
+   ],
+   "halfExtents": [
+    130,
+    75
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A7",
+   "centre": [
+    -249,
+    856
+   ],
+   "halfExtents": [
+    85,
+    80
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A8",
+   "centre": [
+    -3,
+    800
+   ],
+   "halfExtents": [
+    90,
+    80
+   ],
+   "cellSizeSuggestion": 2.0
+  }
+ ],
+ "playableRegion": {
+  "rule": "union of: area outlines, 50 m capsule around mainPath.polyline, branch capsules (radius per branch). Invisible colliders on the union boundary, rock/wall/fog dressing visible within 8 m outside; backdrop continues >= 60 m beyond.",
+  "mainCapsuleRadiusM": 50,
+  "branchCapsuleRadiiM": {
+   "B1": 22,
+   "B2": 22,
+   "B3": 24,
+   "R1": 24,
+   "B4": 24,
+   "L1": 24
+  }
+ },
+ "branches": [
+  {
+   "id": "B1",
+   "name": "Lantern Hummock",
+   "area": "A2",
+   "polyline": [
+    [
+     244.9,
+     176.0
+    ],
+    [
+     194.5,
+     195.8
+    ],
+    [
+     160.1,
+     217.3
+    ],
+    [
+     144.5,
+     250.9
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Ember_Orb + 1 Scrap cache",
+   "note": "Mud hummock behind the Lantern Cap, its gills light the Ember; a spur boardwalk leads in.",
+   "startPathS": 310
+  },
+  {
+   "id": "B2",
+   "name": "Sunken Skiff",
+   "area": "A3",
+   "polyline": [
+    [
+     299.0,
+     476.5
+    ],
+    [
+     350.6,
+     470.4
+    ],
+    [
+     389.4,
+     543.6
+    ],
+    [
+     400.0,
+     572.5
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Ember_Orb + 2 Scrap caches",
+   "note": "A skiff half-sunk off a boardwalk spur; its cargo hatch holds supplies; Sporelings hang in the mast rigging.",
+   "startPathS": 640
+  },
+  {
+   "id": "B3",
+   "name": "Spore Cathedral",
+   "area": "A4",
+   "polyline": [
+    [
+     299.5,
+     707.0
+    ],
+    [
+     251.5,
+     684.7
+    ],
+    [
+     210.1,
+     693.4
+    ],
+    [
+     180.5,
+     667.9
+    ]
+   ],
+   "capsuleRadiusM": 24,
+   "reward": "Memory_Shard 5 (Lyra) + Ember_Orb optional",
+   "note": "The biggest mushrooms of the grove form a hall; the shard glows in the middle. Guarded by 6 hidden Sporelings (not counted in main encounters).",
+   "startPathS": 880
+  },
+  {
+   "id": "R1",
+   "name": "Beacon Isle (required)",
+   "area": "A5",
+   "polyline": [
+    [
+     161.3,
+     984.0
+    ],
+    [
+     177.3,
+     1022.0
+    ],
+    [
+     180.5,
+     1059.6
+    ],
+    [
+     176.5,
+     1087.6
+    ]
+   ],
+   "capsuleRadiusM": 24,
+   "reward": "Research_Beacon charge (REQUIRED to raise the sunken pier, or wade)",
+   "note": "A small isle with the Research_Beacon 70 m off the line, reached by a 6 m wide boardwalk spur; the 25 s HOLD fight (E9) happens here.",
+   "startPathS": 1195
+  },
+  {
+   "id": "B4",
+   "name": "Ring Hollow",
+   "area": "A6",
+   "polyline": [
+    [
+     -92.1,
+     1041.6
+    ],
+    [
+     -126.9,
+     1067.8
+    ],
+    [
+     -162.4,
+     1085.0
+    ],
+    [
+     -195.9,
+     1090.2
+    ]
+   ],
+   "capsuleRadiusM": 24,
+   "reward": "Wedding ring (story) + Ember_Orb",
+   "note": "Optional hollow right of the line: a giant mushroom with the wedding ring hanging on its cap (Fungus_Ring_Perch). No fight; the fog feels heavier and the voice is silent.",
+   "startPathS": 1470
+  }
+ ],
+ "optionalLoop": {
+  "id": "L1",
+  "name": "Outer Boardwalk Ring (optional)",
+  "polyline": [
+   [
+    250.7,
+    290.0
+   ],
+   [
+    215.9,
+    342.8
+   ],
+   [
+    196.3,
+    345.1
+   ],
+   [
+    206.4,
+    505.7
+   ],
+   [
+    223.1,
+    518.2
+   ],
+   [
+    243.0,
+    616.9
+   ],
+   [
+    295.6,
+    628.4
+   ]
+  ],
+  "capsuleRadiusM": 24,
+  "startPathS": 430,
+  "rejoinPathS": 800,
+  "reward": "Memory_Shard 6 (Lyra) + 2 Ember_Orb + 1 Scrap cache",
+  "note": "Optional long detour on an outer boardwalk ring through the eastern marsh: a lone Sunken_Wreck_Ribs viewpoint over the lake. No encounters (enemies leash)."
+ },
+ "secrets": [
+  {
+   "id": "S1",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    144.5,
+    250.9
+   ],
+   "branch": "B1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S2",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    160.1,
+    217.3
+   ],
+   "branch": "B1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S3",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    400.0,
+    572.5
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S4",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    389.4,
+    543.6
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S5",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    350.6,
+    470.4
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S6",
+   "type": "memory_shard",
+   "piece": "Memory_Shard 5",
+   "pos": [
+    180.5,
+    667.9
+   ],
+   "branch": "B3",
+   "guardCrawlers": 6
+  },
+  {
+   "id": "S7",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    210.1,
+    693.4
+   ],
+   "branch": "B3",
+   "guardCrawlers": 6
+  },
+  {
+   "id": "S8",
+   "type": "beacon",
+   "piece": "Research_Beacon",
+   "pos": [
+    176.5,
+    1087.6
+   ],
+   "branch": "R1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S9",
+   "type": "wedding_ring",
+   "piece": "Wedding_Ring",
+   "pos": [
+    -195.9,
+    1090.2
+   ],
+   "branch": "B4",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S10",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    -162.4,
+    1085.0
+   ],
+   "branch": "B4",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S11",
+   "type": "memory_shard",
+   "piece": "Memory_Shard 6",
+   "pos": [
+    206.4,
+    505.7
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S12",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    196.3,
+    345.1
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S13",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    243.0,
+    616.9
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S14",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    223.1,
+    518.2
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "CP0",
+   "name": "CP0 Start workbench",
+   "pos": [
+    19.2,
+    24.4
+   ],
+   "pathS": 30,
+   "area": "A1"
+  },
+  {
+   "id": "CP1",
+   "name": "CP1 Stump foot",
+   "pos": [
+    275.8,
+    820.8
+   ],
+   "pathS": 995,
+   "area": "A4"
+  },
+  {
+   "id": "CP2",
+   "name": "CP2 Beacon rise",
+   "pos": [
+    55.6,
+    1032.9
+   ],
+   "pathS": 1315,
+   "area": "A5"
+  },
+  {
+   "id": "CP3",
+   "name": "CP3 Ferry Landing",
+   "pos": [
+    -176.0,
+    792.4
+   ],
+   "pathS": 1860,
+   "area": "A7"
+  }
+ ],
+ "encounters": [
+  {
+   "id": "E1",
+   "name": "Marsh Welcome",
+   "area": "A1",
+   "pathS": 90,
+   "trigger": [
+    72.0,
+    54.0
+   ],
+   "triggerRadius": 16,
+   "enemy": "Crawler",
+   "enemyMix": {
+    "Crawler": 8
+   },
+   "count": 8,
+   "spawns": [
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      89.0,
+      83.4
+     ],
+     "count": 4
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      44.3,
+      70.0
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "first fog fight: 8 Crawlers loom out of the fog at 20 m; shoot warm-up, quiet walk after."
+  },
+  {
+   "id": "E2",
+   "name": "First Spores",
+   "area": "A2",
+   "pathS": 300,
+   "trigger": [
+    239.3,
+    168.0
+   ],
+   "triggerRadius": 18,
+   "enemy": "Sporeling+Crawler",
+   "enemyMix": {
+    "Sporeling": 10,
+    "Crawler": 4
+   },
+   "count": 14,
+   "spawns": [
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      230.4,
+      192.4
+     ],
+     "count": 5
+    },
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      253.3,
+      143.8
+     ],
+     "count": 5
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      209.2,
+      157.1
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "Sporeling tutorial: 10 spore swarms burst from pods; shoot them at range (their burst poisons), 4 Crawlers distract."
+  },
+  {
+   "id": "E3",
+   "name": "Cap Shadow",
+   "area": "A2",
+   "pathS": 390,
+   "trigger": [
+    236.5,
+    255.5
+   ],
+   "triggerRadius": 18,
+   "enemy": "Burrower+Crawler+Sporeling",
+   "enemyMix": {
+    "Burrower": 4,
+    "Crawler": 6,
+    "Sporeling": 4
+   },
+   "count": 14,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      236.5,
+      270
+     ],
+     "count": 2
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      236.5,
+      233.5
+     ],
+     "count": 2
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      204.5,
+      255.5
+     ],
+     "count": 6
+    },
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      266.5,
+      255.5
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "under the great caps: 4 Burrowers erupt among stalks, crawlers rush from fog, a Sporeling puff: 14 in 2 waves."
+  },
+  {
+   "id": "E4",
+   "name": "Boardwalk Rush",
+   "area": "A3",
+   "pathS": 575,
+   "trigger": [
+    271.4,
+    419.3
+   ],
+   "triggerRadius": 20,
+   "enemy": "Crawler+Sporeling",
+   "enemyMix": {
+    "Crawler": 12,
+    "Sporeling": 6
+   },
+   "count": 18,
+   "spawns": [
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      297.4,
+      441.2
+     ],
+     "count": 6
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      239.5,
+      407.7
+     ],
+     "count": 6
+    },
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      286.4,
+      393.3
+     ],
+     "count": 6
+    }
+   ],
+   "pacing": "on BW1: 18 enemies come along the planks; kite onto the 12 m platforms (not the water); roll the crowd."
+  },
+  {
+   "id": "E5",
+   "name": "Reed Hunters",
+   "area": "A3",
+   "pathS": 670,
+   "trigger": [
+    313.7,
+    502.7
+   ],
+   "triggerRadius": 20,
+   "enemy": "Spitter+Crawler+Sporeling",
+   "enemyMix": {
+    "Spitter": 4,
+    "Crawler": 8,
+    "Sporeling": 6
+   },
+   "count": 18,
+   "spawns": [
+    {
+     "kind": "hummock",
+     "enemy": "Spitter",
+     "pos": [
+      348.3,
+      522.7
+     ],
+     "count": 2
+    },
+    {
+     "kind": "hummock",
+     "enemy": "Spitter",
+     "pos": [
+      279.1,
+      522.7
+     ],
+     "count": 2
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      313.7,
+      472.7
+     ],
+     "count": 8
+    },
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      308.8,
+      530.3
+     ],
+     "count": 6
+    }
+   ],
+   "pacing": "4 Spitters on reed hummocks shell the islands; visibility 28 m hides them: follow the acid arcs; 18 total."
+  },
+  {
+   "id": "E6",
+   "name": "Cap Grove",
+   "area": "A4",
+   "pathS": 850,
+   "trigger": [
+    303.8,
+    677.8
+   ],
+   "triggerRadius": 20,
+   "enemy": "Burrower+Sporeling+Spitter",
+   "enemyMix": {
+    "Burrower": 6,
+    "Sporeling": 10,
+    "Spitter": 4
+   },
+   "count": 20,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      315.8,
+      698.6
+     ],
+     "count": 3
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      291.8,
+      657.0
+     ],
+     "count": 3
+    },
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      279.6,
+      691.8
+     ],
+     "count": 10
+    },
+    {
+     "kind": "mushroom_shelf",
+     "enemy": "Spitter",
+     "pos": [
+      335.0,
+      659.8
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "inside the cathedral: 6 Burrowers, 10 Sporelings between the stalks, 4 Spitters on shelf fungi: 20 in 2 waves."
+  },
+  {
+   "id": "E7",
+   "name": "Spore Bloom",
+   "area": "A4",
+   "pathS": 950,
+   "trigger": [
+    282.5,
+    774.9
+   ],
+   "triggerRadius": 22,
+   "enemy": "Sporeling+Crawler",
+   "enemyMix": {
+    "Sporeling": 20,
+    "Crawler": 8
+   },
+   "count": 28,
+   "spawns": [
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      305.5,
+      794.2
+     ],
+     "count": 10
+    },
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      259.5,
+      755.6
+     ],
+     "count": 10
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      265.5,
+      804.3
+     ],
+     "count": 4
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      299.5,
+      745.5
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "a spore bloom bursts: 20 Sporelings and 8 Crawlers (28) while descending from the stump; use the open grove, don't stand in poison clouds."
+  },
+  {
+   "id": "E8",
+   "name": "Wreck Shallows",
+   "area": "A5",
+   "pathS": 1130,
+   "trigger": [
+    203.1,
+    935.3
+   ],
+   "triggerRadius": 20,
+   "enemy": "Spitter+Burrower+Crawler",
+   "enemyMix": {
+    "Spitter": 6,
+    "Burrower": 6,
+    "Crawler": 8
+   },
+   "count": 20,
+   "spawns": [
+    {
+     "kind": "hummock",
+     "enemy": "Spitter",
+     "pos": [
+      203.1,
+      977.3
+     ],
+     "count": 3
+    },
+    {
+     "kind": "hummock",
+     "enemy": "Spitter",
+     "pos": [
+      166.7,
+      956.3
+     ],
+     "count": 3
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      203.1,
+      913.3
+     ],
+     "count": 6
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      235.0,
+      946.9
+     ],
+     "count": 8
+    }
+   ],
+   "pacing": "20 enemies in the wreck field: Spitters on the hulls, Burrowers under the mud, crawlers from the fog."
+  },
+  {
+   "id": "E9",
+   "name": "Beacon Defence",
+   "area": "A5",
+   "pathS": 1215,
+   "trigger": [
+    152.5,
+    1005.6
+   ],
+   "triggerRadius": 22,
+   "enemy": "Sporeling+Crawler",
+   "enemyMix": {
+    "Sporeling": 16,
+    "Crawler": 12
+   },
+   "count": 28,
+   "spawns": [
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      146.9,
+      1037.1
+     ],
+     "count": 8
+    },
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      146.9,
+      974.1
+     ],
+     "count": 8
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      119.0,
+      999.7
+     ],
+     "count": 6
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      184.4,
+      994.0
+     ],
+     "count": 6
+    }
+   ],
+   "pacing": "HOLD 25 s while the Research_Beacon charges: 28 in 3 waves (10+10+8), the beacon light draws them; CP2 right after."
+  },
+  {
+   "id": "E10",
+   "name": "Voice in the Fog",
+   "area": "A6",
+   "pathS": 1400,
+   "trigger": [
+    -23.5,
+    1055.3
+   ],
+   "triggerRadius": 22,
+   "enemy": "Sporeling+Spitter+Burrower",
+   "enemyMix": {
+    "Sporeling": 12,
+    "Spitter": 6,
+    "Burrower": 6
+   },
+   "count": 24,
+   "spawns": [
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      -18.3,
+      1084.8
+     ],
+     "count": 6
+    },
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      -51.7,
+      1045.0
+     ],
+     "count": 6
+    },
+    {
+     "kind": "mushroom_shelf",
+     "enemy": "Spitter",
+     "pos": [
+      -4.5,
+      1022.4
+     ],
+     "count": 6
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      0.1,
+      1051.1
+     ],
+     "count": 6
+    }
+   ],
+   "pacing": "thickest fog: 24 enemies while Lyra's voice calls from shifting directions; ignore the voice or follow it."
+  },
+  {
+   "id": "E11",
+   "name": "North Spore Fields",
+   "area": "A6",
+   "pathS": 1500,
+   "trigger": [
+    -118.3,
+    1027.8
+   ],
+   "triggerRadius": 22,
+   "enemy": "Sporeling+Crawler+Spitter",
+   "enemyMix": {
+    "Sporeling": 14,
+    "Crawler": 10,
+    "Spitter": 4
+   },
+   "count": 28,
+   "spawns": [
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      -103.3,
+      1053.8
+     ],
+     "count": 7
+    },
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      -133.3,
+      1001.8
+     ],
+     "count": 7
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      -135.3,
+      1057.2
+     ],
+     "count": 5
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      -92.3,
+      1005.9
+     ],
+     "count": 5
+    },
+    {
+     "kind": "mushroom_shelf",
+     "enemy": "Spitter",
+     "pos": [
+      -158.3,
+      1027.8
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "28 enemies on the open field (3 waves); the ring hollow lies right of the line."
+  },
+  {
+   "id": "E12",
+   "name": "Drowned Wood",
+   "area": "A7",
+   "pathS": 1690,
+   "trigger": [
+    -247.6,
+    893.6
+   ],
+   "triggerRadius": 22,
+   "enemy": "Burrower+Crawler+Sporeling",
+   "enemyMix": {
+    "Burrower": 10,
+    "Crawler": 12,
+    "Sporeling": 6
+   },
+   "count": 28,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      -239.4,
+      916.2
+     ],
+     "count": 5
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      -255.8,
+      871.0
+     ],
+     "count": 5
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      -279.5,
+      905.2
+     ],
+     "count": 6
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      -215.7,
+      882.0
+     ],
+     "count": 6
+    },
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      -218.1,
+      898.8
+     ],
+     "count": 6
+    }
+   ],
+   "pacing": "on BW5 between dead trees: 28 enemies, they come along the planks and out of the fog; platforms are kite spots."
+  },
+  {
+   "id": "E13",
+   "name": "Ferry Landing",
+   "area": "A7",
+   "pathS": 1810,
+   "trigger": [
+    -225.1,
+    807.7
+   ],
+   "triggerRadius": 24,
+   "enemy": "Sporeling+Crawler+Burrower",
+   "enemyMix": {
+    "Sporeling": 20,
+    "Crawler": 10,
+    "Burrower": 6
+   },
+   "count": 36,
+   "spawns": [
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      -209.1,
+      835.4
+     ],
+     "count": 10
+    },
+    {
+     "kind": "pod_burst",
+     "enemy": "Sporeling",
+     "pos": [
+      -236.0,
+      781
+     ],
+     "count": 10
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      -254.5,
+      824.7
+     ],
+     "count": 5
+    },
+    {
+     "kind": "fog_edge",
+     "enemy": "Crawler",
+     "pos": [
+      -195.7,
+      790.7
+     ],
+     "count": 5
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      -246.8,
+      803.9
+     ],
+     "count": 3
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      -202.5,
+      815.9
+     ],
+     "count": 3
+    }
+   ],
+   "pacing": "the largest fight (36 in 3 waves) at the lit landing: a last stand before the pier; CP3 right after."
+  }
+ ],
+ "bossEncounter": {
+  "id": "BOSS",
+  "name": "Myco Mother",
+  "area": "A8",
+  "s": 2040,
+  "off": 0,
+  "r": 45,
+  "enemy": "Myco Mother (boss) + Sporeling swarms",
+  "mix": {
+   "Myco Mother": 1,
+   "Sporeling": "swarms of 8-12 from pods (all phases)",
+   "Crawler": "4-6 from root burrows (phase 2)"
+  },
+  "pacing": "see BOSS ARENA: 3 phases, no checkpoint inside the fight; CP3 at the Ferry Landing.",
+  "trigger": [
+   4.5,
+   801.3
+  ]
+ },
+ "landmarks": [
+  {
+   "id": "LM1",
+   "type": "glow",
+   "name": "Marsh Gate fog wall",
+   "pos": [
+    40,
+    60
+   ],
+   "note": "The pale fog wall at the canyon mouth; the first sign of the Spore Marsh",
+   "area": "A1"
+  },
+  {
+   "id": "LM2",
+   "type": "mushroom",
+   "name": "Lantern Cap",
+   "pos": [
+    202.0,
+    201.6
+   ],
+   "note": "Amber-glowing giant cap; leading light across A2",
+   "area": "A2"
+  },
+  {
+   "id": "LM3",
+   "type": "boardwalk",
+   "name": "BW1 lantern line",
+   "pos": [
+    278.8,
+    430.5
+   ],
+   "note": "Lanterns marking the first boardwalk over the dark channel",
+   "area": "A3"
+  },
+  {
+   "id": "LM4",
+   "type": "stump",
+   "name": "Great Stump",
+   "pos": [
+    303.1,
+    733.7
+   ],
+   "note": "A 24 m wide stump rising out of the cap forest; top above the fog",
+   "area": "A4"
+  },
+  {
+   "id": "LM5",
+   "type": "wreck",
+   "name": "Sunken skiff mast",
+   "pos": [
+    173.7,
+    939.8
+   ],
+   "note": "Leaning mast with a blinking cyan light",
+   "area": "A5"
+  },
+  {
+   "id": "LM6",
+   "type": "beacon",
+   "name": "Research Beacon beam",
+   "pos": [
+    170.7,
+    1058.2
+   ],
+   "note": "Cyan/white pulsing beam, brightest when charged",
+   "area": "A5"
+  },
+  {
+   "id": "LM7",
+   "type": "mushroom",
+   "name": "Ring Mushroom",
+   "pos": [
+    -158.2,
+    1087.7
+   ],
+   "note": "Small gold-lit mushroom crowned with the ring; a lone glint in the fog",
+   "area": "A6"
+  },
+  {
+   "id": "LM8",
+   "type": "tree",
+   "name": "Drowned Tree Arch",
+   "pos": [
+    -238.8,
+    882.9
+   ],
+   "note": "Two dead trees leaning into an arch over BW5",
+   "area": "A7"
+  },
+  {
+   "id": "LM9",
+   "type": "lamp",
+   "name": "Ferry Landing lamp",
+   "pos": [
+    -175.4,
+    801.4
+   ],
+   "note": "Lit pole at the foot of the pier; the glow of the lake heart behind",
+   "area": "A7"
+  },
+  {
+   "id": "LM10",
+   "type": "glow",
+   "name": "Lake Heart glow",
+   "pos": [
+    0,
+    800
+   ],
+   "note": "Green-gold pulse in the lake centre, seen from the Stump, Heron Rise and in fog breaks",
+   "area": "A8"
+  }
+ ],
+ "heightFeatures": [
+  {
+   "id": "H1",
+   "name": "Wood ridge (A2)",
+   "pos": [
+    240.7,
+    215.7
+   ],
+   "desc": "ramp up 0 to +3 over 50 m onto the fungus ridge, 3 Ramp_Rock_8m abreast (24 m); vantage at the top reveals the Lantern Cap (amber glow) through a fog gap",
+   "pathRange": "path s 330-380"
+  },
+  {
+   "id": "H2",
+   "name": "Reed descent (A2/A3)",
+   "pos": [
+    278.2,
+    390.1
+   ],
+   "desc": "ramp down +3 to -1 over 50 m, 3 abreast; the first boardwalk glows below",
+   "pathRange": "path s 520-570"
+  },
+  {
+   "id": "H3",
+   "name": "Great Stump climb (A4)",
+   "pos": [
+    297.1,
+    716.7
+   ],
+   "desc": "ramp up -1 to +5 over 60 m, 3 abreast, onto Mushroom_Stump_Great (24 m wide); the top is above the fog layer: vantage reveals the lake-heart glow and the Myco silhouette",
+   "pathRange": "path s 860-920"
+  },
+  {
+   "id": "H4",
+   "name": "Stump descent (A4/A5)",
+   "pos": [
+    278.2,
+    789.2
+   ],
+   "desc": "ramp down +5 to -1 over 50 m, 3 abreast; CP1 at the foot",
+   "pathRange": "path s 940-990"
+  },
+  {
+   "id": "H5",
+   "name": "Sunken pier (A5)",
+   "pos": [
+    107.7,
+    1024.2
+   ],
+   "desc": "BW4 deck at -1.5 m (submerged until the Research_Beacon is activated), rises to 0 over 6 s; wading the 45 m gap instead costs ~50 HP",
+   "pathRange": "path s 1235-1290"
+  },
+  {
+   "id": "H6",
+   "name": "Heron Rise (A6)",
+   "pos": [
+    -33.3,
+    1053.3
+   ],
+   "desc": "ramp up -1 to +6 over 70 m, 3 abreast, low hill above the fog; vantage reveals the whole lake bank and the lake-heart glow; Lyra's voice is loudest here",
+   "pathRange": "path s 1370-1440"
+  },
+  {
+   "id": "H7",
+   "name": "Island ramp (A7/A8)",
+   "pos": [
+    -55.3,
+    800.0
+   ],
+   "desc": "pier ramp up -1 to +2 onto the island over 40 m, 4 abreast; the arena lies below the fog layer",
+   "pathRange": "path s 1950-2000"
+  }
+ ],
+ "storyBeats": [
+  {
+   "id": "SB1",
+   "pathS": 5,
+   "pos": [
+    4.0,
+    3.0
+   ],
+   "text": "Kai leaves the canyon: fog, wet air. Suit HUD runs one more of many contamination warnings (AIR: SPORE LOAD), then clears. Radio: the looping beacon, now under static; 'the planet's comms are jammed by the storm' reads as an excuse again."
+  },
+  {
+   "id": "SB2",
+   "pathS": 160,
+   "pos": [
+    134.6,
+    85.5
+   ],
+   "text": "Kai: 'The fog is rising. I'll stay on the high ground.' First hint: Kai takes the boardwalk (tutorial tip: falling into toxic water costs HP)."
+  },
+  {
+   "id": "SB3",
+   "pathS": 270,
+   "pos": [
+    212.6,
+    151.0
+   ],
+   "text": "Lyra's voice (V1), faint, from the north-east: 'Kai...?' Kai answers; nothing. Radio dead."
+  },
+  {
+   "id": "SB4",
+   "pathS": 355,
+   "pos": [
+    240.2,
+    220.7
+   ],
+   "text": "Wood ridge vantage (H1): through a fog gap the Lantern Cap's amber glow, and far beyond it a pulsing glow low on the horizon (the lake heart)."
+  },
+  {
+   "id": "SB5",
+   "pathS": 600,
+   "pos": [
+    279.4,
+    441.7
+   ],
+   "text": "BW1: first long boardwalk, a warning prompt 'toxic water: -HP'; the glow of the planks keeps the player on line."
+  },
+  {
+   "id": "SB6",
+   "pathS": 745,
+   "pos": [
+    287.9,
+    572.5
+   ],
+   "text": "Voice V3 from the west: 'Over here... Kai.' Camera nudge 1 s to a fog shape, nothing there."
+  },
+  {
+   "id": "SB7",
+   "pathS": 915,
+   "pos": [
+    291.0,
+    740.9
+   ],
+   "text": "Great Stump summit: above the fog; the lake-heart glow and a huge silhouette in its centre (the Myco Mother's cap). Kai: 'That's where it's coming from.'"
+  },
+  {
+   "id": "SB8",
+   "pathS": 1000,
+   "pos": [
+    273.9,
+    825.4
+   ],
+   "text": "CP1 at the stump's foot; workbench; Kai: 'I keep hearing her. I don't know whether to trust it.'"
+  },
+  {
+   "id": "SB9",
+   "pathS": 1140,
+   "pos": [
+    185.1,
+    935.3
+   ],
+   "text": "Sunken skiff log (hull terminal): 'Relay beacon down. Pier 4 sunk when the pumps lost power; raise it from the beacon on the isle.' (Lyra's team). Puzzle explained."
+  },
+  {
+   "id": "SB10",
+   "pathS": 1230,
+   "pos": [
+    140.5,
+    1014.6
+   ],
+   "text": "Research Beacon: interact to charge it (hold, E9); sunken pier BW4 rises when it lights. Kai: 'Still has power. Barely.'"
+  },
+  {
+   "id": "SB11",
+   "pathS": 1330,
+   "pos": [
+    44.1,
+    1046.8
+   ],
+   "text": "CP2 workbench just past the pier; the beacon blinks behind."
+  },
+  {
+   "id": "SB12",
+   "pathS": 1420,
+   "pos": [
+    -43.1,
+    1051.4
+   ],
+   "text": "Heron Rise vantage (H6): above the fog for a moment; the lake heart glows; distant silhouette, a single light far south blinks once (1 s, it can read as a firefly): Lyra's flashlight across the lake (clue, a deliberate near-miss)."
+  },
+  {
+   "id": "SB13",
+   "pathS": 1470,
+   "pos": [
+    -105.8,
+    1110.2
+   ],
+   "text": "Ring Hollow branch: Lyra's wedding ring hangs on a mushroom (Fungus_Ring_Perch). Kai: 'Her ring. She'd never take it off.' The voices stop; silence for 20 s. Story item added."
+  },
+  {
+   "id": "SB14",
+   "pathS": 1710,
+   "pos": [
+    -251.9,
+    874.5
+   ],
+   "text": "Drowned Wood: the voice from every direction at once; Kai: 'She's close. Or it wants me to think so.'"
+  },
+  {
+   "id": "SB15",
+   "pathS": 1860,
+   "pos": [
+    -176.0,
+    792.4
+   ],
+   "text": "CP3 at the Ferry Landing: the pier lights up toward the lake heart. Kai: 'Last stretch.'"
+  },
+  {
+   "id": "SB16",
+   "pathS": 1995,
+   "pos": [
+    -40.3,
+    800.0
+   ],
+   "text": "Island ramp: the fog thickens to 20 m; the Myco Mother's cap opens above (boss title)."
+  },
+  {
+   "id": "SB17",
+   "pathS": 2095,
+   "pos": [
+    57.4,
+    816.4
+   ],
+   "text": "After the fight (cutscene): the fog parts across the lake; far south, a small flashlight beam sweeps: the real Lyra. Kai shouts her name; she keeps searching and cannot hear him (wind, water, distance), then turns away into the fog. A collapsed cap forms the exit bridge east."
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "PZ1",
+   "name": "Raise the Sunken Pier",
+   "summary": "The main line meets a 45 m toxic gap (A5). The Research_Beacon on Beacon Isle (R1) is dark; charge it (HOLD fight E9, 25 s) and the sunken pier BW4 rises. Wading the gap is allowed but costs about 50 HP, so the puzzle is a soft gate.",
+   "elements": [
+    {
+     "type": "beacon",
+     "id": "RB1",
+     "pos": [
+      176.5,
+      1087.6
+     ],
+     "area": "A5",
+     "guard": "Beacon Defence hold fight E9",
+     "note": "Research_Beacon on a small isle; spur boardwalk 70 m from the line; interact holds the charge bar"
+    },
+    {
+     "type": "boardwalk",
+     "id": "BW4",
+     "polyline": [
+      [
+       129.3,
+       1008.0
+      ],
+      [
+       121.3,
+       1014.0
+      ],
+      [
+       113.3,
+       1020.0
+      ],
+      [
+       105.3,
+       1026.0
+      ],
+      [
+       96.8,
+       1031.0
+      ],
+      [
+       87.2,
+       1033.8
+      ]
+     ],
+     "widthM": 8,
+     "area": "A5",
+     "note": "sunken pier, deck at -1.5 m until charged, then 0 m; both ends have Boardwalk_Broken_End"
+    },
+    {
+     "type": "skiff_log",
+     "id": "LG1",
+     "pos": [
+      185.1,
+      935.3
+     ],
+     "area": "A5",
+     "note": "log terminal on the Sunken_Wreck_Hull_Large explaining the beacon; optional read"
+    }
+   ],
+   "flow": "Visible from the Great Stump (H3) as a cyan blink; the beacon spur starts 20 m off the line; the HUD marker points to it once the gap is seen."
+  },
+  {
+   "id": "PZ2",
+   "name": "Boardwalks and Toxic Water",
+   "summary": "Six boardwalks (BW1-BW6, 520 m total, 25% of the path) cross toxic channels and the lake. The ground between them is open islands 60-100 m wide. Toxic water: 5 HP/s, movement x0.6, auto-climb after 3 s; bank pieces give exits every ~30 m.",
+   "elements": [
+    {
+     "type": "boardwalk",
+     "id": "BW1",
+     "polyline": [
+      [
+       275.9,
+       399.8
+      ],
+      [
+       299.0,
+       476.5
+      ]
+     ],
+     "widthM": 6,
+     "area": "A3",
+     "note": "85 m: first boardwalk over a toxic channel, 6 m wide with one 12 m platform mid-way (kite spot)"
+    },
+    {
+     "type": "boardwalk",
+     "id": "BW2",
+     "polyline": [
+      [
+       310.4,
+       521.7
+      ],
+      [
+       291.5,
+       603.8
+      ]
+     ],
+     "widthM": 6,
+     "area": "A3",
+     "note": "85 m: three 12 m platforms linked by 4 m and 8 m planks between three islands; the way narrows to the planks only on the 8 m links"
+    },
+    {
+     "type": "boardwalk",
+     "id": "BW3",
+     "polyline": [
+      [
+       258.8,
+       835.3
+      ],
+      [
+       228.1,
+       897.9
+      ]
+     ],
+     "widthM": 6,
+     "area": "A4/A5",
+     "note": "70 m: ford of boards over a side channel after the Stump; lit by Pier_Lamp_Post"
+    },
+    {
+     "type": "boardwalk",
+     "id": "BW4",
+     "polyline": [
+      [
+       129.3,
+       1008.0
+      ],
+      [
+       87.2,
+       1033.8
+      ]
+     ],
+     "widthM": 8,
+     "area": "A5",
+     "note": "50 m: pier (45 m gap plus ends) submerged 1.5 m under toxic water until the Research_Beacon is charged; broken ends (Boardwalk_Broken_End) visible both sides; raises over 6 s"
+    },
+    {
+     "type": "boardwalk",
+     "id": "BW5",
+     "polyline": [
+      [
+       -211.5,
+       947.7
+      ],
+      [
+       -256.3,
+       839.8
+      ]
+     ],
+     "widthM": 6,
+     "area": "A7",
+     "note": "120 m: winding boardwalk through the Drowned Wood with 3 platforms and a T-junction to a dead-tree stub (Marsh_Stump cache)"
+    },
+    {
+     "type": "boardwalk",
+     "id": "BW6",
+     "polyline": [
+      [
+       -170.2,
+       804.0
+      ],
+      [
+       -60.3,
+       800.0
+      ]
+     ],
+     "widthM": 10,
+     "area": "A7/A8",
+     "note": "110 m: pier to the island: the dramatic narrow moment of the chapter, lit by lamps; ends in an island ramp (H7)"
+    }
+   ],
+   "flow": "Rolling off the deck is possible; platforms every <= 40 m give kiting room; falling is the cost of a mistake, never a one-hit death."
+  },
+  {
+   "id": "PZ3",
+   "name": "The Shifting Voice and the Ring",
+   "summary": "Eight voice triggers (V1-V8, 20 m radius) play Lyra's voice from a source that jumps around the player (bearing and distance in the JSON); the ring branch B4 ends at a mushroom where the wedding ring hangs.",
+   "elements": [
+    {
+     "type": "voice",
+     "id": "V1",
+     "pos": [
+      217.2,
+      140.8
+     ],
+     "area": "path",
+     "note": "bearing 45 deg, 40 m: 'Kai...?' (faint, from the north-east; no radio reply)"
+    },
+    {
+     "type": "voice",
+     "id": "V2",
+     "pos": [
+      274.8,
+      404.7
+     ],
+     "area": "path",
+     "note": "bearing 180 deg, 45 m: 'Kai... this way...' (from the west, across the water; camera nudge to the fog)"
+    },
+    {
+     "type": "voice",
+     "id": "V3",
+     "pos": [
+      295.6,
+      574.7
+     ],
+     "area": "path",
+     "note": "bearing 315 deg, 35 m: 'Over here... Kai.' (from the south-east; just a fog shape)"
+    },
+    {
+     "type": "voice",
+     "id": "V4",
+     "pos": [
+      260.8,
+      830.7
+     ],
+     "area": "path",
+     "note": "bearing 90 deg, 50 m: 'Don't stop. Keep walking.' (from the north over the grove; reads like a warning)"
+    },
+    {
+     "type": "voice",
+     "id": "V5",
+     "pos": [
+      34.5,
+      1049.6
+     ],
+     "area": "path",
+     "note": "bearing 225 deg, 40 m: 'I can hear your boots...' (from the south-west, close)"
+    },
+    {
+     "type": "voice",
+     "id": "V6",
+     "pos": [
+      -62.7,
+      1047.5
+     ],
+     "area": "path",
+     "note": "bearing 90 deg, 35 m: 'Kai, look up.' (from the north: she was never up there)"
+    },
+    {
+     "type": "voice",
+     "id": "V7",
+     "pos": [
+      -251.3,
+      879.5
+     ],
+     "area": "path",
+     "note": "bearing 0 deg, 25 m: 'I'm right here, Kai.' (from all around: 4 speakers rotating)"
+    },
+    {
+     "type": "voice",
+     "id": "V8",
+     "pos": [
+      -110.3,
+      800.0
+     ],
+     "area": "path",
+     "note": "bearing 0 deg, 90 m: 'Come to me. Across the water.' (from the lake centre; the last lure before the boss)"
+    },
+    {
+     "type": "wedding_ring",
+     "id": "RG1",
+     "pos": [
+      -195.9,
+      1090.2
+     ],
+     "area": "A6",
+     "note": "Wedding_Ring on a Fungus_Ring_Perch cap, no fight; story item; V6 stops 20 m before it"
+    },
+    {
+     "type": "lyra",
+     "id": "LY1",
+     "pos": [
+      0,
+      648
+     ],
+     "area": "A8",
+     "note": "real Lyra, south shore, flashlight; visible after the boss only"
+    }
+   ],
+   "flow": "Voice triggers fire once. Cover for the twist: the voice is read as a hive lure ('it shows the dead what they want most'); the flashlight at the end is read as another lure or hope; Kai's shouts get no answer (wind, water, distance, fog)."
+  }
+ ],
+ "bossArena": {
+  "name": "Myco Mother arena (A8, Lake Heart island)",
+  "centre": [
+   0,
+   800
+  ],
+  "shape": "round island 124 m across, ground +2 m, ringed by an 8 m bank (Water_Bank_Edge) and toxic lake; a 24 m wide landing zone on the west where the pier arrives",
+  "rotationDeg": 0,
+  "entry": "BW6 Pier to the Heart (10 m wide, 110 m) from the Ferry Landing, ramp up onto the island (H7); the pier is cut off by falling reeds after the player enters (no retreat)",
+  "exit": "After the fight a collapsed mushroom cap forms a 12 m wide bridge from the island to the east shore; chapter exit at the east end [70, 820]",
+  "cover": [
+   "8 Mushroom_Medium (4-6 m caps, ring r 30-45 m) as large cover: block the spore rain and root sweeps; they wither one by one in phase 3",
+   "4 Sunken_Wreck_Ribs on the bank (low cover, 6 m)",
+   "6 Spore_Pod_Big (3 m) around the Mother: shootable, release Sporeling swarms when shot; popping them early denies phase-2 adds",
+   "Safe pockets under the island's edge hummocks during poison rain"
+  ],
+  "hazards": [
+   "Toxic lake beyond the bank: falling off costs 5 HP/s (the same rule as the boardwalks)",
+   "Spore rain (phase 3): poison cloud pools 5 m radius, 6 s, ticking",
+   "Root burrows: 4 holes in an r 30 ring spit Crawlers in phase 2",
+   "Fog thickens during the fight (sight 20 m to 40 m): the Mother's cap is a green-gold glow you can read"
+  ],
+  "attackLanes": [
+   "Root sweep: 6 radial roots 3 m wide, 55 m long, rotate 60 degrees in 3 s from the Mother (read: ground tremors then roots burst); roll through the gaps between roots",
+   "Spore ring: expanding ring r 8 to 60 m with 3 gaps of 6 m (read: cap swells, glow pulse); jump or roll through a gap",
+   "Poison rain (phase 3): 5 random 5 m clouds telegraphed by falling spores 1.5 s before",
+   "Sporeling swarm: 8-12 per pod burst, homing, burst into poison on death (shoot at range)"
+  ],
+  "phases": [
+   "P1 100-65%: the core is hidden under the cap; root sweeps and spore rings only; every 12 s the cap breathes open for 3 s and fog parts around it: shoot the exposed core (Glow_Weak) for double damage",
+   "P2 65-30%: adds Sporeling swarms from the 6 pods and Crawlers from root burrows; the cap breathes every 10 s; the roots now come in 2 sweeps",
+   "P3 30-0%: poison rain and faster root sweeps; Mushroom_Medium cover withers; after each sweep the cap opens for 5 s; at 0% the Mother collapses, fog parts and the lake clears"
+  ],
+  "camera": "Camera as normal; mild zoom-out nudge (30 to 36 m wide) at the intro; the cap and core glow are readable through fog at 20 m; during the post-fight cutscene a 4 s slow pan south shows Lyra's flashlight 160 m away, then returns; no ceiling; light shake on sweeps.",
+  "spawn": [
+   -70,
+   800
+  ],
+  "title": "Boss intro on the island ramp. Death respawns at CP3 (Ferry Landing), then the 110 m pier walk."
+ },
+ "boundaries": {
+  "centralMassif": {
+   "centre": [
+    0,
+    800
+   ],
+   "radiusM": 190,
+   "desc": "The central feature is the toxic lake (ellipse 380 x 320 m, centre [0, 800]) with the Myco island; the inner land is Thicket Blocks (impassable mushroom thickets, see massifs)."
+  },
+  "massifs": [
+   {
+    "name": "Thicket Block West",
+    "centre": [
+     -110,
+     560
+    ],
+    "radiusM": 60
+   },
+   {
+    "name": "Thicket Block East",
+    "centre": [
+     110,
+     520
+    ],
+    "radiusM": 45
+   },
+   {
+    "name": "Spore Hills North",
+    "centre": [
+     0,
+     1210
+    ],
+    "radiusM": 85
+   },
+   {
+    "name": "Thicket Block NE",
+    "centre": [
+     120,
+     330
+    ],
+    "radiusM": 45
+   },
+   {
+    "name": "Spore Hills NW",
+    "centre": [
+     -240,
+     1100
+    ],
+    "radiusM": 65
+   }
+  ],
+  "outerCliffRing": {
+   "centre": [
+    30,
+    530
+   ],
+   "radiiM": [
+    580,
+    780
+   ],
+   "piece": "Backdrop_Mist_Ring_Segment",
+   "segmentCount": 268,
+   "note": "Always >= 200 m from any playable point; double layer, fog hides it."
+  },
+  "perArea": {
+   "A1": "West and south: dense reed beds, a mud bank and Cliff_Low rubble at the canyon mouth; north and east: tall Reed_Bed and Mushroom_Medium thickets 55+ m from the line; beyond the fog the marsh continues as backdrop tiles and mushroom silhouettes.",
+   "A2": "Dense Mushroom_Giant wall 3-deep with Mushroom_Shelf_Bracket and Alien_Bush undergrowth on the west and north; east: Marsh_Hummock banks sliding into water; south: reed beds. The forest continues as backdrop.",
+   "A3": "Toxic water channels and deep pools all around (edged by Water_Bank_Edge and Reed_Bed_Tall), mushroom thickets 60+ m off the line; no wall anywhere, the water and reeds are the soft boundary.",
+   "A4": "West and north: a 3-deep wall of Mushroom_Giant with Alien_Bush undergrowth; east: Reed_Bed and marsh banks, then water; south: Marsh_Hummock banks and a toxic channel. The grove continues as backdrop silhouettes.",
+   "A5": "West and east: toxic open water with Reed_Bed and Marsh_Dead_Tree rims; north: thicket and mushroom wall; south: hummock banks. Everything is shallow water or reed, no cliff.",
+   "A6": "North: dense Mushroom_Giant wall and Cliff_Low hills; south: Reed_Bed and the lake's north bank; west and east: thickets. Heron Rise is a low Cliff_Wall hill; fog hides the rest, backdrop silhouettes behind.",
+   "A7": "Toxic water all round with Marsh_Dead_Tree walls and Reed_Bed_Tall; thickets on the land side; the lake itself (finished water plane with bank pieces) to the east. No cliff, soft water edges.",
+   "A8": "Toxic lake on every side beyond the 8 m island bank (Water_Bank_Edge ring) with fog and finished water plane to the horizon; the south shore (Lyra) and the other banks are visible only after the fog parts; backdrop hills and silhouettes beyond."
+  }
+ },
+ "backdrop": {
+  "groundTile": {
+   "piece": "Backdrop_Marsh_Tile_32",
+   "approxCount": 764,
+   "rule": "grid 32 m, every tile within 130 m of the playable region plus the capsule; load per zone, then a far ground plane"
+  },
+  "mesas": [
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -164.1,
+     12.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     196.3,
+     -103.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     69.5,
+     331.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -457.1,
+     541.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -479.7,
+     431.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -384.6,
+     119.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     170.4,
+     1193.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     425.0,
+     218.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -321.8,
+     650.9
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     82.6,
+     -117.9
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -174.8,
+     656.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -21.6,
+     233.3
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -353.5,
+     513.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     118.0,
+     465.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -214.2,
+     404.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -88.6,
+     380.3
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -406.9,
+     729.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -290.9,
+     29.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -409.2,
+     327.9
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -243.0,
+     303.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -7.5,
+     506.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -143.4,
+     181.4
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     392.4,
+     28.3
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     430.4,
+     820.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     418.6,
+     983.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -271.1,
+     556.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     533.1,
+     451.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -278.1,
+     125.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -78.7,
+     1192.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -131.1,
+     468.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     -161.8,
+     557.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Hill_Mist_Ridge",
+    "pos": [
+     124.3,
+     573.3
+    ]
+   }
+  ],
+  "fog": {
+   "color": "#1d3a2a",
+   "startM": 6,
+   "endM": 42,
+   "note": "Thick marsh fog: normal sight ~20-45 m (shrinks with the chapter); the far plane is short; fog layer top ~+3.5 m, hills and the Great Stump poke above it; clears around checkpoints and the boss death."
+  },
+  "skybox": "sickly green-black night with a pale teal glow behind low cloud, no sun; a dim moon smear above the fog layer; lake-heart glow from below"
+ },
+ "dressingTotals": {
+  "Alien_Flower_Glow": 78,
+  "Alien_Grass_A": 110,
+  "Alien_Grass_B": 78,
+  "Alien_Grass_C": 78,
+  "Bones_Small": 22,
+  "Checkpoint_Workbench": 4,
+  "Cliff_Low_A": 32,
+  "Cliff_Low_B": 12,
+  "Dead_Shrub_A": 31,
+  "Dead_Shrub_B": 31,
+  "Floodlight_Post": 8,
+  "Fog_Volume_Card_Cluster": 47,
+  "Ground_Patch_A": 31,
+  "Ground_Patch_B": 31,
+  "Ground_Patch_C": 31,
+  "Marsh_Hummock": 63,
+  "Marsh_Stump": 34,
+  "Moss_Rope_Long": 47,
+  "Moss_Veil_Hanging": 63,
+  "Mud_Patch": 110,
+  "Mushroom_Giant_B": 34,
+  "Mushroom_Medium_A": 77,
+  "Mushroom_Medium_B": 64,
+  "Mushroom_Small_Cluster": 110,
+  "Pebbles_Cluster": 78,
+  "Reed_Bed_Tall": 80,
+  "Reed_Clump_A": 160,
+  "Reed_Clump_B": 160,
+  "Rock_Small_A": 63,
+  "Rock_Small_B": 47,
+  "Spore_Pod_Glow": 131,
+  "Supply_Crate": 5,
+  "Water_Bank_Edge": 78,
+  "Wreck_Panel_A": 7,
+  "Alien_Bush_A": 45,
+  "Alien_Bush_B": 45,
+  "Alien_Tree_A": 5,
+  "Hive_Egg_Cluster": 16,
+  "Hive_Pod_Tall": 6,
+  "Mushroom_Giant_A": 31,
+  "Mushroom_Shelf_Bracket": 39,
+  "Ramp_Rock_8m": 12,
+  "Rock_Arch": 1,
+  "Spore_Vent": 18,
+  "Boardwalk_Corner_90": 6,
+  "Boardwalk_Piling_Group": 50,
+  "Boardwalk_Platform_12": 10,
+  "Boardwalk_Ramp_Shore": 8,
+  "Boardwalk_Straight_4m": 8,
+  "Boardwalk_Straight_8m": 46,
+  "Lily_Pad_Glow_Cluster": 36,
+  "Marsh_Dead_Tree_A": 26,
+  "Marsh_Dead_Tree_B": 26,
+  "Pier_Lamp_Post": 25,
+  "Toxic_Water_Plane_32": 44,
+  "Alien_Tree_B": 4,
+  "Cliff_Wall_Corner_Out": 4,
+  "Cliff_Wall_Straight_A": 17,
+  "Cliff_Wall_Straight_B": 17,
+  "Hive_Tendrils": 12,
+  "Mushroom_Stump_Great": 1,
+  "Plateau_Rock_8x8": 5,
+  "Boardwalk_Broken_End": 2,
+  "Research_Beacon": 1,
+  "Research_Sample_Marker": 5,
+  "Sunken_Wreck_Hull_Large": 2,
+  "Sunken_Wreck_Mast": 2,
+  "Sunken_Wreck_Ribs": 13,
+  "Supply_Barrel": 3,
+  "Wreck_Panel_B": 5,
+  "Cliff_Wall_Corner_In": 2,
+  "Fungus_Ring_Perch": 1,
+  "Wedding_Ring": 1,
+  "Boardwalk_Junction_T": 1,
+  "Spore_Pod_Big": 6
+ },
+ "kitNeeds": [
+  {
+   "name": "Mushroom_Giant_A",
+   "group": "veg",
+   "sizeM": [
+    14,
+    16,
+    14
+   ],
+   "triBudget": 800,
+   "materials": "Fungus_Cap, Fungus_Flesh, Glow_Spore (gills)",
+   "usage": "giant cap 14 m wide on a thick stalk, gills glow; cathedral and forest wall",
+   "plannedInstances": 31
+  },
+  {
+   "name": "Mushroom_Giant_B",
+   "group": "veg",
+   "sizeM": [
+    10,
+    11,
+    10
+   ],
+   "triBudget": 650,
+   "materials": "Fungus_Cap, Fungus_Flesh, Glow_Spore",
+   "usage": "smaller giant, leaning variant",
+   "plannedInstances": 34
+  },
+  {
+   "name": "Mushroom_Medium_A",
+   "group": "veg",
+   "sizeM": [
+    5,
+    5,
+    5
+   ],
+   "triBudget": 400,
+   "materials": "Fungus_Cap, Fungus_Flesh",
+   "usage": "flat-cap mushroom, arena cover and thickets",
+   "plannedInstances": 77
+  },
+  {
+   "name": "Mushroom_Medium_B",
+   "group": "veg",
+   "sizeM": [
+    4,
+    6,
+    4
+   ],
+   "triBudget": 400,
+   "materials": "Fungus_Cap, Fungus_Flesh, Glow_Spore",
+   "usage": "tall narrow cap with glowing spots",
+   "plannedInstances": 64
+  },
+  {
+   "name": "Mushroom_Small_Cluster",
+   "group": "veg",
+   "sizeM": [
+    1.5,
+    0.8,
+    1.5
+   ],
+   "triBudget": 200,
+   "materials": "Fungus_Cap, Fungus_Flesh",
+   "usage": "5 small caps, ground scatter",
+   "plannedInstances": 110
+  },
+  {
+   "name": "Mushroom_Shelf_Bracket",
+   "group": "veg",
+   "sizeM": [
+    4,
+    1.5,
+    2
+   ],
+   "triBudget": 250,
+   "materials": "Fungus_Flesh, Glow_Spore",
+   "usage": "shelf fungus on stalks and trunks, Spitter perch",
+   "plannedInstances": 39
+  },
+  {
+   "name": "Mushroom_Stump_Great",
+   "group": "walls",
+   "sizeM": [
+    24,
+    6,
+    24
+   ],
+   "triBudget": 700,
+   "materials": "Fungus_Flesh, Fungus_Cap, Ground_Dark",
+   "usage": "cut-off stump with growth rings (Great Stump, vantage +5 m), 3 ramp sides",
+   "plannedInstances": 1
+  },
+  {
+   "name": "Spore_Pod_Glow",
+   "group": "veg",
+   "sizeM": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "triBudget": 100,
+   "materials": "Glow_Spore",
+   "usage": "glowing pod cluster, lantern field",
+   "plannedInstances": 131
+  },
+  {
+   "name": "Spore_Pod_Big",
+   "group": "veg",
+   "sizeM": [
+    3,
+    3.5,
+    3
+   ],
+   "triBudget": 300,
+   "materials": "Hive_Flesh, Glow_Spore, Glow_Weak",
+   "usage": "shootable pod (boss arena), pulses",
+   "plannedInstances": 6
+  },
+  {
+   "name": "Fungus_Ring_Perch",
+   "group": "veg",
+   "sizeM": [
+    3,
+    4,
+    3
+   ],
+   "triBudget": 300,
+   "materials": "Fungus_Cap, Fungus_Flesh, Glow_Spore",
+   "usage": "small mushroom with a perch for the ring",
+   "plannedInstances": 1
+  },
+  {
+   "name": "Wedding_Ring",
+   "group": "land",
+   "sizeM": [
+    0.25,
+    0.05,
+    0.25
+   ],
+   "triBudget": 60,
+   "materials": "Metal_Light, Glow_Spore",
+   "usage": "pickup, gold ring glow",
+   "plannedInstances": 1
+  },
+  {
+   "name": "Boardwalk_Straight_8m",
+   "group": "land",
+   "sizeM": [
+    8,
+    0.8,
+    6
+   ],
+   "triBudget": 250,
+   "materials": "Wood_Plank, Metal_Gun",
+   "usage": "plank deck with rails, snaps on 4 m, 6 m wide",
+   "plannedInstances": 46
+  },
+  {
+   "name": "Boardwalk_Straight_4m",
+   "group": "land",
+   "sizeM": [
+    4,
+    0.8,
+    6
+   ],
+   "triBudget": 150,
+   "materials": "Wood_Plank",
+   "usage": "short span",
+   "plannedInstances": 8
+  },
+  {
+   "name": "Boardwalk_Corner_90",
+   "group": "land",
+   "sizeM": [
+    8,
+    0.8,
+    8
+   ],
+   "triBudget": 250,
+   "materials": "Wood_Plank",
+   "usage": "90 degree corner",
+   "plannedInstances": 6
+  },
+  {
+   "name": "Boardwalk_Junction_T",
+   "group": "land",
+   "sizeM": [
+    8,
+    0.8,
+    8
+   ],
+   "triBudget": 280,
+   "materials": "Wood_Plank",
+   "usage": "T junction",
+   "plannedInstances": 1
+  },
+  {
+   "name": "Boardwalk_Platform_12",
+   "group": "land",
+   "sizeM": [
+    12,
+    0.8,
+    12
+   ],
+   "triBudget": 400,
+   "materials": "Wood_Plank, Metal_Gun",
+   "usage": "12 m kiting platform, rails on 2 sides",
+   "plannedInstances": 10
+  },
+  {
+   "name": "Boardwalk_Broken_End",
+   "group": "land",
+   "sizeM": [
+    6,
+    0.8,
+    6
+   ],
+   "triBudget": 250,
+   "materials": "Wood_Plank",
+   "usage": "splintered planks and posts",
+   "plannedInstances": 2
+  },
+  {
+   "name": "Boardwalk_Piling_Group",
+   "group": "land",
+   "sizeM": [
+    2,
+    3,
+    2
+   ],
+   "triBudget": 100,
+   "materials": "Wood_Plank",
+   "usage": "piling posts under and beside decks",
+   "plannedInstances": 50
+  },
+  {
+   "name": "Boardwalk_Ramp_Shore",
+   "group": "land",
+   "sizeM": [
+    6,
+    1.2,
+    6
+   ],
+   "triBudget": 250,
+   "materials": "Wood_Plank, Mud_Dark",
+   "usage": "ramp from bank to deck",
+   "plannedInstances": 8
+  },
+  {
+   "name": "Pier_Lamp_Post",
+   "group": "land",
+   "sizeM": [
+    1,
+    3.5,
+    1
+   ],
+   "triBudget": 200,
+   "materials": "Metal_Gun, Glow_Orange",
+   "usage": "lantern post, light source for boardwalks",
+   "plannedInstances": 25
+  },
+  {
+   "name": "Toxic_Water_Plane_32",
+   "group": "land",
+   "sizeM": [
+    32,
+    0.2,
+    32
+   ],
+   "triBudget": 200,
+   "materials": "Toxic_Water",
+   "usage": "subdivided water tile (shader waves, low emission)",
+   "plannedInstances": 44
+  },
+  {
+   "name": "Water_Bank_Edge",
+   "group": "walls",
+   "sizeM": [
+    8,
+    1.2,
+    4
+   ],
+   "triBudget": 250,
+   "materials": "Mud_Dark, Moss_Green",
+   "usage": "bank / climb-out ramp piece along every shore",
+   "plannedInstances": 78
+  },
+  {
+   "name": "Marsh_Hummock",
+   "group": "scatter",
+   "sizeM": [
+    10,
+    2,
+    10
+   ],
+   "triBudget": 300,
+   "materials": "Mud_Dark, Moss_Green",
+   "usage": "mud mound, firm ground island seed",
+   "plannedInstances": 63
+  },
+  {
+   "name": "Mud_Patch",
+   "group": "scatter",
+   "sizeM": [
+    8,
+    0.2,
+    8
+   ],
+   "triBudget": 60,
+   "materials": "Mud_Dark",
+   "usage": "ground decal patch",
+   "plannedInstances": 110
+  },
+  {
+   "name": "Reed_Clump_A",
+   "group": "veg",
+   "sizeM": [
+    1.5,
+    2.2,
+    1.5
+   ],
+   "triBudget": 80,
+   "materials": "Reed_Green",
+   "usage": "reed bunch",
+   "plannedInstances": 160
+  },
+  {
+   "name": "Reed_Clump_B",
+   "group": "veg",
+   "sizeM": [
+    1.5,
+    1.8,
+    1.5
+   ],
+   "triBudget": 80,
+   "materials": "Reed_Green",
+   "usage": "short reed bunch",
+   "plannedInstances": 160
+  },
+  {
+   "name": "Reed_Bed_Tall",
+   "group": "veg",
+   "sizeM": [
+    4,
+    3,
+    4
+   ],
+   "triBudget": 150,
+   "materials": "Reed_Green",
+   "usage": "dense tall reeds, soft boundary",
+   "plannedInstances": 80
+  },
+  {
+   "name": "Lily_Pad_Glow_Cluster",
+   "group": "veg",
+   "sizeM": [
+    3,
+    0.3,
+    3
+   ],
+   "triBudget": 100,
+   "materials": "Moss_Green, Glow_Green",
+   "usage": "floating glowing pads",
+   "plannedInstances": 36
+  },
+  {
+   "name": "Moss_Veil_Hanging",
+   "group": "veg",
+   "sizeM": [
+    2,
+    3,
+    0.3
+   ],
+   "triBudget": 100,
+   "materials": "Moss_Green",
+   "usage": "hanging moss sheet from caps",
+   "plannedInstances": 63
+  },
+  {
+   "name": "Moss_Rope_Long",
+   "group": "veg",
+   "sizeM": [
+    0.6,
+    6,
+    0.6
+   ],
+   "triBudget": 100,
+   "materials": "Moss_Green",
+   "usage": "long moss rope",
+   "plannedInstances": 47
+  },
+  {
+   "name": "Fog_Volume_Card_Cluster",
+   "group": "back",
+   "sizeM": [
+    10,
+    4,
+    10
+   ],
+   "triBudget": 24,
+   "materials": "Fog_White",
+   "usage": "6 alpha cards for fog particles and low fog banks",
+   "plannedInstances": 47
+  },
+  {
+   "name": "Sunken_Wreck_Hull_Large",
+   "group": "wreck",
+   "sizeM": [
+    18,
+    6,
+    8
+   ],
+   "triBudget": 800,
+   "materials": "Metal_Hull, Metal_Gun, Moss_Green",
+   "usage": "half-submerged research skiff",
+   "plannedInstances": 2
+  },
+  {
+   "name": "Sunken_Wreck_Ribs",
+   "group": "wreck",
+   "sizeM": [
+    6,
+    3,
+    2
+   ],
+   "triBudget": 200,
+   "materials": "Metal_Hull",
+   "usage": "hull ribs sticking out of water",
+   "plannedInstances": 13
+  },
+  {
+   "name": "Sunken_Wreck_Mast",
+   "group": "wreck",
+   "sizeM": [
+    1,
+    10,
+    1
+   ],
+   "triBudget": 150,
+   "materials": "Metal_Gun, Glow_Cyan",
+   "usage": "leaning mast with a blink light",
+   "plannedInstances": 2
+  },
+  {
+   "name": "Research_Beacon",
+   "group": "land",
+   "sizeM": [
+    2,
+    6,
+    2
+   ],
+   "triBudget": 700,
+   "materials": "Metal_Hull, Glow_Cyan, Glow_White",
+   "usage": "survey beacon with dish, off / charged variants",
+   "plannedInstances": 1
+  },
+  {
+   "name": "Research_Sample_Marker",
+   "group": "land",
+   "sizeM": [
+    0.4,
+    1.2,
+    0.4
+   ],
+   "triBudget": 60,
+   "materials": "Metal_Light, Glow_Cyan",
+   "usage": "stake with blink",
+   "plannedInstances": 5
+  },
+  {
+   "name": "Marsh_Dead_Tree_A",
+   "group": "veg",
+   "sizeM": [
+    3,
+    9,
+    3
+   ],
+   "triBudget": 500,
+   "materials": "Alien_Pale, Mud_Dark",
+   "usage": "twisted dead tree in water",
+   "plannedInstances": 26
+  },
+  {
+   "name": "Marsh_Dead_Tree_B",
+   "group": "veg",
+   "sizeM": [
+    4,
+    7,
+    4
+   ],
+   "triBudget": 500,
+   "materials": "Alien_Pale, Mud_Dark",
+   "usage": "leaning dead tree",
+   "plannedInstances": 26
+  },
+  {
+   "name": "Marsh_Stump",
+   "group": "scatter",
+   "sizeM": [
+    2,
+    1,
+    2
+   ],
+   "triBudget": 150,
+   "materials": "Alien_Pale",
+   "usage": "rotten stump",
+   "plannedInstances": 34
+  },
+  {
+   "name": "Backdrop_Marsh_Tile_32",
+   "group": "back",
+   "sizeM": [
+    32,
+    0.5,
+    32
+   ],
+   "triBudget": 300,
+   "materials": "Mud_Dark, Moss_Green",
+   "usage": "backdrop ground tile",
+   "plannedInstances": 764
+  },
+  {
+   "name": "Backdrop_Mushroom_Silhouette",
+   "group": "back",
+   "sizeM": [
+    20,
+    24,
+    20
+   ],
+   "triBudget": 500,
+   "materials": "Fungus_Cap",
+   "usage": "distant giant mushroom silhouettes in fog",
+   "plannedInstances": 48
+  },
+  {
+   "name": "Backdrop_Hill_Mist_Ridge",
+   "group": "back",
+   "sizeM": [
+    60,
+    30,
+    20
+   ],
+   "triBudget": 600,
+   "materials": "Mud_Dark, Moss_Green",
+   "usage": "far hill ridges",
+   "plannedInstances": 32
+  },
+  {
+   "name": "Backdrop_Mist_Ring_Segment",
+   "group": "back",
+   "sizeM": [
+    60,
+    40,
+    16
+   ],
+   "triBudget": 600,
+   "materials": "Mud_Dark",
+   "usage": "outer ring segment, double layer",
+   "plannedInstances": 268
+  }
+ ],
+ "kitNeedsTotals": {
+  "pieces": 43,
+  "byGroup": {
+   "back": 5,
+   "land": 13,
+   "scatter": 3,
+   "veg": 17,
+   "walls": 2,
+   "wreck": 3
+  },
+  "totalTriBudget": 12794
+ },
+ "waterBodies": [
+  {
+   "id": "WB0",
+   "name": "Lake",
+   "centre": [
+    0,
+    800
+   ],
+   "radii": [
+    190,
+    160
+   ],
+   "rotationDeg": 0,
+   "depth": "deep (island in the centre)"
+  },
+  {
+   "id": "WB1",
+   "name": "Reed Crossing channel",
+   "centre": [
+    278.1,
+    439.5
+   ],
+   "radii": [
+    62.5,
+    38
+   ],
+   "rotationDeg": 60.6,
+   "depth": "channel (toxic, boardwalk crosses)"
+  },
+  {
+   "id": "WB2",
+   "name": "Hummock Chain channel",
+   "centre": [
+    299.0,
+    562.6
+   ],
+   "radii": [
+    62.5,
+    38
+   ],
+   "rotationDeg": 105.5,
+   "depth": "channel (toxic, boardwalk crosses)"
+  },
+  {
+   "id": "WB3",
+   "name": "Cap Grove Ford channel",
+   "centre": [
+    245.2,
+    867.6
+   ],
+   "radii": [
+    55.0,
+    38
+   ],
+   "rotationDeg": 112.8,
+   "depth": "channel (toxic, boardwalk crosses)"
+  },
+  {
+   "id": "WB4",
+   "name": "Sunken Pier (puzzle) channel",
+   "centre": [
+    109.3,
+    1023.0
+   ],
+   "radii": [
+    45.0,
+    38
+   ],
+   "rotationDeg": 143.1,
+   "depth": "channel (toxic, boardwalk crosses)"
+  },
+  {
+   "id": "WB5",
+   "name": "Drowned Walk channel",
+   "centre": [
+    -244.8,
+    897.8
+   ],
+   "radii": [
+    80.0,
+    38
+   ],
+   "rotationDeg": -123.7,
+   "depth": "channel (toxic, boardwalk crosses)"
+  },
+  {
+   "id": "WB6",
+   "name": "Pier to the Heart channel",
+   "centre": [
+    -115.3,
+    800.4
+   ],
+   "radii": [
+    75.0,
+    38
+   ],
+   "rotationDeg": -3.8,
+   "depth": "channel (toxic, boardwalk crosses)"
+  },
+  {
+   "id": "WB7",
+   "name": "Marsh pool",
+   "centre": [
+    -158.7,
+    591.3
+   ],
+   "radii": [
+    20.7,
+    16.5
+   ],
+   "rotationDeg": 0,
+   "depth": "shallow-to-deep pool (scenery hazard)"
+  },
+  {
+   "id": "WB8",
+   "name": "Marsh pool",
+   "centre": [
+    -161.3,
+    1114.9
+   ],
+   "radii": [
+    22.5,
+    18.0
+   ],
+   "rotationDeg": 0,
+   "depth": "shallow-to-deep pool (scenery hazard)"
+  },
+  {
+   "id": "WB9",
+   "name": "Marsh pool",
+   "centre": [
+    -221.6,
+    696.4
+   ],
+   "radii": [
+    29.6,
+    23.7
+   ],
+   "rotationDeg": 0,
+   "depth": "shallow-to-deep pool (scenery hazard)"
+  },
+  {
+   "id": "WB10",
+   "name": "Marsh pool",
+   "centre": [
+    -113.1,
+    -4.0
+   ],
+   "radii": [
+    29.6,
+    23.7
+   ],
+   "rotationDeg": 0,
+   "depth": "shallow-to-deep pool (scenery hazard)"
+  },
+  {
+   "id": "WB11",
+   "name": "Marsh pool",
+   "centre": [
+    302.8,
+    73.0
+   ],
+   "radii": [
+    16.4,
+    13.2
+   ],
+   "rotationDeg": 0,
+   "depth": "shallow-to-deep pool (scenery hazard)"
+  },
+  {
+   "id": "WB12",
+   "name": "Marsh pool",
+   "centre": [
+    121.2,
+    309.2
+   ],
+   "radii": [
+    23.1,
+    18.5
+   ],
+   "rotationDeg": 0,
+   "depth": "shallow-to-deep pool (scenery hazard)"
+  },
+  {
+   "id": "WB13",
+   "name": "Marsh pool",
+   "centre": [
+    -52.2,
+    367.1
+   ],
+   "radii": [
+    24.5,
+    19.6
+   ],
+   "rotationDeg": 0,
+   "depth": "shallow-to-deep pool (scenery hazard)"
+  },
+  {
+   "id": "WB14",
+   "name": "Marsh pool",
+   "centre": [
+    338.8,
+    953.4
+   ],
+   "radii": [
+    31.8,
+    25.5
+   ],
+   "rotationDeg": 0,
+   "depth": "shallow-to-deep pool (scenery hazard)"
+  },
+  {
+   "id": "WB15",
+   "name": "Marsh pool",
+   "centre": [
+    284.8,
+    1108.2
+   ],
+   "radii": [
+    15.6,
+    12.5
+   ],
+   "rotationDeg": 0,
+   "depth": "shallow-to-deep pool (scenery hazard)"
+  },
+  {
+   "id": "WB16",
+   "name": "Marsh pool",
+   "centre": [
+    -307.4,
+    189.0
+   ],
+   "radii": [
+    21.3,
+    17.1
+   ],
+   "rotationDeg": 0,
+   "depth": "shallow-to-deep pool (scenery hazard)"
+  },
+  {
+   "id": "WB17",
+   "name": "Marsh pool",
+   "centre": [
+    109.5,
+    141.2
+   ],
+   "radii": [
+    14.8,
+    11.8
+   ],
+   "rotationDeg": 0,
+   "depth": "shallow-to-deep pool (scenery hazard)"
+  },
+  {
+   "id": "WB18",
+   "name": "Marsh pool",
+   "centre": [
+    35.1,
+    460.2
+   ],
+   "radii": [
+    27.0,
+    21.6
+   ],
+   "rotationDeg": 0,
+   "depth": "shallow-to-deep pool (scenery hazard)"
+  }
+ ],
+ "boardwalks": [
+  {
+   "id": "BW1",
+   "name": "Reed Crossing",
+   "area": "A3",
+   "pathSRange": [
+    555,
+    640
+   ],
+   "widthM": 6,
+   "lengthM": 85,
+   "polyline": [
+    [
+     275.9,
+     399.8
+    ],
+    [
+     272.5,
+     414.4
+    ],
+    [
+     272.0,
+     428.6
+    ],
+    [
+     279.4,
+     441.7
+    ],
+    [
+     286.7,
+     454.7
+    ],
+    [
+     294.1,
+     467.8
+    ],
+    [
+     299.0,
+     476.5
+    ]
+   ],
+   "note": "first boardwalk over a toxic channel, 6 m wide with one 12 m platform mid-way (kite spot)"
+  },
+  {
+   "id": "BW2",
+   "name": "Hummock Chain",
+   "area": "A3",
+   "pathSRange": [
+    690,
+    775
+   ],
+   "widthM": 6,
+   "lengthM": 85,
+   "polyline": [
+    [
+     310.4,
+     521.7
+    ],
+    [
+     306.4,
+     536.1
+    ],
+    [
+     302.3,
+     550.6
+    ],
+    [
+     298.3,
+     565.0
+    ],
+    [
+     294.3,
+     579.5
+    ],
+    [
+     290.3,
+     593.9
+    ],
+    [
+     291.5,
+     603.8
+    ]
+   ],
+   "note": "three 12 m platforms linked by 4 m and 8 m planks between three islands; the way narrows to the planks only on the 8 m links"
+  },
+  {
+   "id": "BW3",
+   "name": "Cap Grove Ford",
+   "area": "A4/A5",
+   "pathSRange": [
+    1015,
+    1085
+   ],
+   "widthM": 6,
+   "lengthM": 70,
+   "polyline": [
+    [
+     258.8,
+     835.3
+    ],
+    [
+     253.0,
+     849.1
+    ],
+    [
+     247.2,
+     863.0
+    ],
+    [
+     241.4,
+     876.8
+    ],
+    [
+     233.6,
+     889.6
+    ],
+    [
+     228.1,
+     897.9
+    ]
+   ],
+   "note": "ford of boards over a side channel after the Stump; lit by Pier_Lamp_Post"
+  },
+  {
+   "id": "BW4",
+   "name": "Sunken Pier (puzzle)",
+   "area": "A5",
+   "pathSRange": [
+    1235,
+    1285
+   ],
+   "widthM": 8,
+   "lengthM": 50,
+   "polyline": [
+    [
+     129.3,
+     1008.0
+    ],
+    [
+     117.3,
+     1017.0
+    ],
+    [
+     105.3,
+     1026.0
+    ],
+    [
+     92.0,
+     1032.4
+    ],
+    [
+     87.2,
+     1033.8
+    ]
+   ],
+   "note": "pier (45 m gap plus ends) submerged 1.5 m under toxic water until the Research_Beacon is charged; broken ends (Boardwalk_Broken_End) visible both sides; raises over 6 s"
+  },
+  {
+   "id": "BW5",
+   "name": "Drowned Walk",
+   "area": "A7",
+   "pathSRange": [
+    1625,
+    1745
+   ],
+   "widthM": 6,
+   "lengthM": 120,
+   "polyline": [
+    [
+     -211.5,
+     947.7
+    ],
+    [
+     -219.8,
+     935.2
+    ],
+    [
+     -228.2,
+     922.8
+    ],
+    [
+     -236.5,
+     910.3
+    ],
+    [
+     -244.8,
+     897.8
+    ],
+    [
+     -250.7,
+     884.4
+    ],
+    [
+     -252.6,
+     869.5
+    ],
+    [
+     -254.4,
+     854.6
+    ],
+    [
+     -256.3,
+     839.8
+    ],
+    [
+     -256.3,
+     839.8
+    ]
+   ],
+   "note": "winding boardwalk through the Drowned Wood with 3 platforms and a T-junction to a dead-tree stub (Marsh_Stump cache)"
+  },
+  {
+   "id": "BW6",
+   "name": "Pier to the Heart",
+   "area": "A7/A8",
+   "pathSRange": [
+    1865,
+    1975
+   ],
+   "widthM": 10,
+   "lengthM": 110,
+   "polyline": [
+    [
+     -170.2,
+     804.0
+    ],
+    [
+     -155.2,
+     803.0
+    ],
+    [
+     -140.3,
+     802.0
+    ],
+    [
+     -125.3,
+     801.0
+    ],
+    [
+     -110.3,
+     800.0
+    ],
+    [
+     -95.3,
+     800.0
+    ],
+    [
+     -80.3,
+     800.0
+    ],
+    [
+     -65.3,
+     800.0
+    ],
+    [
+     -60.3,
+     800.0
+    ]
+   ],
+   "note": "pier to the island: the dramatic narrow moment of the chapter, lit by lamps; ends in an island ramp (H7)"
+  }
+ ],
+ "toxicWater": {
+  "damagePerSecond": 5,
+  "damageNote": "tunable; roughly 50 HP lost wading a 45 m gap",
+  "speedMultiplier": 0.6,
+  "climbOut": "Water_Bank_Edge pieces (climb-out ramps) every ~30 m along every bank and a hand-hold ramp at each boardwalk end; auto-climb to the nearest bank after 3 s in deep water; shallow channels (< 1 m) are walkable"
+ },
+ "voiceTriggers": [
+  {
+   "id": "V1",
+   "pathS": 265,
+   "pos": [
+    217.2,
+    140.8
+   ],
+   "radiusM": 20,
+   "bearingDeg": 45,
+   "distanceM": 40,
+   "sourcePos": [
+    245.5,
+    169.1
+   ],
+   "line": "Kai...?",
+   "note": "faint, from the north-east; no radio reply"
+  },
+  {
+   "id": "V2",
+   "pathS": 560,
+   "pos": [
+    274.8,
+    404.7
+   ],
+   "radiusM": 20,
+   "bearingDeg": 180,
+   "distanceM": 45,
+   "sourcePos": [
+    229.8,
+    404.7
+   ],
+   "line": "Kai... this way...",
+   "note": "from the west, across the water; camera nudge to the fog"
+  },
+  {
+   "id": "V3",
+   "pathS": 745,
+   "pos": [
+    295.6,
+    574.7
+   ],
+   "radiusM": 20,
+   "bearingDeg": 315,
+   "distanceM": 35,
+   "sourcePos": [
+    320.3,
+    550.0
+   ],
+   "line": "Over here... Kai.",
+   "note": "from the south-east; just a fog shape"
+  },
+  {
+   "id": "V4",
+   "pathS": 1010,
+   "pos": [
+    260.8,
+    830.7
+   ],
+   "radiusM": 20,
+   "bearingDeg": 90,
+   "distanceM": 50,
+   "sourcePos": [
+    260.8,
+    880.7
+   ],
+   "line": "Don't stop. Keep walking.",
+   "note": "from the north over the grove; reads like a warning"
+  },
+  {
+   "id": "V5",
+   "pathS": 1340,
+   "pos": [
+    34.5,
+    1049.6
+   ],
+   "radiusM": 20,
+   "bearingDeg": 225,
+   "distanceM": 40,
+   "sourcePos": [
+    6.2,
+    1021.3
+   ],
+   "line": "I can hear your boots...",
+   "note": "from the south-west, close"
+  },
+  {
+   "id": "V6",
+   "pathS": 1440,
+   "pos": [
+    -62.7,
+    1047.5
+   ],
+   "radiusM": 20,
+   "bearingDeg": 90,
+   "distanceM": 35,
+   "sourcePos": [
+    -62.7,
+    1082.5
+   ],
+   "line": "Kai, look up.",
+   "note": "from the north: she was never up there"
+  },
+  {
+   "id": "V7",
+   "pathS": 1705,
+   "pos": [
+    -251.3,
+    879.5
+   ],
+   "radiusM": 20,
+   "bearingDeg": 0,
+   "distanceM": 25,
+   "sourcePos": [
+    -226.3,
+    879.5
+   ],
+   "line": "I'm right here, Kai.",
+   "note": "from all around: 4 speakers rotating"
+  },
+  {
+   "id": "V8",
+   "pathS": 1925,
+   "pos": [
+    -110.3,
+    800.0
+   ],
+   "radiusM": 20,
+   "bearingDeg": 0,
+   "distanceM": 90,
+   "sourcePos": [
+    -20.3,
+    800.0
+   ],
+   "line": "Come to me. Across the water.",
+   "note": "from the lake centre; the last lure before the boss"
+  }
+ ],
+ "lyra": {
+  "pos": [
+   0,
+   648
+  ],
+  "note": "real Lyra on the south shore with a flashlight, 160 m from the island centre; visible only after the Myco Mother dies; the flashlight beam sweeps and she turns away",
+  "distanceFromIslandM": 152
+ },
+ "fogProfile": [
+  {
+   "area": "A1",
+   "sightM": 45,
+   "note": "thin, thickening"
+  },
+  {
+   "area": "A2",
+   "sightM": 35,
+   "note": "light shafts under the caps"
+  },
+  {
+   "area": "A3",
+   "sightM": 28,
+   "note": "mist on water"
+  },
+  {
+   "area": "A4",
+   "sightM": 25,
+   "note": "rain of spores; clear above +3.5 m on the Great Stump"
+  },
+  {
+   "area": "A5",
+   "sightM": 22,
+   "note": "cyan beacon haze"
+  },
+  {
+   "area": "A6",
+   "sightM": 20,
+   "note": "thickest; pods read as lanterns"
+  },
+  {
+   "area": "A7",
+   "sightM": 25,
+   "note": "cold blue-green over water"
+  },
+  {
+   "area": "A8",
+   "sightM": 30,
+   "note": "P1 20 m, P2 30 m, P3 40 m (parts in the cutscene to 300 m)"
+  }
+ ],
+ "newMaterials": [
+  {
+   "name": "Toxic_Water",
+   "color": "#3E7A2E",
+   "emission": "yes, 1.5 (low glow)",
+   "use": "toxic water plane, banks"
+  },
+  {
+   "name": "Moss_Green",
+   "color": "#4D6B2F",
+   "emission": "-",
+   "use": "hanging moss, banks, hummocks"
+  },
+  {
+   "name": "Mud_Dark",
+   "color": "#3B3328",
+   "emission": "-",
+   "use": "mud patches, hummocks"
+  },
+  {
+   "name": "Reed_Green",
+   "color": "#6B7A3A",
+   "emission": "-",
+   "use": "reeds"
+  },
+  {
+   "name": "Wood_Plank",
+   "color": "#7A5A3A",
+   "emission": "-",
+   "use": "boardwalk planks and pilings"
+  },
+  {
+   "name": "Fog_White",
+   "color": "#BFD6C8",
+   "emission": "-",
+   "use": "fog cards (alpha)"
+  }
+ ]
+}

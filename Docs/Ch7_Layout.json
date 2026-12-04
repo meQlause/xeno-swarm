@@ -1,0 +1,4926 @@
+{
+ "meta": {
+  "chapter": "Ch7 Sunken Lab",
+  "units": "metres",
+  "axes": "Unity: x right, z forward, y up; start at origin; north = +z",
+  "mainPathLengthM": 2048,
+  "note": "Positions are [x,z]; y comes from groundHeightProfile / heightFeatures. Camera sees ~30x18 m; all spawns lie inside their area nav box and the playable region."
+ },
+ "mainPath": {
+  "polyline": [
+   [
+    0,
+    0
+   ],
+   [
+    56,
+    45
+   ],
+   [
+    118,
+    28
+   ],
+   [
+    179,
+    78
+   ],
+   [
+    241,
+    134
+   ],
+   [
+    297,
+    112
+   ],
+   [
+    336,
+    185
+   ],
+   [
+    381,
+    241
+   ],
+   [
+    336,
+    325
+   ],
+   [
+    392,
+    375
+   ],
+   [
+    381,
+    442
+   ],
+   [
+    336,
+    493
+   ],
+   [
+    403,
+    538
+   ],
+   [
+    358,
+    588
+   ],
+   [
+    302,
+    610
+   ],
+   [
+    252,
+    638
+   ],
+   [
+    196,
+    661
+   ],
+   [
+    157,
+    672
+   ],
+   [
+    123,
+    734
+   ],
+   [
+    67,
+    784
+   ],
+   [
+    56,
+    840
+   ],
+   [
+    112,
+    885
+   ],
+   [
+    179,
+    896
+   ],
+   [
+    241,
+    935
+   ],
+   [
+    302,
+    952
+   ],
+   [
+    370,
+    918
+   ],
+   [
+    437,
+    974
+   ],
+   [
+    488,
+    1004
+   ],
+   [
+    525,
+    1035
+   ],
+   [
+    540,
+    1085
+   ],
+   [
+    590,
+    1118
+   ]
+  ],
+  "lengthM": 2048,
+  "turnsDeg": [
+   -54,
+   55,
+   3,
+   -64,
+   83,
+   -11,
+   67,
+   -76,
+   58,
+   32,
+   -98,
+   98,
+   27,
+   -8,
+   7,
+   7,
+   -46,
+   19,
+   -37,
+   -62,
+   -29,
+   23,
+   -17,
+   -42,
+   66,
+   -9,
+   9,
+   33,
+   -40
+  ],
+  "groundHeightProfile": [
+   {
+    "s": 0,
+    "y": 0
+   },
+   {
+    "s": 70,
+    "y": 0
+   },
+   {
+    "s": 110,
+    "y": -4
+   },
+   {
+    "s": 520,
+    "y": -4
+   },
+   {
+    "s": 660,
+    "y": -4
+   },
+   {
+    "s": 770,
+    "y": -4
+   },
+   {
+    "s": 800,
+    "y": -6
+   },
+   {
+    "s": 1000,
+    "y": -6
+   },
+   {
+    "s": 1060,
+    "y": -2
+   },
+   {
+    "s": 1370,
+    "y": -2
+   },
+   {
+    "s": 1385,
+    "y": -2.6
+   },
+   {
+    "s": 1590,
+    "y": -2.6
+   },
+   {
+    "s": 1660,
+    "y": -8
+   },
+   {
+    "s": 2048,
+    "y": -8
+   }
+  ],
+  "widthM": 100,
+  "note": "Playable corridor is a 50 m radius capsule around the polyline (not a corridor: it is the open hall floor). Every area is a hall 110-160 m across; no narrow passage is on the main line."
+ },
+ "areas": [
+  {
+   "id": "A1",
+   "name": "Lift Landing Atrium",
+   "centre": [
+    0,
+    0
+   ],
+   "size": [
+    120,
+    100
+   ],
+   "shape": "rectangle (hall footprint)",
+   "rotationDeg": 0,
+   "groundHeightM": 0,
+   "rimHeightM": 8,
+   "outline": [
+    [
+     -60.0,
+     -50.0
+    ],
+    [
+     60.0,
+     -50.0
+    ],
+    [
+     60.0,
+     50.0
+    ],
+    [
+     -60.0,
+     50.0
+    ]
+   ],
+   "mood": "Flooded dark with red alarms: rotating red lights sweep an empty lobby, a dim strip along the ceiling, a calm automated voice repeating a flood protocol; the quiet before the water.",
+   "memorable": "The wire elevator cage hangs on its shaft at the west wall; a dry upper deck with a balustrade looks over the first flooded stairs; an alarm siren cycles, the only sound.",
+   "lightSources": "6 Alarm_Light_Rotating (Glow_Red), Emergency_Strip_Red along the balcony, Light_Hall_Fluorescent (2 of 8 flicker), Floodlight_Post at CP0, cyan glow from below on the stairs.",
+   "boundaries": "Hall_Wall_Straight/Corner ring 55-60 m off the line with Hall_Pillar_Square rows; the only exits are the east stairs (8 m x 5 abreast) and the north doorframe (D2, closed); beyond the walls: Backdrop_Concrete_Wall_Segment and cavern rim.",
+   "livingWorld": "Water dripping from 6 Drip_Source, 3 Critter_Skitter-like pale rats near the lockers that flee, dust motes (red in the alarm sweep), the siren, distant metal groans, a bubbling hiss.",
+   "dressing": {
+    "Hall_Wall_Straight_A": 42,
+    "Hall_Wall_Straight_B": 42,
+    "Hall_Wall_Corner_In": 12,
+    "Hall_Wall_Corner_Out": 12,
+    "Hall_Wall_End": 4,
+    "Hall_Pillar_Square": 10,
+    "Doorframe_Large": 3,
+    "Stair_Run_8m": 5,
+    "Balcony_Rail_8m": 8,
+    "Floor_Tile_Lab_16": 48,
+    "Floor_Tile_Wet_16": 48,
+    "Elevator_Cage": 1,
+    "Alarm_Light_Rotating": 6,
+    "Alarm_Siren": 2,
+    "Emergency_Strip_Red": 12,
+    "Light_Hall_Fluorescent": 8,
+    "Floodlight_Post": 2,
+    "Checkpoint_Workbench": 1,
+    "Drip_Source": 6,
+    "Debris_Papers_Floating": 60,
+    "Debris_Chair_Overturned": 6,
+    "Desk_Sunken": 4,
+    "Locker_Row_Rusted": 3,
+    "Supply_Crate": 3,
+    "Supply_Barrel": 3,
+    "Debris_Rubble_A": 36,
+    "Debris_Rubble_B": 48,
+    "Debris_Wire_Bundle": 36,
+    "Spark_Source": 3,
+    "Vent_Grate_Entrance": 2,
+    "Terminal_Console_Sunken": 2,
+    "Pipe_Vertical_6m": 6,
+    "Hanging_Cable_Loop": 6,
+    "Camera_Dome_Ceiling": 3,
+    "Shelf_Metal_Rusted": 3,
+    "Debris_Lab_Equipment": 6,
+    "Pipe_Leak_Spray": 3
+   },
+   "navBounds": {
+    "centre": [
+     0,
+     0
+    ],
+    "halfExtents": [
+     70,
+     60
+    ]
+   },
+   "pathSRange": [
+    0,
+    70
+   ],
+   "interior": true,
+   "rooms": [
+    "R1"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "Flooded Atrium",
+   "centre": [
+    241,
+    123
+   ],
+   "size": [
+    150,
+    120
+   ],
+   "shape": "rectangle (hall footprint)",
+   "rotationDeg": 0,
+   "groundHeightM": -4,
+   "rimHeightM": -4,
+   "outline": [
+    [
+     166.0,
+     63.0
+    ],
+    [
+     316.0,
+     63.0
+    ],
+    [
+     316.0,
+     183.0
+    ],
+    [
+     166.0,
+     183.0
+    ]
+   ],
+   "mood": "Cyan underwater lamps and red alarm sweeps on black water, knee-deep over the whole floor; cold wet reflections, long ripples; a patrolling Hollow turns every sound into danger.",
+   "memorable": "A grand lab atrium drowned to the knee: a shattered skylight frame, stairs down into water, dry stepping platforms and fallen slabs, a Hollow slowly walking a loop; splashes carry.",
+   "lightSources": "8 Lamp_Underwater_Cyan under the water, 4 Alarm_Light_Rotating, Emergency_Strip_Red on the west gallery, Floodlight_Hall_Wall x4 (2 flicker), faint light from the broken skylight.",
+   "boundaries": "Hall_Wall ring and Glass_Wall_Intact windows 60+ m off the line (west and north); south: collapsed ceiling debris heap and deep black water (impassable decor, no void: water plane continues under the dark); east: Pillar row and the doorframe to the Pump Hall.",
+   "livingWorld": "Water dripping and ripples that spread when anything moves, 5 pale Critter_Floater-like jellies drifting under the surface, fish-like shadows (decor), sparks from 4 cable piles, steam from a vent, creaking girders.",
+   "dressing": {
+    "Water_Plane_Large": 4,
+    "Water_Plane_Edge_Foam": 20,
+    "Floor_Tile_Sunken_16": 72,
+    "Floor_Tile_Wet_16": 36,
+    "Platform_Slab_8x8": 10,
+    "Debris_Ceiling_Slab": 6,
+    "Hall_Wall_Straight_A": 54,
+    "Hall_Wall_Straight_B": 54,
+    "Hall_Wall_Corner_In": 18,
+    "Hall_Wall_Corner_Out": 18,
+    "Hall_Pillar_Square": 12,
+    "Hall_Pillar_Round": 6,
+    "Glass_Wall_Intact": 6,
+    "Glass_Shard_Cluster": 10,
+    "Doorframe_Large": 3,
+    "Lamp_Underwater_Cyan": 8,
+    "Alarm_Light_Rotating": 4,
+    "Emergency_Strip_Red": 10,
+    "Floodlight_Hall_Wall": 4,
+    "Debris_Rubble_A": 90,
+    "Debris_Rubble_B": 126,
+    "Debris_Crate_Wet": 90,
+    "Debris_Papers_Floating": 144,
+    "Debris_Chair_Overturned": 36,
+    "Desk_Sunken": 36,
+    "Debris_Wire_Bundle": 54,
+    "Splash_Ring_Decal": 54,
+    "Drip_Source": 8,
+    "Spark_Source": 4,
+    "Steam_Vent": 2,
+    "Vent_Grate_Entrance": 2,
+    "Vent_Duct_Straight_8m": 14,
+    "Vent_Duct_Corner": 4,
+    "Vent_Duct_Junction": 1,
+    "Stair_Run_8m": 5,
+    "Supply_Crate": 4,
+    "Supply_Barrel": 4,
+    "Hanging_Cable_Loop": 8
+   },
+   "navBounds": {
+    "centre": [
+     241,
+     123
+    ],
+    "halfExtents": [
+     85,
+     70
+    ]
+   },
+   "pathSRange": [
+    200,
+    400
+   ],
+   "interior": true,
+   "rooms": []
+  },
+  {
+   "id": "A3",
+   "name": "Pump Hall",
+   "centre": [
+    370,
+    302
+   ],
+   "size": [
+    130,
+    110
+   ],
+   "shape": "rectangle (hall footprint)",
+   "rotationDeg": 0,
+   "groundHeightM": -4,
+   "rimHeightM": -4,
+   "outline": [
+    [
+     305.0,
+     247.0
+    ],
+    [
+     435.0,
+     247.0
+    ],
+    [
+     435.0,
+     357.0
+    ],
+    [
+     305.0,
+     357.0
+    ]
+   ],
+   "mood": "Constant thunder of pumps masks small sounds (a loud zone), red alarms, steam, wet black steel; the chapter's best sneaking space and its loudest.",
+   "memorable": "A pump room of three giant pumps and a pipe forest, with a lattice of catwalks 2.5 m above the water; a control booth above the west side; thick steam columns.",
+   "lightSources": "Alarm_Light_Rotating x5 on the pump tower, Emergency_Strip_Red along the catwalks, Glow_Orange furnace glow from the Boiler_Tank, Lamp_Underwater_Cyan in the pit, steam lit red.",
+   "boundaries": "Walls 60 m off with pipe forests (Pipe_Cluster_Large) and Hall_Wall; west side: the control booth and a stack of Boiler_Tank; south: a tank wall (Tank_Large row) before the Tank Farm; east: a pump wall; all dense.",
+   "livingWorld": "Pump thrum (loud zone), steam hiss, pipes knocking, water spraying from leaks, sparks, a swinging chain, rats scuttling under catwalks, rippled water pulsing with each pump stroke.",
+   "dressing": {
+    "Pump_Station": 3,
+    "Pump_Small": 14,
+    "Pipe_Cluster_Large": 36,
+    "Pipe_Straight_8m": 72,
+    "Pipe_Corner": 43,
+    "Pipe_Vertical_6m": 43,
+    "Pipe_Leak_Spray": 12,
+    "Valve_Wheel_Lure": 3,
+    "Boiler_Tank": 3,
+    "Generator_Flooded": 2,
+    "Catwalk_Straight_8m": 18,
+    "Catwalk_Corner": 6,
+    "Catwalk_Junction": 4,
+    "Catwalk_Stairs": 4,
+    "Catwalk_Support": 24,
+    "Catwalk_Platform_8x8": 3,
+    "Gangway_Ramp_8m": 4,
+    "Balcony_Rail_8m": 12,
+    "Water_Plane_Large": 3,
+    "Water_Plane_Edge_Foam": 12,
+    "Floor_Tile_Grate_16": 57,
+    "Floor_Tile_Sunken_16": 43,
+    "Hall_Wall_Straight_A": 43,
+    "Hall_Wall_Straight_B": 43,
+    "Hall_Wall_Corner_In": 14,
+    "Hall_Wall_Corner_Out": 14,
+    "Hall_Pillar_Square": 8,
+    "Tank_Large": 4,
+    "Tank_Pipe_Manifold": 4,
+    "Alarm_Light_Rotating": 5,
+    "Emergency_Strip_Red": 16,
+    "Lamp_Underwater_Cyan": 6,
+    "Light_Hall_Fluorescent": 6,
+    "Steam_Vent": 6,
+    "Drip_Source": 8,
+    "Debris_Rubble_A": 43,
+    "Debris_Rubble_B": 57,
+    "Debris_Wire_Bundle": 43,
+    "Debris_Crate_Wet": 43,
+    "Spark_Source": 5,
+    "Splash_Ring_Decal": 29,
+    "Vent_Grate_Entrance": 2,
+    "Vent_Duct_Straight_8m": 14,
+    "Vent_Duct_Corner": 4,
+    "Terminal_Console_Sunken": 2,
+    "Supply_Barrel": 4,
+    "Supply_Crate": 3,
+    "Hanging_Cable_Loop": 8
+   },
+   "navBounds": {
+    "centre": [
+     370,
+     302
+    ],
+    "halfExtents": [
+     75,
+     65
+    ]
+   },
+   "pathSRange": [
+    520,
+    660
+   ],
+   "interior": true,
+   "rooms": [
+    "R2"
+   ]
+  },
+  {
+   "id": "A4",
+   "name": "Tank Farm",
+   "centre": [
+    370,
+    526
+   ],
+   "size": [
+    160,
+    130
+   ],
+   "shape": "rectangle (hall footprint)",
+   "rotationDeg": 0,
+   "groundHeightM": -6,
+   "rimHeightM": -6,
+   "outline": [
+    [
+     290.0,
+     461.0
+    ],
+    [
+     450.0,
+     461.0
+    ],
+    [
+     450.0,
+     591.0
+    ],
+    [
+     290.0,
+     591.0
+    ]
+   ],
+   "mood": "Teal-green bioluminescent glow from the vats against red alarms; sickly light on wet floors; spores drifting; the central giant tank glowing in the distance.",
+   "memorable": "Rows of 12 m storage tanks like a city block with 10 m aisles between them, burst vats leaking glowing fluid, hive growth on the pipes; between the rows lie flooded channels. The Great Tank glows beyond the south wall.",
+   "lightSources": "Glow_Green/Glow_Spore in vats (Hive_Pod_Tall glow), Alarm_Light_Rotating x3, Emergency_Strip_Red on the tank walkways, Lamp_Underwater_Cyan in channels, Tank_Giant_Central glow on the horizon.",
+   "boundaries": "Tank rows form soft walls; outer wall: Hall_Wall_Tall_Backdrop and Pipe_Cluster_Large banks 60+ m off; hive growth and rubble close the corners; no void: the far tank rows continue as Backdrop_Pillar_Far and Backdrop_Pipe_Bundle_Far into fog.",
+   "livingWorld": "Spore wisps drifting (floaters) 14, glowing fluid dripping, tank hum, water ripples in the channels, hive growth pulsing, creaking steel, 4 Critter_Floater near burst vats, distant Hollow wails.",
+   "dressing": {
+    "Tank_Large": 20,
+    "Tank_Vat_Small": 10,
+    "Tank_Vat_Broken": 8,
+    "Tank_Row_Cradle": 12,
+    "Tank_Pipe_Manifold": 10,
+    "Specimen_Cylinder": 6,
+    "Pipe_Straight_8m": 83,
+    "Pipe_Corner": 42,
+    "Pipe_Vertical_6m": 62,
+    "Pipe_Cluster_Large": 52,
+    "Pipe_Leak_Spray": 8,
+    "Valve_Wheel_Lure": 2,
+    "Catwalk_Straight_8m": 12,
+    "Catwalk_Corner": 4,
+    "Catwalk_Junction": 3,
+    "Catwalk_Stairs": 3,
+    "Catwalk_Support": 16,
+    "Catwalk_Platform_8x8": 4,
+    "Gangway_Ramp_8m": 4,
+    "Hive_Tendrils": 18,
+    "Hive_Egg_Cluster": 8,
+    "Hive_Pod_Tall": 8,
+    "Hive_Growth_Wall": 10,
+    "Spore_Vent": 6,
+    "Water_Plane_Large": 4,
+    "Water_Plane_Edge_Foam": 14,
+    "Floor_Tile_Sunken_16": 62,
+    "Floor_Tile_Grate_16": 62,
+    "Floor_Tile_Wet_16": 42,
+    "Hall_Wall_Tall_Backdrop": 42,
+    "Hall_Wall_Corner_In": 21,
+    "Hall_Wall_Corner_Out": 21,
+    "Hall_Pillar_Round": 6,
+    "Alarm_Light_Rotating": 3,
+    "Emergency_Strip_Red": 14,
+    "Lamp_Underwater_Cyan": 8,
+    "Light_Hall_Fluorescent": 4,
+    "Debris_Rubble_A": 62,
+    "Debris_Rubble_B": 104,
+    "Debris_Crate_Wet": 62,
+    "Debris_Papers_Floating": 83,
+    "Debris_Wire_Bundle": 42,
+    "Spark_Source": 3,
+    "Splash_Ring_Decal": 42,
+    "Drip_Source": 8,
+    "Supply_Barrel": 5,
+    "Supply_Crate": 3,
+    "Vent_Grate_Entrance": 2,
+    "Floodlight_Post": 1
+   },
+   "navBounds": {
+    "centre": [
+     370,
+     526
+    ],
+    "halfExtents": [
+     90,
+     75
+    ]
+   },
+   "pathSRange": [
+    780,
+    970
+   ],
+   "interior": true,
+   "rooms": []
+  },
+  {
+   "id": "A5",
+   "name": "Security Block",
+   "centre": [
+    213,
+    661
+   ],
+   "size": [
+    110,
+    90
+   ],
+   "shape": "rectangle (hall footprint)",
+   "rotationDeg": 0,
+   "groundHeightM": -2,
+   "rimHeightM": -2,
+   "outline": [
+    [
+     158.0,
+     616.0
+    ],
+    [
+     268.0,
+     616.0
+    ],
+    [
+     268.0,
+     706.0
+    ],
+    [
+     158.0,
+     706.0
+    ]
+   ],
+   "mood": "The calm interior: dim white security lights, one clean cyan screen glow, the alarm distant and muffled; a safe place to breathe, until the monitors say otherwise.",
+   "memorable": "A dry raised block of security rooms: a hub with a map table, the CCTV room with a wall of 12 monitors, a break room and a server closet; the door lets nothing in but the Hollows' absence.",
+   "lightSources": "CCTV_Monitor_Wall (Glow_Cyan static), Light_Hall_Fluorescent (steady white, 2 flicker), a desk lamp, Emergency_Strip_Red only in the corridors outside, CP2 Floodlight_Post.",
+   "boundaries": "Hall_Wall shells with 3 m fader; windows (Glass_Wall_Intact) show the dark flooded halls (no void: water plane and far walls continue); two doors, W and E (both 8 m wide).",
+   "livingWorld": "A kettle ticking, static hiss from the monitors, a ventilation fan, a clock; muffled alarm outside; no critters. The only room where the sound floor drops to almost silence.",
+   "dressing": {
+    "Hall_Wall_Straight_A": 40,
+    "Hall_Wall_Straight_B": 40,
+    "Hall_Wall_Corner_In": 10,
+    "Hall_Wall_Corner_Out": 10,
+    "Hall_Wall_End": 6,
+    "Doorframe_Large": 4,
+    "Door_Sliding_Wide": 4,
+    "Glass_Wall_Intact": 6,
+    "Floor_Tile_Lab_16": 40,
+    "CCTV_Monitor_Wall": 1,
+    "CCTV_Monitor_Single": 8,
+    "CCTV_Desk": 5,
+    "Security_Chair": 40,
+    "Camera_Dome_Ceiling": 4,
+    "Terminal_Console_Sunken": 3,
+    "Bunk_Bed_Rusted": 4,
+    "Locker_Row_Rusted": 4,
+    "Shelf_Metal_Rusted": 4,
+    "Desk_Sunken": 3,
+    "Light_Hall_Fluorescent": 14,
+    "Emergency_Strip_Red": 4,
+    "Floodlight_Post": 2,
+    "Checkpoint_Workbench": 1,
+    "Debris_Papers_Floating": 59,
+    "Debris_Chair_Overturned": 4,
+    "Debris_Lab_Equipment": 30,
+    "Supply_Crate": 30,
+    "Supply_Barrel": 2,
+    "Drip_Source": 2,
+    "Hanging_Cable_Loop": 3,
+    "Debris_Rubble_B": 30,
+    "Vent_Grate_Entrance": 2,
+    "Spark_Source": 1
+   },
+   "navBounds": {
+    "centre": [
+     213,
+     661
+    ],
+    "halfExtents": [
+     65,
+     55
+    ]
+   },
+   "pathSRange": [
+    1070,
+    1180
+   ],
+   "interior": true,
+   "rooms": [
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+   ]
+  },
+  {
+   "id": "A6",
+   "name": "Specimen Gallery",
+   "centre": [
+    78,
+    818
+   ],
+   "size": [
+    140,
+    110
+   ],
+   "shape": "rectangle (hall footprint)",
+   "rotationDeg": 10,
+   "groundHeightM": -2,
+   "rimHeightM": -2,
+   "outline": [
+    [
+     18.6,
+     751.7
+    ],
+    [
+     156.5,
+     776.0
+    ],
+    [
+     137.4,
+     884.3
+    ],
+    [
+     -0.5,
+     860.0
+    ]
+   ],
+   "mood": "Pale white-blue nest glow, red alarm sweeps through broken glass, wet echoing; whispers from the speakers; the Hollows' lair, dread over fear.",
+   "memorable": "A gallery of broken glass walls and shattered specimen cases around a central open floor with pale Hollow nests; four Hollows pace between them; fallen glass lights the floor like ice.",
+   "lightSources": "Glow_White on nest mounds and cases (Hollow eyes), Alarm_Light_Rotating x3, Emergency_Strip_Red along the case rows, Glass_Shard_Cluster glints, 6 Light_Hall_Fluorescent flickering.",
+   "boundaries": "Glass_Wall_Broken rows and the specimen cases form the walls 55-60 m off; north: the Cold Store and a Hall_Wall tier; south: the drain-hall approach pipe forest; Hive_Tendrils grow over broken glass; no void: the dark halls continue behind glass.",
+   "livingWorld": "Faint whispers from the PA speakers, dripping, glass ticking as it settles, Hollow wails far off, water ripples, 8 pale Critter_Floater near nests, chittering in the dark; dust motes.",
+   "dressing": {
+    "Glass_Wall_Broken_A": 14,
+    "Glass_Wall_Broken_B": 14,
+    "Glass_Wall_Intact": 4,
+    "Glass_Shard_Cluster": 30,
+    "Specimen_Case_Large": 18,
+    "Specimen_Cylinder": 10,
+    "Hollow_Nest_Mound": 8,
+    "Hive_Tendrils": 20,
+    "Hive_Egg_Cluster": 8,
+    "Hive_Growth_Wall": 14,
+    "Hall_Wall_Straight_A": 38,
+    "Hall_Wall_Straight_B": 38,
+    "Hall_Wall_Corner_In": 15,
+    "Hall_Wall_Corner_Out": 15,
+    "Hall_Pillar_Round": 8,
+    "Doorframe_Large": 3,
+    "Floor_Tile_Lab_16": 46,
+    "Floor_Tile_Wet_16": 46,
+    "Floor_Tile_Sunken_16": 31,
+    "Water_Plane_Large": 3,
+    "Water_Plane_Edge_Foam": 10,
+    "Alarm_Light_Rotating": 3,
+    "Emergency_Strip_Red": 14,
+    "Light_Hall_Fluorescent": 6,
+    "Lab_Bench_Sunken": 8,
+    "Desk_Sunken": 4,
+    "Debris_Chair_Overturned": 6,
+    "Debris_Lab_Equipment": 62,
+    "Debris_Rubble_A": 46,
+    "Debris_Rubble_B": 62,
+    "Debris_Papers_Floating": 77,
+    "Drip_Source": 8,
+    "Spark_Source": 3,
+    "Splash_Ring_Decal": 31,
+    "Vent_Grate_Entrance": 2,
+    "Vent_Duct_Straight_8m": 14,
+    "Vent_Duct_Corner": 4,
+    "Supply_Crate": 3,
+    "Supply_Barrel": 3,
+    "Hanging_Cable_Loop": 6,
+    "Hive_Pod_Tall": 4,
+    "Spore_Vent": 3
+   },
+   "navBounds": {
+    "centre": [
+     78,
+     818
+    ],
+    "halfExtents": [
+     85,
+     75
+    ]
+   },
+   "pathSRange": [
+    1300,
+    1450
+   ],
+   "interior": true,
+   "rooms": [
+    "R7"
+   ]
+  },
+  {
+   "id": "A7",
+   "name": "Drain Hall",
+   "centre": [
+    302,
+    941
+   ],
+   "size": [
+    130,
+    100
+   ],
+   "shape": "rectangle (hall footprint)",
+   "rotationDeg": 0,
+   "groundHeightM": -8,
+   "rimHeightM": -8,
+   "outline": [
+    [
+     237.0,
+     891.0
+    ],
+    [
+     367.0,
+     891.0
+    ],
+    [
+     367.0,
+     991.0
+    ],
+    [
+     237.0,
+     991.0
+    ]
+   ],
+   "mood": "Deep cold: the lowest dry-ish floor, red alarm pulses, water pouring from huge outfalls, thick fog low over the sump; the Rememberer's voice speaks from the PA clearly for the first time.",
+   "memorable": "A cavernous drain hall with a sump (the deepest water in the chapter, still knee-deep for the player), three giant valve wheels, a long ramp down, and the flood gate to the tank hall in the east wall.",
+   "lightSources": "Alarm_Light_Rotating x5, Emergency_Strip_Red along the outfalls, Lamp_Underwater_Cyan in the sump, a red flood-gate beacon (Glow_Red) above the Blast_Door_Large, the glow of the Great Tank leaking from beneath the gate.",
+   "boundaries": "Walls: Hall_Wall_Tall_Backdrop 60+ m off with outfall pipes (Pipe_Cluster_Large); north and south: Tank_Large banks and rubble; the flood gate wall at the east; beyond: the Great Tank Hall; no void.",
+   "livingWorld": "Outfall roar (loud zone near the outfalls), echoing drips, valve hiss, sparks, 6 Critter_Floater, fog layer low over the water; Hollow wails; the PA whisper 'Kai'.",
+   "dressing": {
+    "Valve_Wheel_Lure": 3,
+    "Blast_Door_Large": 1,
+    "Ramp_Floor_8m": 8,
+    "Water_Fall_Pipe": 8,
+    "Pipe_Cluster_Large": 39,
+    "Pipe_Straight_8m": 65,
+    "Pipe_Corner": 26,
+    "Pipe_Vertical_6m": 39,
+    "Pipe_Leak_Spray": 10,
+    "Pump_Station": 2,
+    "Generator_Flooded": 2,
+    "Boiler_Tank": 2,
+    "Tank_Large": 8,
+    "Catwalk_Straight_8m": 8,
+    "Catwalk_Stairs": 2,
+    "Catwalk_Support": 8,
+    "Catwalk_Platform_8x8": 2,
+    "Balcony_Rail_8m": 6,
+    "Water_Plane_Large": 3,
+    "Water_Plane_Edge_Foam": 12,
+    "Floor_Tile_Grate_16": 39,
+    "Floor_Tile_Sunken_16": 52,
+    "Floor_Tile_Wet_16": 26,
+    "Hall_Wall_Tall_Backdrop": 39,
+    "Hall_Wall_Corner_In": 13,
+    "Hall_Wall_Corner_Out": 13,
+    "Hall_Pillar_Round": 8,
+    "Alarm_Light_Rotating": 5,
+    "Emergency_Strip_Red": 14,
+    "Lamp_Underwater_Cyan": 8,
+    "Light_Hall_Fluorescent": 4,
+    "Steam_Vent": 3,
+    "Drip_Source": 8,
+    "Debris_Rubble_A": 52,
+    "Debris_Rubble_B": 65,
+    "Debris_Ceiling_Slab": 4,
+    "Debris_Crate_Wet": 39,
+    "Debris_Wire_Bundle": 39,
+    "Debris_Papers_Floating": 39,
+    "Spark_Source": 3,
+    "Splash_Ring_Decal": 26,
+    "Supply_Barrel": 4,
+    "Supply_Crate": 3,
+    "Vent_Grate_Entrance": 2,
+    "Hanging_Cable_Loop": 6,
+    "Floodlight_Post": 1
+   },
+   "navBounds": {
+    "centre": [
+     302,
+     941
+    ],
+    "halfExtents": [
+     75,
+     60
+    ]
+   },
+   "pathSRange": [
+    1600,
+    1740
+   ],
+   "interior": true,
+   "rooms": [
+    "R8"
+   ]
+  },
+  {
+   "id": "A8",
+   "name": "Great Tank Hall",
+   "centre": [
+    570,
+    1060
+   ],
+   "size": [
+    120,
+    120
+   ],
+   "shape": "circle (hall r 60 m, +-1.5% jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": -8,
+   "rimHeightM": -5,
+   "outline": [
+    [
+     629.5,
+     1060.0
+    ],
+    [
+     629.4,
+     1069.4
+    ],
+    [
+     627.9,
+     1078.8
+    ],
+    [
+     623.7,
+     1087.4
+    ],
+    [
+     618.5,
+     1095.2
+    ],
+    [
+     612.2,
+     1102.2
+    ],
+    [
+     604.9,
+     1108.0
+    ],
+    [
+     597.6,
+     1114.3
+    ],
+    [
+     588.7,
+     1117.5
+    ],
+    [
+     579.3,
+     1118.8
+    ],
+    [
+     570.0,
+     1120.2
+    ],
+    [
+     560.6,
+     1119.6
+    ],
+    [
+     551.2,
+     1117.8
+    ],
+    [
+     542.9,
+     1113.1
+    ],
+    [
+     534.9,
+     1108.3
+    ],
+    [
+     528.0,
+     1102.0
+    ],
+    [
+     521.3,
+     1095.4
+    ],
+    [
+     515.9,
+     1087.6
+    ],
+    [
+     512.5,
+     1078.7
+    ],
+    [
+     511.4,
+     1069.3
+    ],
+    [
+     510.2,
+     1060.0
+    ],
+    [
+     511.5,
+     1050.7
+    ],
+    [
+     513.5,
+     1041.6
+    ],
+    [
+     516.6,
+     1032.8
+    ],
+    [
+     522.0,
+     1025.1
+    ],
+    [
+     527.9,
+     1017.9
+    ],
+    [
+     535.0,
+     1011.8
+    ],
+    [
+     542.8,
+     1006.7
+    ],
+    [
+     551.3,
+     1002.3
+    ],
+    [
+     560.7,
+     1001.2
+    ],
+    [
+     570.0,
+     999.8
+    ],
+    [
+     579.4,
+     1000.9
+    ],
+    [
+     588.4,
+     1003.3
+    ],
+    [
+     597.1,
+     1006.9
+    ],
+    [
+     605.6,
+     1011.1
+    ],
+    [
+     612.9,
+     1017.1
+    ],
+    [
+     618.9,
+     1024.5
+    ],
+    [
+     624.1,
+     1032.4
+    ],
+    [
+     627.5,
+     1041.3
+    ],
+    [
+     628.9,
+     1050.7
+    ]
+   ],
+   "mood": "Cold teal from the giant tank against red alarm flashes, the water rippling in rings, a vast dark circular hall; the Rememberer's pale light, Lyra's face glowing in the glass.",
+   "memorable": "A circular hall 120 m across around a 32 m glass tank (24 m high) with a catwalk ring, a ring of 6 tall vats, pillars and a moat of knee-deep water; the nest of The Rememberer. See Boss arena.",
+   "lightSources": "Tank_Giant_Central teal glow (Glow_Cyan), Alarm_Light_Rotating x8 on pillars, Emergency_Strip_Red on the catwalk ring, Lamp_Underwater_Cyan x12 in the moat, Glow_White on the boss mask.",
+   "boundaries": "Hall_Wall_Tall_Backdrop ring at r 60-65 with Hall_Pillar_Round rows; the catwalk ring at r 48-56; the west door (flood gate) and the north service lift; beyond the wall: dark concrete and pipe bundles in fog.",
+   "livingWorld": "Water ripples in concentric rings, slow bubbles in the tank, sparks from ceiling cables (hazard tell), glass ticking, whispers; no critters.",
+   "dressing": {
+    "Tank_Giant_Central": 1,
+    "Tank_Giant_Base_Ring": 1,
+    "Tank_Vat_Small": 6,
+    "Pump_Station": 4,
+    "Hall_Pillar_Round": 8,
+    "Hall_Wall_Tall_Backdrop": 16,
+    "Hall_Wall_Corner_In": 4,
+    "Catwalk_Straight_8m": 20,
+    "Catwalk_Corner": 8,
+    "Catwalk_Support": 28,
+    "Gangway_Ramp_8m": 4,
+    "Balcony_Rail_8m": 24,
+    "Water_Plane_Large": 4,
+    "Water_Plane_Edge_Foam": 14,
+    "Floor_Tile_Sunken_16": 45,
+    "Floor_Tile_Grate_16": 23,
+    "Alarm_Light_Rotating": 8,
+    "Emergency_Strip_Red": 16,
+    "Lamp_Underwater_Cyan": 12,
+    "Light_Hall_Fluorescent": 10,
+    "Pipe_Cluster_Large": 8,
+    "Pipe_Straight_8m": 12,
+    "Pipe_Leak_Spray": 4,
+    "Debris_Rubble_A": 14,
+    "Debris_Rubble_B": 14,
+    "Debris_Crate_Wet": 4,
+    "Debris_Wire_Bundle": 8,
+    "Spark_Source": 8,
+    "Drip_Source": 6,
+    "Splash_Ring_Decal": 23,
+    "Glass_Shard_Cluster": 8,
+    "Hanging_Cable_Loop": 8,
+    "Lift_Service_North": 1,
+    "Blast_Door_Large": 1,
+    "Hive_Tendrils": 10,
+    "Hive_Growth_Wall": 8,
+    "Steam_Vent": 2,
+    "Floodlight_Post": 2,
+    "Floor_Tile_Wet_16": 12,
+    "Debris_Papers_Floating": 8,
+    "Debris_Chair_Overturned": 6,
+    "Pipe_Vertical_6m": 6,
+    "Debris_Lab_Equipment": 10,
+    "Supply_Crate": 4,
+    "Supply_Barrel": 4,
+    "Debris_Ceiling_Slab": 4
+   },
+   "navBounds": {
+    "centre": [
+     570,
+     1060
+    ],
+    "halfExtents": [
+     70,
+     70
+    ]
+   },
+   "pathSRange": [
+    1930,
+    2050
+   ],
+   "interior": true,
+   "rooms": []
+  }
+ ],
+ "navGrids": [
+  {
+   "area": "A1",
+   "centre": [
+    0,
+    0
+   ],
+   "halfExtents": [
+    70,
+    60
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A2",
+   "centre": [
+    241,
+    123
+   ],
+   "halfExtents": [
+    85,
+    70
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A3",
+   "centre": [
+    370,
+    302
+   ],
+   "halfExtents": [
+    75,
+    65
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A4",
+   "centre": [
+    370,
+    526
+   ],
+   "halfExtents": [
+    90,
+    75
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A5",
+   "centre": [
+    213,
+    661
+   ],
+   "halfExtents": [
+    65,
+    55
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A6",
+   "centre": [
+    78,
+    818
+   ],
+   "halfExtents": [
+    85,
+    75
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A7",
+   "centre": [
+    302,
+    941
+   ],
+   "halfExtents": [
+    75,
+    60
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A8",
+   "centre": [
+    570,
+    1060
+   ],
+   "halfExtents": [
+    70,
+    70
+   ],
+   "cellSizeSuggestion": 2.0
+  }
+ ],
+ "playableRegion": {
+  "rule": "union of: area outlines, 50 m capsule around mainPath.polyline, branch capsules (radius per branch). Invisible colliders on the union boundary, visible blockers within 8 m outside; backdrop continues >= 60 m beyond.",
+  "mainCapsuleRadiusM": 50,
+  "branchCapsuleRadiiM": {
+   "B1": 22,
+   "B2": 22,
+   "B3": 22,
+   "B4": 20,
+   "B5": 22,
+   "L1": 24
+  }
+ },
+ "branches": [
+  {
+   "id": "B1",
+   "name": "Dry Archive",
+   "area": "A2",
+   "polyline": [
+    [
+     270.3,
+     122.5
+    ],
+    [
+     250.3,
+     152.5
+    ],
+    [
+     240.3,
+     172.5
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Memory_Shard 1 (Lyra) + Ember_Orb",
+   "note": "A raised dry records room beside the atrium: Lyra's memory shard 'The day I told him I was scared of the sea.'",
+   "startPathS": 330
+  },
+  {
+   "id": "B2",
+   "name": "Pump Basement",
+   "area": "A3",
+   "polyline": [
+    [
+     344.8,
+     308.6
+    ],
+    [
+     364.8,
+     333.6
+    ],
+    [
+     379.8,
+     353.6
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Ember_Orb + 2 Scrap caches",
+   "note": "Down a ladder under the pump pit: a dry basement with a hidden stash.",
+   "startPathS": 590
+  },
+  {
+   "id": "B3",
+   "name": "Tank Maintenance Loft",
+   "area": "A4",
+   "polyline": [
+    [
+     377.8,
+     521.1
+    ],
+    [
+     347.8,
+     501.1
+    ],
+    [
+     332.8,
+     476.1
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Ember_Orb + 3 Scrap caches",
+   "note": "A catwalk loft over the tank rows; quiet, dry.",
+   "startPathS": 870
+  },
+  {
+   "id": "B4",
+   "name": "Break Room Shard",
+   "area": "A5",
+   "polyline": [
+    [
+     252.0,
+     638.0
+    ],
+    [
+     252.0,
+     668.0
+    ],
+    [
+     254.0,
+     682.0
+    ]
+   ],
+   "capsuleRadiusM": 20,
+   "reward": "Memory_Shard 2 (Lyra) + 1 Scrap cache",
+   "note": "A drawer in the break room: Lyra's memory shard of Kai's wedding vow.",
+   "startPathS": 1085
+  },
+  {
+   "id": "B5",
+   "name": "Cold Store",
+   "area": "A6",
+   "polyline": [
+    [
+     56.8,
+     840.6
+    ],
+    [
+     86.8,
+     880.6
+    ],
+    [
+     96.8,
+     892.6
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Ember_Orb + 2 Scrap caches",
+   "note": "Side room beyond the gallery; guarded by 3 hidden Hollows' worth of crawlers (secret guard, not counted).",
+   "startPathS": 1390
+  }
+ ],
+ "optionalLoop": {
+  "id": "L1",
+  "name": "Service Gantry Loop (optional)",
+  "polyline": [
+   [
+    389.4,
+    391.1
+   ],
+   [
+    470,
+    440
+   ],
+   [
+    490,
+    560
+   ],
+   [
+    440,
+    640
+   ],
+   [
+    330,
+    660
+   ],
+   [
+    309.2,
+    607.2
+   ]
+  ],
+  "capsuleRadiusM": 24,
+  "startPathS": 700,
+  "rejoinPathS": 1020,
+  "reward": "2 Ember_Orb + 1 Scrap cache + Great Tank vista",
+  "note": "Optional steel gantry over the tank farm's east side: dry but loud (catwalks clang: noise x1.5), views of the Great Tank; rejoins before the Security Block; no encounters."
+ },
+ "checkpoints": [
+  {
+   "id": "CP0",
+   "name": "CP0 Lift workbench",
+   "pos": [
+    12.2,
+    -5.6
+   ],
+   "pathS": 6,
+   "area": "A1"
+  },
+  {
+   "id": "CP1",
+   "name": "CP1 Pump Hall exit (after E5)",
+   "pos": [
+    363.9,
+    363.4
+   ],
+   "pathS": 655,
+   "area": "A3"
+  },
+  {
+   "id": "CP2",
+   "name": "CP2 Security Block",
+   "pos": [
+    145.4,
+    672.4
+   ],
+   "pathS": 1192,
+   "area": "A5"
+  },
+  {
+   "id": "CP3",
+   "name": "CP3 Drain Hall landing (before the flood gate)",
+   "pos": [
+    368.8,
+    929.8
+   ],
+   "pathS": 1735,
+   "area": "A7"
+  }
+ ],
+ "encounters": [
+  {
+   "id": "E1",
+   "name": "Lift Welcome",
+   "area": "A1",
+   "pathS": 50,
+   "trigger": [
+    39.0,
+    31.3
+   ],
+   "triggerRadius": 16,
+   "enemy": "Crawler",
+   "mix": {
+    "Crawler": 4
+   },
+   "count": 4,
+   "spawns": [
+    {
+     "kind": "vent",
+     "pos": [
+      39.0,
+      45.3
+     ],
+     "count": 2
+    },
+    {
+     "kind": "vent",
+     "pos": [
+      39.0,
+      17.3
+     ],
+     "count": 2
+    }
+   ],
+   "pacing": "short warm-up after the lift: 4 crawlers drop from vent grates in the lobby; teaches the flooded stairs ahead."
+  },
+  {
+   "id": "E2",
+   "name": "The First Hollow",
+   "area": "A2",
+   "pathS": 240,
+   "trigger": [
+    197.6,
+    94.8
+   ],
+   "triggerRadius": 20,
+   "enemy": "Hollow",
+   "mix": {
+    "Hollow": 1
+   },
+   "count": 1,
+   "spawns": [
+    {
+     "kind": "patrol",
+     "pos": [
+      197.6,
+      112.8
+     ],
+     "count": 1
+    }
+   ],
+   "pacing": "stealth tutorial: one Hollow walks loop H1; the prompt explains 'walk slowly' and the HUD shows the noise ring; sneaking past or shooting both work."
+  },
+  {
+   "id": "E3",
+   "name": "Atrium Swarm",
+   "area": "A2",
+   "pathS": 335,
+   "trigger": [
+    274.9,
+    120.7
+   ],
+   "triggerRadius": 22,
+   "enemy": "Crawler + Spitter",
+   "mix": {
+    "Crawler": 8,
+    "Spitter": 2
+   },
+   "count": 10,
+   "spawns": [
+    {
+     "kind": "water_burst",
+     "pos": [
+      271.1,
+      142.4
+     ],
+     "count": 4
+    },
+    {
+     "kind": "water_burst",
+     "pos": [
+      271.1,
+      99.0
+     ],
+     "count": 4
+    },
+    {
+     "kind": "balcony",
+     "pos": [
+      299.3,
+      129.6
+     ],
+     "count": 2
+    }
+   ],
+   "pacing": "8 crawlers erupt from the flooded floor (splash noise draws them), 2 Spitters on the north balcony; use pillars and the dry slabs."
+  },
+  {
+   "id": "E4",
+   "name": "Pump Hollows",
+   "area": "A3",
+   "pathS": 545,
+   "trigger": [
+    366.0,
+    268.9
+   ],
+   "triggerRadius": 18,
+   "enemy": "Hollow",
+   "mix": {
+    "Hollow": 2
+   },
+   "count": 2,
+   "spawns": [
+    {
+     "kind": "patrol",
+     "pos": [
+      366.0,
+      286.9
+     ],
+     "count": 1
+    },
+    {
+     "kind": "patrol",
+     "pos": [
+      366.0,
+      250.9
+     ],
+     "count": 1
+    }
+   ],
+   "pacing": "two Hollows pace the pit (H2, H3); the pump roar masks sound (radius x0.5) so sneaking is easy here; shooting reveals position."
+  },
+  {
+   "id": "E5",
+   "name": "Pipe Spitters",
+   "area": "A3",
+   "pathS": 620,
+   "trigger": [
+    344.5,
+    332.6
+   ],
+   "triggerRadius": 22,
+   "enemy": "Spitter + Crawler",
+   "mix": {
+    "Spitter": 3,
+    "Crawler": 6
+   },
+   "count": 9,
+   "spawns": [
+    {
+     "kind": "catwalk",
+     "pos": [
+      336.5,
+      346.5
+     ],
+     "count": 3
+    },
+    {
+     "kind": "vent",
+     "pos": [
+      344.5,
+      310.6
+     ],
+     "count": 3
+    },
+    {
+     "kind": "vent",
+     "pos": [
+      366.5,
+      332.6
+     ],
+     "count": 3
+    }
+   ],
+   "pacing": "3 Spitters on catwalks, crawlers from vents; the open pit floor lets the player kite; CP1 right after."
+  },
+  {
+   "id": "E6",
+   "name": "Vat Burst",
+   "area": "A4",
+   "pathS": 820,
+   "trigger": [
+    336.3,
+    493.2
+   ],
+   "triggerRadius": 22,
+   "enemy": "Sporeling + Crawler",
+   "mix": {
+    "Sporeling": 8,
+    "Crawler": 4
+   },
+   "count": 12,
+   "spawns": [
+    {
+     "kind": "vat_burst",
+     "pos": [
+      336.3,
+      513.2
+     ],
+     "count": 4
+    },
+    {
+     "kind": "vat_burst",
+     "pos": [
+      336.3,
+      473.2
+     ],
+     "count": 4
+    },
+    {
+     "kind": "vent",
+     "pos": [
+      360.3,
+      493.2
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "vats burst on the walk through the first aisles: 8 Sporelings (poison clouds, short sight in the teal haze) and 4 crawlers; keep moving."
+  },
+  {
+   "id": "E7",
+   "name": "Carapace Row",
+   "area": "A4",
+   "pathS": 930,
+   "trigger": [
+    383.1,
+    560.1
+   ],
+   "triggerRadius": 24,
+   "enemy": "Carapace + Crawler",
+   "mix": {
+    "Carapace": 2,
+    "Crawler": 6
+   },
+   "count": 8,
+   "spawns": [
+    {
+     "kind": "aisle",
+     "pos": [
+      383.1,
+      582.1
+     ],
+     "count": 1
+    },
+    {
+     "kind": "aisle",
+     "pos": [
+      383.1,
+      538.1
+     ],
+     "count": 1
+    },
+    {
+     "kind": "vent",
+     "pos": [
+      409.1,
+      560.1
+     ],
+     "count": 6
+    }
+   ],
+   "pacing": "two Carapaces walk down the tank aisles toward the player (roll behind, rockets and shots to the back) with 6 crawlers on the flanks; the big open aisle is 12 m wide."
+  },
+  {
+   "id": "E8",
+   "name": "Lights Out",
+   "area": "A5",
+   "pathS": 1090,
+   "trigger": [
+    247.4,
+    639.9
+   ],
+   "triggerRadius": 14,
+   "enemy": "Stalker",
+   "mix": {
+    "Stalker": 3
+   },
+   "count": 3,
+   "spawns": [
+    {
+     "kind": "vent",
+     "pos": [
+      247.4,
+      651.9
+     ],
+     "count": 1
+    },
+    {
+     "kind": "vent",
+     "pos": [
+      247.4,
+      627.9
+     ],
+     "count": 2
+    }
+   ],
+   "pacing": "the security hub lights cut: 3 Stalkers lunge only when the strips flicker; short, then the CCTV room and CP2."
+  },
+  {
+   "id": "E9",
+   "name": "The Nest",
+   "area": "A6",
+   "pathS": 1345,
+   "trigger": [
+    64.5,
+    796.9
+   ],
+   "triggerRadius": 20,
+   "enemy": "Hollow",
+   "mix": {
+    "Hollow": 4
+   },
+   "count": 4,
+   "spawns": [
+    {
+     "kind": "patrol",
+     "pos": [
+      64.5,
+      808.9
+     ],
+     "count": 1
+    },
+    {
+     "kind": "patrol",
+     "pos": [
+      64.5,
+      782.9
+     ],
+     "count": 1
+    },
+    {
+     "kind": "patrol",
+     "pos": [
+      82.5,
+      796.9
+     ],
+     "count": 1
+    },
+    {
+     "kind": "patrol",
+     "pos": [
+      50.5,
+      796.9
+     ],
+     "count": 1
+    }
+   ],
+   "pacing": "the stealth gauntlet: 4 Hollows on 4 overlapping loops (H4-H7) across the open gallery; the duct D3 bypasses it entirely; a mistake becomes a fight in the open."
+  },
+  {
+   "id": "E10",
+   "name": "Glass Breaks",
+   "area": "A6",
+   "pathS": 1410,
+   "trigger": [
+    72.4,
+    853.2
+   ],
+   "triggerRadius": 22,
+   "enemy": "Crawler + Stalker",
+   "mix": {
+    "Crawler": 6,
+    "Stalker": 2
+   },
+   "count": 8,
+   "spawns": [
+    {
+     "kind": "case_burst",
+     "pos": [
+      79.4,
+      865.3
+     ],
+     "count": 3
+    },
+    {
+     "kind": "case_burst",
+     "pos": [
+      65.4,
+      841.1
+     ],
+     "count": 3
+    },
+    {
+     "kind": "vent",
+     "pos": [
+      90.4,
+      853.2
+     ],
+     "count": 2
+    }
+   ],
+   "pacing": "leaving the nest: the remaining specimen cases burst; 6 crawlers and 2 Stalkers; spread-out cases give 3 lanes."
+  },
+  {
+   "id": "E11",
+   "name": "Drain Hall Rush",
+   "area": "A7",
+   "pathS": 1650,
+   "trigger": [
+    287.3,
+    947.9
+   ],
+   "triggerRadius": 24,
+   "enemy": "Hollow + Crawler + Spitter",
+   "mix": {
+    "Hollow": 3,
+    "Crawler": 8,
+    "Spitter": 2
+   },
+   "count": 13,
+   "spawns": [
+    {
+     "kind": "patrol",
+     "pos": [
+      287.3,
+      969.9
+     ],
+     "count": 1
+    },
+    {
+     "kind": "patrol",
+     "pos": [
+      287.3,
+      925.9
+     ],
+     "count": 1
+    },
+    {
+     "kind": "patrol",
+     "pos": [
+      313.3,
+      947.9
+     ],
+     "count": 1
+    },
+    {
+     "kind": "outfall",
+     "pos": [
+      263.3,
+      947.9
+     ],
+     "count": 8
+    },
+    {
+     "kind": "balcony",
+     "pos": [
+      287.3,
+      975.9
+     ],
+     "count": 2
+    }
+   ],
+   "pacing": "the Valve puzzle under noise: 3 Hollows on loops H8-H10 hear each valve turn; crawlers pour from the outfalls when the gate opens."
+  },
+  {
+   "id": "E12",
+   "name": "The Rememberer",
+   "area": "A8",
+   "pathS": 1960,
+   "trigger": [
+    531.9,
+    1057.9
+   ],
+   "triggerRadius": 30,
+   "enemy": "Boss: The Rememberer + Mimic copies",
+   "mix": {
+    "Rememberer": 1,
+    "Mimic": 12
+   },
+   "count": 13,
+   "spawns": [
+    {
+     "kind": "boss",
+     "pos": [
+      531.9,
+      1057.9
+     ],
+     "count": 1
+    }
+   ],
+   "pacing": "boss fight in the Great Tank Hall; adds spawn in waves of 2-3 Mimic copies near the vats (12 over the fight); see Boss arena."
+  }
+ ],
+ "secrets": [
+  {
+   "id": "S1",
+   "type": "memory_shard",
+   "piece": "Memory_Shard 1",
+   "pos": [
+    240.3,
+    172.5
+   ],
+   "branch": "B1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S2",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    250.3,
+    152.5
+   ],
+   "branch": "B1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S3",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    379.8,
+    353.6
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S4",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    364.8,
+    333.6
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S5",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    379.8,
+    353.6
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S6",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    332.8,
+    476.1
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S7",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    347.8,
+    501.1
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S8",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    332.8,
+    476.1
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S9",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    347.8,
+    501.1
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S10",
+   "type": "memory_shard",
+   "piece": "Memory_Shard 2",
+   "pos": [
+    254.0,
+    682.0
+   ],
+   "branch": "B4",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S11",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    252.0,
+    668.0
+   ],
+   "branch": "B4",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S12",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    96.8,
+    892.6
+   ],
+   "branch": "B5",
+   "guardCrawlers": 3
+  },
+  {
+   "id": "S13",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    86.8,
+    880.6
+   ],
+   "branch": "B5",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S14",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    96.8,
+    892.6
+   ],
+   "branch": "B5",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S15",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    470,
+    440
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S16",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    440,
+    640
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S17",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    490,
+    560
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S18",
+   "type": "scrap_cache",
+   "piece": "Scrap cache (Duct D1)",
+   "pos": [
+    241,
+    175
+   ],
+   "branch": "D1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S19",
+   "type": "scrap_cache",
+   "piece": "Scrap cache (Duct D2)",
+   "pos": [
+    370,
+    252
+   ],
+   "branch": "D2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S20",
+   "type": "ember",
+   "piece": "Ember_Orb (Duct D3)",
+   "pos": [
+    78,
+    864
+   ],
+   "branch": "D3",
+   "guardCrawlers": 0
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "LM1",
+   "type": "lift",
+   "name": "Elevator cage",
+   "pos": [
+    -38,
+    -4
+   ],
+   "note": "Wire cage on the shaft with a red alarm sweep: the start frame",
+   "area": "A1"
+  },
+  {
+   "id": "LM2",
+   "type": "skylight",
+   "name": "Shattered skylight frame",
+   "pos": [
+    241,
+    150
+   ],
+   "note": "Skylight lattice above the flooded atrium, moonless cyan lamps below",
+   "area": "A2"
+  },
+  {
+   "id": "LM3",
+   "type": "pumps",
+   "name": "Pump tower",
+   "pos": [
+    370,
+    310
+   ],
+   "note": "Three giant pumps and a steam stack with a red beacon; heard before seen",
+   "area": "A3"
+  },
+  {
+   "id": "LM4",
+   "type": "tank",
+   "name": "Great Tank glow",
+   "pos": [
+    370,
+    560
+   ],
+   "note": "A teal glow beyond the south wall of the tank farm: the goal, visible from A4 through A7",
+   "area": "A4"
+  },
+  {
+   "id": "LM5",
+   "type": "cctv",
+   "name": "CCTV wall glow",
+   "pos": [
+    196,
+    661
+   ],
+   "note": "Cyan monitor glow through the security windows",
+   "area": "A5"
+  },
+  {
+   "id": "LM6",
+   "type": "nest",
+   "name": "Nest glow",
+   "pos": [
+    78,
+    818
+   ],
+   "note": "Pale white nest glow in the gallery",
+   "area": "A6"
+  },
+  {
+   "id": "LM7",
+   "type": "gate",
+   "name": "Flood gate beacon",
+   "pos": [
+    370,
+    960
+   ],
+   "note": "Red beacon over the Blast_Door_Large",
+   "area": "A7"
+  },
+  {
+   "id": "LM8",
+   "type": "boss",
+   "name": "Giant tank",
+   "pos": [
+    570,
+    1060
+   ],
+   "note": "32 m glass cylinder with the nest inside, the boss arena centre",
+   "area": "A8"
+  }
+ ],
+ "heightFeatures": [
+  {
+   "id": "H1",
+   "name": "Atrium stairs (A1/A2)",
+   "pos": [
+    73.5,
+    40.2
+   ],
+   "desc": "stairs down 0 to -4 over 24 m, 5 Stair_Run_8m abreast (40 m); vantage reveals the atrium and its Hollow",
+   "pathRange": "path s 70-110"
+  },
+  {
+   "id": "H2",
+   "name": "Pump catwalk network (A3)",
+   "pos": [
+    359.0,
+    282.1
+   ],
+   "desc": "optional catwalks at -1.5 (2.5 m above the water) with Catwalk_Stairs; dry but clanging; main line is the floor",
+   "pathRange": "path s 540-620"
+  },
+  {
+   "id": "H3",
+   "name": "Tank farm descent (A4)",
+   "pos": [
+    368.8,
+    455.8
+   ],
+   "desc": "ramp down -4 to -6 over 30 m, 6 Ramp_Floor_8m abreast; vantage: the Great Tank glow",
+   "pathRange": "path s 760-800"
+  },
+  {
+   "id": "H4",
+   "name": "Security stairs (A4/A5)",
+   "pos": [
+    309.2,
+    607.2
+   ],
+   "desc": "stairs up -6 to -2 over 40 m, 5 abreast, into the dry block",
+   "pathRange": "path s 1000-1060"
+  },
+  {
+   "id": "H5",
+   "name": "Gallery steps (A6)",
+   "pos": [
+    57.7,
+    831.2
+   ],
+   "desc": "2 low steps, -2 to -2.6 into the sunken gallery floor",
+   "pathRange": "path s 1370-1385"
+  },
+  {
+   "id": "H6",
+   "name": "Drain Hall descent (A7)",
+   "pos": [
+    248.8,
+    937.2
+   ],
+   "desc": "long ramp -2.6 to -8 over 60 m, 6 abreast; the loud outfalls ahead",
+   "pathRange": "path s 1590-1660"
+  },
+  {
+   "id": "H7",
+   "name": "Arena ring (A8)",
+   "pos": [
+    541.5,
+    1086.0
+   ],
+   "desc": "arena floor -8; the catwalk ring at -5 reached by 4 gangway ramps; vantage from the ring over the whole hall",
+   "pathRange": "path s 1930-2040"
+  }
+ ],
+ "storyBeats": [
+  {
+   "id": "SB1",
+   "pathS": 0,
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "text": "Kai rides the wire elevator down from the outpost's shaft; the sign 'SUBLEVEL 4 - XENOBIOLOGY ANNEX'; the HUD still shows comms jammed; an automated voice repeats the flood protocol; Kai: 'Lyra's tracks led down here.'"
+  },
+  {
+   "id": "SB2",
+   "pathS": 90,
+   "pos": [
+    73.5,
+    40.2
+   ],
+   "text": "The stairs: the water begins (knee-deep). Prompt: 'Water slows you and splashes carry.'"
+  },
+  {
+   "id": "SB3",
+   "pathS": 240,
+   "pos": [
+    197.6,
+    94.8
+   ],
+   "text": "First Hollow: prompt 'Hollows are blind - they hunt by sound. Walk slowly (hold the slow-walk stick) to stay quiet, or fight.' Kai whispers: 'What the hell is that?'"
+  },
+  {
+   "id": "SB4",
+   "pathS": 420,
+   "pos": [
+    325.9,
+    166.1
+   ],
+   "text": "Quiet beat: the pump hall thunder; a pump-room log: 'The specimens strip the wrecks first... the queen wears what it remembers.' (links to Ch2, misdirection about Lyra copies)."
+  },
+  {
+   "id": "SB5",
+   "pathS": 560,
+   "pos": [
+    359.0,
+    282.1
+   ],
+   "text": "Pump Control Booth: a Memory_Shard-free log screen; a Valve_Wheel_Lure demo: turning it makes a loud hiss at the far end, Hollows turn toward it (the lure tutorial)."
+  },
+  {
+   "id": "SB6",
+   "pathS": 780,
+   "pos": [
+    362.2,
+    463.3
+   ],
+   "text": "Tank Farm: the first sight of the Tank_Giant_Central glow beyond the south wall; Kai: 'What are they growing down here?'"
+  },
+  {
+   "id": "SB7",
+   "pathS": 990,
+   "pos": [
+    337.1,
+    596.2
+   ],
+   "text": "Quiet beat after the tanks: a long walk across the flooded channels, rows of empty vats, hive growth; the alarm fades behind."
+  },
+  {
+   "id": "SB8",
+   "pathS": 1146,
+   "pos": [
+    195.6,
+    661.1
+   ],
+   "text": "CCTV ROOM: 12 monitors, heavy static. Eleven show flooded halls and Hollows; one tuned feed shows a rescue team in snow lifting a body bag at a wreck (the crashed ship is only debris and static; timestamp garbled). Kai: 'Is that... Lyra's team?' and, quieter, 'Is that her?' (the player fears Lyra is dead). The monitors are shown water damaged to cover the static."
+  },
+  {
+   "id": "SB9",
+   "pathS": 1192,
+   "pos": [
+    154.2,
+    677.2
+   ],
+   "text": "CP2 in the Security Block; a Lyra Memory_Shard in the break room (B4): a memory of Lyra's laugh."
+  },
+  {
+   "id": "SB10",
+   "pathS": 1320,
+   "pos": [
+    75.9,
+    776.1
+   ],
+   "text": "Specimen Gallery: the PA speakers whisper 'Kai...' in Lyra's voice; Kai hesitates; the nest in front. (Rememberer's lure)"
+  },
+  {
+   "id": "SB11",
+   "pathS": 1600,
+   "pos": [
+    239.4,
+    934.0
+   ],
+   "text": "Drain Hall: the PA speaks clearly: 'Kai. I'm here. Come to the tank hall.' Kai: 'Not again.' (He suspects a trap but goes.) The 3 valves puzzle begins."
+  },
+  {
+   "id": "SB12",
+   "pathS": 1780,
+   "pos": [
+    399.7,
+    942.8
+   ],
+   "text": "Flood gate opens: vantage onto the Great Tank Hall: the giant tank, a pale figure standing inside the glass, in Lyra's silhouette."
+  },
+  {
+   "id": "SB13",
+   "pathS": 1930,
+   "pos": [
+    520.4,
+    1031.1
+   ],
+   "text": "Boss intro cutscene: the Rememberer unfolds from the tank wearing Lyra's face and voice: 'You came back.' She lowers her mask over her face; the fight begins."
+  },
+  {
+   "id": "SB14",
+   "pathS": 2000,
+   "pos": [
+    549.8,
+    1091.5
+   ],
+   "text": "At 33% of the boss HP (Phase 3): the Rememberer whispers in Lyra's voice: 'She's not coming back for you.' (heard as: Lyra is dead; true meaning: she came back for his body)."
+  },
+  {
+   "id": "SB15",
+   "pathS": 2040,
+   "pos": [
+    583.2,
+    1113.5
+   ],
+   "text": "Boss death: Ember burst (4 Ember_Orb), the tank water drains, the service lift rises; Kai alone: 'Keep going. The crater.' Level end (next: Ch8 Last Light)."
+  }
+ ],
+ "rooms": [
+  {
+   "id": "R1",
+   "area": "A1",
+   "name": "Elevator Cage Platform",
+   "short": "Lift",
+   "centre": [
+    18.1,
+    -3.4
+   ],
+   "size": [
+    26,
+    26
+   ],
+   "floorY": 0,
+   "note": "Start platform around Elevator_Cage; CP0 workbench beside it."
+  },
+  {
+   "id": "R2",
+   "area": "A3",
+   "name": "Pump Control Booth",
+   "short": "Control Booth",
+   "centre": [
+    398.6,
+    303.4
+   ],
+   "size": [
+    28,
+    20
+   ],
+   "floorY": -1.5,
+   "note": "Catwalk-level office above the pump pit; log terminal and a Valve_Wheel_Lure; reached by Catwalk_Stairs."
+  },
+  {
+   "id": "R3",
+   "area": "A5",
+   "name": "Security Hub",
+   "short": "Security Hub",
+   "centre": [
+    240,
+    640
+   ],
+   "size": [
+    44,
+    34
+   ],
+   "floorY": -2,
+   "note": "Map table and terminals, 2 doors W/E; E8 Stalkers cut the lights here."
+  },
+  {
+   "id": "R4",
+   "area": "A5",
+   "name": "CCTV Room",
+   "short": "CCTV Room",
+   "centre": [
+    190,
+    664
+   ],
+   "size": [
+    36,
+    28
+   ],
+   "floorY": -2,
+   "note": "The wall of 12 monitors (CCTV_Monitor_Wall); body-bag footage beat SB8; doors N and S (8 m)."
+  },
+  {
+   "id": "R5",
+   "area": "A5",
+   "name": "Break Room",
+   "short": "Break",
+   "centre": [
+    240,
+    685
+   ],
+   "size": [
+    30,
+    24
+   ],
+   "floorY": -2,
+   "note": "Bunks, kettle, a Memory_Shard in a drawer (B4 side)."
+  },
+  {
+   "id": "R6",
+   "area": "A5",
+   "name": "Server Closet",
+   "short": "Closet",
+   "centre": [
+    183,
+    630
+   ],
+   "size": [
+    20,
+    18
+   ],
+   "floorY": -2,
+   "note": "Hardware closet, scrap cache; Vent_Grate_Entrance to the Gallery duct D3."
+  },
+  {
+   "id": "R7",
+   "area": "A6",
+   "name": "Cold Store",
+   "short": "Cold Store",
+   "centre": [
+    87.2,
+    837.0
+   ],
+   "size": [
+    30,
+    24
+   ],
+   "floorY": -2,
+   "note": "Side room with scrap (B5); guarded by 3 hidden crawlers."
+  },
+  {
+   "id": "R8",
+   "area": "A7",
+   "name": "Valve Gallery",
+   "short": "Valve Gallery",
+   "centre": [
+    288.9,
+    904.8
+   ],
+   "size": [
+    36,
+    24
+   ],
+   "floorY": -8,
+   "note": "Raised gallery with the 3 drain valves V1-V3 (see Flood gate puzzle)."
+  }
+ ],
+ "boundaries": {
+  "outerRing": {
+   "centre": [
+    286.6,
+    556.8
+   ],
+   "outline": [
+    [
+     977.8,
+     556.8
+    ],
+    [
+     1000.4,
+     619.2
+    ],
+    [
+     1019.7,
+     686.0
+    ],
+    [
+     1035.1,
+     757.3
+    ],
+    [
+     1046.1,
+     833.2
+    ],
+    [
+     1051.3,
+     913.4
+    ],
+    [
+     1049.9,
+     997.4
+    ],
+    [
+     1019.1,
+     1069.7
+    ],
+    [
+     976.9,
+     1136.0
+    ],
+    [
+     926.6,
+     1196.7
+    ],
+    [
+     869.8,
+     1251.8
+    ],
+    [
+     807.7,
+     1300.9
+    ],
+    [
+     741.0,
+     1343.7
+    ],
+    [
+     670.6,
+     1380.2
+    ],
+    [
+     597.1,
+     1409.9
+    ],
+    [
+     521.2,
+     1432.3
+    ],
+    [
+     443.5,
+     1446.8
+    ],
+    [
+     365.0,
+     1452.7
+    ],
+    [
+     286.6,
+     1448.3
+    ],
+    [
+     210.5,
+     1426.5
+    ],
+    [
+     138.8,
+     1394.9
+    ],
+    [
+     72.1,
+     1357.2
+    ],
+    [
+     11.1,
+     1313.7
+    ],
+    [
+     -43.9,
+     1265.5
+    ],
+    [
+     -92.7,
+     1213.6
+    ],
+    [
+     -135.2,
+     1159.2
+    ],
+    [
+     -171.8,
+     1103.0
+    ],
+    [
+     -202.8,
+     1046.1
+    ],
+    [
+     -228.6,
+     989.0
+    ],
+    [
+     -250.7,
+     932.9
+    ],
+    [
+     -275.4,
+     881.2
+    ],
+    [
+     -297.6,
+     829.2
+    ],
+    [
+     -312.6,
+     774.8
+    ],
+    [
+     -344.3,
+     725.8
+    ],
+    [
+     -377.8,
+     673.9
+    ],
+    [
+     -408.6,
+     617.6
+    ],
+    [
+     -435.7,
+     556.8
+    ],
+    [
+     -458.2,
+     491.6
+    ],
+    [
+     -474.9,
+     422.5
+    ],
+    [
+     -485.2,
+     349.9
+    ],
+    [
+     -489.0,
+     274.5
+    ],
+    [
+     -486.0,
+     196.5
+    ],
+    [
+     -476.1,
+     116.4
+    ],
+    [
+     -460.4,
+     33.7
+    ],
+    [
+     -419.2,
+     -35.5
+    ],
+    [
+     -367.6,
+     -97.5
+    ],
+    [
+     -309.6,
+     -153.7
+    ],
+    [
+     -246.0,
+     -203.8
+    ],
+    [
+     -177.8,
+     -247.6
+    ],
+    [
+     -105.8,
+     -284.8
+    ],
+    [
+     -30.7,
+     -314.9
+    ],
+    [
+     47.0,
+     -337.3
+    ],
+    [
+     126.5,
+     -351.1
+    ],
+    [
+     206.8,
+     -355.7
+    ],
+    [
+     286.6,
+     -350.9
+    ],
+    [
+     364.8,
+     -337.1
+    ],
+    [
+     440.2,
+     -314.3
+    ],
+    [
+     511.5,
+     -282.5
+    ],
+    [
+     577.4,
+     -242.1
+    ],
+    [
+     636.7,
+     -194.1
+    ],
+    [
+     689.3,
+     -140.7
+    ],
+    [
+     734.6,
+     -83.0
+    ],
+    [
+     772.4,
+     -22.2
+    ],
+    [
+     802.6,
+     40.8
+    ],
+    [
+     825.3,
+     104.7
+    ],
+    [
+     840.7,
+     168.7
+    ],
+    [
+     849.0,
+     232.0
+    ],
+    [
+     851.1,
+     293.5
+    ],
+    [
+     872.7,
+     343.4
+    ],
+    [
+     898.8,
+     392.7
+    ],
+    [
+     926.4,
+     443.9
+    ],
+    [
+     952.9,
+     498.5
+    ]
+   ],
+   "piece": "Backdrop_Cavern_Rim_Segment",
+   "segmentCount": 327,
+   "note": "Always >= 200 m from any playable point; double layer, darkness and fog hide it; the far side is the underground facility's outer concrete shell (Backdrop_Concrete_Wall_Segment) and cavern rock."
+  },
+  "perArea": {
+   "A1": "Hall_Wall_Straight/Corner ring 55-60 m off the line with Hall_Pillar_Square rows; the only exits are the east stairs (8 m x 5 abreast) and the north doorframe (D2, closed); beyond the walls: Backdrop_Concrete_Wall_Segment and cavern rim.",
+   "A2": "Hall_Wall ring and Glass_Wall_Intact windows 60+ m off the line (west and north); south: collapsed ceiling debris heap and deep black water (impassable decor, no void: water plane continues under the dark); east: Pillar row and the doorframe to the Pump Hall.",
+   "A3": "Walls 60 m off with pipe forests (Pipe_Cluster_Large) and Hall_Wall; west side: the control booth and a stack of Boiler_Tank; south: a tank wall (Tank_Large row) before the Tank Farm; east: a pump wall; all dense.",
+   "A4": "Tank rows form soft walls; outer wall: Hall_Wall_Tall_Backdrop and Pipe_Cluster_Large banks 60+ m off; hive growth and rubble close the corners; no void: the far tank rows continue as Backdrop_Pillar_Far and Backdrop_Pipe_Bundle_Far into fog.",
+   "A5": "Hall_Wall shells with 3 m fader; windows (Glass_Wall_Intact) show the dark flooded halls (no void: water plane and far walls continue); two doors, W and E (both 8 m wide).",
+   "A6": "Glass_Wall_Broken rows and the specimen cases form the walls 55-60 m off; north: the Cold Store and a Hall_Wall tier; south: the drain-hall approach pipe forest; Hive_Tendrils grow over broken glass; no void: the dark halls continue behind glass.",
+   "A7": "Walls: Hall_Wall_Tall_Backdrop 60+ m off with outfall pipes (Pipe_Cluster_Large); north and south: Tank_Large banks and rubble; the flood gate wall at the east; beyond: the Great Tank Hall; no void.",
+   "A8": "Hall_Wall_Tall_Backdrop ring at r 60-65 with Hall_Pillar_Round rows; the catwalk ring at r 48-56; the west door (flood gate) and the north service lift; beyond the wall: dark concrete and pipe bundles in fog."
+  }
+ },
+ "backdrop": {
+  "groundTile": {
+   "piece": "Backdrop_Cavern_Rock_Tile_32",
+   "approxCount": 800,
+   "rule": "grid 32 m, every tile within 130 m of the playable region; beyond that a far ground plane."
+  },
+  "mesas": [
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     -143.5,
+     713.3
+    ]
+   },
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     -42.2,
+     1126.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     -281.6,
+     507.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     286.6,
+     1258.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Pipe_Bundle_Far",
+    "pos": [
+     -150.3,
+     595.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     50.3,
+     1206.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Pipe_Bundle_Far",
+    "pos": [
+     781.8,
+     141.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     48.8,
+     1066.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     -205.6,
+     688.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Pipe_Bundle_Far",
+    "pos": [
+     796.1,
+     1164.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     663.4,
+     419.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     -380.7,
+     171.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     590.6,
+     -95.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Pipe_Bundle_Far",
+    "pos": [
+     870.5,
+     453.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     84.1,
+     -199.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Pipe_Bundle_Far",
+    "pos": [
+     -121.3,
+     899.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Pipe_Bundle_Far",
+    "pos": [
+     353.3,
+     1318.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     932.0,
+     613.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     873.4,
+     895.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Pipe_Bundle_Far",
+    "pos": [
+     -268.2,
+     1.9
+    ]
+   },
+   {
+    "piece": "Backdrop_Pipe_Bundle_Far",
+    "pos": [
+     595.9,
+     188.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Pipe_Bundle_Far",
+    "pos": [
+     721.2,
+     38.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Pipe_Bundle_Far",
+    "pos": [
+     728.0,
+     556.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     908.1,
+     723.3
+    ]
+   },
+   {
+    "piece": "Backdrop_Pipe_Bundle_Far",
+    "pos": [
+     515.6,
+     65.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Pillar_Far",
+    "pos": [
+     340.8,
+     1176.6
+    ]
+   }
+  ],
+  "fog": {
+   "color": "#0b1220",
+   "startM": 25,
+   "endM": 120,
+   "note": "Dark blue-black fog, low teal fog over the water in A4/A7; red alarm light scatters in it; camera far plane 180 m."
+  },
+  "skybox": "no sky: the camera never sees the ceiling (roof hidden); the global light is red alarm sweeps and cyan lamps; Directional light off, ambient dark blue."
+ },
+ "dressingTotals": {
+  "Hall_Wall_Straight_A": 217,
+  "Hall_Wall_Straight_B": 217,
+  "Hall_Wall_Corner_In": 107,
+  "Hall_Wall_Corner_Out": 103,
+  "Hall_Wall_End": 10,
+  "Hall_Pillar_Square": 30,
+  "Doorframe_Large": 13,
+  "Stair_Run_8m": 10,
+  "Balcony_Rail_8m": 50,
+  "Floor_Tile_Lab_16": 134,
+  "Floor_Tile_Wet_16": 210,
+  "Elevator_Cage": 1,
+  "Alarm_Light_Rotating": 34,
+  "Alarm_Siren": 2,
+  "Emergency_Strip_Red": 100,
+  "Light_Hall_Fluorescent": 52,
+  "Floodlight_Post": 8,
+  "Checkpoint_Workbench": 2,
+  "Drip_Source": 54,
+  "Debris_Papers_Floating": 470,
+  "Debris_Chair_Overturned": 58,
+  "Desk_Sunken": 47,
+  "Locker_Row_Rusted": 7,
+  "Supply_Crate": 53,
+  "Supply_Barrel": 29,
+  "Debris_Rubble_A": 343,
+  "Debris_Rubble_B": 506,
+  "Debris_Wire_Bundle": 222,
+  "Spark_Source": 30,
+  "Vent_Grate_Entrance": 14,
+  "Terminal_Console_Sunken": 7,
+  "Pipe_Vertical_6m": 156,
+  "Hanging_Cable_Loop": 45,
+  "Camera_Dome_Ceiling": 7,
+  "Shelf_Metal_Rusted": 7,
+  "Debris_Lab_Equipment": 108,
+  "Pipe_Leak_Spray": 37,
+  "Water_Plane_Large": 21,
+  "Water_Plane_Edge_Foam": 82,
+  "Floor_Tile_Sunken_16": 305,
+  "Platform_Slab_8x8": 10,
+  "Debris_Ceiling_Slab": 14,
+  "Hall_Pillar_Round": 36,
+  "Glass_Wall_Intact": 16,
+  "Glass_Shard_Cluster": 48,
+  "Lamp_Underwater_Cyan": 42,
+  "Floodlight_Hall_Wall": 4,
+  "Debris_Crate_Wet": 238,
+  "Splash_Ring_Decal": 205,
+  "Steam_Vent": 13,
+  "Vent_Duct_Straight_8m": 42,
+  "Vent_Duct_Corner": 12,
+  "Vent_Duct_Junction": 1,
+  "Pump_Station": 9,
+  "Pump_Small": 14,
+  "Pipe_Cluster_Large": 135,
+  "Pipe_Straight_8m": 232,
+  "Pipe_Corner": 111,
+  "Valve_Wheel_Lure": 8,
+  "Boiler_Tank": 5,
+  "Generator_Flooded": 4,
+  "Catwalk_Straight_8m": 58,
+  "Catwalk_Corner": 18,
+  "Catwalk_Junction": 7,
+  "Catwalk_Stairs": 9,
+  "Catwalk_Support": 76,
+  "Catwalk_Platform_8x8": 9,
+  "Gangway_Ramp_8m": 12,
+  "Floor_Tile_Grate_16": 181,
+  "Tank_Large": 32,
+  "Tank_Pipe_Manifold": 14,
+  "Tank_Vat_Small": 16,
+  "Tank_Vat_Broken": 8,
+  "Tank_Row_Cradle": 12,
+  "Specimen_Cylinder": 16,
+  "Hive_Tendrils": 48,
+  "Hive_Egg_Cluster": 16,
+  "Hive_Pod_Tall": 12,
+  "Hive_Growth_Wall": 32,
+  "Spore_Vent": 9,
+  "Hall_Wall_Tall_Backdrop": 97,
+  "Door_Sliding_Wide": 4,
+  "CCTV_Monitor_Wall": 1,
+  "CCTV_Monitor_Single": 8,
+  "CCTV_Desk": 5,
+  "Security_Chair": 40,
+  "Bunk_Bed_Rusted": 4,
+  "Glass_Wall_Broken_A": 14,
+  "Glass_Wall_Broken_B": 14,
+  "Specimen_Case_Large": 18,
+  "Hollow_Nest_Mound": 8,
+  "Lab_Bench_Sunken": 8,
+  "Blast_Door_Large": 2,
+  "Ramp_Floor_8m": 8,
+  "Water_Fall_Pipe": 8,
+  "Tank_Giant_Central": 1,
+  "Tank_Giant_Base_Ring": 1,
+  "Lift_Service_North": 1
+ },
+ "kitNeeds": [
+  {
+   "category": "Architecture",
+   "piece": "Hall_Wall_Straight_A",
+   "sizeM": "8x0.8x7",
+   "triBudget": "1000",
+   "note": "Concrete hall wall segment, 3 m lower part fades when it blocks the camera (separate _Top mesh not needed: single mesh with vertex-alpha ramp)"
+  },
+  {
+   "category": "Architecture",
+   "piece": "Hall_Wall_Straight_B",
+   "sizeM": "8x0.8x7",
+   "triBudget": "1000",
+   "note": "Variant B with pipe stubs and stains"
+  },
+  {
+   "category": "Architecture",
+   "piece": "Hall_Wall_Corner_In",
+   "sizeM": "8x8x7",
+   "triBudget": "1000",
+   "note": "Inner corner"
+  },
+  {
+   "category": "Architecture",
+   "piece": "Hall_Wall_Corner_Out",
+   "sizeM": "8x8x7",
+   "triBudget": "1000",
+   "note": "Outer corner"
+  },
+  {
+   "category": "Architecture",
+   "piece": "Hall_Wall_End",
+   "sizeM": "4x0.8x7",
+   "triBudget": "700",
+   "note": "Wall end / doorway jamb"
+  },
+  {
+   "category": "Architecture",
+   "piece": "Hall_Wall_Tall_Backdrop",
+   "sizeM": "8x0.8x16",
+   "triBudget": "900",
+   "note": "Tall far hall wall for the big halls (tank hall, atrium)"
+  },
+  {
+   "category": "Architecture",
+   "piece": "Hall_Pillar_Square",
+   "sizeM": "2x2x8",
+   "triBudget": "300",
+   "note": "Square concrete pillar with cable stubs"
+  },
+  {
+   "category": "Architecture",
+   "piece": "Hall_Pillar_Round",
+   "sizeM": "2.4x2.4x10",
+   "triBudget": "400",
+   "note": "Round pillar, tank hall"
+  },
+  {
+   "category": "Architecture",
+   "piece": "Doorframe_Large",
+   "sizeM": "8x1x5",
+   "triBudget": "400",
+   "note": "Open frame, 8 m wide (never 1-2 m gaps)"
+  },
+  {
+   "category": "Architecture",
+   "piece": "Blast_Door_Large",
+   "sizeM": "10x1x6",
+   "triBudget": "800",
+   "note": "Big blast door; open and closed state meshes (flood gate and boss entry)"
+  },
+  {
+   "category": "Architecture",
+   "piece": "Door_Sliding_Wide",
+   "sizeM": "6x0.4x3.5",
+   "triBudget": "300",
+   "note": "Interior sliding door, closed/open/stuck variants"
+  },
+  {
+   "category": "Architecture",
+   "piece": "Stair_Run_8m",
+   "sizeM": "8x4x3",
+   "triBudget": "600",
+   "note": "Stairs into water; 5 abreast"
+  },
+  {
+   "category": "Architecture",
+   "piece": "Balcony_Rail_8m",
+   "sizeM": "8x0.4x1.1",
+   "triBudget": "150",
+   "note": "Rail for balconies and catwalk edges"
+  },
+  {
+   "category": "Architecture",
+   "piece": "Ladder_Wall",
+   "sizeM": "1x0.3x4",
+   "triBudget": "100",
+   "note": "Wall ladder prop"
+  },
+  {
+   "category": "Floors",
+   "piece": "Floor_Tile_Lab_16",
+   "sizeM": "16x16x0.3",
+   "triBudget": "250",
+   "note": "Lab floor tile, 3 vertex-colour variants"
+  },
+  {
+   "category": "Floors",
+   "piece": "Floor_Tile_Grate_16",
+   "sizeM": "16x16x0.3",
+   "triBudget": "400",
+   "note": "Metal grating floor (also used as drain cover)"
+  },
+  {
+   "category": "Floors",
+   "piece": "Floor_Tile_Wet_16",
+   "sizeM": "16x16x0.3",
+   "triBudget": "250",
+   "note": "Wet dark floor tile, puddles by vertex colour"
+  },
+  {
+   "category": "Floors",
+   "piece": "Floor_Tile_Sunken_16",
+   "sizeM": "16x16x0.3",
+   "triBudget": "250",
+   "note": "Lower flooded floor tile, 0.5 m deeper"
+  },
+  {
+   "category": "Floors",
+   "piece": "Ramp_Floor_8m",
+   "sizeM": "8x8x2.5",
+   "triBudget": "400",
+   "note": "Ramp slab (6 abreast on the drain hall descent)"
+  },
+  {
+   "category": "Floors",
+   "piece": "Platform_Slab_8x8",
+   "sizeM": "8x8x0.8",
+   "triBudget": "300",
+   "note": "Dry island / platform slab"
+  },
+  {
+   "category": "Water",
+   "piece": "Water_Plane_Large",
+   "sizeM": "64x64x0",
+   "triBudget": "200",
+   "note": "Flat water mesh (subdivided 8x8) with Water_Knee material: dark teal, alpha 0.55, a scrolling-normal-free flat shading; collider tag Water_Knee"
+  },
+  {
+   "category": "Water",
+   "piece": "Water_Plane_Edge_Foam",
+   "sizeM": "8x1x0.02",
+   "triBudget": "60",
+   "note": "Foam strip decal at water edges"
+  },
+  {
+   "category": "Water",
+   "piece": "Splash_Ring_Decal",
+   "sizeM": "2x2x0.02",
+   "triBudget": "40",
+   "note": "Ring decal for splash anchors"
+  },
+  {
+   "category": "Water",
+   "piece": "Water_Fall_Pipe",
+   "sizeM": "1.5x1.5x7",
+   "triBudget": "150",
+   "note": "Falling water from a pipe, particle anchor"
+  },
+  {
+   "category": "Water",
+   "piece": "Drip_Source",
+   "sizeM": "0.3x0.3x0.3",
+   "triBudget": "50",
+   "note": "Ceiling drip anchor (positional audio)"
+  },
+  {
+   "category": "Water",
+   "piece": "Lamp_Underwater_Cyan",
+   "sizeM": "0.6x0.6x0.6",
+   "triBudget": "80",
+   "note": "Submerged lamp (Glow_Cyan)"
+  },
+  {
+   "category": "Tanks",
+   "piece": "Tank_Large",
+   "sizeM": "10x10x12",
+   "triBudget": "1500",
+   "note": "Cylindrical storage tank (rows in the tank farm)"
+  },
+  {
+   "category": "Tanks",
+   "piece": "Tank_Vat_Small",
+   "sizeM": "4x4x4",
+   "triBudget": "600",
+   "note": "Small vat, intact (cover)"
+  },
+  {
+   "category": "Tanks",
+   "piece": "Tank_Vat_Broken",
+   "sizeM": "4x4x4",
+   "triBudget": "700",
+   "note": "Burst vat, glass shards (E6 source)"
+  },
+  {
+   "category": "Tanks",
+   "piece": "Tank_Giant_Central",
+   "sizeM": "32x32x24",
+   "triBudget": "3500",
+   "note": "Boss tank: giant glass cylinder with a hollowed core (see Boss arena); separate Tank_Giant_Glass mesh (alpha) and frame"
+  },
+  {
+   "category": "Tanks",
+   "piece": "Tank_Giant_Base_Ring",
+   "sizeM": "40x40x1.5",
+   "triBudget": "1200",
+   "note": "Base platform around the giant tank"
+  },
+  {
+   "category": "Tanks",
+   "piece": "Tank_Row_Cradle",
+   "sizeM": "8x3x1",
+   "triBudget": "300",
+   "note": "Cradle for tank rows"
+  },
+  {
+   "category": "Tanks",
+   "piece": "Tank_Pipe_Manifold",
+   "sizeM": "6x6x3",
+   "triBudget": "500",
+   "note": "Manifold between tanks"
+  },
+  {
+   "category": "Tanks",
+   "piece": "Specimen_Cylinder",
+   "sizeM": "2x2x3",
+   "triBudget": "300",
+   "note": "Glass specimen cylinder (empty)"
+  },
+  {
+   "category": "Tanks",
+   "piece": "Specimen_Case_Large",
+   "sizeM": "3x2x3",
+   "triBudget": "500",
+   "note": "Broken specimen case for the gallery (glass walls partly gone)"
+  },
+  {
+   "category": "Pipes",
+   "piece": "Pipe_Straight_8m",
+   "sizeM": "1x8x1",
+   "triBudget": "100",
+   "note": "Pipe run"
+  },
+  {
+   "category": "Pipes",
+   "piece": "Pipe_Corner",
+   "sizeM": "2x2x1",
+   "triBudget": "150",
+   "note": "Pipe elbow"
+  },
+  {
+   "category": "Pipes",
+   "piece": "Pipe_Vertical_6m",
+   "sizeM": "1x1x6",
+   "triBudget": "100",
+   "note": "Vertical pipe"
+  },
+  {
+   "category": "Pipes",
+   "piece": "Pipe_Cluster_Large",
+   "sizeM": "8x4x4",
+   "triBudget": "400",
+   "note": "Cluster of pipes (pipe forest, cover)"
+  },
+  {
+   "category": "Pipes",
+   "piece": "Pipe_Leak_Spray",
+   "sizeM": "1x1x2",
+   "triBudget": "100",
+   "note": "Leak anchor with spray particle"
+  },
+  {
+   "category": "Pipes",
+   "piece": "Pump_Station",
+   "sizeM": "4x3x3",
+   "triBudget": "600",
+   "note": "Big pump, low cover (boss arena cover too)"
+  },
+  {
+   "category": "Pipes",
+   "piece": "Pump_Small",
+   "sizeM": "1.5x1x1.2",
+   "triBudget": "250",
+   "note": "Small pump"
+  },
+  {
+   "category": "Pipes",
+   "piece": "Valve_Wheel_Lure",
+   "sizeM": "1x1x1.5",
+   "triBudget": "150",
+   "note": "Interactive valve wheel: creates a loud hiss (noise lure and drain puzzle)"
+  },
+  {
+   "category": "Pipes",
+   "piece": "Generator_Flooded",
+   "sizeM": "3x2x2",
+   "triBudget": "450",
+   "note": "Half-flooded generator"
+  },
+  {
+   "category": "Pipes",
+   "piece": "Boiler_Tank",
+   "sizeM": "4x4x5",
+   "triBudget": "600",
+   "note": "Boiler"
+  },
+  {
+   "category": "Catwalks",
+   "piece": "Catwalk_Straight_8m",
+   "sizeM": "8x2.4x0.3",
+   "triBudget": "300",
+   "note": "Steel catwalk 2.4 m wide (clanks: noise x1.5)"
+  },
+  {
+   "category": "Catwalks",
+   "piece": "Catwalk_Corner",
+   "sizeM": "3x3x0.3",
+   "triBudget": "300",
+   "note": "Corner"
+  },
+  {
+   "category": "Catwalks",
+   "piece": "Catwalk_Junction",
+   "sizeM": "3x3x0.3",
+   "triBudget": "350",
+   "note": "T-junction"
+  },
+  {
+   "category": "Catwalks",
+   "piece": "Catwalk_Stairs",
+   "sizeM": "4x2.4x3",
+   "triBudget": "400",
+   "note": "Stairs"
+  },
+  {
+   "category": "Catwalks",
+   "piece": "Catwalk_Support",
+   "sizeM": "1x1x5",
+   "triBudget": "100",
+   "note": "Support leg"
+  },
+  {
+   "category": "Catwalks",
+   "piece": "Catwalk_Platform_8x8",
+   "sizeM": "8x8x0.3",
+   "triBudget": "400",
+   "note": "Platform"
+  },
+  {
+   "category": "Catwalks",
+   "piece": "Gangway_Ramp_8m",
+   "sizeM": "8x3x2.5",
+   "triBudget": "400",
+   "note": "Ramp gangway"
+  },
+  {
+   "category": "Glass",
+   "piece": "Glass_Wall_Broken_A",
+   "sizeM": "8x0.4x5",
+   "triBudget": "600",
+   "note": "Glass wall with jagged hole (gallery)"
+  },
+  {
+   "category": "Glass",
+   "piece": "Glass_Wall_Broken_B",
+   "sizeM": "8x0.4x5",
+   "triBudget": "600",
+   "note": "Variant, mostly gone"
+  },
+  {
+   "category": "Glass",
+   "piece": "Glass_Wall_Intact",
+   "sizeM": "8x0.4x5",
+   "triBudget": "400",
+   "note": "Intact pane wall"
+  },
+  {
+   "category": "Glass",
+   "piece": "Glass_Shard_Cluster",
+   "sizeM": "3x3x1",
+   "triBudget": "200",
+   "note": "Shards on the floor (decal-like mesh)"
+  },
+  {
+   "category": "Security",
+   "piece": "CCTV_Monitor_Wall",
+   "sizeM": "8x0.8x3",
+   "triBudget": "1200",
+   "note": "12 monitors in 2 rows; each screen a swappable emissive quad (Glow_Cyan static)"
+  },
+  {
+   "category": "Security",
+   "piece": "CCTV_Monitor_Single",
+   "sizeM": "1x0.5x1",
+   "triBudget": "150",
+   "note": "Single monitor"
+  },
+  {
+   "category": "Security",
+   "piece": "CCTV_Desk",
+   "sizeM": "3x1.2x1.1",
+   "triBudget": "300",
+   "note": "Desk"
+  },
+  {
+   "category": "Security",
+   "piece": "Security_Chair",
+   "sizeM": "0.6x0.6x1",
+   "triBudget": "150",
+   "note": "Chair"
+  },
+  {
+   "category": "Security",
+   "piece": "Camera_Dome_Ceiling",
+   "sizeM": "0.6x0.6x0.5",
+   "triBudget": "100",
+   "note": "Dome camera (decor)"
+  },
+  {
+   "category": "Security",
+   "piece": "Terminal_Console_Sunken",
+   "sizeM": "1.4x0.9x1.4",
+   "triBudget": "300",
+   "note": "Terminal, interactive, splashed"
+  },
+  {
+   "category": "Lights",
+   "piece": "Alarm_Light_Rotating",
+   "sizeM": "0.4x0.4x0.4",
+   "triBudget": "120",
+   "note": "Rotating red alarm (Glow_Red) with shader-driven spin"
+  },
+  {
+   "category": "Lights",
+   "piece": "Alarm_Siren",
+   "sizeM": "0.5x0.5x0.5",
+   "triBudget": "80",
+   "note": "Siren horn (audio anchor)"
+  },
+  {
+   "category": "Lights",
+   "piece": "Emergency_Strip_Red",
+   "sizeM": "4x0.1x0.1",
+   "triBudget": "60",
+   "note": "Red strip light (Glow_Red)"
+  },
+  {
+   "category": "Lights",
+   "piece": "Light_Hall_Fluorescent",
+   "sizeM": "2x0.2x0.2",
+   "triBudget": "40",
+   "note": "Hall light, flicker driven by script"
+  },
+  {
+   "category": "Lights",
+   "piece": "Floodlight_Hall_Wall",
+   "sizeM": "1x0.6x0.6",
+   "triBudget": "100",
+   "note": "Wall floodlight"
+  },
+  {
+   "category": "Vents",
+   "piece": "Vent_Duct_Straight_8m",
+   "sizeM": "8x1.8x2",
+   "triBudget": "250",
+   "note": "Sneak duct run: removable lid (hidden when the player is inside)"
+  },
+  {
+   "category": "Vents",
+   "piece": "Vent_Duct_Corner",
+   "sizeM": "2.4x2.4x2",
+   "triBudget": "200",
+   "note": "Duct corner"
+  },
+  {
+   "category": "Vents",
+   "piece": "Vent_Duct_Junction",
+   "sizeM": "3.6x3.6x2",
+   "triBudget": "250",
+   "note": "T-junction"
+  },
+  {
+   "category": "Vents",
+   "piece": "Vent_Grate_Entrance",
+   "sizeM": "1.8x1.8x0.3",
+   "triBudget": "150",
+   "note": "Entrance grate (open/closed)"
+  },
+  {
+   "category": "Vents",
+   "piece": "Vent_Fan_Dead",
+   "sizeM": "2x0.4x2",
+   "triBudget": "200",
+   "note": "Dead fan"
+  },
+  {
+   "category": "Debris",
+   "piece": "Debris_Rubble_A",
+   "sizeM": "3x3x1.2",
+   "triBudget": "300",
+   "note": "Rubble"
+  },
+  {
+   "category": "Debris",
+   "piece": "Debris_Rubble_B",
+   "sizeM": "2x2x0.8",
+   "triBudget": "200",
+   "note": "Rubble small"
+  },
+  {
+   "category": "Debris",
+   "piece": "Debris_Ceiling_Slab",
+   "sizeM": "6x4x1.5",
+   "triBudget": "300",
+   "note": "Fallen slab (soft barrier)"
+  },
+  {
+   "category": "Debris",
+   "piece": "Debris_Wire_Bundle",
+   "sizeM": "2x1x1",
+   "triBudget": "150",
+   "note": "Cables (spark anchor)"
+  },
+  {
+   "category": "Debris",
+   "piece": "Debris_Crate_Wet",
+   "sizeM": "1.2x1.2x1.2",
+   "triBudget": "120",
+   "note": "Floating/stuck crate"
+  },
+  {
+   "category": "Debris",
+   "piece": "Debris_Lab_Equipment",
+   "sizeM": "2x1x1",
+   "triBudget": "200",
+   "note": "Lab junk"
+  },
+  {
+   "category": "Debris",
+   "piece": "Debris_Papers_Floating",
+   "sizeM": "2x2x0.02",
+   "triBudget": "30",
+   "note": "Paper decal on water"
+  },
+  {
+   "category": "Debris",
+   "piece": "Debris_Chair_Overturned",
+   "sizeM": "0.6x0.6x0.9",
+   "triBudget": "120",
+   "note": "Chair"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Lab_Bench_Sunken",
+   "sizeM": "4x1.2x0.9",
+   "triBudget": "350",
+   "note": "Bench"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Desk_Sunken",
+   "sizeM": "1.8x0.8x0.8",
+   "triBudget": "200",
+   "note": "Desk"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Shelf_Metal_Rusted",
+   "sizeM": "2.4x0.6x2.2",
+   "triBudget": "250",
+   "note": "Shelf"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Locker_Row_Rusted",
+   "sizeM": "4x0.6x2",
+   "triBudget": "250",
+   "note": "Lockers"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Bunk_Bed_Rusted",
+   "sizeM": "2x1x1.8",
+   "triBudget": "350",
+   "note": "Bunk bed for the break room"
+  },
+  {
+   "category": "Props",
+   "piece": "Elevator_Cage",
+   "sizeM": "12x12x8",
+   "triBudget": "1500",
+   "note": "Start lift cage (LM1); wire cage with a gate; 3 states"
+  },
+  {
+   "category": "Props",
+   "piece": "Lift_Service_North",
+   "sizeM": "8x8x8",
+   "triBudget": "1000",
+   "note": "Exit service lift (boss arena north)"
+  },
+  {
+   "category": "Props",
+   "piece": "Hollow_Nest_Mound",
+   "sizeM": "6x6x2",
+   "triBudget": "450",
+   "note": "Pale nest growth for the gallery (Alien_Pale)"
+  },
+  {
+   "category": "Props",
+   "piece": "Hive_Growth_Wall",
+   "sizeM": "4x1x3",
+   "triBudget": "300",
+   "note": "Hive growth on walls (Hive_Flesh)"
+  },
+  {
+   "category": "Props",
+   "piece": "Spark_Source",
+   "sizeM": "0.3x0.3x0.3",
+   "triBudget": "50",
+   "note": "Cable spark anchor"
+  },
+  {
+   "category": "Props",
+   "piece": "Steam_Vent",
+   "sizeM": "1x1x1",
+   "triBudget": "150",
+   "note": "Steam vent"
+  },
+  {
+   "category": "Props",
+   "piece": "Hanging_Cable_Loop",
+   "sizeM": "3x1x2",
+   "triBudget": "100",
+   "note": "Cable loops from the ceiling"
+  },
+  {
+   "category": "Backdrop",
+   "piece": "Backdrop_Cavern_Rock_Tile_32",
+   "sizeM": "32x32x0.3",
+   "triBudget": "300",
+   "note": "Far ground tile"
+  },
+  {
+   "category": "Backdrop",
+   "piece": "Backdrop_Concrete_Wall_Segment",
+   "sizeM": "32x4x20",
+   "triBudget": "700",
+   "note": "Far concrete hall wall segment"
+  },
+  {
+   "category": "Backdrop",
+   "piece": "Backdrop_Pillar_Far",
+   "sizeM": "6x6x24",
+   "triBudget": "400",
+   "note": "Far pillars in fog"
+  },
+  {
+   "category": "Backdrop",
+   "piece": "Backdrop_Cavern_Rim_Segment",
+   "sizeM": "32x10x40",
+   "triBudget": "800",
+   "note": "Outer cavern rim segment"
+  },
+  {
+   "category": "Backdrop",
+   "piece": "Backdrop_Pipe_Bundle_Far",
+   "sizeM": "24x4x4",
+   "triBudget": "300",
+   "note": "Far pipe bundle"
+  }
+ ],
+ "kitReusedFromCraterKit": [
+  "Floodlight_Post",
+  "Checkpoint_Workbench",
+  "Memory_Shard",
+  "Ember_Orb",
+  "Supply_Crate",
+  "Supply_Barrel",
+  "Hive_Tendrils",
+  "Hive_Egg_Cluster",
+  "Hive_Pod_Tall",
+  "Spore_Vent"
+ ],
+ "bossArena": {
+  "centre": [
+   570,
+   1060
+  ],
+  "radiusM": 60,
+  "floorY": -8,
+  "ringCatwalkY": -5,
+  "centralTank": {
+   "pos": [
+    570,
+    1060
+   ],
+   "radiusM": 16,
+   "heightM": 24,
+   "baseRingRadiusM": 20
+  },
+  "innerDryFloorRadiusM": [
+   20,
+   36
+  ],
+  "moat": {
+   "radiusM": [
+    36,
+    50
+   ],
+   "depthM": 0.5,
+   "speedFactor": 0.7
+  },
+  "catwalkRing": {
+   "radiusM": [
+    50,
+    56
+   ],
+   "yM": -5,
+   "ramps": [
+    [
+     622.0,
+     1060.0
+    ],
+    [
+     570.0,
+     1112.0
+    ],
+    [
+     518.0,
+     1060.0
+    ],
+    [
+     570.0,
+     1008.0
+    ]
+   ]
+  },
+  "tallVatCover": [
+   [
+    596.0,
+    1075.0
+   ],
+   [
+    570.0,
+    1090.0
+   ],
+   [
+    544.0,
+    1075.0
+   ],
+   [
+    544.0,
+    1045.0
+   ],
+   [
+    570.0,
+    1030.0
+   ],
+   [
+    596.0,
+    1045.0
+   ]
+  ],
+  "lowPumpCover": [
+   [
+    599.7,
+    1089.7
+   ],
+   [
+    540.3,
+    1089.7
+   ],
+   [
+    540.3,
+    1030.3
+   ],
+   [
+    599.7,
+    1030.3
+   ]
+  ],
+  "pillars": [
+   [
+    616.2,
+    1079.1
+   ],
+   [
+    589.1,
+    1106.2
+   ],
+   [
+    550.9,
+    1106.2
+   ],
+   [
+    523.8,
+    1079.1
+   ],
+   [
+    523.8,
+    1040.9
+   ],
+   [
+    550.9,
+    1013.8
+   ],
+   [
+    589.1,
+    1013.8
+   ],
+   [
+    616.2,
+    1040.9
+   ]
+  ],
+  "entrance": {
+   "name": "Flood gate",
+   "pos": [
+    513.6,
+    1039.5
+   ]
+  },
+  "exit": {
+   "name": "Service lift",
+   "pos": [
+    589.8,
+    1114.5
+   ]
+  },
+  "adds": {
+   "spawnPoints": [
+    [
+     596.0,
+     1075.0
+    ],
+    [
+     570.0,
+     1090.0
+    ],
+    [
+     544.0,
+     1075.0
+    ],
+    [
+     544.0,
+     1045.0
+    ],
+    [
+     570.0,
+     1030.0
+    ],
+    [
+     596.0,
+     1045.0
+    ]
+   ],
+   "total": 12,
+   "waves": [
+    {
+     "hp": 85,
+     "count": 2
+    },
+    {
+     "hp": 60,
+     "count": 3
+    },
+    {
+     "hp": 45,
+     "count": 3
+    },
+    {
+     "hp": 20,
+     "count": 4
+    }
+   ]
+  },
+  "hazards": [
+   {
+    "id": "HZ1",
+    "name": "Electrified moat cells",
+    "phase": "2-3",
+    "cells": 8,
+    "telegraph": "sparks + red ring 1.5 s",
+    "active": "3 s, 12 dmg per 0.5 s",
+    "cadence": "1 cell / 5 s (P2), 2 cells / 4 s (P3)"
+   },
+   {
+    "id": "HZ2",
+    "name": "Falling glass",
+    "phase": "2-3",
+    "telegraph": "red circle r 3 m, 1.2 s",
+    "damage": 15,
+    "cadence": "every 6 s near the player"
+   },
+   {
+    "id": "HZ3",
+    "name": "Flood surge ring",
+    "phase": "3",
+    "telegraph": "tank base shudder 1 s",
+    "wave": "1.2 m high, 9 m/s outward",
+    "answer": "roll through, or stand on the catwalk ring, the base ring or a pillar plinth",
+    "cadence": "every 18 s"
+   }
+  ],
+  "lanes": [
+   {
+    "id": "AL1",
+    "name": "Lash lane",
+    "shape": "3 m wide x 16 m line from the boss",
+    "telegraph": "red line 0.9 s",
+    "damage": 20
+   },
+   {
+    "id": "AL2",
+    "name": "Whisper ring",
+    "shape": "expanding ring 0 to 18 m",
+    "effect": "slow 40% for 2 s",
+    "damage": 0,
+    "cooldown": "6 s",
+    "answer": "roll through the ring or break line of sight behind a vat"
+   },
+   {
+    "id": "AL3",
+    "name": "Grab cone",
+    "shape": "10 m reach, 40 degree cone",
+    "damage": 25,
+    "answer": "roll sideways; a missed grab opens Exposed"
+   },
+   {
+    "id": "AL4",
+    "name": "Teleport strike",
+    "shape": "reappears 10-14 m behind the player",
+    "telegraph": "shimmer on the spot 1.2 s",
+    "followUp": "Lash or Grab"
+   }
+  ],
+  "phases": [
+   {
+    "id": "P1",
+    "hp": "100-66",
+    "name": "Wearing her",
+    "attacks": "Whisper, Lash, Teleport every 15 s, Summon 2 at 85%",
+    "exposed": "4 s after a missed Lash/Grab"
+   },
+   {
+    "id": "P2",
+    "hp": "66-33",
+    "name": "Memory",
+    "attacks": "P1 plus HZ1, HZ2, Teleport every 10 s, Summon 3 at 60% and 45%",
+    "exposed": "3.5 s after a Teleport strike dodged"
+   },
+   {
+    "id": "P3",
+    "hp": "33-0",
+    "name": "She's not coming back for you",
+    "attacks": "double Lash, HZ3 surges, Teleport every 7 s, Summon 4 at 20%",
+    "exposed": "3 s windows, then 8 s final Exposed at 5% HP"
+   }
+  ],
+  "reward": "4 Ember_Orb + Scrap burst"
+ },
+ "stealth": {
+  "hollowHearingOnly": true,
+  "noiseRadiusM": {
+   "slowWalk": [
+    2,
+    5
+   ],
+   "run": [
+    10,
+    18
+   ],
+   "roll": [
+    9,
+    15
+   ],
+   "blaster": 30,
+   "shotgun": 38,
+   "laser": 24,
+   "rocket": 55,
+   "terminal": 6,
+   "valve": 40,
+   "damageTaken": 16,
+   "hollowShriek": 25
+  },
+  "multipliers": {
+   "water": "x2.5 (listed pair = dry, water)",
+   "catwalk": 1.5,
+   "duct": 0.5,
+   "loudZone": 0.5
+  }
+ },
+ "patrols": [
+  {
+   "id": "H1",
+   "enc": "E2",
+   "area": "A2",
+   "poly": [
+    [
+     295,
+     95
+    ],
+    [
+     275,
+     114
+    ],
+    [
+     235,
+     114
+    ],
+    [
+     215,
+     95
+    ],
+    [
+     235,
+     76
+    ],
+    [
+     275,
+     76
+    ]
+   ],
+   "loop": true,
+   "speed": 2.2,
+   "pause": "3 s at each corner"
+  },
+  {
+   "id": "H2",
+   "enc": "E4",
+   "area": "A3",
+   "poly": [
+    [
+     362,
+     287
+    ],
+    [
+     335,
+     304
+    ],
+    [
+     308,
+     288
+    ],
+    [
+     318,
+     261
+    ],
+    [
+     351,
+     260
+    ]
+   ],
+   "loop": true,
+   "speed": 2.2,
+   "pause": "2 s at pump stations"
+  },
+  {
+   "id": "H3",
+   "enc": "E4",
+   "area": "A3",
+   "poly": [
+    [
+     412,
+     340
+    ],
+    [
+     382,
+     336
+    ],
+    [
+     377,
+     310
+    ],
+    [
+     404,
+     298
+    ],
+    [
+     426,
+     317
+    ]
+   ],
+   "loop": true,
+   "speed": 2.2,
+   "pause": "2 s at pump stations"
+  },
+  {
+   "id": "H4",
+   "enc": "E9",
+   "area": "A6",
+   "poly": [
+    [
+     90,
+     800
+    ],
+    [
+     69,
+     823
+    ],
+    [
+     36,
+     814
+    ],
+    [
+     36,
+     786
+    ],
+    [
+     69,
+     777
+    ]
+   ],
+   "loop": true,
+   "speed": 2.4,
+   "pause": "4 s at nest mounds"
+  },
+  {
+   "id": "H5",
+   "enc": "E9",
+   "area": "A6",
+   "poly": [
+    [
+     120,
+     846
+    ],
+    [
+     87,
+     849
+    ],
+    [
+     72,
+     826
+    ],
+    [
+     96,
+     808
+    ],
+    [
+     125,
+     820
+    ]
+   ],
+   "loop": true,
+   "speed": 2.4,
+   "pause": "4 s at nest mounds"
+  },
+  {
+   "id": "H6",
+   "enc": "E9",
+   "area": "A6",
+   "poly": [
+    [
+     65,
+     853
+    ],
+    [
+     35,
+     842
+    ],
+    [
+     40,
+     824
+    ],
+    [
+     75,
+     817
+    ],
+    [
+     105,
+     828
+    ],
+    [
+     100,
+     846
+    ]
+   ],
+   "loop": true,
+   "speed": 2.4,
+   "pause": "none (long sweep)"
+  },
+  {
+   "id": "H7",
+   "enc": "E9",
+   "area": "A6",
+   "poly": [
+    [
+     76,
+     801
+    ],
+    [
+     75,
+     780
+    ],
+    [
+     102,
+     773
+    ],
+    [
+     119,
+     790
+    ],
+    [
+     103,
+     807
+    ]
+   ],
+   "loop": true,
+   "speed": 2.4,
+   "pause": "3 s at glass"
+  },
+  {
+   "id": "H8",
+   "enc": "E11",
+   "area": "A7",
+   "poly": [
+    [
+     300,
+     930
+    ],
+    [
+     279,
+     951
+    ],
+    [
+     246,
+     943
+    ],
+    [
+     246,
+     917
+    ],
+    [
+     279,
+     909
+    ]
+   ],
+   "loop": true,
+   "speed": 2.4,
+   "pause": "3 s at valve gallery"
+  },
+  {
+   "id": "H9",
+   "enc": "E11",
+   "area": "A7",
+   "poly": [
+    [
+     347,
+     976
+    ],
+    [
+     315,
+     977
+    ],
+    [
+     303,
+     955
+    ],
+    [
+     329,
+     940
+    ],
+    [
+     356,
+     953
+    ]
+   ],
+   "loop": true,
+   "speed": 2.4,
+   "pause": "3 s at the sump edge"
+  },
+  {
+   "id": "H10",
+   "enc": "E11",
+   "area": "A7",
+   "poly": [
+    [
+     289,
+     958
+    ],
+    [
+     267,
+     940
+    ],
+    [
+     278,
+     917
+    ],
+    [
+     311,
+     912
+    ],
+    [
+     333,
+     930
+    ],
+    [
+     322,
+     953
+    ]
+   ],
+   "loop": true,
+   "speed": 2.4,
+   "pause": "none"
+  }
+ ],
+ "ducts": [
+  {
+   "id": "D1",
+   "name": "Atrium duct",
+   "area": "A2",
+   "poly": [
+    [
+     183,
+     169
+    ],
+    [
+     211,
+     175
+    ],
+    [
+     271,
+     175
+    ],
+    [
+     311,
+     169
+    ]
+   ],
+   "bypass": "E2/E3 Hollow H1 and the swarm",
+   "note": "1.8 m wide, noise radius x0.5, crawlers may use it."
+  },
+  {
+   "id": "D2",
+   "name": "Pump duct",
+   "area": "A3",
+   "poly": [
+    [
+     310,
+     257
+    ],
+    [
+     370,
+     252
+    ],
+    [
+     430,
+     257
+    ]
+   ],
+   "bypass": "E4 Hollows H2/H3",
+   "note": "along the south wall; leaks make the floor wet."
+  },
+  {
+   "id": "D3",
+   "name": "Gallery duct",
+   "area": "A6",
+   "poly": [
+    [
+     18,
+     858
+    ],
+    [
+     58,
+     864
+    ],
+    [
+     108,
+     864
+    ],
+    [
+     138,
+     854
+    ]
+   ],
+   "bypass": "E9 nest H4-H7",
+   "note": "entered from the Security closet vent; Ember_Orb inside; exit at the Cold Store side."
+  }
+ ],
+ "doors": [
+  {
+   "id": "G1",
+   "name": "Lift Gate",
+   "pos": [
+    15.6,
+    12.5
+   ],
+   "kind": "script",
+   "requires": "story",
+   "area": "A1",
+   "note": "Opens after the lift descends (intro).",
+   "label": null
+  },
+  {
+   "id": "G2",
+   "name": "Atrium Blast Door",
+   "pos": [
+    314.1,
+    144.0
+   ],
+   "kind": "free",
+   "requires": "none",
+   "area": "A2",
+   "note": "Open frame, 8 m wide.",
+   "label": null
+  },
+  {
+   "id": "G3",
+   "name": "Pump Hall Door",
+   "pos": [
+    380.2,
+    242.5
+   ],
+   "kind": "free",
+   "requires": "none",
+   "area": "A3",
+   "note": "Open frame, 8 m wide.",
+   "label": null
+  },
+  {
+   "id": "G4",
+   "name": "Security West Door",
+   "pos": [
+    162.9,
+    670.3
+   ],
+   "kind": "free",
+   "requires": "none",
+   "area": "A5",
+   "note": "Sliding door 6 m wide; Hollows ignore closed doors (they hear, they do not open them).",
+   "label": null
+  },
+  {
+   "id": "G5",
+   "name": "Flood Gate",
+   "pos": [
+    399.7,
+    942.8
+   ],
+   "kind": "valve",
+   "requires": "Valves V1+V2+V3",
+   "area": "A7",
+   "note": "Blast_Door_Large opens after all 3 valves are turned; each valve is a loud noise lure.",
+   "label": "flood gate"
+  }
+ ],
+ "waterZones": [
+  {
+   "id": "W1",
+   "area": "A2",
+   "poly": [
+    [
+     170.0,
+     67.0
+    ],
+    [
+     312.0,
+     67.0
+    ],
+    [
+     312.0,
+     179.0
+    ],
+    [
+     170.0,
+     179.0
+    ]
+   ],
+   "centre": [
+    241,
+    123
+   ],
+   "size": [
+    142,
+    112
+   ],
+   "depthM": 0.5,
+   "speedFactor": 0.7,
+   "note": "whole atrium floor is knee-deep; dry platform slabs (Platform_Slab_8x8 x10) and the stairs are dry",
+   "ring": null
+  },
+  {
+   "id": "W2",
+   "area": "A3",
+   "poly": [
+    [
+     317.0,
+     254.0
+    ],
+    [
+     383.0,
+     254.0
+    ],
+    [
+     383.0,
+     350.0
+    ],
+    [
+     317.0,
+     350.0
+    ]
+   ],
+   "centre": [
+    350,
+    302
+   ],
+   "size": [
+    66,
+    96
+   ],
+   "depthM": 0.5,
+   "speedFactor": 0.7,
+   "note": "the pump pit (west half); catwalks stay dry",
+   "ring": null
+  },
+  {
+   "id": "W3",
+   "area": "A4",
+   "poly": [
+    [
+     328.0,
+     480.0
+    ],
+    [
+     352.0,
+     480.0
+    ],
+    [
+     352.0,
+     600.0
+    ],
+    [
+     328.0,
+     600.0
+    ]
+   ],
+   "centre": [
+    340,
+    540
+   ],
+   "size": [
+    24,
+    120
+   ],
+   "depthM": 0.5,
+   "speedFactor": 0.7,
+   "note": "west flooded channel between tank rows",
+   "ring": null
+  },
+  {
+   "id": "W4",
+   "area": "A4",
+   "poly": [
+    [
+     398.0,
+     460.0
+    ],
+    [
+     422.0,
+     460.0
+    ],
+    [
+     422.0,
+     580.0
+    ],
+    [
+     398.0,
+     580.0
+    ]
+   ],
+   "centre": [
+    410,
+    520
+   ],
+   "size": [
+    24,
+    120
+   ],
+   "depthM": 0.5,
+   "speedFactor": 0.7,
+   "note": "east flooded channel",
+   "ring": null
+  },
+  {
+   "id": "W5",
+   "area": "A6",
+   "poly": [
+    [
+     39.8,
+     775.7
+    ],
+    [
+     128.4,
+     791.3
+    ],
+    [
+     116.2,
+     860.3
+    ],
+    [
+     27.6,
+     844.7
+    ]
+   ],
+   "centre": [
+    78,
+    818
+   ],
+   "size": [
+    90,
+    70
+   ],
+   "depthM": 0.5,
+   "speedFactor": 0.7,
+   "note": "gallery floor sunken area",
+   "ring": null
+  },
+  {
+   "id": "W6",
+   "area": "A7",
+   "poly": [
+    [
+     274.0,
+     905.0
+    ],
+    [
+     366.0,
+     905.0
+    ],
+    [
+     366.0,
+     975.0
+    ],
+    [
+     274.0,
+     975.0
+    ]
+   ],
+   "centre": [
+    320,
+    940
+   ],
+   "size": [
+    92,
+    70
+   ],
+   "depthM": 0.5,
+   "speedFactor": 0.6,
+   "note": "the sump: deepest water, knee-deep for Kai, speed x0.6",
+   "ring": null
+  },
+  {
+   "id": "W7",
+   "area": "A8",
+   "centre": [
+    570,
+    1060
+   ],
+   "size": [
+    100,
+    100
+   ],
+   "depthM": 0.5,
+   "speedFactor": 0.7,
+   "note": "arena moat ring r 36-50, knee-deep; the inner floor (r < 36) is dry",
+   "ring": [
+    [
+     570,
+     1060
+    ],
+    43,
+    14
+   ]
+  }
+ ]
+}

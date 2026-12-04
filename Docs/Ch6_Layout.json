@@ -1,0 +1,5304 @@
+{
+ "meta": {
+  "chapter": "Ch6 Ice Outpost",
+  "units": "metres",
+  "axes": "Unity: x right, z forward, y up; start at origin; north = +z",
+  "mainPathLengthM": 2100,
+  "note": "Positions are [x,z]; y comes from groundHeightProfile / heightFeatures. Camera sees ~30x18 m; all spawns lie inside their area nav box and the playable region."
+ },
+ "mainPath": {
+  "polyline": [
+   [
+    0,
+    0
+   ],
+   [
+    60,
+    45
+   ],
+   [
+    125,
+    25
+   ],
+   [
+    185,
+    85
+   ],
+   [
+    250,
+    70
+   ],
+   [
+    300,
+    130
+   ],
+   [
+    285,
+    200
+   ],
+   [
+    345,
+    255
+   ],
+   [
+    410,
+    240
+   ],
+   [
+    455,
+    300
+   ],
+   [
+    510,
+    350
+   ],
+   [
+    480,
+    405
+   ],
+   [
+    530,
+    450
+   ],
+   [
+    575,
+    470
+   ],
+   [
+    625,
+    495
+   ],
+   [
+    680,
+    520
+   ],
+   [
+    730,
+    570
+   ],
+   [
+    780,
+    640
+   ],
+   [
+    740,
+    700
+   ],
+   [
+    690,
+    725
+   ],
+   [
+    650,
+    775
+   ],
+   [
+    600,
+    790
+   ],
+   [
+    545,
+    790
+   ],
+   [
+    490,
+    770
+   ],
+   [
+    440,
+    800
+   ],
+   [
+    390,
+    770
+   ],
+   [
+    330,
+    745
+   ],
+   [
+    275,
+    770
+   ],
+   [
+    210,
+    720
+   ],
+   [
+    160,
+    670
+   ],
+   [
+    120,
+    610
+   ],
+   [
+    60,
+    555
+   ]
+  ],
+  "lengthM": 2100,
+  "turnsDeg": [
+   -54,
+   62,
+   -58,
+   63,
+   52,
+   -60,
+   -56,
+   66,
+   -11,
+   76,
+   -77,
+   -18,
+   3,
+   -2,
+   21,
+   9,
+   69,
+   30,
+   -25,
+   35,
+   17,
+   20,
+   -51,
+   62,
+   -8,
+   -47,
+   62,
+   7,
+   11,
+   -14
+  ],
+  "groundHeightProfile": [
+   {
+    "s": 0,
+    "y": 0
+   },
+   {
+    "s": 60,
+    "y": -1
+   },
+   {
+    "s": 130,
+    "y": -1
+   },
+   {
+    "s": 400,
+    "y": -1
+   },
+   {
+    "s": 560,
+    "y": 0
+   },
+   {
+    "s": 640,
+    "y": 0
+   },
+   {
+    "s": 690,
+    "y": 3
+   },
+   {
+    "s": 1300,
+    "y": 3
+   },
+   {
+    "s": 1330,
+    "y": 3
+   },
+   {
+    "s": 1345,
+    "y": 2.4
+   },
+   {
+    "s": 1390,
+    "y": 2.4
+   },
+   {
+    "s": 1420,
+    "y": 3
+   },
+   {
+    "s": 2030,
+    "y": 3
+   },
+   {
+    "s": 2095,
+    "y": 0
+   }
+  ],
+  "widthM": 100,
+  "note": "Playable corridor is a 50 m radius capsule around the polyline (not a corridor: it is open snowfield). Inside buildings the path crosses large rooms (30-90 m wide)."
+ },
+ "areas": [
+  {
+   "id": "A1",
+   "name": "Frozen Shore",
+   "centre": [
+    55,
+    20
+   ],
+   "size": [
+    160,
+    120
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 0,
+   "rimHeightM": 3,
+   "outline": [
+    [
+     131.6,
+     20.0
+    ],
+    [
+     133.0,
+     31.6
+    ],
+    [
+     131.3,
+     43.7
+    ],
+    [
+     123.2,
+     54.2
+    ],
+    [
+     113.1,
+     63.6
+    ],
+    [
+     99.1,
+     69.5
+    ],
+    [
+     86.7,
+     77.4
+    ],
+    [
+     70.7,
+     79.1
+    ],
+    [
+     55.0,
+     77.0
+    ],
+    [
+     39.5,
+     78.5
+    ],
+    [
+     26.0,
+     72.4
+    ],
+    [
+     8.2,
+     72.5
+    ],
+    [
+     -4.6,
+     64.7
+    ],
+    [
+     -10.2,
+     52.7
+    ],
+    [
+     -17.2,
+     42.4
+    ],
+    [
+     -26.0,
+     32.1
+    ],
+    [
+     -22.2,
+     20.0
+    ],
+    [
+     -20.4,
+     8.7
+    ],
+    [
+     -16.1,
+     -2.1
+    ],
+    [
+     -10.3,
+     -12.7
+    ],
+    [
+     -2.4,
+     -23.1
+    ],
+    [
+     8.1,
+     -32.7
+    ],
+    [
+     25.4,
+     -33.5
+    ],
+    [
+     38.5,
+     -42.1
+    ],
+    [
+     55.0,
+     -40.4
+    ],
+    [
+     71.4,
+     -41.7
+    ],
+    [
+     86.8,
+     -37.5
+    ],
+    [
+     97.6,
+     -27.9
+    ],
+    [
+     112.6,
+     -23.2
+    ],
+    [
+     118.5,
+     -11.8
+    ],
+    [
+     124.5,
+     -1.6
+    ],
+    [
+     132.5,
+     8.4
+    ]
+   ],
+   "mood": "Cold blue night, a pale moon low in the north-east, faint teal aurora overhead, wind-blown snow in thin ribbons. Quiet and lonely.",
+   "memorable": "Kai steps out of the Hive Tunnels onto a shelf of glacier ice: the cave mouth arch behind him, the frozen sea ahead, and far to the north-east the red aviation blink of the outpost's antenna array.",
+   "lightSources": "Moon directional (cold blue), Floodlight_Post on the tent workbench (CP0), faint Glow_Cyan ice veins in the cave arch, the red blink of Antenna_Array_Tall seen through fog.",
+   "boundaries": "West and south: Ice_Cliff_Wall glacier face (5+ m) with the cave arch as the only opening; north: sea ice with pressure-ridge Ice_Cliff_Low and Ice_Boulder piles; east: crevasse-edged plain. Backdrop: snow tiles and Backdrop_Ice_Ridge far away.",
+   "livingWorld": "8 Critter_Skitter (arctic scavengers) between boulders that flee within 8 m, 1 Critter_Flyer flock (6) over the ice, 5 Critter_Floater drifting in the aurora, snow ribbons every ~20 s, ice creaking under the pressure ridges, wind loop.",
+   "dressing": {
+    "Snow_Drift_A": 209,
+    "Snow_Drift_B": 120,
+    "Snow_Drift_C": 45,
+    "Ice_Boulder_A": 135,
+    "Ice_Boulder_B": 135,
+    "Ice_Rubble_Cluster": 150,
+    "Ice_Crack_Decal_A": 75,
+    "Ice_Crack_Decal_B": 45,
+    "Ice_Sheet_Tile_16": 75,
+    "Ice_Cliff_Wall_Straight_A": 105,
+    "Ice_Cliff_Wall_Straight_B": 105,
+    "Ice_Cliff_Corner_Out": 30,
+    "Ice_Cliff_Low_A": 105,
+    "Ice_Spire_Tall": 15,
+    "Ice_Arch": 1,
+    "Ice_Stalactite": 6,
+    "Icicle_Cluster": 45,
+    "Pebbles_Cluster": 135,
+    "Frozen_Snowmobile": 2,
+    "Supply_Crate": 2,
+    "Floodlight_Post": 2,
+    "Checkpoint_Workbench": 1,
+    "Ice_Ramp_8m": 3
+   },
+   "navBounds": {
+    "centre": [
+     55,
+     20
+    ],
+    "halfExtents": [
+     90,
+     70
+    ]
+   },
+   "pathSRange": [
+    0,
+    150
+   ],
+   "interior": false,
+   "rooms": []
+  },
+  {
+   "id": "A2",
+   "name": "Crevasse Plain",
+   "centre": [
+    215,
+    75
+   ],
+   "size": [
+    150,
+    100
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 10,
+   "groundHeightM": -1,
+   "rimHeightM": 1,
+   "outline": [
+    [
+     289.6,
+     88.2
+    ],
+    [
+     283.2,
+     96.6
+    ],
+    [
+     283.5,
+     107.6
+    ],
+    [
+     274.5,
+     115.1
+    ],
+    [
+     260.9,
+     118.9
+    ],
+    [
+     249.5,
+     124.1
+    ],
+    [
+     234.6,
+     123.7
+    ],
+    [
+     220.7,
+     124.1
+    ],
+    [
+     206.5,
+     123.0
+    ],
+    [
+     191.5,
+     121.8
+    ],
+    [
+     180.0,
+     114.1
+    ],
+    [
+     164.0,
+     110.6
+    ],
+    [
+     159.6,
+     99.3
+    ],
+    [
+     151.2,
+     90.9
+    ],
+    [
+     147.0,
+     81.5
+    ],
+    [
+     138.5,
+     71.7
+    ],
+    [
+     142.3,
+     62.2
+    ],
+    [
+     144.5,
+     52.7
+    ],
+    [
+     151.4,
+     44.8
+    ],
+    [
+     157.5,
+     36.2
+    ],
+    [
+     169.4,
+     31.5
+    ],
+    [
+     182.4,
+     28.5
+    ],
+    [
+     194.9,
+     24.9
+    ],
+    [
+     209.2,
+     25.4
+    ],
+    [
+     223.3,
+     28.1
+    ],
+    [
+     238.8,
+     27.5
+    ],
+    [
+     252.1,
+     33.6
+    ],
+    [
+     264.2,
+     40.6
+    ],
+    [
+     276.0,
+     48.2
+    ],
+    [
+     280.4,
+     58.7
+    ],
+    [
+     285.5,
+     68.3
+    ],
+    [
+     288.4,
+     78.1
+    ]
+   ],
+   "mood": "Open blue-white snowfield under the moon, long soft shadows, blowing snow, dark crevasse lines glowing faint cyan; the widest quiet open ground.",
+   "memorable": "A huge snowfield cut by crevasses crossed on packed-snow bridges; a wrecked snowcat with Lyra's team logo half buried at the south edge (a first sign that she was here).",
+   "lightSources": "Moon rim light, Glow_Cyan from deep crevasse cracks, a dying Floodlight_Post on the snowcat (flicker), red blink of the antenna array growing.",
+   "boundaries": "North: pressure-ridge Ice_Cliff chain 60-70 m off the main line; south: crevasse field and ice ridge beyond; east and west: open snow continuing as drift fields into fog. The plain's centre has no wall.",
+   "livingWorld": "6 Critter_Skitter, 2 Critter_Flyer flocks (5), 10 Critter_Floater, 1 Critter_Grazer (arctic) very far south (> 120 m) walking along the ridge, snow gusts that cross the field every ~15 s, crevasse wind howl.",
+   "dressing": {
+    "Snow_Drift_A": 139,
+    "Snow_Drift_B": 93,
+    "Snow_Drift_C": 46,
+    "Snow_Mound_Large": 29,
+    "Ice_Boulder_A": 58,
+    "Ice_Boulder_B": 70,
+    "Ice_Rubble_Cluster": 105,
+    "Ice_Crack_Decal_A": 105,
+    "Ice_Crack_Decal_B": 70,
+    "Crevasse_Ledge_Straight": 58,
+    "Ice_Bridge_8m": 6,
+    "Ice_Cliff_Low_A": 46,
+    "Ice_Cliff_Wall_Straight_A": 58,
+    "Ice_Cliff_Wall_Straight_B": 58,
+    "Ice_Cliff_Corner_In": 17,
+    "Ice_Cliff_Corner_Out": 17,
+    "Ice_Spire_Tall": 17,
+    "Frozen_Snowcat": 2,
+    "Frozen_Cargo_Sled": 2,
+    "Pebbles_Cluster": 93,
+    "Supply_Crate": 2,
+    "Floodlight_Post": 2,
+    "Ice_Plateau_8x8": 3
+   },
+   "navBounds": {
+    "centre": [
+     215,
+     75
+    ],
+    "halfExtents": [
+     85,
+     85
+    ]
+   },
+   "pathSRange": [
+    180,
+    340
+   ],
+   "interior": false,
+   "rooms": []
+  },
+  {
+   "id": "A3",
+   "name": "Convoy Graveyard",
+   "centre": [
+    345,
+    225
+   ],
+   "size": [
+    140,
+    120
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 0,
+   "rimHeightM": 2,
+   "outline": [
+    [
+     412.0,
+     225.0
+    ],
+    [
+     414.6,
+     236.9
+    ],
+    [
+     407.1,
+     247.1
+    ],
+    [
+     404.7,
+     259.2
+    ],
+    [
+     395.1,
+     268.0
+    ],
+    [
+     383.4,
+     274.2
+    ],
+    [
+     372.2,
+     281.2
+    ],
+    [
+     358.8,
+     284.3
+    ],
+    [
+     345.0,
+     281.7
+    ],
+    [
+     331.3,
+     284.1
+    ],
+    [
+     317.8,
+     281.2
+    ],
+    [
+     306.0,
+     275.0
+    ],
+    [
+     293.2,
+     269.4
+    ],
+    [
+     285.2,
+     259.3
+    ],
+    [
+     281.3,
+     247.6
+    ],
+    [
+     278.6,
+     236.3
+    ],
+    [
+     278.1,
+     225.0
+    ],
+    [
+     273.8,
+     212.9
+    ],
+    [
+     278.9,
+     201.5
+    ],
+    [
+     286.0,
+     191.2
+    ],
+    [
+     295.8,
+     182.9
+    ],
+    [
+     306.1,
+     175.1
+    ],
+    [
+     319.1,
+     171.4
+    ],
+    [
+     331.3,
+     165.9
+    ],
+    [
+     345.0,
+     167.6
+    ],
+    [
+     358.9,
+     165.3
+    ],
+    [
+     372.2,
+     168.7
+    ],
+    [
+     384.7,
+     174.1
+    ],
+    [
+     393.0,
+     183.9
+    ],
+    [
+     400.4,
+     193.3
+    ],
+    [
+     408.4,
+     202.5
+    ],
+    [
+     415.2,
+     213.0
+    ]
+   ],
+   "mood": "Blue night with a pale haze, frozen trucks as black shapes with ice crusts, a few lit cabin windows flickering amber, a strange stillness.",
+   "memorable": "A convoy frozen in a line where the plain climbs toward the compound: trucks, sleds and an overturned crawler-tractor as tall as a house; engine blocks coated in ice.",
+   "lightSources": "Amber cabin lights flickering in 3 trucks (Glow_Orange), Emergency_Light_Red on the tractor, Floodlight_Post cluster at the convoy end, antenna blink ahead.",
+   "boundaries": "North: Ice_Cliff_Wall chain and spire cluster 60 m off the line; south: crevasse edge and ridge; east: berm (Snow_Mound and Ice_Plateau) hiding the compound fence until the climb; west: open snow.",
+   "livingWorld": "6 Critter_Skitter under the trucks, 1 Critter_Flyer flock (6), 6 Critter_Floater, loose tarp flapping, metal groaning in the cold, snow gusts, a stuck radio crackling inside a cab.",
+   "dressing": {
+    "Frozen_Truck": 16,
+    "Frozen_Snowcat": 13,
+    "Frozen_Crawler_Tractor": 1,
+    "Frozen_Cargo_Sled": 16,
+    "Frozen_Snowmobile": 13,
+    "Supply_Crate_Frosted": 65,
+    "Pallet_Stack": 52,
+    "Fuel_Drum_Frosted": 65,
+    "Supply_Barrel": 39,
+    "Snow_Drift_A": 156,
+    "Snow_Drift_B": 104,
+    "Snow_Drift_C": 52,
+    "Snow_Mound_Large": 26,
+    "Ice_Boulder_A": 39,
+    "Ice_Boulder_B": 52,
+    "Ice_Rubble_Cluster": 78,
+    "Ice_Cliff_Wall_Straight_A": 59,
+    "Ice_Cliff_Wall_Straight_B": 59,
+    "Ice_Cliff_Corner_In": 20,
+    "Ice_Cliff_Corner_Out": 20,
+    "Ice_Spire_Tall": 16,
+    "Ice_Ramp_8m": 3,
+    "Pebbles_Cluster": 91,
+    "Floodlight_Post": 3,
+    "Emergency_Light_Red": 4,
+    "Cable_Run_Ice": 39,
+    "Ice_Crack_Decal_A": 52
+   },
+   "navBounds": {
+    "centre": [
+     345,
+     225
+    ],
+    "halfExtents": [
+     80,
+     70
+    ]
+   },
+   "pathSRange": [
+    440,
+    590
+   ],
+   "interior": false,
+   "rooms": []
+  },
+  {
+   "id": "A4",
+   "name": "Gate Yard",
+   "centre": [
+    480,
+    350
+   ],
+   "size": [
+    140,
+    120
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 3,
+   "rimHeightM": 5,
+   "outline": [
+    [
+     554.0,
+     350.0
+    ],
+    [
+     548.3,
+     361.6
+    ],
+    [
+     546.4,
+     373.6
+    ],
+    [
+     539.8,
+     384.3
+    ],
+    [
+     527.8,
+     391.0
+    ],
+    [
+     516.9,
+     397.4
+    ],
+    [
+     507.1,
+     406.1
+    ],
+    [
+     493.0,
+     406.2
+    ],
+    [
+     480.0,
+     409.2
+    ],
+    [
+     465.7,
+     411.6
+    ],
+    [
+     452.0,
+     407.9
+    ],
+    [
+     442.9,
+     397.6
+    ],
+    [
+     433.0,
+     390.3
+    ],
+    [
+     423.7,
+     382.2
+    ],
+    [
+     412.8,
+     373.9
+    ],
+    [
+     415.3,
+     361.0
+    ],
+    [
+     412.3,
+     350.0
+    ],
+    [
+     414.6,
+     338.8
+    ],
+    [
+     418.2,
+     328.1
+    ],
+    [
+     421.6,
+     316.6
+    ],
+    [
+     432.4,
+     309.2
+    ],
+    [
+     441.5,
+     300.7
+    ],
+    [
+     452.5,
+     293.0
+    ],
+    [
+     466.0,
+     289.6
+    ],
+    [
+     480.0,
+     290.6
+    ],
+    [
+     494.1,
+     289.1
+    ],
+    [
+     507.0,
+     294.1
+    ],
+    [
+     520.4,
+     298.2
+    ],
+    [
+     528.0,
+     308.9
+    ],
+    [
+     537.3,
+     317.2
+    ],
+    [
+     545.3,
+     326.8
+    ],
+    [
+     552.3,
+     337.7
+    ]
+   ],
+   "mood": "Hard blue floodlight pools in a dark yard, long cold shadows, flicker: some lights burn, others buzz and die; snow falling thinly.",
+   "memorable": "The perimeter fence and its half-frozen gate on a +3 m berm; inside, a wide yard of parked loaders, idle turrets pointing at nothing, a guard house and the first look at the dark outpost silhouette beyond.",
+   "lightSources": "4 Floodlight_Tall (2 flicker, 2 dead), Lamp_Wall_Flicker on the Gate House, Emergency_Light_Red on the gate, the antenna blink, CP1 Floodlight_Post.",
+   "boundaries": "Perimeter: Fence_Section_4m chain 70-80 m off the main line broken by Fence_Broken_Section and snow-banked Ice_Cliff_Low; beyond the fence: dark snowfield with Ice_Spire silhouettes; the compound buildings stand along the north-east as soft walls.",
+   "livingWorld": "5 Critter_Skitter on the fuel drums, 1 Critter_Flyer flock (4) over the fence, 4 Critter_Floater, steam venting from a pipe, a loose gate chain clanking in the wind, a distant alarm that never finishes its cycle.",
+   "dressing": {
+    "Fence_Section_4m": 104,
+    "Fence_Post_Corner": 13,
+    "Fence_Broken_Section": 16,
+    "Fence_Gate_Main": 1,
+    "Sentry_Turret_Idle": 4,
+    "Floodlight_Tall": 4,
+    "Lamp_Wall_Flicker": 4,
+    "Emergency_Light_Red": 4,
+    "Supply_Crate_Frosted": 65,
+    "Pallet_Stack": 52,
+    "Fuel_Drum_Frosted": 65,
+    "Supply_Barrel": 39,
+    "Generator_Unit": 3,
+    "Frozen_Snowmobile": 3,
+    "Frozen_Truck": 2,
+    "Snow_Drift_A": 130,
+    "Snow_Drift_B": 91,
+    "Snow_Drift_C": 39,
+    "Snow_Pile_Door": 3,
+    "Ice_Cliff_Low_A": 65,
+    "Ice_Rubble_Cluster": 65,
+    "Ice_Ramp_8m": 4,
+    "Ice_Plateau_8x8": 4,
+    "Steam_Vent": 3,
+    "Cable_Run_Ice": 39,
+    "Debris_Litter_Papers": 65,
+    "Floodlight_Post": 2,
+    "Checkpoint_Workbench": 1,
+    "Module_Gate_House": 1,
+    "Weapon_Crate_Rocket": 1,
+    "Keycard_Pickup": 1,
+    "Pebbles_Cluster": 65,
+    "Ice_Boulder_B": 39
+   },
+   "navBounds": {
+    "centre": [
+     480,
+     350
+    ],
+    "halfExtents": [
+     80,
+     70
+    ]
+   },
+   "pathSRange": [
+    660,
+    810
+   ],
+   "interior": false,
+   "rooms": [
+    "R6"
+   ]
+  },
+  {
+   "id": "A5",
+   "name": "Research Lab",
+   "centre": [
+    600,
+    480
+   ],
+   "size": [
+    140,
+    100
+   ],
+   "shape": "rectangle (building footprint 140 x 100 with outer wall)",
+   "rotationDeg": 0,
+   "groundHeightM": 3.2,
+   "rimHeightM": 3.2,
+   "outline": [
+    [
+     530.0,
+     430.0
+    ],
+    [
+     670.0,
+     430.0
+    ],
+    [
+     670.0,
+     530.0
+    ],
+    [
+     530.0,
+     530.0
+    ]
+   ],
+   "mood": "Interior, cold blue-white fluorescent strips flickering, amber emergency strips in the south; frost on glass, breath fog; the camera sees through a cutaway roof.",
+   "memorable": "A huge main lab hall with two rows of benches and notes pinned to walls; the cryo lab with empty pods; the burst cages of the vault; Lyra's bench with her handwriting.",
+   "lightSources": "Light_Ceiling_Fluorescent (4 of 12 flicker), Emergency_Light_Red in the vault, terminal screens (Glow_Cyan), moon through the gallery windows.",
+   "boundaries": "Walls: Module shells with 3 m cutaway wall faders; window frames show the snowfield (no void outside: snow ground tiles continue past the building and fog hides the far edge).",
+   "livingWorld": "3 Critter_Floater-like dust motes, drip and ice cracking sounds, flickering strips, a terminal reboot loop, a freezer compressor shutting down, papers fluttering in a draught.",
+   "dressing": {
+    "Lab_Bench_Long": 126,
+    "Desk_Work": 42,
+    "Chair_Office": 70,
+    "Locker_Row": 28,
+    "Cryo_Pod": 42,
+    "Specimen_Tank_Small": 56,
+    "Specimen_Cage_Big": 28,
+    "Sample_Fridge": 28,
+    "Shelf_Metal": 42,
+    "Terminal_Console": 42,
+    "Breaker_Panel": 1,
+    "Keypad_Door_Lock": 1,
+    "Keycard_Reader": 1,
+    "Door_Scanner_Panel": 1,
+    "Keycard_Pickup": 1,
+    "Light_Ceiling_Fluorescent": 84,
+    "Emergency_Light_Red": 3,
+    "Icicle_Cluster": 56,
+    "Debris_Litter_Papers": 140,
+    "Supply_Crate_Frosted": 42,
+    "Snow_Drift_A": 42,
+    "Snow_Pile_Door": 2,
+    "Door_Sliding_Single": 6,
+    "Door_Keycard_Locked": 1,
+    "Radome_Dome": 1,
+    "Module_Lab_Hall": 1,
+    "Module_Lab_Cryo": 1,
+    "Module_Lab_Vault": 1,
+    "Module_Lab_Office": 1,
+    "Module_Lab_Gallery": 1,
+    "Ice_Rubble_Cluster": 42,
+    "Supply_Barrel": 28,
+    "Pebbles_Cluster": 28
+   },
+   "navBounds": {
+    "centre": [
+     600,
+     480
+    ],
+    "halfExtents": [
+     80,
+     60
+    ]
+   },
+   "pathSRange": [
+    870,
+    1030
+   ],
+   "interior": true,
+   "rooms": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+   ]
+  },
+  {
+   "id": "A6",
+   "name": "Antenna Field",
+   "centre": [
+    750,
+    610
+   ],
+   "size": [
+    170,
+    140
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 3.5,
+   "rimHeightM": 6,
+   "outline": [
+    [
+     838.9,
+     610.0
+    ],
+    [
+     831.9,
+     623.4
+    ],
+    [
+     831.3,
+     637.7
+    ],
+    [
+     824.5,
+     651.0
+    ],
+    [
+     808.7,
+     658.4
+    ],
+    [
+     798.7,
+     670.1
+    ],
+    [
+     781.9,
+     673.4
+    ],
+    [
+     765.9,
+     675.9
+    ],
+    [
+     750.0,
+     678.7
+    ],
+    [
+     732.9,
+     680.7
+    ],
+    [
+     718.8,
+     671.9
+    ],
+    [
+     701.9,
+     669.3
+    ],
+    [
+     691.0,
+     658.6
+    ],
+    [
+     682.1,
+     647.3
+    ],
+    [
+     672.1,
+     636.6
+    ],
+    [
+     667.8,
+     623.5
+    ],
+    [
+     665.4,
+     610.0
+    ],
+    [
+     662.8,
+     595.7
+    ],
+    [
+     667.5,
+     581.9
+    ],
+    [
+     681.6,
+     572.4
+    ],
+    [
+     686.4,
+     557.6
+    ],
+    [
+     702.1,
+     551.0
+    ],
+    [
+     715.7,
+     541.8
+    ],
+    [
+     732.8,
+     538.7
+    ],
+    [
+     750.0,
+     539.8
+    ],
+    [
+     766.1,
+     543.4
+    ],
+    [
+     784.2,
+     542.0
+    ],
+    [
+     800.1,
+     548.3
+    ],
+    [
+     811.0,
+     559.8
+    ],
+    [
+     817.4,
+     572.9
+    ],
+    [
+     831.6,
+     582.2
+    ],
+    [
+     836.0,
+     595.9
+    ]
+   ],
+   "mood": "Wind-swept open snow under the moon, red aviation blinks pulsing across the whole field, dishes as black silhouettes, aurora curtain overhead; harsh and big.",
+   "memorable": "The outpost's antenna farm: a 60 m lattice mast, a tilted 16 m dish, small masts on a gantry deck (+6 m, vantage onto the Dome), cable runs buried in drifts.",
+   "lightSources": "Antenna_Array_Tall red blink (Glow_Red), 3 Floodlight_Tall on the gantry, Glow_Cyan indicator on the dish, Emergency_Light_Red on the Relay Hut (CP2), CP2 Floodlight_Post.",
+   "boundaries": "North: ice ridge with Ice_Cliff_Wall chain and a drop to the crevasse sea; east: Ice_Cliff_Low and boulders then deep snowfield; south: low berm and the Dome's outer fence; all 60+ m from the line.",
+   "livingWorld": "6 Critter_Skitter near cable drifts, 2 Critter_Flyer flocks (6), 8 Critter_Floater, wind whistling on the masts, guy wires humming, dish creak, cables sparking in the wind, snow gusts.",
+   "dressing": {
+    "Antenna_Array_Tall": 1,
+    "Antenna_Dish_Large": 1,
+    "Antenna_Mast_Small": 5,
+    "Cable_Run_Ice": 76,
+    "Generator_Unit": 2,
+    "Supply_Crate_Frosted": 76,
+    "Pallet_Stack": 57,
+    "Fuel_Drum_Frosted": 76,
+    "Frozen_Snowcat": 1,
+    "Frozen_Snowmobile": 3,
+    "Wind_Turbine_Dead": 2,
+    "Floodlight_Tall": 3,
+    "Floodlight_Post": 2,
+    "Emergency_Light_Red": 3,
+    "Fence_Section_4m": 57,
+    "Fence_Broken_Section": 19,
+    "Snow_Drift_A": 208,
+    "Snow_Drift_B": 152,
+    "Snow_Drift_C": 76,
+    "Snow_Mound_Large": 38,
+    "Ice_Boulder_A": 76,
+    "Ice_Boulder_B": 95,
+    "Ice_Rubble_Cluster": 133,
+    "Ice_Cliff_Wall_Straight_A": 76,
+    "Ice_Cliff_Wall_Straight_B": 76,
+    "Ice_Cliff_Corner_Out": 23,
+    "Ice_Cliff_Low_A": 76,
+    "Ice_Spire_Tall": 19,
+    "Ice_Ramp_8m": 4,
+    "Ice_Plateau_8x8": 6,
+    "Ice_Crack_Decal_A": 57,
+    "Pebbles_Cluster": 95,
+    "Checkpoint_Workbench": 1,
+    "Steam_Vent": 2,
+    "Door_Sliding_Single": 1,
+    "Module_Link_Corridor": 1,
+    "Parka_Pole": 6,
+    "Debris_Litter_Papers": 57
+   },
+   "navBounds": {
+    "centre": [
+     750,
+     610
+    ],
+    "halfExtents": [
+     95,
+     80
+    ]
+   },
+   "pathSRange": [
+    1080,
+    1240
+   ],
+   "interior": false,
+   "rooms": []
+  },
+  {
+   "id": "A7",
+   "name": "Greenhouse Dome",
+   "centre": [
+    650,
+    775
+   ],
+   "size": [
+    110,
+    110
+   ],
+   "shape": "circle (dome footprint r 55 m, +-1.5% jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 3,
+   "rimHeightM": 22,
+   "outline": [
+    [
+     705.3,
+     775.0
+    ],
+    [
+     705.0,
+     783.7
+    ],
+    [
+     701.5,
+     791.7
+    ],
+    [
+     699.7,
+     800.3
+    ],
+    [
+     694.9,
+     807.6
+    ],
+    [
+     688.4,
+     813.4
+    ],
+    [
+     682.6,
+     819.9
+    ],
+    [
+     675.2,
+     824.5
+    ],
+    [
+     666.8,
+     826.8
+    ],
+    [
+     658.7,
+     830.1
+    ],
+    [
+     650.0,
+     829.8
+    ],
+    [
+     641.4,
+     829.2
+    ],
+    [
+     632.9,
+     827.5
+    ],
+    [
+     624.9,
+     824.3
+    ],
+    [
+     617.4,
+     819.8
+    ],
+    [
+     611.4,
+     813.6
+    ],
+    [
+     605.5,
+     807.3
+    ],
+    [
+     601.5,
+     799.7
+    ],
+    [
+     598.0,
+     791.9
+    ],
+    [
+     595.7,
+     783.6
+    ],
+    [
+     595.7,
+     775.0
+    ],
+    [
+     595.9,
+     766.4
+    ],
+    [
+     597.2,
+     757.8
+    ],
+    [
+     601.5,
+     750.3
+    ],
+    [
+     605.6,
+     742.7
+    ],
+    [
+     611.6,
+     736.6
+    ],
+    [
+     617.4,
+     730.2
+    ],
+    [
+     625.3,
+     726.6
+    ],
+    [
+     633.2,
+     723.2
+    ],
+    [
+     641.3,
+     720.3
+    ],
+    [
+     650.0,
+     720.1
+    ],
+    [
+     658.6,
+     720.6
+    ],
+    [
+     667.1,
+     722.5
+    ],
+    [
+     675.0,
+     726.0
+    ],
+    [
+     682.3,
+     730.6
+    ],
+    [
+     688.5,
+     736.5
+    ],
+    [
+     694.0,
+     743.0
+    ],
+    [
+     698.6,
+     750.3
+    ],
+    [
+     701.9,
+     758.1
+    ],
+    [
+     704.0,
+     766.4
+    ]
+   ],
+   "mood": "The only warm light of the chapter: dim teal-white grow lamps in a frozen glass dome, frost on every pane, moonlight through glass facets, still air and a faint lullaby; unsettling beauty.",
+   "memorable": "A frozen garden under a glass dome: rings of dead planters, a frozen fountain plaza in the centre where a woman waits, lamps blinking on one by one as Kai walks in.",
+   "lightSources": "Grow_Lamp (24, dim teal-white Glow_Cyan, 6 flicker), moon through the dome facets, frost glints, a warm Glow_Orange wall lamp on the west door.",
+   "boundaries": "Dome wall: Module_Dome_Frame glass facets all round at r 52-55 with frost texture so the player sees only moonlit white; two openings (NE gate D8, W door D9); beyond the glass the snow continues (no void). Planter rings and Plant_Frozen_Tall screen the inner wall.",
+   "livingWorld": "No critters except 4 Critter_Floater (dust motes) and drifting frost crystals; lamps humming; water dripping from Ice_Stalactite; a woman's quiet humming (the lure); ice tick-tick as the dome expands.",
+   "dressing": {
+    "Module_Dome_Frame": 1,
+    "Module_Dome_Floor_Ring": 1,
+    "Planter_Frozen_Large": 42,
+    "Plant_Frozen_Tall": 85,
+    "Plant_Frozen_Low": 113,
+    "Fountain_Frozen": 1,
+    "Grow_Lamp": 24,
+    "Ice_Stalactite": 14,
+    "Icicle_Cluster": 47,
+    "Snow_Drift_A": 28,
+    "Snow_Pile_Door": 2,
+    "Door_Sliding_Double": 2,
+    "Fence_Section_4m": 19,
+    "Supply_Crate_Frosted": 19,
+    "Debris_Litter_Papers": 38,
+    "Steam_Vent": 1,
+    "Pebbles_Cluster": 28,
+    "Ice_Rubble_Cluster": 47,
+    "Chair_Office": 3,
+    "Desk_Work": 2,
+    "Parka_Pole": 2
+   },
+   "navBounds": {
+    "centre": [
+     650,
+     775
+    ],
+    "halfExtents": [
+     65,
+     65
+    ]
+   },
+   "pathSRange": [
+    1330,
+    1440
+   ],
+   "interior": true,
+   "rooms": []
+  },
+  {
+   "id": "A8",
+   "name": "Quarters Block",
+   "centre": [
+    490,
+    790
+   ],
+   "size": [
+    110,
+    90
+   ],
+   "shape": "rectangle (building footprint 110 x 90)",
+   "rotationDeg": 0,
+   "groundHeightM": 3,
+   "rimHeightM": 3,
+   "outline": [
+    [
+     435.0,
+     745.0
+    ],
+    [
+     545.0,
+     745.0
+    ],
+    [
+     545.0,
+     835.0
+    ],
+    [
+     435.0,
+     835.0
+    ]
+   ],
+   "mood": "Interior, muted amber lamps, the only room with a human warmth: unmade beds, a half-written note, steam on windows; sad and quiet. Outside, the blizzard thickens.",
+   "memorable": "The crew's living block: a mess hall with a photo wall, dorms and a west lounge; at the south-west Lyra's quarters, her bed made, a desk with her journal and photos of Kai.",
+   "lightSources": "Warm Glow_Orange wall lamps (Lamp_Wall_Flicker), a desk lamp in Lyra's room, window glow (moon blue), dim Emergency_Light_Red in the stores.",
+   "boundaries": "Walls: Module shells; windows look onto the snow yard (finished snow ground; blizzard fog hides the far edge). No void.",
+   "livingWorld": "Floating dust motes, a wall clock ticking, a kettle on the stove still dripping, wind against the windows, the Mimic's claws scratching at D10 (right after the chase) fading away.",
+   "dressing": {
+    "Bunk_Bed": 30,
+    "Bed_Single": 20,
+    "Desk_Work": 30,
+    "Chair_Office": 50,
+    "Locker_Row": 25,
+    "Shelf_Metal": 30,
+    "Mess_Table": 50,
+    "Stove_Kitchen": 10,
+    "Photo_Wall": 2,
+    "Sample_Fridge": 10,
+    "Terminal_Console": 1,
+    "Lyra_Journal": 1,
+    "Keypad_Door_Lock": 1,
+    "Lamp_Wall_Flicker": 10,
+    "Emergency_Light_Red": 2,
+    "Light_Ceiling_Fluorescent": 50,
+    "Supply_Crate_Frosted": 30,
+    "Debris_Litter_Papers": 99,
+    "Icicle_Cluster": 30,
+    "Door_Sliding_Single": 6,
+    "Snow_Pile_Door": 2,
+    "Snow_Drift_A": 30,
+    "Pebbles_Cluster": 30,
+    "Supply_Barrel": 20,
+    "Module_Mess_Hall": 1,
+    "Module_Dorm": 1,
+    "Module_Lounge": 1,
+    "Module_Lyra_Quarters": 1,
+    "Module_Stores": 1
+   },
+   "navBounds": {
+    "centre": [
+     490,
+     790
+    ],
+    "halfExtents": [
+     65,
+     55
+    ]
+   },
+   "pathSRange": [
+    1490,
+    1610
+   ],
+   "interior": true,
+   "rooms": [
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15"
+   ]
+  },
+  {
+   "id": "A9",
+   "name": "Server Hall",
+   "centre": [
+    330,
+    760
+   ],
+   "size": [
+    120,
+    90
+   ],
+   "shape": "rectangle (building footprint 120 x 90)",
+   "rotationDeg": 0,
+   "groundHeightM": 3,
+   "rimHeightM": 3,
+   "outline": [
+    [
+     270.0,
+     715.0
+    ],
+    [
+     390.0,
+     715.0
+    ],
+    [
+     390.0,
+     805.0
+    ],
+    [
+     270.0,
+     805.0
+    ]
+   ],
+   "mood": "Interior, near dark: only rack LEDs (green and red), a cold blue glow from the dead main screen, steam, flicker; the dread of an empty machine room.",
+   "memorable": "A machine hall of racks in broken rows around open lanes; a control room with the main computer; a cooling plant with a breaker; a vault with the green keycard.",
+   "lightSources": "Rack LEDs (Glow_Green/Glow_Red strips), Computer_Main_Screen (Glow_Cyan), Emergency_Light_Red sweeps in the control room, steam vents lit by LEDs.",
+   "boundaries": "Walls: Module shells; no outside visible except two narrow frosted windows. No void.",
+   "livingWorld": "Fan whine dying, relay clicks, a distant hard drive grinding, steam hiss, a rack LED row 'chasing' unpredictably.",
+   "dressing": {
+    "Terminal_Server_Rack": 97,
+    "Terminal_Console": 32,
+    "Computer_Main_Screen": 1,
+    "Breaker_Panel": 1,
+    "Door_Scanner_Panel": 2,
+    "Keycard_Reader": 2,
+    "Keycard_Pickup": 1,
+    "Door_Keycard_Locked": 2,
+    "Door_Sliding_Single": 4,
+    "Chair_Office": 43,
+    "Desk_Work": 32,
+    "Cable_Run_Ice": 54,
+    "Steam_Vent": 5,
+    "Light_Ceiling_Fluorescent": 65,
+    "Emergency_Light_Red": 4,
+    "Debris_Litter_Papers": 76,
+    "Icicle_Cluster": 32,
+    "Supply_Crate_Frosted": 32,
+    "Generator_Unit": 2,
+    "Snow_Pile_Door": 2,
+    "Pebbles_Cluster": 22,
+    "Module_Server_Floor": 1,
+    "Module_Server_Core": 1,
+    "Module_Control_Room": 1,
+    "Module_Cooling_Plant": 1,
+    "Shelf_Metal": 22
+   },
+   "navBounds": {
+    "centre": [
+     330,
+     760
+    ],
+    "halfExtents": [
+     70,
+     55
+    ]
+   },
+   "pathSRange": [
+    1670,
+    1800
+   ],
+   "interior": true,
+   "rooms": [
+    "R7",
+    "R8",
+    "R9",
+    "R10"
+   ]
+  },
+  {
+   "id": "A10",
+   "name": "Hangar and Landing Field",
+   "centre": [
+    140,
+    625
+   ],
+   "size": [
+    170,
+    150
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 3,
+   "rimHeightM": 5,
+   "outline": [
+    [
+     222.8,
+     625.0
+    ],
+    [
+     223.0,
+     639.6
+    ],
+    [
+     219.0,
+     653.9
+    ],
+    [
+     207.3,
+     664.7
+    ],
+    [
+     200.1,
+     678.0
+    ],
+    [
+     189.8,
+     690.8
+    ],
+    [
+     172.8,
+     694.8
+    ],
+    [
+     156.6,
+     698.7
+    ],
+    [
+     140.0,
+     702.6
+    ],
+    [
+     123.5,
+     698.1
+    ],
+    [
+     108.3,
+     692.4
+    ],
+    [
+     90.9,
+     689.9
+    ],
+    [
+     82.3,
+     675.9
+    ],
+    [
+     66.0,
+     668.6
+    ],
+    [
+     57.9,
+     655.0
+    ],
+    [
+     56.2,
+     639.7
+    ],
+    [
+     54.8,
+     625.0
+    ],
+    [
+     61.0,
+     611.1
+    ],
+    [
+     64.5,
+     597.4
+    ],
+    [
+     67.0,
+     582.0
+    ],
+    [
+     78.2,
+     570.5
+    ],
+    [
+     92.1,
+     561.7
+    ],
+    [
+     108.9,
+     558.7
+    ],
+    [
+     123.0,
+     549.5
+    ],
+    [
+     140.0,
+     545.6
+    ],
+    [
+     157.3,
+     548.2
+    ],
+    [
+     173.2,
+     554.3
+    ],
+    [
+     186.9,
+     563.0
+    ],
+    [
+     199.6,
+     572.5
+    ],
+    [
+     207.7,
+     585.1
+    ],
+    [
+     214.2,
+     597.9
+    ],
+    [
+     228.0,
+     609.5
+    ]
+   ],
+   "mood": "Hangar interior: hard amber work lights and hazard stripes in black shadow; outside the landing field in cold blue night with the first sign of dawn at the horizon (the end of the long night).",
+   "memorable": "A hangar with a parked skiff and crate stacks, an armory for rocket ammo, and a snow landing field beyond with snowcat tracks that lead toward the crater sector.",
+   "lightSources": "Hazard Glow_Orange work lamps, Floodlight_Tall x3, green beacon (Glow_Green) on the hangar roof, landing-field lights (Floodlight_Post), horizon glow.",
+   "boundaries": "Hangar walls: Module shell; landing field: Ice_Cliff_Wall chain 60 m off, Fence_Section_4m perimeter and snow berm; beyond: open snow continuing as backdrop tiles and a far ridge. The exit tracks run through a 40 m wide gap in the berm (not a corridor).",
+   "livingWorld": "6 Critter_Skitter on the landing field, 1 Critter_Flyer flock (5) over the field, 4 Critter_Floater, hangar echo, rotor-ice dripping, wind through the open exit door.",
+   "dressing": {
+    "Frozen_Lander_Skiff": 1,
+    "Supply_Crate_Frosted": 100,
+    "Pallet_Stack": 80,
+    "Fuel_Drum_Frosted": 80,
+    "Generator_Unit": 2,
+    "Locker_Row": 3,
+    "Weapon_Crate_Rocket": 2,
+    "Door_Blast_Hangar": 1,
+    "Door_Keycard_Locked": 1,
+    "Floodlight_Tall": 3,
+    "Floodlight_Post": 3,
+    "Checkpoint_Workbench": 1,
+    "Frozen_Snowcat": 2,
+    "Frozen_Snowmobile": 3,
+    "Fence_Section_4m": 60,
+    "Snow_Drift_A": 201,
+    "Snow_Drift_B": 140,
+    "Snow_Drift_C": 60,
+    "Ice_Boulder_A": 60,
+    "Ice_Boulder_B": 80,
+    "Ice_Rubble_Cluster": 100,
+    "Ice_Cliff_Wall_Straight_A": 70,
+    "Ice_Cliff_Wall_Straight_B": 70,
+    "Ice_Cliff_Corner_Out": 20,
+    "Ice_Cliff_Corner_In": 20,
+    "Ice_Cliff_Low_A": 80,
+    "Ice_Ramp_8m": 4,
+    "Pebbles_Cluster": 80,
+    "Emergency_Light_Red": 3,
+    "Light_Ceiling_Fluorescent": 60,
+    "Cable_Run_Ice": 60,
+    "Module_Hangar_Hall": 1,
+    "Module_Armory": 1,
+    "Debris_Litter_Papers": 60,
+    "Supply_Barrel": 60,
+    "Steam_Vent": 2
+   },
+   "navBounds": {
+    "centre": [
+     140,
+     625
+    ],
+    "halfExtents": [
+     95,
+     85
+    ]
+   },
+   "pathSRange": [
+    1920,
+    2080
+   ],
+   "interior": false,
+   "rooms": [
+    "R16",
+    "R17"
+   ]
+  }
+ ],
+ "navGrids": [
+  {
+   "area": "A1",
+   "centre": [
+    55,
+    20
+   ],
+   "halfExtents": [
+    90,
+    70
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A2",
+   "centre": [
+    215,
+    75
+   ],
+   "halfExtents": [
+    85,
+    85
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A3",
+   "centre": [
+    345,
+    225
+   ],
+   "halfExtents": [
+    80,
+    70
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A4",
+   "centre": [
+    480,
+    350
+   ],
+   "halfExtents": [
+    80,
+    70
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A5",
+   "centre": [
+    600,
+    480
+   ],
+   "halfExtents": [
+    80,
+    60
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A6",
+   "centre": [
+    750,
+    610
+   ],
+   "halfExtents": [
+    95,
+    80
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A7",
+   "centre": [
+    650,
+    775
+   ],
+   "halfExtents": [
+    65,
+    65
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A8",
+   "centre": [
+    490,
+    790
+   ],
+   "halfExtents": [
+    65,
+    55
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A9",
+   "centre": [
+    330,
+    760
+   ],
+   "halfExtents": [
+    70,
+    55
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A10",
+   "centre": [
+    140,
+    625
+   ],
+   "halfExtents": [
+    95,
+    85
+   ],
+   "cellSizeSuggestion": 2.0
+  }
+ ],
+ "playableRegion": {
+  "rule": "union of: area outlines, 50 m capsule around mainPath.polyline, branch capsules (radius per branch). Invisible colliders on the union boundary, visible blockers within 8 m outside; backdrop continues >= 60 m beyond.",
+  "mainCapsuleRadiusM": 50,
+  "branchCapsuleRadiiM": {
+   "B1": 22,
+   "B2": 22,
+   "B3": 22,
+   "B4": 24,
+   "B5": 22,
+   "L1": 24
+  }
+ },
+ "branches": [
+  {
+   "id": "B1",
+   "name": "Snowcat Ice Cave",
+   "area": "A1",
+   "polyline": [
+    [
+     93.5,
+     34.7
+    ],
+    [
+     68.5,
+     -10.3
+    ],
+    [
+     38.5,
+     -35.3
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Ember_Orb + 1 Scrap cache",
+   "note": "A small blue ice cave off the shore with a wrecked sled and a hidden stash.",
+   "startPathS": 110
+  },
+  {
+   "id": "B2",
+   "name": "Crevasse Ledge",
+   "area": "A2",
+   "polyline": [
+    [
+     216.3,
+     77.8
+    ],
+    [
+     206.3,
+     107.8
+    ],
+    [
+     231.3,
+     129.8
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Memory_Shard 1 (Lyra: field recorder) + Ember_Orb",
+   "note": "A packed-snow ledge along a crevasse; Lyra's field recorder glows in a drift: 'Day 41. I keep talking to him in my head. I tell him the sky here is the colour of his jacket.'",
+   "startPathS": 260
+  },
+  {
+   "id": "B3",
+   "name": "Convoy Fuel Depot",
+   "area": "A3",
+   "polyline": [
+    [
+     340.8,
+     251.2
+    ],
+    [
+     370.8,
+     221.2
+    ],
+    [
+     395.8,
+     191.2
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Ember_Orb + 3 Scrap caches",
+   "note": "A fuel depot of frozen drums behind the tractor; sparking generator.",
+   "startPathS": 520
+  },
+  {
+   "id": "B4",
+   "name": "Dish Ridge",
+   "area": "A6",
+   "polyline": [
+    [
+     754.5,
+     604.3
+    ],
+    [
+     794.5,
+     624.3
+    ],
+    [
+     814.5,
+     594.3
+    ],
+    [
+     824.5,
+     564.3
+    ]
+   ],
+   "capsuleRadiusM": 24,
+   "reward": "Memory_Shard 2 (Lyra) + Ember_Orb",
+   "note": "Up the ridge behind the big dish: Lyra's second recorder: 'The hive copies what it eats. I am not afraid of that. I am afraid of what it will copy next: him.' (misdirection: she fears for Kai).",
+   "startPathS": 1150
+  },
+  {
+   "id": "B5",
+   "name": "Boiler House",
+   "area": "A4",
+   "polyline": [
+    [
+     479.1,
+     322.0
+    ],
+    [
+     444.1,
+     342.0
+    ],
+    [
+     419.1,
+     357.0
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Ember_Orb + 2 Scrap caches",
+   "note": "A boiler shed west of the yard: warm steam, a hidden stash; guarded by 3 hidden crawlers (secret guard).",
+   "startPathS": 700
+  }
+ ],
+ "optionalLoop": {
+  "id": "L1",
+  "name": "Outer Fence Loop (optional)",
+  "polyline": [
+   [
+    768.3,
+    657.6
+   ],
+   [
+    835,
+    690
+   ],
+   [
+    800,
+    770
+   ],
+   [
+    730,
+    830
+   ],
+   [
+    650,
+    860
+   ],
+   [
+    585,
+    845
+   ],
+   [
+    588.2,
+    790.0
+   ]
+  ],
+  "capsuleRadiusM": 24,
+  "startPathS": 1215,
+  "rejoinPathS": 1450,
+  "reward": "2 Ember_Orb + 1 Scrap cache + Dome exterior vista",
+  "note": "Optional detour around the dome's outside under the glass wall; rejoins by the Dome west door; no encounters."
+ },
+ "checkpoints": [
+  {
+   "id": "CP0",
+   "name": "CP0 Cave-mouth tent workbench",
+   "pos": [
+    7.2,
+    -9.6
+   ],
+   "pathS": 0,
+   "area": "A1"
+  },
+  {
+   "id": "CP1",
+   "name": "CP1 Gate House",
+   "pos": [
+    473.3,
+    396.4
+   ],
+   "pathS": 800,
+   "area": "A4"
+  },
+  {
+   "id": "CP2",
+   "name": "CP2 Relay Hut (before the Dome)",
+   "pos": [
+    748.9,
+    704.7
+   ],
+   "pathS": 1265,
+   "area": "A6"
+  },
+  {
+   "id": "CP3",
+   "name": "CP3 Hangar service bay",
+   "pos": [
+    235.3,
+    729.3
+   ],
+   "pathS": 1850,
+   "area": "A10"
+  }
+ ],
+ "encounters": [
+  {
+   "id": "E1",
+   "name": "Drifting Shapes",
+   "area": "A2",
+   "pathS": 190,
+   "trigger": [
+    158.2,
+    58.2
+   ],
+   "triggerRadius": 16,
+   "enemy": "Crawler",
+   "mix": {
+    "Crawler": 4
+   },
+   "count": 4,
+   "spawns": [
+    {
+     "kind": "snow_drift",
+     "pos": [
+      160.6,
+      72.0
+     ],
+     "count": 2
+    },
+    {
+     "kind": "snow_drift",
+     "pos": [
+      160.6,
+      44.4
+     ],
+     "count": 2
+    }
+   ],
+   "pacing": "first contact after 190 m of quiet: 4 frost-crusted crawlers rise out of drifts at the flanks; easy, teaches that snow hides enemies."
+  },
+  {
+   "id": "E2",
+   "name": "Crevasse Burrowers",
+   "area": "A2",
+   "pathS": 290,
+   "trigger": [
+    245.5,
+    71.0
+   ],
+   "triggerRadius": 18,
+   "enemy": "Burrower",
+   "mix": {
+    "Burrower": 3
+   },
+   "count": 3,
+   "spawns": [
+    {
+     "kind": "crevasse",
+     "pos": [
+      250.6,
+      85.1
+     ],
+     "count": 1
+    },
+    {
+     "kind": "crevasse",
+     "pos": [
+      251.3,
+      55.0
+     ],
+     "count": 1
+    },
+    {
+     "kind": "crevasse",
+     "pos": [
+      231.5,
+      71.0
+     ],
+     "count": 1
+    }
+   ],
+   "pacing": "three Burrowers erupt from crevasse lips; ice bridges cross the cracks so the player can kite on the packed snow (cracks glow faint cyan as a tell)."
+  },
+  {
+   "id": "E3",
+   "name": "Frozen Convoy",
+   "area": "A3",
+   "pathS": 500,
+   "trigger": [
+    326.1,
+    237.7
+   ],
+   "triggerRadius": 20,
+   "enemy": "Crawler + Spitter",
+   "mix": {
+    "Crawler": 6,
+    "Spitter": 2
+   },
+   "count": 8,
+   "spawns": [
+    {
+     "kind": "under_vehicle",
+     "pos": [
+      326.1,
+      253.7
+     ],
+     "count": 3
+    },
+    {
+     "kind": "under_vehicle",
+     "pos": [
+      326.1,
+      221.7
+     ],
+     "count": 3
+    },
+    {
+     "kind": "truck_roof",
+     "pos": [
+      345.8,
+      241.2
+     ],
+     "count": 2
+    }
+   ],
+   "pacing": "convoy ambush: 6 crawlers from under the trucks, 2 Spitters on truck roofs; use the trucks as cover."
+  },
+  {
+   "id": "E4",
+   "name": "Fence Breach",
+   "area": "A4",
+   "pathS": 700,
+   "trigger": [
+    479.1,
+    322.0
+   ],
+   "triggerRadius": 22,
+   "enemy": "Crawler + Carapace",
+   "mix": {
+    "Crawler": 8,
+    "Carapace": 1
+   },
+   "count": 9,
+   "spawns": [
+    {
+     "kind": "fence_breach",
+     "pos": [
+      475.6,
+      341.7
+     ],
+     "count": 4
+    },
+    {
+     "kind": "fence_breach",
+     "pos": [
+      475.6,
+      302.3
+     ],
+     "count": 4
+    },
+    {
+     "kind": "snow_drift",
+     "pos": [
+      501.1,
+      322.0
+     ],
+     "count": 1
+    }
+   ],
+   "pacing": "yard fight at the berm: the fence tears open, 8 crawlers and one Carapace (first fight with the new Rocket launcher from the Gate House; roll behind it)."
+  },
+  {
+   "id": "E5",
+   "name": "Cryo Stalkers",
+   "area": "A5",
+   "pathS": 930,
+   "trigger": [
+    583.2,
+    474.1
+   ],
+   "triggerRadius": 14,
+   "enemy": "Stalker",
+   "mix": {
+    "Stalker": 2
+   },
+   "count": 2,
+   "spawns": [
+    {
+     "kind": "vent",
+     "pos": [
+      583.2,
+      486.1
+     ],
+     "count": 1
+    },
+    {
+     "kind": "vent",
+     "pos": [
+      590.2,
+      462.0
+     ],
+     "count": 1
+    }
+   ],
+   "pacing": "inside the Lab Hall, under flickering light: 2 Stalkers lunge only when the strip flickers dark; short and tense."
+  },
+  {
+   "id": "E6",
+   "name": "Specimen Cages",
+   "area": "A5",
+   "pathS": 990,
+   "trigger": [
+    637.1,
+    500.5
+   ],
+   "triggerRadius": 14,
+   "enemy": "Crawler",
+   "mix": {
+    "Crawler": 6
+   },
+   "count": 6,
+   "spawns": [
+    {
+     "kind": "cage_burst",
+     "pos": [
+      637.1,
+      510.5
+     ],
+     "count": 3
+    },
+    {
+     "kind": "cage_burst",
+     "pos": [
+      637.1,
+      490.5
+     ],
+     "count": 3
+    }
+   ],
+   "pacing": "triggered by taking the RED keycard: the vault's cages burst open as the player crosses the open vault floor to the exit."
+  },
+  {
+   "id": "E7",
+   "name": "Antenna Gantry",
+   "area": "A6",
+   "pathS": 1130,
+   "trigger": [
+    742.9,
+    588.0
+   ],
+   "triggerRadius": 24,
+   "enemy": "Crawler + Spitter + Carapace",
+   "mix": {
+    "Crawler": 10,
+    "Spitter": 2,
+    "Carapace": 1
+   },
+   "count": 13,
+   "spawns": [
+    {
+     "kind": "snow_drift",
+     "pos": [
+      738.7,
+      611.6
+     ],
+     "count": 4
+    },
+    {
+     "kind": "gantry",
+     "pos": [
+      769.2,
+      597.6
+     ],
+     "count": 2
+    },
+    {
+     "kind": "snow_drift",
+     "pos": [
+      738.7,
+      564.4
+     ],
+     "count": 3
+    },
+    {
+     "kind": "snow_drift",
+     "pos": [
+      718.9,
+      588.0
+     ],
+     "count": 3
+    },
+    {
+     "kind": "gantry",
+     "pos": [
+      757.9,
+      614.0
+     ],
+     "count": 1
+    }
+   ],
+   "pacing": "the biggest fight: 10 crawlers in 2 waves (6+4) over the open field, Spitters on the gantry deck, a Carapace walking in from the cable drifts; 150 m kiting, rockets work."
+  },
+  {
+   "id": "E8",
+   "name": "Snow Erupts",
+   "area": "A6",
+   "pathS": 1205,
+   "trigger": [
+    773.8,
+    649.2
+   ],
+   "triggerRadius": 22,
+   "enemy": "Burrower + Crawler",
+   "mix": {
+    "Burrower": 3,
+    "Crawler": 4
+   },
+   "count": 7,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "pos": [
+      773.8,
+      667.2
+     ],
+     "count": 2
+    },
+    {
+     "kind": "burrow",
+     "pos": [
+      758.2,
+      658.2
+     ],
+     "count": 1
+    },
+    {
+     "kind": "snow_drift",
+     "pos": [
+      762.8,
+      668.3
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "short sharp fight before the Relay Hut; CP2 immediately after."
+  },
+  {
+   "id": "E9",
+   "name": "The Embrace",
+   "area": "A7",
+   "pathS": 1370,
+   "trigger": [
+    660.0,
+    762.5
+   ],
+   "triggerRadius": 8,
+   "enemy": "Mimic (scripted)",
+   "mix": {
+    "Mimic": 1
+   },
+   "count": 1,
+   "spawns": [
+    {
+     "kind": "mimic_plaza",
+     "pos": [
+      670.0,
+      762.5
+     ],
+     "count": 1
+    }
+   ],
+   "pacing": "scripted set-piece at the Fountain Plaza, see Tension set-piece: Lyra's silhouette turns, Kai holds her, the Mimic transforms; no fight, a forced stagger, HP drops to 40% (never to death)."
+  },
+  {
+   "id": "E10",
+   "name": "The Chase",
+   "area": "A7",
+   "pathS": 1425,
+   "trigger": [
+    612.6,
+    786.2
+   ],
+   "triggerRadius": 26,
+   "enemy": "Mimic (unhurtable) + Crawler",
+   "mix": {
+    "Mimic": 1,
+    "Crawler": 6
+   },
+   "count": 7,
+   "spawns": [
+    {
+     "kind": "mimic_plaza",
+     "pos": [
+      601.3,
+      790.3
+     ],
+     "count": 1
+    },
+    {
+     "kind": "vent",
+     "pos": [
+      636.6,
+      786.2
+     ],
+     "count": 3
+    },
+    {
+     "kind": "vent",
+     "pos": [
+      612.6,
+      766.2
+     ],
+     "count": 3
+    }
+   ],
+   "pacing": "the Mimic hunts Kai across the Dome and the 55 m snow yard to the Quarters; crawlers pour from the dome vents; the Mimic cannot be hurt, only escaped; D10 closes behind Kai."
+  },
+  {
+   "id": "E11",
+   "name": "Dark Aisles",
+   "area": "A9",
+   "pathS": 1700,
+   "trigger": [
+    360.7,
+    757.8
+   ],
+   "triggerRadius": 22,
+   "enemy": "Stalker + Crawler",
+   "mix": {
+    "Stalker": 3,
+    "Crawler": 4
+   },
+   "count": 7,
+   "spawns": [
+    {
+     "kind": "vent",
+     "pos": [
+      360.7,
+      775.8
+     ],
+     "count": 2
+    },
+    {
+     "kind": "vent",
+     "pos": [
+      360.7,
+      739.8
+     ],
+     "count": 2
+    },
+    {
+     "kind": "rack_gap",
+     "pos": [
+      384.7,
+      757.8
+     ],
+     "count": 3
+    }
+   ],
+   "pacing": "in the dark server floor: 3 Stalkers and 4 crawlers lurk between racks; the rack LEDs are the only tell; calm afterwards in the Core."
+  },
+  {
+   "id": "E12",
+   "name": "Hangar Stand",
+   "area": "A10",
+   "pathS": 1960,
+   "trigger": [
+    152.5,
+    658.7
+   ],
+   "triggerRadius": 24,
+   "enemy": "Mimic (killable) + Crawler + Carapace",
+   "mix": {
+    "Mimic": 1,
+    "Crawler": 8,
+    "Carapace": 2
+   },
+   "count": 11,
+   "spawns": [
+    {
+     "kind": "mimic_hangar",
+     "pos": [
+      172.5,
+      658.7
+     ],
+     "count": 1
+    },
+    {
+     "kind": "roof_drop",
+     "pos": [
+      148.7,
+      680.4
+     ],
+     "count": 4
+    },
+    {
+     "kind": "roof_drop",
+     "pos": [
+      148.7,
+      637.0
+     ],
+     "count": 4
+    },
+    {
+     "kind": "door_burst",
+     "pos": [
+      128.5,
+      658.7
+     ],
+     "count": 2
+    }
+   ],
+   "pacing": "the finale: the Mimic returns in the hangar and is now killable (take rockets from the Armory; weak spot: the chest seam after it lunges); 8 crawlers and 2 Carapaces in 2 waves; D19 opens at the end."
+  }
+ ],
+ "secrets": [
+  {
+   "id": "S1",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    38.5,
+    -35.3
+   ],
+   "branch": "B1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S2",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    68.5,
+    -10.3
+   ],
+   "branch": "B1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S3",
+   "type": "memory_shard",
+   "piece": "Memory_Shard 1",
+   "pos": [
+    231.3,
+    129.8
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S4",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    206.3,
+    107.8
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S5",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    395.8,
+    191.2
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S6",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    370.8,
+    221.2
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S7",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    395.8,
+    191.2
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S8",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    370.8,
+    221.2
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S9",
+   "type": "memory_shard",
+   "piece": "Memory_Shard 2",
+   "pos": [
+    824.5,
+    564.3
+   ],
+   "branch": "B4",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S10",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    814.5,
+    594.3
+   ],
+   "branch": "B4",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S11",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    419.1,
+    357.0
+   ],
+   "branch": "B5",
+   "guardCrawlers": 3
+  },
+  {
+   "id": "S12",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    444.1,
+    342.0
+   ],
+   "branch": "B5",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S13",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    419.1,
+    357.0
+   ],
+   "branch": "B5",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S14",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    800,
+    770
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S15",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    650,
+    860
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S16",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    730,
+    830
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S17",
+   "type": "scrap_cache",
+   "piece": "Scrap cache (Observation Gallery)",
+   "pos": [
+    552,
+    441
+   ],
+   "branch": "A5",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S18",
+   "type": "scrap_cache",
+   "piece": "Scrap cache (Stores)",
+   "pos": [
+    505,
+    824
+   ],
+   "branch": "A8",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S19",
+   "type": "ember",
+   "piece": "Ember_Orb (Armory)",
+   "pos": [
+    208,
+    625
+   ],
+   "branch": "A10",
+   "guardCrawlers": 0
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "LM1",
+   "type": "arch",
+   "name": "Glacier cave arch",
+   "pos": [
+    -10,
+    2
+   ],
+   "note": "Ice_Arch at the cave mouth: the start frame",
+   "area": "A1"
+  },
+  {
+   "id": "LM2",
+   "type": "antenna",
+   "name": "Antenna array tower",
+   "pos": [
+    800,
+    655
+   ],
+   "note": "60 m lattice with red aviation blink, seen as a red pulse from the whole approach",
+   "area": "A6"
+  },
+  {
+   "id": "LM3",
+   "type": "vehicle",
+   "name": "Overturned crawler-tractor",
+   "pos": [
+    345,
+    225
+   ],
+   "note": "House-sized frozen tractor, lit by Emergency_Light_Red",
+   "area": "A3"
+  },
+  {
+   "id": "LM4",
+   "type": "gate",
+   "name": "Outpost gate sign",
+   "pos": [
+    455,
+    297
+   ],
+   "note": "Stuck-open perimeter gate under a lit sign 'VEYRA-9 RESEARCH OUTPOST'",
+   "area": "A4"
+  },
+  {
+   "id": "LM5",
+   "type": "radome",
+   "name": "Lab roof radome",
+   "pos": [
+    655,
+    520
+   ],
+   "note": "Roof radome and the lit gallery window strip",
+   "area": "A5"
+  },
+  {
+   "id": "LM6",
+   "type": "dome",
+   "name": "Greenhouse dome glow",
+   "pos": [
+    650,
+    775
+   ],
+   "note": "Teal-white glass dome glowing in the dark, seen from the gantry",
+   "area": "A7"
+  },
+  {
+   "id": "LM7",
+   "type": "turbine",
+   "name": "Dead wind turbine",
+   "pos": [
+    570,
+    835
+   ],
+   "note": "Stopped turbine whose blade creaks round in gusts",
+   "area": "A8"
+  },
+  {
+   "id": "LM8",
+   "type": "beacon",
+   "name": "Hangar green beacon",
+   "pos": [
+    140,
+    678
+   ],
+   "note": "Green beacon on the hangar roof: the goal marker",
+   "area": "A10"
+  },
+  {
+   "id": "LM9",
+   "type": "exit",
+   "name": "Exit tracks",
+   "pos": [
+    60,
+    555
+   ],
+   "note": "Snowcat tracks over the landing field toward the crater sector",
+   "area": "A10"
+  }
+ ],
+ "heightFeatures": [
+  {
+   "id": "H1",
+   "name": "Shore ramp (A1)",
+   "pos": [
+    32.0,
+    24.0
+   ],
+   "desc": "ramp down 0 to -1 m over 60 m, 4 Ice_Ramp_8m abreast; vantage at the top reveals the first antenna blink",
+   "pathRange": "path s 20-80"
+  },
+  {
+   "id": "H2",
+   "name": "Crevasse bridges (A2)",
+   "pos": [
+    226.1,
+    75.5
+   ],
+   "desc": "3 Ice_Bridge_8m crossings (flat, 6 m wide, with 4 m wide ledges beside them) over 3-5 m deep crevasses; players can also walk around on the plain",
+   "pathRange": "path s 250-330"
+  },
+  {
+   "id": "H3",
+   "name": "Convoy rise (A3)",
+   "pos": [
+    378.5,
+    247.3
+   ],
+   "desc": "slope up -1 to 0 and onto a ridge: vantage on the convoy and the Gate House roof (SB4)",
+   "pathRange": "path s 520-600"
+  },
+  {
+   "id": "H4",
+   "name": "Gate Yard berm (A4)",
+   "pos": [
+    450.6,
+    294.1
+   ],
+   "desc": "ramp up 0 to +3 over 40 m, 4 Ice_Ramp_8m abreast, onto the compound pad; vantage over the yard",
+   "pathRange": "path s 640-690"
+  },
+  {
+   "id": "H5",
+   "name": "Antenna gantry deck (A6)",
+   "pos": [
+    766.1,
+    620.5
+   ],
+   "desc": "optional stairs to a +6 m deck on 2 Ice_Plateau_8x8 rows; vantage reveals the Dome glow (SB9); the main line passes below",
+   "pathRange": "path s 1150-1190"
+  },
+  {
+   "id": "H6",
+   "name": "Dome steps (A7)",
+   "pos": [
+    685.0,
+    731.3
+   ],
+   "desc": "3 shallow steps down into the dome (-0.6 m); level plaza",
+   "pathRange": "path s 1320-1345"
+  },
+  {
+   "id": "H7",
+   "name": "Landing slope (A10)",
+   "pos": [
+    89.4,
+    582.0
+   ],
+   "desc": "ramp down +3 to 0 over 50 m, 4 abreast, to the landing field; vantage on the dawn horizon",
+   "pathRange": "path s 2030-2095"
+  }
+ ],
+ "storyBeats": [
+  {
+   "id": "SB1",
+   "pathS": 0,
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "text": "Kai exits the Hive Tunnels onto the ice; comms HUD shows jammed (cover for the silent radio); far in the north-east the red blink of the outpost's antenna. Kai: 'That's her base.'"
+  },
+  {
+   "id": "SB2",
+   "pathS": 130,
+   "pos": [
+    112.6,
+    28.8
+   ],
+   "text": "Frozen Snowcat with Lyra's team logo, half buried; sled tracks lead toward the compound. Kai: 'She was here.' Nothing else to read: the radio only hisses."
+  },
+  {
+   "id": "SB3",
+   "pathS": 330,
+   "pos": [
+    272.7,
+    97.2
+   ],
+   "text": "Quiet stretch (300-420): walk the crevasse bridges, aurora overhead, antenna blink grows, wind. No enemies."
+  },
+  {
+   "id": "SB4",
+   "pathS": 560,
+   "pos": [
+    378.5,
+    247.3
+   ],
+   "text": "Vantage above the convoy: a woman's silhouette stands on the Gate House roof, turns, and steps behind it (the Mimic's lure; the gate yard later turns out to be empty)."
+  },
+  {
+   "id": "SB5",
+   "pathS": 690,
+   "pos": [
+    471.8,
+    315.2
+   ],
+   "text": "Broken systems montage (cover for the scanner): the gate stuck half open, idle Sentry_Turret pointing at the sky, floodlights buzzing out, Gate House scanner 'SENSOR FROZEN'. All shown before the lab."
+  },
+  {
+   "id": "SB6",
+   "pathS": 790,
+   "pos": [
+    486.9,
+    392.4
+   ],
+   "text": "Gate House: BLUE keycard and the Rocket launcher crate; log of the last day (storm, evacuation order, comms cut); CP1 workbench: Scrap upgrade."
+  },
+  {
+   "id": "SB7",
+   "pathS": 869,
+   "pos": [
+    528.1,
+    448.3
+   ],
+   "text": "Lab entrance: the door scanner logs 'PERSONNEL: 0' mid-way through a glitching log (also 'TEMP -999 C', 'DOOR 3: OPEN/CLOSED'); the screen flickers and Kai hits it: 'Piece of junk.' (the 0 personnel clue)."
+  },
+  {
+   "id": "SB8",
+   "pathS": 925,
+   "pos": [
+    578.7,
+    471.9
+   ],
+   "text": "Lab Hall: Lyra's bench with her handwriting, notes about the hive 'copying' what it eats, the keypad code 0714 ('our day'); the Cryo lab; the Director's log says 'we stayed after the evacuation order because Lyra found the signal' (does not mention Kai)."
+  },
+  {
+   "id": "SB9",
+   "pathS": 1180,
+   "pos": [
+    771.9,
+    628.7
+   ],
+   "text": "Antenna gantry vantage: the Dome far south-west lights up, lamp by lamp; a figure stands inside. Kai: 'Lyra...'"
+  },
+  {
+   "id": "SB10",
+   "pathS": 1330,
+   "pos": [
+    685.0,
+    731.3
+   ],
+   "text": "Dome east gate opens by itself; warm teal light, a lullaby hummed; the woman stands with her back turned at the Fountain Plaza (60 m walk, no enemies)."
+  },
+  {
+   "id": "SB11",
+   "pathS": 1370,
+   "pos": [
+    660.0,
+    762.5
+   ],
+   "text": "THE EMBRACE: Kai runs to her and holds her; she is real, warm, familiar; then the arms tighten and she turns into the Mimic (the lowest point). Kai is thrown back, HP at 40%, the dome west door slams and locks."
+  },
+  {
+   "id": "SB12",
+   "pathS": 1425,
+   "pos": [
+    612.6,
+    786.2
+   ],
+   "text": "The chase: the lamps die one by one, the door unlocks; Kai runs; reaches the Quarters and slams D10; the claws scratch the door and stop."
+  },
+  {
+   "id": "SB13",
+   "pathS": 1490,
+   "pos": [
+    548.2,
+    790.0
+   ],
+   "text": "Kai sits in the dark mess hall, alone, silent for a beat (no dialogue); then the west lounge."
+  },
+  {
+   "id": "SB14",
+   "pathS": 1530,
+   "pos": [
+    510.4,
+    777.4
+   ],
+   "text": "Lyra's quarters: bed, photos, the journal. Last entry: 'A ship came down in the crater. I know that ship. I'm going to bring him home.' Kai reads it as hope: she knows he is there and is coming. A beat of quiet; rocket ammo and CP-free rest."
+  },
+  {
+   "id": "SB15",
+   "pathS": 1700,
+   "pos": [
+    360.7,
+    757.8
+   ],
+   "text": "Server Control Room: the computer reboots: 'RESCUE TEAM DISPATCHED: CRATER SECTOR' (timestamp 3 days ago). A second scanner prints 'PERSONNEL: 412' and another 'PERSONNEL: -3' so the '0' reads as one more malfunction. Kai: 'She sent a team. They're out there.'"
+  },
+  {
+   "id": "SB16",
+   "pathS": 1790,
+   "pos": [
+    278.4,
+    768.5
+   ],
+   "text": "Server Core: GREEN keycard; the main screen shows a map with the crater sector circled."
+  },
+  {
+   "id": "SB17",
+   "pathS": 1960,
+   "pos": [
+    152.5,
+    658.7
+   ],
+   "text": "Hangar: the Mimic returns in Lyra's silhouette from the skiff's shadow; Kai: 'You are not her.' The stand (E12)."
+  },
+  {
+   "id": "SB18",
+   "pathS": 2090,
+   "pos": [
+    67.3,
+    561.7
+   ],
+   "text": "Exit: snowcat tracks lead off toward the crater sector; dawn light on the horizon. Kai: 'Hold on. I'm coming.' (Level end, next: Ch7 Sunken Lab)."
+  }
+ ],
+ "rooms": [
+  {
+   "id": "R1",
+   "area": "A5",
+   "name": "Lab Hall",
+   "short": "Lab Hall",
+   "centre": [
+    575,
+    478
+   ],
+   "size": [
+    70,
+    50
+   ],
+   "floorY": 3.2,
+   "note": "Main lab: benches in two long rows with 8 m lanes between, central open floor for kiting; entrance W (D3), exits E to the Vault (D6), S to the Director office (D5), N door to the Cryo lab (D4)."
+  },
+  {
+   "id": "R2",
+   "area": "A5",
+   "name": "Cryo Lab",
+   "short": "Cryo",
+   "centre": [
+    645,
+    462
+   ],
+   "size": [
+    44,
+    36
+   ],
+   "floorY": 3.2,
+   "note": "Frosted cryo pods and the Breaker B1; powers D4; E5 stalkers hide here in the flicker."
+  },
+  {
+   "id": "R3",
+   "area": "A5",
+   "name": "Specimen Vault",
+   "short": "Vault",
+   "centre": [
+    640,
+    508
+   ],
+   "size": [
+    44,
+    32
+   ],
+   "floorY": 3.2,
+   "note": "Burst cages along the walls; the path to the east exit runs through its open centre (E6)."
+  },
+  {
+   "id": "R4",
+   "area": "A5",
+   "name": "Director Office",
+   "short": "Office",
+   "centre": [
+    562,
+    516
+   ],
+   "size": [
+    40,
+    24
+   ],
+   "floorY": 3.2,
+   "note": "Keypad room (D5). Holds the RED keycard and the director's log."
+  },
+  {
+   "id": "R5",
+   "area": "A5",
+   "name": "Observation Gallery",
+   "short": "Gallery",
+   "centre": [
+    580,
+    441
+   ],
+   "size": [
+    80,
+    16
+   ],
+   "floorY": 3.2,
+   "note": "Long window strip looking over the yard (vantage on the snowfield); optional dead-end with a scrap cache."
+  },
+  {
+   "id": "R6",
+   "area": "A4",
+   "name": "Gate House",
+   "short": "Gate House",
+   "centre": [
+    525,
+    385
+   ],
+   "size": [
+    18,
+    14
+   ],
+   "floorY": 3.0,
+   "note": "Guard hut: BLUE keycard, Weapon_Crate_Rocket (Rocket launcher), CP1 workbench just outside."
+  },
+  {
+   "id": "R7",
+   "area": "A9",
+   "name": "Server Floor",
+   "short": "Server Floor",
+   "centre": [
+    330,
+    755
+   ],
+   "size": [
+    60,
+    50
+   ],
+   "floorY": 3.0,
+   "note": "Open floor of server racks in broken rows (8 m lanes), dark; E11 stalkers."
+  },
+  {
+   "id": "R8",
+   "area": "A9",
+   "name": "Control Room",
+   "short": "Control",
+   "centre": [
+    375,
+    729
+   ],
+   "size": [
+    26,
+    24
+   ],
+   "floorY": 3.0,
+   "note": "Main computer: the Rescue team dispatched log. Needs power from Breaker B2."
+  },
+  {
+   "id": "R9",
+   "area": "A9",
+   "name": "Cooling Plant",
+   "short": "Cooling",
+   "centre": [
+    284,
+    728
+   ],
+   "size": [
+    28,
+    22
+   ],
+   "floorY": 3.0,
+   "note": "Breaker B2 and pipe maze; steam vents."
+  },
+  {
+   "id": "R10",
+   "area": "A9",
+   "name": "Server Core",
+   "short": "Core",
+   "centre": [
+    286,
+    792
+   ],
+   "size": [
+    32,
+    26
+   ],
+   "floorY": 3.0,
+   "note": "Vault room: GREEN keycard (hangar). RED door D16."
+  },
+  {
+   "id": "R11",
+   "area": "A8",
+   "name": "Mess Hall",
+   "short": "Mess Hall",
+   "centre": [
+    510,
+    782
+   ],
+   "size": [
+    56,
+    44
+   ],
+   "floorY": 3.0,
+   "note": "Big mess: tables pushed aside, photo wall; first calm room after the Mimic, entrance E (D10)."
+  },
+  {
+   "id": "R12",
+   "area": "A8",
+   "name": "Dorm",
+   "short": "Dorm",
+   "centre": [
+    462,
+    764
+   ],
+   "size": [
+    36,
+    24
+   ],
+   "floorY": 3.0,
+   "note": "Bunks, personal items; dressing only."
+  },
+  {
+   "id": "R13",
+   "area": "A8",
+   "name": "West Lounge",
+   "short": "Lounge",
+   "centre": [
+    462,
+    788
+   ],
+   "size": [
+    36,
+    24
+   ],
+   "floorY": 3.0,
+   "note": "Link room between mess and the west door (D12) and Lyra's door (D11)."
+  },
+  {
+   "id": "R14",
+   "area": "A8",
+   "name": "Lyra's Quarters",
+   "short": "Lyra's Room",
+   "centre": [
+    462,
+    814
+   ],
+   "size": [
+    36,
+    28
+   ],
+   "floorY": 3.0,
+   "note": "Bed, desk with journal (Lyra_Journal), wall photos of Kai and Lyra. No enemies, no fight. Soft light."
+  },
+  {
+   "id": "R15",
+   "area": "A8",
+   "name": "Stores",
+   "short": "Stores",
+   "centre": [
+    510,
+    822
+   ],
+   "size": [
+    56,
+    20
+   ],
+   "floorY": 3.0,
+   "note": "Washroom and stores strip; scrap cache."
+  },
+  {
+   "id": "R16",
+   "area": "A10",
+   "name": "Hangar Hall",
+   "short": "Hangar Hall",
+   "centre": [
+    140,
+    640
+   ],
+   "size": [
+    90,
+    70
+   ],
+   "floorY": 3.0,
+   "note": "Big hall: parked skiff, crate stacks; E12 arena; blast door S (D18), exit door N (D19)."
+  },
+  {
+   "id": "R17",
+   "area": "A10",
+   "name": "Armory",
+   "short": "Armory",
+   "centre": [
+    205,
+    625
+   ],
+   "size": [
+    30,
+    26
+   ],
+   "floorY": 3.0,
+   "note": "Rocket ammo refill crates and locker row; entered from the hall."
+  }
+ ],
+ "boundaries": {
+  "outerRing": {
+   "centre": [
+    394.5,
+    405.0
+   ],
+   "outline": [
+    [
+     1136.5,
+     405.0
+    ],
+    [
+     1142.8,
+     470.5
+    ],
+    [
+     1141.8,
+     536.8
+    ],
+    [
+     1132.9,
+     602.9
+    ],
+    [
+     1116.8,
+     667.9
+    ],
+    [
+     1093.9,
+     731.2
+    ],
+    [
+     1064.7,
+     791.9
+    ],
+    [
+     1029.3,
+     849.5
+    ],
+    [
+     988.4,
+     903.3
+    ],
+    [
+     942.6,
+     953.2
+    ],
+    [
+     892.5,
+     998.6
+    ],
+    [
+     838.7,
+     1039.4
+    ],
+    [
+     781.2,
+     1075.0
+    ],
+    [
+     720.7,
+     1104.6
+    ],
+    [
+     657.5,
+     1127.8
+    ],
+    [
+     592.6,
+     1144.5
+    ],
+    [
+     526.6,
+     1154.2
+    ],
+    [
+     460.2,
+     1156.6
+    ],
+    [
+     394.5,
+     1150.1
+    ],
+    [
+     330.4,
+     1137.4
+    ],
+    [
+     268.6,
+     1118.7
+    ],
+    [
+     209.5,
+     1095.2
+    ],
+    [
+     153.5,
+     1066.9
+    ],
+    [
+     101.0,
+     1034.4
+    ],
+    [
+     51.9,
+     998.3
+    ],
+    [
+     6.4,
+     959.1
+    ],
+    [
+     -35.4,
+     917.3
+    ],
+    [
+     -73.9,
+     873.3
+    ],
+    [
+     -109.1,
+     827.5
+    ],
+    [
+     -142.4,
+     780.9
+    ],
+    [
+     -182.5,
+     738.1
+    ],
+    [
+     -221.4,
+     692.2
+    ],
+    [
+     -258.0,
+     642.5
+    ],
+    [
+     -291.7,
+     588.8
+    ],
+    [
+     -321.7,
+     531.3
+    ],
+    [
+     -347.3,
+     469.9
+    ],
+    [
+     -367.8,
+     405.0
+    ],
+    [
+     -382.5,
+     337.0
+    ],
+    [
+     -391.0,
+     266.5
+    ],
+    [
+     -393.0,
+     194.0
+    ],
+    [
+     -388.3,
+     120.1
+    ],
+    [
+     -365.4,
+     50.7
+    ],
+    [
+     -334.7,
+     -16.0
+    ],
+    [
+     -297.0,
+     -79.1
+    ],
+    [
+     -252.9,
+     -138.2
+    ],
+    [
+     -203.3,
+     -192.7
+    ],
+    [
+     -148.8,
+     -242.4
+    ],
+    [
+     -89.9,
+     -286.7
+    ],
+    [
+     -26.9,
+     -324.8
+    ],
+    [
+     39.6,
+     -355.9
+    ],
+    [
+     109.0,
+     -379.4
+    ],
+    [
+     180.1,
+     -394.8
+    ],
+    [
+     252.2,
+     -401.6
+    ],
+    [
+     324.1,
+     -399.4
+    ],
+    [
+     394.5,
+     -387.9
+    ],
+    [
+     462.0,
+     -367.1
+    ],
+    [
+     525.4,
+     -337.5
+    ],
+    [
+     583.3,
+     -300.0
+    ],
+    [
+     634.8,
+     -255.5
+    ],
+    [
+     679.6,
+     -206.6
+    ],
+    [
+     719.1,
+     -157.3
+    ],
+    [
+     758.0,
+     -114.1
+    ],
+    [
+     796.1,
+     -73.7
+    ],
+    [
+     832.7,
+     -33.3
+    ],
+    [
+     869.0,
+     6.8
+    ],
+    [
+     905.2,
+     47.4
+    ],
+    [
+     941.7,
+     89.1
+    ],
+    [
+     978.5,
+     132.7
+    ],
+    [
+     1015.9,
+     178.8
+    ],
+    [
+     1053.5,
+     228.4
+    ],
+    [
+     1089.5,
+     282.4
+    ],
+    [
+     1119.7,
+     341.5
+    ]
+   ],
+   "piece": "Backdrop_Glacier_Wall_Segment",
+   "segmentCount": 296,
+   "note": "Always >= 200 m from any playable point; double layer, blowing snow and fog hide it."
+  },
+  "perArea": {
+   "A1": "West and south: Ice_Cliff_Wall glacier face (5+ m) with the cave arch as the only opening; north: sea ice with pressure-ridge Ice_Cliff_Low and Ice_Boulder piles; east: crevasse-edged plain. Backdrop: snow tiles and Backdrop_Ice_Ridge far away.",
+   "A2": "North: pressure-ridge Ice_Cliff chain 60-70 m off the main line; south: crevasse field and ice ridge beyond; east and west: open snow continuing as drift fields into fog. The plain's centre has no wall.",
+   "A3": "North: Ice_Cliff_Wall chain and spire cluster 60 m off the line; south: crevasse edge and ridge; east: berm (Snow_Mound and Ice_Plateau) hiding the compound fence until the climb; west: open snow.",
+   "A4": "Perimeter: Fence_Section_4m chain 70-80 m off the main line broken by Fence_Broken_Section and snow-banked Ice_Cliff_Low; beyond the fence: dark snowfield with Ice_Spire silhouettes; the compound buildings stand along the north-east as soft walls.",
+   "A5": "Walls: Module shells with 3 m cutaway wall faders; window frames show the snowfield (no void outside: snow ground tiles continue past the building and fog hides the far edge).",
+   "A6": "North: ice ridge with Ice_Cliff_Wall chain and a drop to the crevasse sea; east: Ice_Cliff_Low and boulders then deep snowfield; south: low berm and the Dome's outer fence; all 60+ m from the line.",
+   "A7": "Dome wall: Module_Dome_Frame glass facets all round at r 52-55 with frost texture so the player sees only moonlit white; two openings (NE gate D8, W door D9); beyond the glass the snow continues (no void). Planter rings and Plant_Frozen_Tall screen the inner wall.",
+   "A8": "Walls: Module shells; windows look onto the snow yard (finished snow ground; blizzard fog hides the far edge). No void.",
+   "A9": "Walls: Module shells; no outside visible except two narrow frosted windows. No void.",
+   "A10": "Hangar walls: Module shell; landing field: Ice_Cliff_Wall chain 60 m off, Fence_Section_4m perimeter and snow berm; beyond: open snow continuing as backdrop tiles and a far ridge. The exit tracks run through a 40 m wide gap in the berm (not a corridor)."
+  }
+ },
+ "backdrop": {
+  "groundTile": {
+   "piece": "Backdrop_Snow_Tile_32",
+   "approxCount": 848,
+   "rule": "grid 32 m, every tile within 130 m of the playable region; beyond that a far ground plane."
+  },
+  "mesas": [
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     -132.8,
+     650.9
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_A",
+    "pos": [
+     -201.6,
+     622.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_A",
+    "pos": [
+     690.4,
+     109.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_A",
+    "pos": [
+     589.5,
+     -131.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     776.2,
+     227.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     1017.8,
+     459.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_A",
+    "pos": [
+     723.4,
+     -64.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     -103.5,
+     361.4
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     349.6,
+     -107.4
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     997.2,
+     352.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     -203.2,
+     187.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_A",
+    "pos": [
+     -281.2,
+     159.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     -186.3,
+     405.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_A",
+    "pos": [
+     567.9,
+     -71.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_A",
+    "pos": [
+     236.5,
+     994.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_A",
+    "pos": [
+     -257.9,
+     290.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_A",
+    "pos": [
+     -120.3,
+     542.9
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_A",
+    "pos": [
+     153.0,
+     -258.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     954.7,
+     306.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     864.6,
+     133.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_A",
+    "pos": [
+     335.0,
+     -275.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_A",
+    "pos": [
+     -158.7,
+     307.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     706.5,
+     33.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     265.1,
+     -328.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_A",
+    "pos": [
+     247.7,
+     -142.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     438.8,
+     -102.4
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     283.5,
+     1034.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     37.0,
+     -214.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     72.5,
+     -285.4
+    ]
+   },
+   {
+    "piece": "Backdrop_Ice_Ridge_B",
+    "pos": [
+     394.5,
+     -179.6
+    ]
+   }
+  ],
+  "fog": {
+   "color": "#1b2a45",
+   "startM": 30,
+   "endM": 150,
+   "note": "Cold blue fog, thicker blowing snow in A6; low snow fog in crevasses; camera far plane 220 m."
+  },
+  "skybox": "cold blue night, faint teal aurora overhead, low pale moon in the north-east as rim light; dawn glow at the horizon only at the very end (A10 landing field)."
+ },
+ "dressingTotals": {
+  "Snow_Drift_A": 1143,
+  "Snow_Drift_B": 700,
+  "Snow_Drift_C": 318,
+  "Ice_Boulder_A": 368,
+  "Ice_Boulder_B": 471,
+  "Ice_Rubble_Cluster": 720,
+  "Ice_Crack_Decal_A": 289,
+  "Ice_Crack_Decal_B": 115,
+  "Ice_Sheet_Tile_16": 75,
+  "Ice_Cliff_Wall_Straight_A": 368,
+  "Ice_Cliff_Wall_Straight_B": 368,
+  "Ice_Cliff_Corner_Out": 110,
+  "Ice_Cliff_Low_A": 372,
+  "Ice_Spire_Tall": 67,
+  "Ice_Arch": 1,
+  "Ice_Stalactite": 20,
+  "Icicle_Cluster": 210,
+  "Pebbles_Cluster": 667,
+  "Frozen_Snowmobile": 24,
+  "Supply_Crate": 4,
+  "Floodlight_Post": 14,
+  "Checkpoint_Workbench": 4,
+  "Ice_Ramp_8m": 18,
+  "Snow_Mound_Large": 93,
+  "Crevasse_Ledge_Straight": 58,
+  "Ice_Bridge_8m": 6,
+  "Ice_Cliff_Corner_In": 57,
+  "Frozen_Snowcat": 18,
+  "Frozen_Cargo_Sled": 18,
+  "Ice_Plateau_8x8": 13,
+  "Frozen_Truck": 18,
+  "Frozen_Crawler_Tractor": 1,
+  "Supply_Crate_Frosted": 429,
+  "Pallet_Stack": 241,
+  "Fuel_Drum_Frosted": 286,
+  "Supply_Barrel": 186,
+  "Emergency_Light_Red": 23,
+  "Cable_Run_Ice": 268,
+  "Fence_Section_4m": 240,
+  "Fence_Post_Corner": 13,
+  "Fence_Broken_Section": 35,
+  "Fence_Gate_Main": 1,
+  "Sentry_Turret_Idle": 4,
+  "Floodlight_Tall": 10,
+  "Lamp_Wall_Flicker": 14,
+  "Generator_Unit": 9,
+  "Snow_Pile_Door": 11,
+  "Steam_Vent": 13,
+  "Debris_Litter_Papers": 535,
+  "Module_Gate_House": 1,
+  "Weapon_Crate_Rocket": 3,
+  "Keycard_Pickup": 3,
+  "Lab_Bench_Long": 126,
+  "Desk_Work": 106,
+  "Chair_Office": 166,
+  "Locker_Row": 56,
+  "Cryo_Pod": 42,
+  "Specimen_Tank_Small": 56,
+  "Specimen_Cage_Big": 28,
+  "Sample_Fridge": 38,
+  "Shelf_Metal": 94,
+  "Terminal_Console": 75,
+  "Breaker_Panel": 2,
+  "Keypad_Door_Lock": 2,
+  "Keycard_Reader": 3,
+  "Door_Scanner_Panel": 3,
+  "Light_Ceiling_Fluorescent": 259,
+  "Door_Sliding_Single": 17,
+  "Door_Keycard_Locked": 4,
+  "Radome_Dome": 1,
+  "Module_Lab_Hall": 1,
+  "Module_Lab_Cryo": 1,
+  "Module_Lab_Vault": 1,
+  "Module_Lab_Office": 1,
+  "Module_Lab_Gallery": 1,
+  "Antenna_Array_Tall": 1,
+  "Antenna_Dish_Large": 1,
+  "Antenna_Mast_Small": 5,
+  "Wind_Turbine_Dead": 2,
+  "Module_Link_Corridor": 1,
+  "Parka_Pole": 8,
+  "Module_Dome_Frame": 1,
+  "Module_Dome_Floor_Ring": 1,
+  "Planter_Frozen_Large": 42,
+  "Plant_Frozen_Tall": 85,
+  "Plant_Frozen_Low": 113,
+  "Fountain_Frozen": 1,
+  "Grow_Lamp": 24,
+  "Door_Sliding_Double": 2,
+  "Bunk_Bed": 30,
+  "Bed_Single": 20,
+  "Mess_Table": 50,
+  "Stove_Kitchen": 10,
+  "Photo_Wall": 2,
+  "Lyra_Journal": 1,
+  "Module_Mess_Hall": 1,
+  "Module_Dorm": 1,
+  "Module_Lounge": 1,
+  "Module_Lyra_Quarters": 1,
+  "Module_Stores": 1,
+  "Terminal_Server_Rack": 97,
+  "Computer_Main_Screen": 1,
+  "Module_Server_Floor": 1,
+  "Module_Server_Core": 1,
+  "Module_Control_Room": 1,
+  "Module_Cooling_Plant": 1,
+  "Frozen_Lander_Skiff": 1,
+  "Door_Blast_Hangar": 1,
+  "Module_Hangar_Hall": 1,
+  "Module_Armory": 1
+ },
+ "kitNeeds": [
+  {
+   "category": "Modules",
+   "piece": "Module_Lab_Hall",
+   "sizeM": "70x50x5 shell + 70x50 roof",
+   "triBudget": "2800 + 500",
+   "note": "Main lab hall: shell (walls, window frames, floor slab) and separate _Roof mesh named Module_Lab_Hall_Roof for cutaway; 3 door openings (W, E, S) and 2 window rows"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Lab_Cryo",
+   "sizeM": "44x36x5 shell + roof",
+   "triBudget": "2000 + 400",
+   "note": "Cryo lab room with 4 floor sockets for Cryo_Pod, door opening W"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Lab_Vault",
+   "sizeM": "44x32x5 shell + roof",
+   "triBudget": "1800 + 350",
+   "note": "Specimen vault: 2 doors (W, E) and floor anchors for cages"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Lab_Office",
+   "sizeM": "40x24x4 shell + roof",
+   "triBudget": "1500 + 300",
+   "note": "Director office: 1 door opening N side, glass partition"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Lab_Gallery",
+   "sizeM": "80x16x4 shell + roof",
+   "triBudget": "1200 + 250",
+   "note": "Observation gallery strip with long windows facing the snowfield"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Gate_House",
+   "sizeM": "18x14x4 shell + roof",
+   "triBudget": "900 + 200",
+   "note": "Guard hut at the gate yard: 1 door, 2 windows"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Server_Floor",
+   "sizeM": "60x50x6 shell + roof",
+   "triBudget": "3000 + 500",
+   "note": "Server hall floor: 2 door openings (E, W) and a recessed channel for racks"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Server_Core",
+   "sizeM": "32x26x5 shell + roof",
+   "triBudget": "1800 + 300",
+   "note": "Core vault room with heavy door frame"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Control_Room",
+   "sizeM": "26x24x4 shell + roof",
+   "triBudget": "1500 + 300",
+   "note": "Control room with a big wall screen slot"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Cooling_Plant",
+   "sizeM": "28x22x6 shell + roof",
+   "triBudget": "1500 + 300",
+   "note": "Cooling plant: pipe stubs on walls"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Mess_Hall",
+   "sizeM": "56x44x4.5 shell + roof",
+   "triBudget": "2200 + 400",
+   "note": "Mess hall with 3 door openings"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Dorm",
+   "sizeM": "36x24x4 shell + roof",
+   "triBudget": "1800 + 350",
+   "note": "Dorm room (bunk anchors)"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Lyra_Quarters",
+   "sizeM": "36x28x4 shell + roof",
+   "triBudget": "1800 + 300",
+   "note": "Lyra's room: 1 door (keypad), window with frost"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Lounge",
+   "sizeM": "36x24x4 shell + roof",
+   "triBudget": "1500 + 300",
+   "note": "West lounge link room: 2 openings"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Stores",
+   "sizeM": "56x20x4 shell + roof",
+   "triBudget": "1200 + 250",
+   "note": "Washroom / stores strip"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Hangar_Hall",
+   "sizeM": "90x70x14 shell + roof",
+   "triBudget": "3500 + 700",
+   "note": "Hangar hall: one blast door opening (S), exit door opening (N), roof trusses visible when cut away"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Armory",
+   "sizeM": "30x26x4 shell + roof",
+   "triBudget": "1000 + 200",
+   "note": "Armory side room with locker anchors"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Dome_Frame",
+   "sizeM": "r 55 dome frame x 22 m high",
+   "triBudget": "3500",
+   "note": "Greenhouse dome as 24 ribs and low-poly glass facets (alpha); 2 gate openings (NE, W); roof is the dome itself, fades above the player inside"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Dome_Floor_Ring",
+   "sizeM": "110x110",
+   "triBudget": "1500",
+   "note": "Dome floor with planter ring cutouts and a central fountain plaza r 12"
+  },
+  {
+   "category": "Modules",
+   "piece": "Module_Link_Corridor",
+   "sizeM": "12x8x3.5",
+   "triBudget": "500",
+   "note": "Short link used twice only (gate house to yard, dome to quarters yard); never a main route"
+  },
+  {
+   "category": "Ground",
+   "piece": "Snow_Ground_Tile_16",
+   "sizeM": "16x16x0.3",
+   "triBudget": "250",
+   "note": "Flat snow ground tile, 3 variants by vertex colour only"
+  },
+  {
+   "category": "Ground",
+   "piece": "Snow_Ground_Tile_Slope_16",
+   "sizeM": "16x16x3",
+   "triBudget": "300",
+   "note": "Slope tile, ramps and berms"
+  },
+  {
+   "category": "Ground",
+   "piece": "Ice_Sheet_Tile_16",
+   "sizeM": "16x16x0.2",
+   "triBudget": "200",
+   "note": "Glossy bare-ice tile for the frozen shore and cracks"
+  },
+  {
+   "category": "Ground",
+   "piece": "Ice_Crack_Decal_A",
+   "sizeM": "8x1x0.05",
+   "triBudget": "60",
+   "note": "Crack lines on ice"
+  },
+  {
+   "category": "Ground",
+   "piece": "Ice_Crack_Decal_B",
+   "sizeM": "12x2x0.05",
+   "triBudget": "80",
+   "note": "Wide crack branch"
+  },
+  {
+   "category": "Ground",
+   "piece": "Snow_Drift_A",
+   "sizeM": "6x3x1.2",
+   "triBudget": "150",
+   "note": "Small wind-blown drift"
+  },
+  {
+   "category": "Ground",
+   "piece": "Snow_Drift_B",
+   "sizeM": "10x4x1.8",
+   "triBudget": "200",
+   "note": "Medium drift"
+  },
+  {
+   "category": "Ground",
+   "piece": "Snow_Drift_C",
+   "sizeM": "14x6x2.5",
+   "triBudget": "250",
+   "note": "Large drift against walls and vehicles"
+  },
+  {
+   "category": "Ground",
+   "piece": "Snow_Mound_Large",
+   "sizeM": "20x20x4",
+   "triBudget": "400",
+   "note": "Soft mound for sight-line breakup on open fields"
+  },
+  {
+   "category": "Ground",
+   "piece": "Snow_Pile_Door",
+   "sizeM": "4x3x1.5",
+   "triBudget": "150",
+   "note": "Snow banked against doors"
+  },
+  {
+   "category": "Ground",
+   "piece": "Ice_Rubble_Cluster",
+   "sizeM": "3x3x0.6",
+   "triBudget": "200",
+   "note": "Ice chunks scatter"
+  },
+  {
+   "category": "Ground",
+   "piece": "Icicle_Cluster",
+   "sizeM": "0.8x0.8x1.4",
+   "triBudget": "120",
+   "note": "Hanging/standing icicles"
+  },
+  {
+   "category": "Ground",
+   "piece": "Ice_Stalactite",
+   "sizeM": "1.5x1.5x6",
+   "triBudget": "150",
+   "note": "Cave and dome ceiling icicle (cave mouth, dome)"
+  },
+  {
+   "category": "Cliffs",
+   "piece": "Ice_Cliff_Wall_Straight_A",
+   "sizeM": "8x4x5.2",
+   "triBudget": "1200",
+   "note": "Glacier face segment, straight"
+  },
+  {
+   "category": "Cliffs",
+   "piece": "Ice_Cliff_Wall_Straight_B",
+   "sizeM": "8x4x5.2",
+   "triBudget": "1200",
+   "note": "Variant B (blue veins)"
+  },
+  {
+   "category": "Cliffs",
+   "piece": "Ice_Cliff_Corner_In",
+   "sizeM": "8x8x5.2",
+   "triBudget": "1200",
+   "note": "Inner corner"
+  },
+  {
+   "category": "Cliffs",
+   "piece": "Ice_Cliff_Corner_Out",
+   "sizeM": "8x8x5.2",
+   "triBudget": "1200",
+   "note": "Outer corner"
+  },
+  {
+   "category": "Cliffs",
+   "piece": "Ice_Cliff_End",
+   "sizeM": "6x4x5.2",
+   "triBudget": "1000",
+   "note": "Wall end"
+  },
+  {
+   "category": "Cliffs",
+   "piece": "Ice_Cliff_Low_A",
+   "sizeM": "6x3x1.8",
+   "triBudget": "500",
+   "note": "Low ice skirt"
+  },
+  {
+   "category": "Cliffs",
+   "piece": "Ice_Spire_Tall",
+   "sizeM": "4x4x18",
+   "triBudget": "600",
+   "note": "Tall landmark spire"
+  },
+  {
+   "category": "Cliffs",
+   "piece": "Ice_Arch",
+   "sizeM": "14x6x9",
+   "triBudget": "1000",
+   "note": "Ice arch (cave mouth, shore)"
+  },
+  {
+   "category": "Cliffs",
+   "piece": "Ice_Ramp_8m",
+   "sizeM": "8x8x2.5",
+   "triBudget": "700",
+   "note": "Ramp, 4-5 abreast"
+  },
+  {
+   "category": "Cliffs",
+   "piece": "Ice_Plateau_8x8",
+   "sizeM": "8x8x2.5",
+   "triBudget": "500",
+   "note": "Terrace block"
+  },
+  {
+   "category": "Cliffs",
+   "piece": "Ice_Boulder_A",
+   "sizeM": "3x3x2.5",
+   "triBudget": "500",
+   "note": "Boulder"
+  },
+  {
+   "category": "Cliffs",
+   "piece": "Ice_Boulder_B",
+   "sizeM": "2x2x1.6",
+   "triBudget": "400",
+   "note": "Boulder small"
+  },
+  {
+   "category": "Cliffs",
+   "piece": "Crevasse_Ledge_Straight",
+   "sizeM": "8x4x3",
+   "triBudget": "800",
+   "note": "Crevasse lip with dark pit below (walkable ledge, bridge slot)"
+  },
+  {
+   "category": "Cliffs",
+   "piece": "Ice_Bridge_8m",
+   "sizeM": "8x6x0.6",
+   "triBudget": "300",
+   "note": "Packed snow bridge over crevasse"
+  },
+  {
+   "category": "Vehicles",
+   "piece": "Frozen_Snowcat",
+   "sizeM": "7x3.2x3",
+   "triBudget": "1800",
+   "note": "Tracked snowcat with ice crust, 2 states (intact, door open)"
+  },
+  {
+   "category": "Vehicles",
+   "piece": "Frozen_Truck",
+   "sizeM": "9x3x3.5",
+   "triBudget": "1800",
+   "note": "Hauler truck"
+  },
+  {
+   "category": "Vehicles",
+   "piece": "Frozen_Crawler_Tractor",
+   "sizeM": "12x6x5",
+   "triBudget": "2400",
+   "note": "Giant overturned landmark tractor (LM3)"
+  },
+  {
+   "category": "Vehicles",
+   "piece": "Frozen_Snowmobile",
+   "sizeM": "2.5x1x1.2",
+   "triBudget": "400",
+   "note": "Snowmobile"
+  },
+  {
+   "category": "Vehicles",
+   "piece": "Frozen_Cargo_Sled",
+   "sizeM": "5x2x1.5",
+   "triBudget": "500",
+   "note": "Cargo sled"
+  },
+  {
+   "category": "Vehicles",
+   "piece": "Frozen_Lander_Skiff",
+   "sizeM": "14x8x4",
+   "triBudget": "2500",
+   "note": "Parked skiff in the hangar"
+  },
+  {
+   "category": "Antenna",
+   "piece": "Antenna_Array_Tall",
+   "sizeM": "6x6x60",
+   "triBudget": "2500",
+   "note": "Lattice mast with red aviation blink (Glow_Red) and guy wires (LM2)"
+  },
+  {
+   "category": "Antenna",
+   "piece": "Antenna_Dish_Large",
+   "sizeM": "16x16x14",
+   "triBudget": "2200",
+   "note": "Parabolic dish, tilted, ice on rim"
+  },
+  {
+   "category": "Antenna",
+   "piece": "Antenna_Mast_Small",
+   "sizeM": "2x2x14",
+   "triBudget": "500",
+   "note": "Small mast"
+  },
+  {
+   "category": "Antenna",
+   "piece": "Radome_Dome",
+   "sizeM": "9x9x7",
+   "triBudget": "800",
+   "note": "Roof radome"
+  },
+  {
+   "category": "Antenna",
+   "piece": "Cable_Run_Ice",
+   "sizeM": "6x0.4x0.4",
+   "triBudget": "150",
+   "note": "Cable bundle draped with ice"
+  },
+  {
+   "category": "Doors",
+   "piece": "Door_Sliding_Single",
+   "sizeM": "3x0.4x3",
+   "triBudget": "200",
+   "note": "Interior door, 3 states (closed, open, stuck half) via separate swap meshes"
+  },
+  {
+   "category": "Doors",
+   "piece": "Door_Sliding_Double",
+   "sizeM": "6x0.4x3.5",
+   "triBudget": "300",
+   "note": "Wide door"
+  },
+  {
+   "category": "Doors",
+   "piece": "Door_Keycard_Locked",
+   "sizeM": "6x0.4x3.5",
+   "triBudget": "350",
+   "note": "Door with reader strip; Glow_Cyan blue, Glow_Red red, Glow_Green green variants"
+  },
+  {
+   "category": "Doors",
+   "piece": "Door_Stuck_Half",
+   "sizeM": "6x0.4x3.5",
+   "triBudget": "350",
+   "note": "Frozen half-open door (cover story)"
+  },
+  {
+   "category": "Doors",
+   "piece": "Door_Blast_Hangar",
+   "sizeM": "24x1x12",
+   "triBudget": "1200",
+   "note": "Hangar blast door with hazard stripes"
+  },
+  {
+   "category": "Doors",
+   "piece": "Fence_Gate_Main",
+   "sizeM": "14x1x4",
+   "triBudget": "600",
+   "note": "Perimeter gate, stuck half open"
+  },
+  {
+   "category": "Doors",
+   "piece": "Fence_Section_4m",
+   "sizeM": "4x0.2x2.4",
+   "triBudget": "120",
+   "note": "Chain-link fence section"
+  },
+  {
+   "category": "Doors",
+   "piece": "Fence_Post_Corner",
+   "sizeM": "0.3x0.3x2.6",
+   "triBudget": "40",
+   "note": "Fence corner post"
+  },
+  {
+   "category": "Doors",
+   "piece": "Fence_Broken_Section",
+   "sizeM": "4x1x2.4",
+   "triBudget": "150",
+   "note": "Torn fence section"
+  },
+  {
+   "category": "Terminals",
+   "piece": "Terminal_Console",
+   "sizeM": "1.4x0.9x1.4",
+   "triBudget": "300",
+   "note": "Interactive terminal, screen is a swappable emissive quad"
+  },
+  {
+   "category": "Terminals",
+   "piece": "Terminal_Server_Rack",
+   "sizeM": "1x1x2.3",
+   "triBudget": "200",
+   "note": "Server rack, 3 LED strip variants"
+  },
+  {
+   "category": "Terminals",
+   "piece": "Computer_Main_Screen",
+   "sizeM": "5x1.5x3",
+   "triBudget": "500",
+   "note": "Control room main screen (Rescue team dispatched log)"
+  },
+  {
+   "category": "Terminals",
+   "piece": "Door_Scanner_Panel",
+   "sizeM": "0.6x0.2x1.2",
+   "triBudget": "120",
+   "note": "Door personnel scanner with glitching screen"
+  },
+  {
+   "category": "Terminals",
+   "piece": "Keycard_Reader",
+   "sizeM": "0.3x0.1x0.5",
+   "triBudget": "60",
+   "note": "Reader (blue, red, green emissive)"
+  },
+  {
+   "category": "Terminals",
+   "piece": "Keypad_Door_Lock",
+   "sizeM": "0.3x0.1x0.4",
+   "triBudget": "80",
+   "note": "Four-digit keypad for Lyra's door and the Director office"
+  },
+  {
+   "category": "Terminals",
+   "piece": "Breaker_Panel",
+   "sizeM": "1.2x0.4x2",
+   "triBudget": "150",
+   "note": "Breaker puzzle panel with 3 switches"
+  },
+  {
+   "category": "Terminals",
+   "piece": "Keycard_Pickup",
+   "sizeM": "0.2x0.3x0.02",
+   "triBudget": "30",
+   "note": "Keycard item, 3 colour variants"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Bed_Single",
+   "sizeM": "2x1x0.6",
+   "triBudget": "250",
+   "note": "Bed, made (Lyra's) and unmade variant"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Bunk_Bed",
+   "sizeM": "2x1x1.8",
+   "triBudget": "350",
+   "note": "Bunk bed"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Desk_Work",
+   "sizeM": "1.8x0.8x0.8",
+   "triBudget": "200",
+   "note": "Desk"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Chair_Office",
+   "sizeM": "0.5x0.5x0.9",
+   "triBudget": "120",
+   "note": "Chair"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Lab_Bench_Long",
+   "sizeM": "4x1.2x0.9",
+   "triBudget": "350",
+   "note": "Lab bench with instruments"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Locker_Row",
+   "sizeM": "4x0.6x2",
+   "triBudget": "250",
+   "note": "Locker row"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Shelf_Metal",
+   "sizeM": "2.4x0.6x2.2",
+   "triBudget": "250",
+   "note": "Shelf"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Cryo_Pod",
+   "sizeM": "2.4x1.2x1.4",
+   "triBudget": "500",
+   "note": "Cryo pod (empty, frosted)"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Specimen_Tank_Small",
+   "sizeM": "1.2x1.2x2",
+   "triBudget": "350",
+   "note": "Empty specimen tank"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Specimen_Cage_Big",
+   "sizeM": "3x3x2.5",
+   "triBudget": "450",
+   "note": "Cage, closed and burst variants (E6)"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Sample_Fridge",
+   "sizeM": "1x0.8x1.8",
+   "triBudget": "150",
+   "note": "Fridge"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Mess_Table",
+   "sizeM": "3x1x0.8",
+   "triBudget": "150",
+   "note": "Mess table"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Stove_Kitchen",
+   "sizeM": "2x0.8x1",
+   "triBudget": "150",
+   "note": "Stove"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Photo_Wall",
+   "sizeM": "3x0.1x1.5",
+   "triBudget": "100",
+   "note": "Wall of photos in the mess hall"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Lyra_Journal",
+   "sizeM": "0.3x0.2x0.05",
+   "triBudget": "60",
+   "note": "Journal item with glow outline (the Lyra beat)"
+  },
+  {
+   "category": "Furniture",
+   "piece": "Debris_Litter_Papers",
+   "sizeM": "2x2x0.02",
+   "triBudget": "30",
+   "note": "Paper litter decal"
+  },
+  {
+   "category": "Greenhouse",
+   "piece": "Planter_Frozen_Large",
+   "sizeM": "4x2x1",
+   "triBudget": "250",
+   "note": "Planter box with dead soil"
+  },
+  {
+   "category": "Greenhouse",
+   "piece": "Plant_Frozen_Tall",
+   "sizeM": "1x1x2.5",
+   "triBudget": "200",
+   "note": "Frozen tall plant"
+  },
+  {
+   "category": "Greenhouse",
+   "piece": "Plant_Frozen_Low",
+   "sizeM": "1x1x1",
+   "triBudget": "150",
+   "note": "Frozen low plant"
+  },
+  {
+   "category": "Greenhouse",
+   "piece": "Fountain_Frozen",
+   "sizeM": "6x6x3",
+   "triBudget": "500",
+   "note": "Fountain plaza centre piece"
+  },
+  {
+   "category": "Greenhouse",
+   "piece": "Grow_Lamp",
+   "sizeM": "1x1x1.2",
+   "triBudget": "100",
+   "note": "Grow lamp, emissive teal-white variant (Glow_Cyan dim)"
+  },
+  {
+   "category": "Props",
+   "piece": "Supply_Crate_Frosted",
+   "sizeM": "2x2x2",
+   "triBudget": "250",
+   "note": "Large frosted crate"
+  },
+  {
+   "category": "Props",
+   "piece": "Pallet_Stack",
+   "sizeM": "2x1.2x1.4",
+   "triBudget": "200",
+   "note": "Pallet with boxes"
+  },
+  {
+   "category": "Props",
+   "piece": "Generator_Unit",
+   "sizeM": "2x1x1.4",
+   "triBudget": "350",
+   "note": "Generator with exhaust"
+  },
+  {
+   "category": "Props",
+   "piece": "Wind_Turbine_Dead",
+   "sizeM": "3x3x14",
+   "triBudget": "700",
+   "note": "Stopped turbine (LM8), blades turn slowly when the wind gusts"
+  },
+  {
+   "category": "Props",
+   "piece": "Sentry_Turret_Idle",
+   "sizeM": "1.4x1.4x1.6",
+   "triBudget": "500",
+   "note": "Turret that never turns (broken system)"
+  },
+  {
+   "category": "Props",
+   "piece": "Parka_Pole",
+   "sizeM": "0.6x0.6x1.8",
+   "triBudget": "200",
+   "note": "Empty parka on a pole (Mimic decoy lookalike)"
+  },
+  {
+   "category": "Props",
+   "piece": "Weapon_Crate_Rocket",
+   "sizeM": "1x0.6x0.5",
+   "triBudget": "150",
+   "note": "Rocket launcher crate pickup"
+  },
+  {
+   "category": "Props",
+   "piece": "Steam_Vent",
+   "sizeM": "1x1x1",
+   "triBudget": "150",
+   "note": "Steam vent with a particle anchor"
+  },
+  {
+   "category": "Props",
+   "piece": "Floodlight_Tall",
+   "sizeM": "1x1x9",
+   "triBudget": "250",
+   "note": "Yard floodlight pole"
+  },
+  {
+   "category": "Props",
+   "piece": "Lamp_Wall_Flicker",
+   "sizeM": "0.4x0.3x0.3",
+   "triBudget": "60",
+   "note": "Wall lamp (flicker driver)"
+  },
+  {
+   "category": "Props",
+   "piece": "Light_Ceiling_Fluorescent",
+   "sizeM": "1.2x0.2x0.1",
+   "triBudget": "30",
+   "note": "Ceiling light strip, stays when roof is cut away"
+  },
+  {
+   "category": "Props",
+   "piece": "Emergency_Light_Red",
+   "sizeM": "0.4x0.4x0.3",
+   "triBudget": "80",
+   "note": "Red emergency light (Glow_Red)"
+  },
+  {
+   "category": "Props",
+   "piece": "Fuel_Drum_Frosted",
+   "sizeM": "0.8x0.8x1.1",
+   "triBudget": "300",
+   "note": "Fuel drum"
+  },
+  {
+   "category": "Backdrop",
+   "piece": "Backdrop_Snow_Tile_32",
+   "sizeM": "32x32x0.3",
+   "triBudget": "250",
+   "note": "Far snow ground tile"
+  },
+  {
+   "category": "Backdrop",
+   "piece": "Backdrop_Ice_Ridge_A",
+   "sizeM": "40x20x12",
+   "triBudget": "600",
+   "note": "Far ridge"
+  },
+  {
+   "category": "Backdrop",
+   "piece": "Backdrop_Ice_Ridge_B",
+   "sizeM": "50x24x16",
+   "triBudget": "700",
+   "note": "Far ridge, taller"
+  },
+  {
+   "category": "Backdrop",
+   "piece": "Backdrop_Glacier_Wall_Segment",
+   "sizeM": "32x8x30",
+   "triBudget": "800",
+   "note": "Outer glacier wall ring segment"
+  }
+ ],
+ "kitReusedFromCraterKit": [
+  "Floodlight_Post",
+  "Checkpoint_Workbench",
+  "Memory_Shard",
+  "Ember_Orb",
+  "Supply_Crate",
+  "Supply_Barrel",
+  "Pebbles_Cluster"
+ ],
+ "doors": [
+  {
+   "id": "D1",
+   "name": "Perimeter Gate",
+   "pos": [
+    455,
+    297
+   ],
+   "kind": "stuck",
+   "requires": "none",
+   "area": "A4",
+   "note": "Fence_Gate_Main frozen half open; Kai squeezes through (broken system #1, cover for later stuck doors).",
+   "label": null
+  },
+  {
+   "id": "D2",
+   "name": "Gate House Door",
+   "pos": [
+    517,
+    385
+   ],
+   "kind": "free",
+   "requires": "none",
+   "area": "A4",
+   "note": "Lock broken; always open.",
+   "label": null
+  },
+  {
+   "id": "D3",
+   "name": "Lab Main Entrance",
+   "pos": [
+    532,
+    452
+   ],
+   "kind": "blue",
+   "requires": "BLUE keycard",
+   "area": "A5",
+   "note": "Scanner panel beside it logs PERSONNEL 0 (see Broken systems). Reader shows blue.",
+   "label": "D3 scanner"
+  },
+  {
+   "id": "D4",
+   "name": "Cryo Lab Door",
+   "pos": [
+    615,
+    462
+   ],
+   "kind": "power",
+   "requires": "Breaker B1 on",
+   "area": "A5",
+   "note": "Dead until Breaker B1 (Breaker_Panel on the Lab Hall wall at [552, 470]) is thrown.",
+   "label": null
+  },
+  {
+   "id": "D5",
+   "name": "Director Office Door",
+   "pos": [
+    562,
+    503
+   ],
+   "kind": "keypad",
+   "requires": "Keypad code 0714",
+   "area": "A5",
+   "note": "Code on a note in the Lab Hall bench (Lyra's handwriting: 'our day, 0714') and on the Dome plaque; after 3 wrong tries Kai says 'It's our anniversary' and the code fills.",
+   "label": null
+  },
+  {
+   "id": "D6",
+   "name": "Vault Door",
+   "pos": [
+    614,
+    500
+   ],
+   "kind": "free",
+   "requires": "none",
+   "area": "A5",
+   "note": "Opens normally. E6 fires when the RED keycard is picked up.",
+   "label": null
+  },
+  {
+   "id": "D7",
+   "name": "Lab East Exit",
+   "pos": [
+    672,
+    518
+   ],
+   "kind": "free",
+   "requires": "none",
+   "area": "A5",
+   "note": "Wedged open by a toppled crate; leads to the Antenna Field.",
+   "label": null
+  },
+  {
+   "id": "D8",
+   "name": "Dome East Gate",
+   "pos": [
+    700,
+    735
+   ],
+   "kind": "script",
+   "requires": "story",
+   "area": "A7",
+   "note": "Opens on its own when Kai reaches 20 m; grow lamps switch on inside (the lure).",
+   "label": null
+  },
+  {
+   "id": "D9",
+   "name": "Dome West Door",
+   "pos": [
+    598,
+    788
+   ],
+   "kind": "script",
+   "requires": "story",
+   "area": "A7",
+   "note": "Locks when the Mimic transforms; unlocks when the chase starts (E10) so Kai can run out.",
+   "label": null
+  },
+  {
+   "id": "D10",
+   "name": "Quarters East Door",
+   "pos": [
+    541,
+    790
+   ],
+   "kind": "free",
+   "requires": "none",
+   "area": "A8",
+   "note": "Heavy; Kai slams it behind him: the Mimic claws at it and gives up (safe room).",
+   "label": null
+  },
+  {
+   "id": "D11",
+   "name": "Lyra's Door",
+   "pos": [
+    462,
+    800
+   ],
+   "kind": "keypad",
+   "requires": "Keypad code 0714",
+   "area": "A8",
+   "note": "Same code as D5; Kai enters it with no hesitation.",
+   "label": null
+  },
+  {
+   "id": "D12",
+   "name": "Quarters West Door",
+   "pos": [
+    444,
+    788
+   ],
+   "kind": "free",
+   "requires": "none",
+   "area": "A8",
+   "note": "Opens to the service yard toward the Server Hall.",
+   "label": null
+  },
+  {
+   "id": "D13",
+   "name": "Server Hall East Door",
+   "pos": [
+    390,
+    770
+   ],
+   "kind": "red",
+   "requires": "RED keycard",
+   "area": "A9",
+   "note": "Main server hall entrance.",
+   "label": null
+  },
+  {
+   "id": "D14",
+   "name": "Control Room Door",
+   "pos": [
+    374,
+    741
+   ],
+   "kind": "free",
+   "requires": "none",
+   "area": "A9",
+   "note": "Always open; computer needs Breaker B2.",
+   "label": null
+  },
+  {
+   "id": "D15",
+   "name": "Cooling Plant Door",
+   "pos": [
+    298,
+    735
+   ],
+   "kind": "free",
+   "requires": "none",
+   "area": "A9",
+   "note": "Open; contains Breaker B2 at [278, 726].",
+   "label": null
+  },
+  {
+   "id": "D16",
+   "name": "Server Core Door",
+   "pos": [
+    302,
+    792
+   ],
+   "kind": "red",
+   "requires": "RED keycard",
+   "area": "A9",
+   "note": "Vault door; GREEN keycard inside.",
+   "label": null
+  },
+  {
+   "id": "D17",
+   "name": "Server Hall West Door",
+   "pos": [
+    270,
+    770
+   ],
+   "kind": "free",
+   "requires": "none",
+   "area": "A9",
+   "note": "Always open.",
+   "label": null
+  },
+  {
+   "id": "D18",
+   "name": "Hangar Blast Door",
+   "pos": [
+    172,
+    676
+   ],
+   "kind": "green",
+   "requires": "GREEN keycard",
+   "area": "A10",
+   "note": "Heavy blast door, opens slowly.",
+   "label": null
+  },
+  {
+   "id": "D19",
+   "name": "Hangar Exit Door",
+   "pos": [
+    118,
+    605
+   ],
+   "kind": "script",
+   "requires": "E12 cleared",
+   "area": "A10",
+   "note": "Locks at E12 start, opens when the Mimic dies; leads to the landing field and the exit.",
+   "label": null
+  }
+ ]
+}

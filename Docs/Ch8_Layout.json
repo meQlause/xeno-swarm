@@ -1,0 +1,5955 @@
+{
+ "meta": {
+  "chapter": "Ch8 Last Light",
+  "units": "metres",
+  "axes": "Unity: x right, z forward, y up; same origin as Ch1 (crashed ship / crater at 0,0); north = +z",
+  "mainPathLengthM": 1964,
+  "surfaceLengthM": 1512,
+  "note": "Positions are [x,z]; y comes from groundHeightProfile / heightFeatures. Underground areas C1, C2 share the x/z frame of A1 (y 0 to -22): a zone swap, never both loaded. Camera sees ~30x18 m. Ch1 geography reused: origin, A1, A2, A6, A7 outlines, cliff gap, central massif, backdrop mesas."
+ },
+ "mainPath": {
+  "polyline": [
+   [
+    -345,
+    100
+   ],
+   [
+    -310,
+    70
+   ],
+   [
+    -270,
+    40
+   ],
+   [
+    -240,
+    20
+   ],
+   [
+    -190,
+    -60
+   ],
+   [
+    -200,
+    -160
+   ],
+   [
+    -260,
+    -250
+   ],
+   [
+    -300,
+    -320
+   ],
+   [
+    -250,
+    -390
+   ],
+   [
+    -190,
+    -480
+   ],
+   [
+    -120,
+    -435
+   ],
+   [
+    -65,
+    -390
+   ],
+   [
+    -10,
+    -340
+   ],
+   [
+    45,
+    -290
+   ],
+   [
+    85,
+    -255
+   ],
+   [
+    130,
+    -190
+   ],
+   [
+    170,
+    -125
+   ],
+   [
+    205,
+    -75
+   ],
+   [
+    150,
+    -20
+   ],
+   [
+    95,
+    -35
+   ],
+   [
+    79.8,
+    -28.1
+   ],
+   [
+    40,
+    -10
+   ],
+   [
+    6,
+    -4
+   ],
+   [
+    -59.0,
+    0.0
+   ],
+   [
+    -56.5,
+    15.1
+   ],
+   [
+    -50.3,
+    29.0
+   ],
+   [
+    -40.7,
+    40.7
+   ],
+   [
+    -28.5,
+    49.4
+   ],
+   [
+    -14.7,
+    54.7
+   ],
+   [
+    0.0,
+    56.1
+   ],
+   [
+    14.4,
+    53.8
+   ],
+   [
+    27.6,
+    47.8
+   ],
+   [
+    38.7,
+    38.7
+   ],
+   [
+    47.0,
+    27.1
+   ],
+   [
+    51.9,
+    13.9
+   ],
+   [
+    53.3,
+    0.0
+   ],
+   [
+    51.0,
+    -13.7
+   ],
+   [
+    45.3,
+    -26.2
+   ],
+   [
+    36.7,
+    -36.7
+   ],
+   [
+    25.7,
+    -44.5
+   ],
+   [
+    13.2,
+    -49.2
+   ],
+   [
+    0.0,
+    -50.4
+   ],
+   [
+    -12.9,
+    -48.3
+   ],
+   [
+    -24.7,
+    -42.8
+   ],
+   [
+    -34.6,
+    -34.6
+   ],
+   [
+    12,
+    -14
+   ],
+   [
+    -4,
+    22
+   ]
+  ],
+  "lengthM": 1964,
+  "turnsDeg": [
+   4,
+   3,
+   -24,
+   -38,
+   -28,
+   4,
+   65,
+   -2,
+   89,
+   7,
+   3,
+   0,
+   -1,
+   14,
+   3,
+   -3,
+   80,
+   60,
+   -40,
+   0,
+   14,
+   6,
+   -96,
+   -15,
+   -15,
+   -15,
+   -14,
+   -16,
+   -15,
+   -15,
+   -15,
+   -15,
+   -15,
+   -15,
+   -15,
+   -15,
+   -15,
+   -15,
+   -15,
+   -15,
+   -14,
+   -16,
+   -15,
+   -117,
+   90
+  ],
+  "groundHeightProfile": [
+   {
+    "s": 0,
+    "y": 8
+   },
+   {
+    "s": 46,
+    "y": 8
+   },
+   {
+    "s": 96,
+    "y": 12
+   },
+   {
+    "s": 132,
+    "y": 14
+   },
+   {
+    "s": 516,
+    "y": 14
+   },
+   {
+    "s": 560,
+    "y": 7
+   },
+   {
+    "s": 602,
+    "y": 6
+   },
+   {
+    "s": 710,
+    "y": -1
+   },
+   {
+    "s": 793,
+    "y": -1
+   },
+   {
+    "s": 864,
+    "y": -3
+   },
+   {
+    "s": 1066,
+    "y": -3
+   },
+   {
+    "s": 1145,
+    "y": 0
+   },
+   {
+    "s": 1221,
+    "y": 1
+   },
+   {
+    "s": 1417,
+    "y": 1
+   },
+   {
+    "s": 1434,
+    "y": 5
+   },
+   {
+    "s": 1456,
+    "y": 0
+   },
+   {
+    "s": 1512,
+    "y": 0
+   },
+   {
+    "s": 1577,
+    "y": 0
+   },
+   {
+    "s": 1874,
+    "y": -22
+   },
+   {
+    "s": 1924,
+    "y": -22
+   },
+   {
+    "s": 1964,
+    "y": -18
+   }
+  ],
+  "widthM": 100,
+  "note": "Playable corridor is a 50 m radius capsule around the polyline (open connector field). Underground (from s 1577) the polyline follows the Throat ramp centreline (r 59 to 49, 24 m wide) then the arena.",
+  "segments": [
+   {
+    "name": "Arrival and A7",
+    "s": [
+     0,
+     327
+    ]
+   },
+   {
+    "name": "A6 descent",
+    "s": [
+     327,
+     710
+    ]
+   },
+   {
+    "name": "Massif Cut",
+    "s": [
+     710,
+     1145
+    ]
+   },
+   {
+    "name": "A2 Wing field",
+    "s": [
+     1145,
+     1417
+    ]
+   },
+   {
+    "name": "A1 crater and the stand",
+    "s": [
+     1417,
+     1577
+    ]
+   },
+   {
+    "name": "Throat descent",
+    "s": [
+     1577,
+     1874
+    ]
+   },
+   {
+    "name": "Boss arena and reveal",
+    "s": [
+     1874,
+     1964
+    ]
+   }
+  ]
+ },
+ "areas": [
+  {
+   "id": "A7",
+   "name": "Rim Overlook (burning)",
+   "centre": [
+    -200,
+    -55
+   ],
+   "size": [
+    120,
+    150
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 14,
+   "rimHeightM": 14,
+   "outline": [
+    [
+     -138.1,
+     -55.0
+    ],
+    [
+     -142.4,
+     -40.7
+    ],
+    [
+     -142.2,
+     -25.1
+    ],
+    [
+     -152.7,
+     -15.5
+    ],
+    [
+     -158.3,
+     -2.8
+    ],
+    [
+     -165.2,
+     10.0
+    ],
+    [
+     -176.0,
+     17.3
+    ],
+    [
+     -188.9,
+     14.8
+    ],
+    [
+     -200.0,
+     18.1
+    ],
+    [
+     -211.9,
+     19.9
+    ],
+    [
+     -223.0,
+     14.4
+    ],
+    [
+     -232.0,
+     4.8
+    ],
+    [
+     -243.4,
+     -0.7
+    ],
+    [
+     -249.9,
+     -13.3
+    ],
+    [
+     -254.6,
+     -26.7
+    ],
+    [
+     -259.6,
+     -40.2
+    ],
+    [
+     -263.5,
+     -55.0
+    ],
+    [
+     -259.3,
+     -69.8
+    ],
+    [
+     -252.6,
+     -82.2
+    ],
+    [
+     -252.6,
+     -99.0
+    ],
+    [
+     -242.4,
+     -108.0
+    ],
+    [
+     -235.2,
+     -120.8
+    ],
+    [
+     -222.2,
+     -122.0
+    ],
+    [
+     -212.3,
+     -132.0
+    ],
+    [
+     -200.0,
+     -131.1
+    ],
+    [
+     -188.5,
+     -127.5
+    ],
+    [
+     -176.5,
+     -126.0
+    ],
+    [
+     -168.3,
+     -114.3
+    ],
+    [
+     -156.0,
+     -110.0
+    ],
+    [
+     -152.0,
+     -95.1
+    ],
+    [
+     -142.5,
+     -84.8
+    ],
+    [
+     -137.9,
+     -70.4
+    ]
+   ],
+   "mood": "Night, burning: the Ch1 sunset is gone. Black violet sky, a low dim moon behind the north rim, the crater below throbbing orange and hive-green; ash falls like snow. Longest sightlines of the chapter, the reveal of how bad it is.",
+   "memorable": "The same plateau and ledge from Ch1 (E12 cutscene spot), but the east lip has slumped into the Rim Collapse (a 40 m wide sinkhole of glowing hive tissue where the slope to the crater used to be): the shortcut is gone and the ledge now looks down into it. The cliff gap exit of Ch1 is the entrance, walked in reverse.",
+   "lightSources": "Fires in 6 Wreck_Panel_Burnt piles, 4 Floodlight_Post (2 askew, 2 dead), Glow_Green hive veins in the collapse, ship column glow (orange) and distant red searchlight sweeps over the NE rim, moon rim light (Directional, 12% intensity).",
+   "boundaries": "East: the Rim Collapse (hive-flesh chasm, finished glowing terrain below, no void) with Ground_Collapse_Edge pieces; north and west: the Ch1 Cliff_Wall chain, the cliff gap NW; south: Cliff_Wall with the connector gap to A6. Beyond: backdrop tiles and mesas lit by fire.",
+   "livingWorld": "4 Critter_Skitter husks twitching beside the cliffs (do not flee, they just shudder), 2 Critter_Flyer flocks (9) circling the hive column in a slow vortex instead of the crater, 6 Critter_Floater turned sickly green drifting into the collapse, ash fall, gusts that carry embers, crawler shrieks rising from the crater as in Ch1 but constant.",
+   "level": "surface",
+   "dressing": {
+    "Cliff_Wall_Straight_A": 38,
+    "Cliff_Wall_Straight_B": 38,
+    "Cliff_Wall_Corner_In": 9,
+    "Cliff_Wall_Corner_Out": 9,
+    "Cliff_Wall_End": 7,
+    "Cliff_Low_A": 18,
+    "Cliff_Low_B": 13,
+    "Plateau_Rock_8x8": 9,
+    "Ramp_Rock_8m": 3,
+    "Ramp_Rock_8m_Broken": 2,
+    "Rock_Spire_Tall": 9,
+    "Rock_Spire_Tall_Broken": 4,
+    "Ground_Collapse_Edge_A": 18,
+    "Ground_Collapse_Edge_Corner": 7,
+    "Rock_Small_A": 45,
+    "Rock_Small_B": 40,
+    "Rock_Small_C": 22,
+    "Pebbles_Cluster": 33,
+    "Dead_Shrub_A": 16,
+    "Dead_Shrub_B": 16,
+    "Bones_Small": 3,
+    "Wreck_Panel_A": 7,
+    "Wreck_Panel_Burnt": 16,
+    "Wreck_Seat": 2,
+    "Wreck_Fuselage_Chunk_Burnt": 3,
+    "Debris_Scrap_A": 18,
+    "Debris_Scrap_B": 18,
+    "Supply_Crate": 2,
+    "Floodlight_Post": 2,
+    "Floodlight_Post_Broken": 4,
+    "Smoke_Puff_A": 7,
+    "Smoke_Puff_B": 7,
+    "Smoke_Column_Base": 3,
+    "Fire_Burn_Large": 6,
+    "Fire_Patch_Ground": 11,
+    "Hive_Overgrowth_Large": 7,
+    "Hive_Tendrils": 11,
+    "Hive_Egg_Cluster": 7,
+    "Hive_Pod_Tall": 4,
+    "Ground_Patch_Hive_A": 16,
+    "Ground_Patch_Hive_B": 11,
+    "Ground_Patch_A": 9,
+    "Ground_Patch_C": 7,
+    "Spore_Vent": 4,
+    "Critter_Husk": 7,
+    "Alien_Grass_A": 11,
+    "Checkpoint_Workbench": 1
+   },
+   "navBounds": {
+    "centre": [
+     -205,
+     -45
+    ],
+    "halfExtents": [
+     100,
+     110
+    ]
+   }
+  },
+  {
+   "id": "A6",
+   "name": "Rim Rise (collapsed)",
+   "centre": [
+    -240,
+    -380
+   ],
+   "size": [
+    110,
+    150
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": -55,
+   "groundHeightM": 14,
+   "rimHeightM": 14,
+   "outline": [
+    [
+     -207.2,
+     -426.9
+    ],
+    [
+     -197.8,
+     -415.2
+    ],
+    [
+     -187.7,
+     -405.0
+    ],
+    [
+     -181.8,
+     -393.1
+    ],
+    [
+     -173.7,
+     -381.5
+    ],
+    [
+     -174.1,
+     -369.7
+    ],
+    [
+     -167.7,
+     -356.4
+    ],
+    [
+     -172.9,
+     -346.2
+    ],
+    [
+     -175.3,
+     -334.7
+    ],
+    [
+     -183.7,
+     -326.9
+    ],
+    [
+     -196.3,
+     -324.2
+    ],
+    [
+     -206.1,
+     -318.5
+    ],
+    [
+     -219.7,
+     -320.1
+    ],
+    [
+     -232.5,
+     -321.5
+    ],
+    [
+     -245.6,
+     -322.0
+    ],
+    [
+     -258.7,
+     -328.1
+    ],
+    [
+     -272.4,
+     -333.7
+    ],
+    [
+     -282.9,
+     -344.3
+    ],
+    [
+     -292.2,
+     -355.0
+    ],
+    [
+     -297.5,
+     -367.1
+    ],
+    [
+     -302.4,
+     -378.6
+    ],
+    [
+     -306.6,
+     -390.4
+    ],
+    [
+     -312.4,
+     -403.7
+    ],
+    [
+     -304.8,
+     -412.6
+    ],
+    [
+     -303.4,
+     -424.4
+    ],
+    [
+     -294.9,
+     -431.7
+    ],
+    [
+     -285.1,
+     -437.5
+    ],
+    [
+     -274.1,
+     -441.8
+    ],
+    [
+     -260.1,
+     -439.3
+    ],
+    [
+     -248.2,
+     -443.9
+    ],
+    [
+     -234.6,
+     -435.9
+    ],
+    [
+     -220.8,
+     -433.3
+    ]
+   ],
+   "mood": "Smoke-choked amber-black, the fallen beacon strobing red/white irregularly, wind gusts of ash; tense and vertical. The Ch1 climb, now a descent through wreckage.",
+   "memorable": "The long switchback ramp now runs downhill. Its middle span snapped in a landslide (6 m gap): the way on is a ledge detour along the cliff and a rubble climb-down. The Signal_Beacon_Tower lies toppled across the upper ramp, still pulsing, and is the first thing Kai sees descending.",
+   "lightSources": "Fallen beacon Glow_Red/Glow_White stutter, 3 Floodlight_Post_Broken sparking along the ramp, ember glints in ash, Fire_Burn_Large in the landslide, Glow_Spore pods in the lower rubble.",
+   "boundaries": "Left of the ramp: Cliff_Wall face (the 14 m rim); right: steep Cliff_Wall drop and rock fields; the landslide scar has Cliff_Wall_Landslide and Massif_Scar_Slab blockers. Ramp 40 m wide (5 Ramp_Rock_8m abreast) except the 24 m ledge detour.",
+   "livingWorld": "6 Critter_Skitter pile (husks) clustered around the beacon base, 2 Critter_Flyer flocks (7) riding the rim updraft but all heading east toward the crater, 6 Critter_Floater, loose rubble trickling, beacon hum with dropouts.",
+   "level": "surface",
+   "dressing": {
+    "Ramp_Rock_8m": 15,
+    "Ramp_Rock_8m_Broken": 4,
+    "Plateau_Rock_8x8": 11,
+    "Rock_Spire_Tall": 8,
+    "Rock_Spire_Tall_Broken": 4,
+    "Cliff_Wall_Straight_A": 32,
+    "Cliff_Wall_Straight_B": 32,
+    "Cliff_Wall_Corner_In": 8,
+    "Cliff_Wall_Corner_Out": 8,
+    "Cliff_Wall_End": 4,
+    "Cliff_Wall_Landslide": 13,
+    "Cliff_Low_A": 19,
+    "Cliff_Low_B": 15,
+    "Ground_Collapse_Edge_A": 13,
+    "Ground_Collapse_Edge_Corner": 4,
+    "Wreck_Panel_A": 11,
+    "Wreck_Panel_Burnt": 11,
+    "Wreck_Cable_Pile": 6,
+    "Wreck_Engine_Burning": 2,
+    "Debris_Scrap_A": 21,
+    "Debris_Scrap_B": 21,
+    "Supply_Crate": 4,
+    "Supply_Barrel": 4,
+    "Rock_Small_A": 53,
+    "Rock_Small_B": 42,
+    "Rock_Small_C": 25,
+    "Pebbles_Cluster": 42,
+    "Dead_Shrub_A": 17,
+    "Dead_Shrub_B": 17,
+    "Bones_Small": 4,
+    "Floodlight_Post": 1,
+    "Floodlight_Post_Broken": 3,
+    "Fire_Burn_Large": 6,
+    "Fire_Patch_Ground": 13,
+    "Smoke_Puff_A": 6,
+    "Spore_Vent": 2,
+    "Hive_Overgrowth_Large": 5,
+    "Hive_Tendrils": 8,
+    "Hive_Pod_Tall": 4,
+    "Hive_Egg_Cluster": 4,
+    "Ground_Patch_Hive_A": 13,
+    "Ground_Patch_Hive_B": 8,
+    "Ground_Patch_A": 11,
+    "Ground_Patch_B": 8,
+    "Critter_Husk": 6,
+    "Massif_Scar_Slab": 4,
+    "Rock_Arch": 1,
+    "Signal_Beacon_Tower_Fallen": 1,
+    "Ember_Orb": 2
+   },
+   "navBounds": {
+    "centre": [
+     -240,
+     -380
+    ],
+    "halfExtents": [
+     100,
+     110
+    ]
+   }
+  },
+  {
+   "id": "M1",
+   "name": "Massif Cut (landslide scar)",
+   "centre": [
+    -15,
+    -345
+   ],
+   "size": [
+    200,
+    110
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 45,
+   "groundHeightM": -3,
+   "rimHeightM": 4,
+   "outline": [
+    [
+     54.2,
+     -275.8
+    ],
+    [
+     44.2,
+     -271.3
+    ],
+    [
+     36.4,
+     -263.3
+    ],
+    [
+     20.3,
+     -268.7
+    ],
+    [
+     7.6,
+     -267.2
+    ],
+    [
+     -8.2,
+     -274.5
+    ],
+    [
+     -23.4,
+     -285.4
+    ],
+    [
+     -39.4,
+     -293.0
+    ],
+    [
+     -51.7,
+     -308.3
+    ],
+    [
+     -66.5,
+     -320.8
+    ],
+    [
+     -74.7,
+     -336.6
+    ],
+    [
+     -83.1,
+     -351.6
+    ],
+    [
+     -91.8,
+     -367.3
+    ],
+    [
+     -98.6,
+     -383.6
+    ],
+    [
+     -91.6,
+     -393.2
+    ],
+    [
+     -89.4,
+     -404.7
+    ],
+    [
+     -86.8,
+     -416.8
+    ],
+    [
+     -80.1,
+     -426.1
+    ],
+    [
+     -65.9,
+     -426.0
+    ],
+    [
+     -51.7,
+     -424.4
+    ],
+    [
+     -38.8,
+     -426.9
+    ],
+    [
+     -21.6,
+     -412.7
+    ],
+    [
+     -5.7,
+     -410.7
+    ],
+    [
+     8.7,
+     -395.6
+    ],
+    [
+     22.2,
+     -382.2
+    ],
+    [
+     34.6,
+     -368.2
+    ],
+    [
+     46.5,
+     -353.7
+    ],
+    [
+     59.3,
+     -337.8
+    ],
+    [
+     59.5,
+     -323.4
+    ],
+    [
+     66.2,
+     -307.4
+    ],
+    [
+     66.5,
+     -293.7
+    ],
+    [
+     60.8,
+     -284.2
+    ]
+   ],
+   "mood": "Cold black rock, green hive veins crawling up the walls, very low light and red firefly sparks; claustrophobic yet wide (110 m); the dark middle of the route.",
+   "memorable": "NEW: part of the impassable Ch1 Central Massif has slid away, opening a 200 m long scar valley that cuts diagonally from the rim foot to the wing field. Tilted slabs make ledges; a hive spire splits the path at the middle. Side pocket: the camp of the real Lyra (B1).",
+   "lightSources": "Glow_Green hive veins and Hive_Pod_Tall pods, Alien_Flower_Glow trails on the slabs, Fire_Patch_Ground embers, flashlight cone is the main light (cone range +25%), Glow_Spore dust.",
+   "boundaries": "Both sides: tall Cliff_Wall_Landslide/Cliff_Wall chain and Massif_Scar_Slab terraces (soft inner boundary is still the rest of the Central Massif); valley ends in rubble fans. Floor 110 m wide, no corridor.",
+   "livingWorld": "10 Critter_Skitter husks, floaters caught in hive webbing, a Critter_Grazer carcass half-eaten by hive growth far east (the grazer from Ch1/Ch5 plains, seen silhouetted > 100 m), cave-like echo of distant calls, rubble drizzles.",
+   "level": "surface",
+   "dressing": {
+    "Massif_Scar_Slab": 36,
+    "Cliff_Wall_Landslide": 41,
+    "Cliff_Wall_Straight_A": 24,
+    "Cliff_Wall_Straight_B": 24,
+    "Cliff_Wall_Corner_In": 7,
+    "Cliff_Wall_Corner_Out": 7,
+    "Cliff_Low_A": 19,
+    "Cliff_Low_B": 12,
+    "Plateau_Rock_8x8": 12,
+    "Rock_Spire_Tall": 7,
+    "Rock_Spire_Tall_Broken": 7,
+    "Hive_Overgrowth_Large": 14,
+    "Hive_Tendrils": 17,
+    "Hive_Pod_Tall": 12,
+    "Hive_Egg_Cluster": 12,
+    "Spore_Vent": 10,
+    "Alien_Flower_Glow": 29,
+    "Rock_Small_A": 53,
+    "Rock_Small_B": 48,
+    "Rock_Small_C": 29,
+    "Pebbles_Cluster": 48,
+    "Dead_Shrub_B": 14,
+    "Bones_Small": 17,
+    "Wreck_Fuselage_Hive": 5,
+    "Wreck_Panel_Burnt": 7,
+    "Debris_Scrap_A": 12,
+    "Debris_Scrap_B": 12,
+    "Fire_Patch_Ground": 17,
+    "Fire_Burn_Large": 4,
+    "Ground_Patch_Hive_A": 19,
+    "Ground_Patch_Hive_B": 14,
+    "Ground_Patch_A": 12,
+    "Ground_Patch_C": 10,
+    "Critter_Husk": 12,
+    "Smoke_Puff_C": 12,
+    "Supply_Crate": 2,
+    "Hive_Spire_Giant": 2,
+    "Alien_Skeleton_Big": 1
+   },
+   "navBounds": {
+    "centre": [
+     -15,
+     -345
+    ],
+    "halfExtents": [
+     112,
+     112
+    ]
+   }
+  },
+  {
+   "id": "A2",
+   "name": "Wing Graveyard Field (hive-grown)",
+   "centre": [
+    205,
+    -60
+   ],
+   "size": [
+    150,
+    90
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": -15,
+   "groundHeightM": 1,
+   "rimHeightM": 0,
+   "outline": [
+    [
+     281.3,
+     -80.5
+    ],
+    [
+     276.1,
+     -70.2
+    ],
+    [
+     273.4,
+     -61.2
+    ],
+    [
+     273.7,
+     -51.8
+    ],
+    [
+     264.1,
+     -43.1
+    ],
+    [
+     255.6,
+     -34.3
+    ],
+    [
+     243.2,
+     -27.5
+    ],
+    [
+     229.1,
+     -23.4
+    ],
+    [
+     216.4,
+     -17.6
+    ],
+    [
+     202.3,
+     -13.3
+    ],
+    [
+     187.1,
+     -9.7
+    ],
+    [
+     174.3,
+     -12.8
+    ],
+    [
+     162.4,
+     -16.0
+    ],
+    [
+     153.0,
+     -21.0
+    ],
+    [
+     141.3,
+     -24.7
+    ],
+    [
+     133.0,
+     -31.2
+    ],
+    [
+     136.1,
+     -41.5
+    ],
+    [
+     133.0,
+     -49.6
+    ],
+    [
+     134.3,
+     -58.7
+    ],
+    [
+     139.3,
+     -67.9
+    ],
+    [
+     148.1,
+     -76.3
+    ],
+    [
+     157.5,
+     -84.1
+    ],
+    [
+     165.0,
+     -94.0
+    ],
+    [
+     179.3,
+     -99.1
+    ],
+    [
+     194.0,
+     -100.9
+    ],
+    [
+     207.8,
+     -107.9
+    ],
+    [
+     221.5,
+     -106.2
+    ],
+    [
+     237.2,
+     -109.5
+    ],
+    [
+     247.3,
+     -103.8
+    ],
+    [
+     260.5,
+     -101.6
+    ],
+    [
+     266.7,
+     -94.2
+    ],
+    [
+     270.6,
+     -86.3
+    ]
+   ],
+   "mood": "Hive-green underglow, shadows crossed by drifting spores, orange fire behind the wings; eerie and crowded with silhouettes.",
+   "memorable": "The tombstone wings are now furred with hive growth and Mimics stand among them as woman silhouettes. The Leaning Wing Spire still holds its hanging wing, a callback to the Ch1 roll tutorial, now a trap on a hair trigger.",
+   "lightSources": "Wreck_Engine_Burning fires, Alien_Flower_Glow carpets mutated green-magenta, 4 Floodlight_Post (2 on), Glow_Green pods on wings, lone searchlight beam from the NE crossing the field once per minute.",
+   "boundaries": "North: Cliff_Wall chain with Rock_Spire_Tall (spire garden B2 behind a rubble gap); south: rock field with the Massif Cut mouth; east: talus to the Ch1 A3 approach, now a wall of hive growth; west: the crater lip.",
+   "livingWorld": "8 Critter_Skitter husks between wings, 2 Critter_Flyer flocks (8) circling the spire garden, 10 Critter_Floater, sparking cables, creaking panels louder, wing flaps like breathing.",
+   "level": "surface",
+   "dressing": {
+    "Wreck_Wing_Burnt": 13,
+    "Wreck_Wing_Hive": 9,
+    "Wreck_Fuselage_Chunk_Burnt": 3,
+    "Wreck_Fuselage_Hive": 4,
+    "Wreck_Engine_Burning": 3,
+    "Wreck_Cargo_Container": 6,
+    "Wreck_Panel_A": 15,
+    "Wreck_Panel_Burnt": 15,
+    "Wreck_Panel_B": 15,
+    "Wreck_Cable_Pile": 9,
+    "Wreck_Seat": 3,
+    "Supply_Crate": 4,
+    "Supply_Barrel": 4,
+    "Debris_Scrap_A": 33,
+    "Debris_Scrap_B": 33,
+    "Rock_Small_A": 44,
+    "Rock_Small_B": 38,
+    "Rock_Small_C": 22,
+    "Pebbles_Cluster": 38,
+    "Dead_Shrub_A": 15,
+    "Dead_Shrub_B": 15,
+    "Bones_Small": 11,
+    "Alien_Flower_Glow": 18,
+    "Alien_Grass_B": 11,
+    "Ground_Patch_Hive_A": 15,
+    "Ground_Patch_Hive_B": 11,
+    "Ground_Patch_A": 9,
+    "Ground_Patch_C": 9,
+    "Rock_Spire_Tall": 10,
+    "Rock_Spire_Tall_Broken": 3,
+    "Cliff_Wall_Straight_A": 24,
+    "Cliff_Wall_Straight_B": 24,
+    "Cliff_Wall_Corner_Out": 7,
+    "Cliff_Wall_Corner_In": 4,
+    "Cliff_Wall_End": 4,
+    "Cliff_Low_A": 15,
+    "Ground_Collapse_Edge_A": 7,
+    "Ramp_Rock_8m": 2,
+    "Fire_Burn_Large": 6,
+    "Fire_Patch_Ground": 11,
+    "Smoke_Column_Base": 3,
+    "Smoke_Puff_B": 13,
+    "Smoke_Puff_C": 9,
+    "Hive_Overgrowth_Large": 9,
+    "Hive_Tendrils": 9,
+    "Hive_Egg_Cluster": 9,
+    "Hive_Pod_Tall": 7,
+    "Floodlight_Post": 2,
+    "Floodlight_Post_Broken": 2,
+    "Critter_Husk": 9,
+    "Ember_Orb": 2
+   },
+   "navBounds": {
+    "centre": [
+     215,
+     -30
+    ],
+    "halfExtents": [
+     95,
+     85
+    ]
+   }
+  },
+  {
+   "id": "A1",
+   "name": "Impact Crater (The Stand)",
+   "centre": [
+    0,
+    0
+   ],
+   "size": [
+    170,
+    150
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 0,
+   "rimHeightM": 5,
+   "outline": [
+    [
+     85.3,
+     0.0
+    ],
+    [
+     82.9,
+     14.5
+    ],
+    [
+     81.5,
+     29.8
+    ],
+    [
+     70.5,
+     41.6
+    ],
+    [
+     63.2,
+     55.7
+    ],
+    [
+     47.2,
+     62.4
+    ],
+    [
+     32.8,
+     69.9
+    ],
+    [
+     16.7,
+     74.3
+    ],
+    [
+     0.0,
+     74.4
+    ],
+    [
+     -17.1,
+     75.7
+    ],
+    [
+     -31.1,
+     66.2
+    ],
+    [
+     -48.0,
+     63.5
+    ],
+    [
+     -61.1,
+     53.9
+    ],
+    [
+     -69.5,
+     41.0
+    ],
+    [
+     -77.0,
+     28.1
+    ],
+    [
+     -87.6,
+     15.4
+    ],
+    [
+     -83.2,
+     0.0
+    ],
+    [
+     -85.3,
+     -15.0
+    ],
+    [
+     -78.1,
+     -28.6
+    ],
+    [
+     -72.4,
+     -42.7
+    ],
+    [
+     -60.6,
+     -53.5
+    ],
+    [
+     -49.3,
+     -65.1
+    ],
+    [
+     -30.9,
+     -65.8
+    ],
+    [
+     -17.1,
+     -75.7
+    ],
+    [
+     -0.0,
+     -79.4
+    ],
+    [
+     17.6,
+     -77.9
+    ],
+    [
+     33.2,
+     -70.7
+    ],
+    [
+     45.8,
+     -60.5
+    ],
+    [
+     58.6,
+     -51.7
+    ],
+    [
+     70.8,
+     -41.8
+    ],
+    [
+     77.3,
+     -28.2
+    ],
+    [
+     81.8,
+     -14.4
+    ]
+   ],
+   "mood": "Full night, burning wreckage and hive glow: the crater is an arena lit by flames and floodlights, roots and membranes pulsing. Ominous, loud, claustrophobic in sound.",
+   "memorable": "The ship is wrapped in a 40 m Hive_Spire_Giant column, its hull cracked open at the hold. The scorched bowl (r 16) is the stand centre; the east lip ramp (the way Kai came) and the rim ring are the spawn ridge. The Sink Mouth to the west wall will burn open at the end of the stand.",
+   "lightSources": "Ship hull strobes (Glow_Red/Glow_Orange), 8 Floodlight_Post ring (die in wave 5), 5 Smoke_Column_Base fires, Glow_Cyan beacon pulse from the hold (the \"signal\"), hive veins Glow_Green, reactor leak Glow_Orange, Reactor_Burn_Console ring Glow_White.",
+   "boundaries": "Rim ridge crest ring (r 95-105) of Cliff_Wall pieces, +5 m; the east lip ramp is the only way in or out; west rim gets the membrane wall of the Sink Mouth. Beyond: backdrop ground and burning mesas.",
+   "livingWorld": "All Critter_Skitter dead husks around the wreck, a vortex of 12 Critter_Flyer (flock) over the hive column, 6 Critter_Floater inside the smoke, constant crawler shrieks, cables sparking, ash gusts every ~15 s, hive membranes breathing.",
+   "level": "surface",
+   "dressing": {
+    "Defense_Barricade_Plate": 21,
+    "Wreck_Fuselage_Chunk_Burnt": 7,
+    "Wreck_Fuselage_Hive": 5,
+    "Wreck_Wing_Burnt": 3,
+    "Wreck_Engine_Burning": 2,
+    "Wreck_Cargo_Container": 7,
+    "Wreck_Panel_A": 18,
+    "Wreck_Panel_Burnt": 16,
+    "Wreck_Panel_B": 16,
+    "Wreck_Cable_Pile": 14,
+    "Wreck_Seat": 5,
+    "Supply_Crate": 12,
+    "Supply_Barrel": 12,
+    "Debris_Scrap_A": 35,
+    "Debris_Scrap_B": 35,
+    "Rock_Small_A": 46,
+    "Rock_Small_B": 35,
+    "Rock_Small_C": 25,
+    "Pebbles_Cluster": 46,
+    "Dead_Shrub_A": 14,
+    "Dead_Shrub_B": 14,
+    "Bones_Small": 12,
+    "Ground_Patch_Hive_A": 18,
+    "Ground_Patch_Hive_B": 14,
+    "Ground_Patch_A": 9,
+    "Ground_Patch_B": 9,
+    "Ramp_Rock_8m": 3,
+    "Cliff_Wall_Straight_A": 25,
+    "Cliff_Wall_Straight_B": 25,
+    "Cliff_Wall_Corner_Out": 7,
+    "Cliff_Wall_Corner_In": 7,
+    "Cliff_Low_B": 16,
+    "Ground_Collapse_Edge_A": 9,
+    "Ground_Collapse_Edge_Corner": 5,
+    "Rock_Spire_Tall": 3,
+    "Smoke_Column_Base": 6,
+    "Smoke_Puff_A": 16,
+    "Smoke_Puff_B": 16,
+    "Fire_Burn_Large": 9,
+    "Fire_Patch_Ground": 16,
+    "Floodlight_Post": 9,
+    "Floodlight_Post_Broken": 5,
+    "Hive_Overgrowth_Large": 9,
+    "Hive_Tendrils": 12,
+    "Hive_Egg_Cluster": 9,
+    "Hive_Pod_Tall": 5,
+    "Hive_Membrane_Wall": 2,
+    "Spore_Vent": 5,
+    "Critter_Husk": 12,
+    "Alien_Grass_A": 12,
+    "CrashedShip_Hive": 1,
+    "Hive_Spire_Giant": 1,
+    "Reactor_Burn_Console": 1,
+    "Searchlight_Tower": 2,
+    "Checkpoint_Workbench": 1,
+    "Ember_Orb": 1
+   },
+   "navBounds": {
+    "centre": [
+     0,
+     0
+    ],
+    "halfExtents": [
+     95,
+     85
+    ]
+   }
+  },
+  {
+   "id": "C1",
+   "name": "Hive Throat (descent)",
+   "centre": [
+    0,
+    0
+   ],
+   "size": [
+    132,
+    132
+   ],
+   "shape": "annulus: outer wall r 66 (funnel), inner = arena edge",
+   "rotationDeg": 0,
+   "groundHeightM": -11,
+   "rimHeightM": 0,
+   "outline": [
+    [
+     64.6,
+     0.0
+    ],
+    [
+     65.0,
+     12.9
+    ],
+    [
+     60.3,
+     25.0
+    ],
+    [
+     55.3,
+     37.0
+    ],
+    [
+     47.1,
+     47.1
+    ],
+    [
+     35.4,
+     53.0
+    ],
+    [
+     24.3,
+     58.6
+    ],
+    [
+     13.2,
+     66.5
+    ],
+    [
+     0.0,
+     64.7
+    ],
+    [
+     -12.6,
+     63.4
+    ],
+    [
+     -26.3,
+     63.4
+    ],
+    [
+     -36.6,
+     54.7
+    ],
+    [
+     -47.9,
+     47.9
+    ],
+    [
+     -54.8,
+     36.6
+    ],
+    [
+     -61.7,
+     25.5
+    ],
+    [
+     -62.9,
+     12.5
+    ],
+    [
+     -66.7,
+     0.0
+    ],
+    [
+     -66.6,
+     -13.3
+    ],
+    [
+     -61.1,
+     -25.3
+    ],
+    [
+     -55.9,
+     -37.4
+    ],
+    [
+     -47.3,
+     -47.3
+    ],
+    [
+     -35.4,
+     -53.0
+    ],
+    [
+     -25.8,
+     -62.2
+    ],
+    [
+     -13.0,
+     -65.2
+    ],
+    [
+     -0.0,
+     -65.0
+    ],
+    [
+     12.4,
+     -62.3
+    ],
+    [
+     26.0,
+     -62.8
+    ],
+    [
+     36.6,
+     -54.8
+    ],
+    [
+     47.5,
+     -47.5
+    ],
+    [
+     56.5,
+     -37.8
+    ],
+    [
+     62.0,
+     -25.7
+    ],
+    [
+     66.9,
+     -13.3
+    ]
+   ],
+   "mood": "Underground, nearly lightless; green-magenta hive glow below, orange firelight leaking from the ship above. The descent: awe and dread.",
+   "memorable": "A 315-degree spiral ramp (24 m wide) along the funnel wall of a giant sinkhole, dropping 22 m. The arena floor with the Heart is visible below the whole way, the ship's torn nose and the root-wrapped cockpit hang over the north edge of the pit. Hive membranes line the wall.",
+   "lightSources": "Hive veins (Glow_Green), Glow_Magenta crystals, Glow_Spore dust, firelight shafts from 6 light-wells in the roof, Heart glow rising from below (Glow_Weak pulse), flashlight cone only.",
+   "boundaries": "Outside: funnel wall of Cavern_Wall pieces (r 62-70) hung with Hive_Membrane_Wall; inside: Cavern_Pit_Rim_Edge drop to the arena floor (finished terrain below, no void). Roof is cut-away for the camera, edged with Cavern_Ceiling_Edge.",
+   "livingWorld": "Hive husks of every type frozen in the walls, Critter_Floater drifting upward, Critter_Flyer silhouettes circling the roof breach far above, dripping, deep heartbeat audio that grows with depth.",
+   "level": "underground (same x/z frame as A1, y below)",
+   "dressing": {
+    "Cavern_Wall_Straight_A": 40,
+    "Cavern_Wall_Straight_B": 40,
+    "Cavern_Wall_Corner_In": 8,
+    "Cavern_Wall_Corner_Out": 8,
+    "Cavern_Pit_Rim_Edge": 28,
+    "Cavern_Ceiling_Edge": 24,
+    "Hive_Membrane_Wall": 16,
+    "Hive_Overgrowth_Large": 6,
+    "Hive_Tendrils": 16,
+    "Hive_Egg_Cluster": 14,
+    "Hive_Pod_Tall": 10,
+    "Root_Giant_Straight": 14,
+    "Root_Giant_Curve": 6,
+    "Spore_Vent": 6,
+    "Alien_Flower_Glow": 16,
+    "Rock_Small_A": 24,
+    "Rock_Small_B": 20,
+    "Rock_Small_C": 10,
+    "Pebbles_Cluster": 24,
+    "Bones_Small": 20,
+    "Wreck_Panel_Burnt": 10,
+    "Debris_Scrap_A": 8,
+    "Debris_Scrap_B": 8,
+    "Ground_Patch_Hive_A": 12,
+    "Ground_Patch_Hive_B": 10,
+    "Critter_Husk": 10,
+    "Supply_Crate": 2,
+    "Cavern_Ramp_Segment_24": 21,
+    "Checkpoint_Workbench": 1,
+    "Ember_Orb": 1
+   },
+   "navBounds": {
+    "centre": [
+     0,
+     0
+    ],
+    "halfExtents": [
+     70,
+     70
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "name": "Heart Arena",
+   "centre": [
+    0,
+    0
+   ],
+   "size": [
+    84,
+    76
+   ],
+   "shape": "round cavern floor ellipse 84 x 76",
+   "rotationDeg": 0,
+   "groundHeightM": -22,
+   "rimHeightM": 0,
+   "outline": [
+    [
+     41.3,
+     0.0
+    ],
+    [
+     40.2,
+     7.2
+    ],
+    [
+     38.6,
+     14.5
+    ],
+    [
+     34.2,
+     20.7
+    ],
+    [
+     28.9,
+     26.2
+    ],
+    [
+     23.2,
+     31.4
+    ],
+    [
+     16.5,
+     36.0
+    ],
+    [
+     8.3,
+     37.9
+    ],
+    [
+     0.0,
+     38.6
+    ],
+    [
+     -8.1,
+     36.6
+    ],
+    [
+     -16.1,
+     35.2
+    ],
+    [
+     -23.0,
+     31.2
+    ],
+    [
+     -29.1,
+     26.3
+    ],
+    [
+     -34.1,
+     20.6
+    ],
+    [
+     -38.1,
+     14.3
+    ],
+    [
+     -42.2,
+     7.6
+    ],
+    [
+     -42.8,
+     0.0
+    ],
+    [
+     -42.0,
+     -7.5
+    ],
+    [
+     -39.5,
+     -14.8
+    ],
+    [
+     -34.3,
+     -20.7
+    ],
+    [
+     -29.4,
+     -26.6
+    ],
+    [
+     -23.5,
+     -31.8
+    ],
+    [
+     -16.3,
+     -35.6
+    ],
+    [
+     -8.4,
+     -38.1
+    ],
+    [
+     -0.0,
+     -38.9
+    ],
+    [
+     8.0,
+     -36.3
+    ],
+    [
+     16.2,
+     -35.3
+    ],
+    [
+     23.6,
+     -31.9
+    ],
+    [
+     29.7,
+     -26.9
+    ],
+    [
+     34.2,
+     -20.7
+    ],
+    [
+     38.7,
+     -14.5
+    ],
+    [
+     40.2,
+     -7.2
+    ]
+   ],
+   "mood": "Dark red and green, the Heart as the only strong light, pulsing; the roots to the cockpit hum. Phase 3 shifts to near-black with the core glowing.",
+   "memorable": "An 84 x 76 m round cavern floor (-22 m). The Heart of the Hive at [6,-6] with six root limbs, giant roots running 34 m north to the cockpit pod on the Dais (+4 m) at the north rim; eight Root Pillars of cover around it.",
+   "lightSources": "Heart core Glow_Weak (red-pink, pulsing), pore Glow_Green, hive veins, Glow_Magenta crystals, orange firelight from the breach over the dais, flashlight cone. After the boss: white-blue floodlights of the rescue rig.",
+   "boundaries": "Full ring of Cavern_Wall pieces at r 40-44 with Root_Wall_Socket every 45 degrees; the south-west landing is the only entry; the north edge is the Dais. Roof cut-away with Cavern_Ceiling_Edge, rock continues past every wall.",
+   "livingWorld": "Husks and bones from every earlier chapter's victims, floaters pulled toward the Heart, roots twitch to the Heart's pulse, spores rain from the roof, a huge heartbeat bass that Kai's HUD heart pulse tracks.",
+   "level": "underground (same x/z frame as A1, y below)",
+   "dressing": {
+    "Cavern_Floor_Tile_16": 22,
+    "Cavern_Wall_Straight_A": 24,
+    "Cavern_Wall_Straight_B": 24,
+    "Cavern_Wall_Corner_In": 5,
+    "Cavern_Wall_Corner_Out": 5,
+    "Cavern_Pit_Rim_Edge": 11,
+    "Cavern_Ceiling_Edge": 18,
+    "Root_Giant_Straight": 11,
+    "Root_Giant_Curve": 5,
+    "Root_Lane_Telegraph_Decal": 13,
+    "Hive_Membrane_Wall": 5,
+    "Hive_Egg_Cluster": 4,
+    "Hive_Tendrils": 15,
+    "Hive_Pod_Tall": 7,
+    "Spore_Vent": 4,
+    "Alien_Flower_Glow": 9,
+    "Wreck_Panel_Burnt": 9,
+    "Wreck_Panel_B": 9,
+    "Debris_Scrap_A": 7,
+    "Debris_Scrap_B": 7,
+    "Bones_Small": 22,
+    "Ground_Patch_Hive_A": 9,
+    "Ground_Patch_Hive_B": 7,
+    "Critter_Husk": 5,
+    "Rock_Small_A": 9,
+    "Rock_Small_B": 7,
+    "Pebbles_Cluster": 11,
+    "Dais_Rock_Platform": 1,
+    "Dais_Fan_Ramp": 1,
+    "Cockpit_Pod_Wreck": 1,
+    "Root_Cockpit_Wrap": 1,
+    "Root_Cockpit_Wrap_Withered": 1,
+    "Kai_Body_Seated": 1,
+    "Lyra_Photo": 1,
+    "Root_Pillar": 8,
+    "Root_Wall_Socket": 8,
+    "Root_Lane_Lunge": 8,
+    "Alien_Skeleton_Big": 2,
+    "Rescue_Rover": 1,
+    "Floodlight_Rig": 2,
+    "Searchlight_Beam_Cone": 4,
+    "Lyra_NPC": 1,
+    "Rescue_Trooper": 4
+   },
+   "navBounds": {
+    "centre": [
+     0,
+     0
+    ],
+    "halfExtents": [
+     48,
+     44
+    ]
+   }
+  }
+ ],
+ "navGrids": [
+  {
+   "area": "A7",
+   "centre": [
+    -205,
+    -45
+   ],
+   "halfExtents": [
+    100,
+    110
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A6",
+   "centre": [
+    -240,
+    -380
+   ],
+   "halfExtents": [
+    100,
+    110
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "M1",
+   "centre": [
+    -15,
+    -345
+   ],
+   "halfExtents": [
+    112,
+    112
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A2",
+   "centre": [
+    215,
+    -30
+   ],
+   "halfExtents": [
+    95,
+    85
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A1",
+   "centre": [
+    0,
+    0
+   ],
+   "halfExtents": [
+    95,
+    85
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "C1",
+   "centre": [
+    0,
+    0
+   ],
+   "halfExtents": [
+    70,
+    70
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "C2",
+   "centre": [
+    0,
+    0
+   ],
+   "halfExtents": [
+    48,
+    44
+   ],
+   "cellSizeSuggestion": 2.0
+  }
+ ],
+ "playableRegion": {
+  "rule": "union of: area outlines, 50 m capsule around mainPath.polyline (surface part), branch capsules. Underground: C1 annulus + C2 ellipse. Invisible colliders on the union boundary, rock/cliff/root dressing visible within 8 m outside; backdrop or cavern rock continues >= 60 m beyond.",
+  "mainCapsuleRadiusM": 50,
+  "branchCapsuleRadiiM": {
+   "B1": 22,
+   "B2": 22,
+   "B3": 22,
+   "B4": 18,
+   "L1": 24
+  }
+ },
+ "branches": [
+  {
+   "id": "B1",
+   "name": "Lyra's Camp",
+   "area": "M1",
+   "polyline": [
+    [
+     -10,
+     -340
+    ],
+    [
+     -45,
+     -305
+    ],
+    [
+     -85,
+     -285
+    ],
+    [
+     -110,
+     -255
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "startPathS": 950,
+   "reward": "Memory_Shard 8 (the last Lyra memory) + Ember_Orb + 1 Scrap cache",
+   "note": "A cold camp in a pocket the landslide opened: field tent, scan rig, her flashlight, fresh bootprints of a team. The last shard: Lyra's voice recorded here ('Tomorrow at first light, the crater. Hold on, Kai.'). Read as hope by the player; in hindsight she is searching for his body."
+  },
+  {
+   "id": "B2",
+   "name": "Spire Garden Ashes",
+   "area": "A2",
+   "polyline": [
+    [
+     215,
+     -72
+    ],
+    [
+     252,
+     -55
+    ],
+    [
+     262,
+     -20
+    ],
+    [
+     250,
+     25
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "startPathS": 1290,
+   "reward": "2 Ember_Orb + 1 Scrap cache",
+   "note": "Burnt spire garden of Ch1 B2; the old shard spot is a hive nest guarded by 6 hidden Crawlers (secret guard)."
+  },
+  {
+   "id": "B3",
+   "name": "Severed Tail",
+   "area": "A1",
+   "polyline": [
+    [
+     57.1,
+     -17.8
+    ],
+    [
+     74,
+     22
+    ],
+    [
+     66,
+     60
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "startPathS": 1440,
+   "reward": "Ember_Orb + 2 Scrap caches",
+   "note": "Ch1 B1 reversed: the tail section is hive-eaten, the black box is gone but the cargo of Scrap is intact."
+  },
+  {
+   "id": "B4",
+   "name": "Throat Ledge",
+   "area": "C1",
+   "polyline": [
+    [
+     -9.4,
+     -53.2
+    ],
+    [
+     -17.2,
+     -42.7
+    ],
+    [
+     -21.2,
+     -31.5
+    ]
+   ],
+   "capsuleRadiusM": 18,
+   "startPathS": 1682,
+   "reward": "Ember_Orb + 2 Scrap caches",
+   "note": "A broken ledge on the inner funnel wall that overlooks the arena; the closest look at the roots wrapped around the cockpit before the fight."
+  }
+ ],
+ "optionalLoop": {
+  "id": "L1",
+  "name": "Outer Ridge Loop (optional)",
+  "polyline": [
+   [
+    -299.8,
+    -319.7
+   ],
+   [
+    -340,
+    -410
+   ],
+   [
+    -340,
+    -500
+   ],
+   [
+    -265,
+    -545
+   ],
+   [
+    -190,
+    -480
+   ]
+  ],
+  "capsuleRadiusM": 24,
+  "startPathS": 516,
+  "rejoinPathS": 710,
+  "reward": "2 Ember_Orb + 1 Scrap cache + Fallen Beacon vista",
+  "note": "Ch1 L1 revived: optional detour along the outer ridge from the beacon plateau to the Rise foot; no encounters (enemies leash); the vista shows the burning crater and the far searchlight sweeps."
+ },
+ "checkpoints": [
+  {
+   "id": "CP1",
+   "name": "CP1 Overlook foot",
+   "pos": [
+    -193.3,
+    -164.4
+   ],
+   "pathS": 327,
+   "area": "A7"
+  },
+  {
+   "id": "CP2",
+   "name": "CP2 Foot of the Rise",
+   "pos": [
+    -187.6,
+    -468.9
+   ],
+   "pathS": 718,
+   "area": "A6"
+  },
+  {
+   "id": "CP3",
+   "name": "CP3 Crater lip (before the stand)",
+   "pos": [
+    43.7,
+    -20.5
+   ],
+   "pathS": 1470,
+   "area": "A1"
+  },
+  {
+   "id": "CP4",
+   "name": "CP4 Throat landing (before the boss)",
+   "pos": [
+    -43.6,
+    -43.6
+   ],
+   "pathS": 1874,
+   "area": "C1"
+  }
+ ],
+ "encounters": [
+  {
+   "id": "E1",
+   "name": "Overlook Ruin",
+   "area": "A7",
+   "pathS": 190,
+   "trigger": [
+    -209.3,
+    -29.1
+   ],
+   "triggerRadius": 18,
+   "enemy": "Mixed",
+   "mix": {
+    "Crawler": 10,
+    "Spitter": 2
+   },
+   "count": 12,
+   "spawns": [
+    {
+     "kind": "rim_drop",
+     "enemy": "Crawler",
+     "pos": [
+      -177.3,
+      -53.1
+     ],
+     "count": 6
+    },
+    {
+     "kind": "wreck",
+     "enemy": "Crawler",
+     "pos": [
+      -233.3,
+      -43.1
+     ],
+     "count": 4
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      -169.3,
+      -15.1
+     ],
+     "count": 2
+    }
+   ],
+   "pacing": "warm-up: the first Spitters of the finale on the rim ledges, crawlers drop from the slumped lip; Kai relearns the weapon. Quiet after, walk the ledge."
+  },
+  {
+   "id": "E2",
+   "name": "Rim Collapse",
+   "area": "A7",
+   "pathS": 290,
+   "trigger": [
+    -196.3,
+    -123.2
+   ],
+   "triggerRadius": 20,
+   "enemy": "Mixed",
+   "mix": {
+    "Crawler": 12,
+    "Burrower": 4
+   },
+   "count": 16,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      -218.3,
+      -113.2
+     ],
+     "count": 6
+    },
+    {
+     "kind": "hive_vent",
+     "enemy": "Crawler",
+     "pos": [
+      -170.3,
+      -133.2
+     ],
+     "count": 6
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      -192.3,
+      -149.2
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "Burrowers ambush from below around the chasm lip; Sixth Sense or shock-roll. Then CP1."
+  },
+  {
+   "id": "E3",
+   "name": "Fallen Beacon",
+   "area": "A6",
+   "pathS": 500,
+   "trigger": [
+    -292.2,
+    -306.3
+   ],
+   "triggerRadius": 20,
+   "enemy": "Mixed",
+   "mix": {
+    "Crawler": 10,
+    "Spitter": 4,
+    "Sporeling": 8
+   },
+   "count": 22,
+   "spawns": [
+    {
+     "kind": "rim_drop",
+     "enemy": "Crawler",
+     "pos": [
+      -267.2,
+      -288.3
+     ],
+     "count": 10
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      -262.2,
+      -281.3
+     ],
+     "count": 4
+    },
+    {
+     "kind": "hive_vent",
+     "enemy": "Sporeling",
+     "pos": [
+      -320.2,
+      -326.3
+     ],
+     "count": 8
+    }
+   ],
+   "pacing": "at the top of the broken ramp: Spitters above on the rim shelf, Sporeling puffs from the pods, crawlers pour down the ramp; use the toppled tower as cover."
+  },
+  {
+   "id": "E4",
+   "name": "Broken Ramp",
+   "area": "A6",
+   "pathS": 570,
+   "trigger": [
+    -268.5,
+    -364.1
+   ],
+   "triggerRadius": 20,
+   "enemy": "Mixed",
+   "mix": {
+    "Carapace": 2,
+    "Crawler": 12
+   },
+   "count": 14,
+   "spawns": [
+    {
+     "kind": "wreck",
+     "enemy": "Carapace",
+     "pos": [
+      -246.5,
+      -372.1
+     ],
+     "count": 2
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      -288.5,
+      -350.1
+     ],
+     "count": 6
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      -260.5,
+      -394.1
+     ],
+     "count": 6
+    }
+   ],
+   "pacing": "at the 6 m gap detour: 2 Carapaces block the ledge, roll behind them for the back weak spot while crawlers flow around."
+  },
+  {
+   "id": "E5",
+   "name": "Foot of the Rise",
+   "area": "A6",
+   "pathS": 680,
+   "trigger": [
+    -206.6,
+    -455.1
+   ],
+   "triggerRadius": 20,
+   "enemy": "Mixed",
+   "mix": {
+    "Crawler": 10,
+    "Sporeling": 14
+   },
+   "count": 24,
+   "spawns": [
+    {
+     "kind": "hive_vent",
+     "enemy": "Sporeling",
+     "pos": [
+      -231.6,
+      -445.1
+     ],
+     "count": 14
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      -186.6,
+      -441.1
+     ],
+     "count": 10
+    }
+   ],
+   "pacing": "smoke-and-fog fight: 14 Sporelings burst in poison clouds in 2 waves (8+6), crawlers rush the gaps; CP2 right after."
+  },
+  {
+   "id": "E6",
+   "name": "Scar Mouth",
+   "area": "M1",
+   "pathS": 865,
+   "trigger": [
+    -64.4,
+    -389.5
+   ],
+   "triggerRadius": 20,
+   "enemy": "Mixed",
+   "mix": {
+    "Crawler": 8,
+    "Stalker": 6
+   },
+   "count": 14,
+   "spawns": [
+    {
+     "kind": "ledge",
+     "enemy": "Stalker",
+     "pos": [
+      -94.4,
+      -369.5
+     ],
+     "count": 6
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      -42.4,
+      -407.5
+     ],
+     "count": 8
+    }
+   ],
+   "pacing": "first Stalkers: they are only visible when lunging, in the dark scar; the flashlight cone is the defence."
+  },
+  {
+   "id": "E7",
+   "name": "Hollow Cut",
+   "area": "M1",
+   "pathS": 940,
+   "trigger": [
+    -9.0,
+    -339.0
+   ],
+   "triggerRadius": 22,
+   "enemy": "Mixed",
+   "mix": {
+    "Burrower": 6,
+    "Hollow": 5
+   },
+   "count": 11,
+   "spawns": [
+    {
+     "kind": "hive_vent",
+     "enemy": "Hollow",
+     "pos": [
+      -41.0,
+      -321.0
+     ],
+     "count": 5
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      17.0,
+      -353.0
+     ],
+     "count": 6
+    }
+   ],
+   "pacing": "sound hunt: 5 Hollows wake on noise; sneak/roll past or fight, then Burrowers erupt behind. Side branch B1 starts after."
+  },
+  {
+   "id": "E8",
+   "name": "Bone Scar",
+   "area": "M1",
+   "pathS": 1005,
+   "trigger": [
+    39.1,
+    -295.3
+   ],
+   "triggerRadius": 22,
+   "enemy": "Mixed",
+   "mix": {
+    "Carapace": 3,
+    "Spitter": 4,
+    "Crawler": 16
+   },
+   "count": 23,
+   "spawns": [
+    {
+     "kind": "wreck",
+     "enemy": "Carapace",
+     "pos": [
+      21.1,
+      -273.3
+     ],
+     "count": 3
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      67.1,
+      -277.3
+     ],
+     "count": 4
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      13.1,
+      -311.3
+     ],
+     "count": 8
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      49.1,
+      -267.3
+     ],
+     "count": 8
+    }
+   ],
+   "pacing": "the big scar fight: Carapaces plus Spitters on the slab ledges; kite along the 110 m floor (2 waves 12+11)."
+  },
+  {
+   "id": "E9",
+   "name": "Wing Tombstones",
+   "area": "A2",
+   "pathS": 1250,
+   "trigger": [
+    186.4,
+    -101.6
+   ],
+   "triggerRadius": 22,
+   "enemy": "Mixed",
+   "mix": {
+    "Crawler": 12,
+    "Mimic": 4,
+    "Stalker": 4
+   },
+   "count": 20,
+   "spawns": [
+    {
+     "kind": "wreck",
+     "enemy": "Mimic",
+     "pos": [
+      196.4,
+      -71.6
+     ],
+     "count": 4
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      164.4,
+      -79.6
+     ],
+     "count": 12
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Stalker",
+     "pos": [
+      220.4,
+      -89.6
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "Mimics stand as woman silhouettes between wings (Ch6 memory); they transform when Kai nears. Stalkers hit from the dark side."
+  },
+  {
+   "id": "E10",
+   "name": "Hanging Wing",
+   "area": "A2",
+   "pathS": 1350,
+   "trigger": [
+    157.3,
+    -27.3
+   ],
+   "triggerRadius": 22,
+   "enemy": "Mixed",
+   "mix": {
+    "Crawler": 20,
+    "Burrower": 8
+   },
+   "count": 28,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      177.3,
+      -52.3
+     ],
+     "count": 8
+    },
+    {
+     "kind": "wreck",
+     "enemy": "Crawler",
+     "pos": [
+      142.3,
+      -57.3
+     ],
+     "count": 10
+    },
+    {
+     "kind": "hive_vent",
+     "enemy": "Crawler",
+     "pos": [
+      127.3,
+      -7.3
+     ],
+     "count": 10
+    }
+   ],
+   "pacing": "the Ch1 roll callback: the hanging wing drops its spar and panels as the trigger fires, then 20 crawlers and 8 Burrowers; roll through the debris."
+  },
+  {
+   "id": "E11",
+   "name": "Lip Swarm",
+   "area": "A1",
+   "pathS": 1425,
+   "trigger": [
+    88.0,
+    -31.8
+   ],
+   "triggerRadius": 22,
+   "enemy": "Mixed",
+   "mix": {
+    "Crawler": 24,
+    "Spitter": 4,
+    "Carapace": 2
+   },
+   "count": 30,
+   "spawns": [
+    {
+     "kind": "rim_drop",
+     "enemy": "Crawler",
+     "pos": [
+      84.0,
+      8.2
+     ],
+     "count": 12
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Crawler",
+     "pos": [
+      82.0,
+      -61.8
+     ],
+     "count": 12
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      68.0,
+      -6.8
+     ],
+     "count": 4
+    },
+    {
+     "kind": "wreck",
+     "enemy": "Carapace",
+     "pos": [
+      58.0,
+      -39.8
+     ],
+     "count": 2
+    }
+   ],
+   "pacing": "the crater welcomes Kai on the same slope as Ch1 E1, 24 crawlers (12+12) from both flanks, then CP3 just inside the crater."
+  },
+  {
+   "id": "E12",
+   "name": "The Last Stand",
+   "area": "A1",
+   "pathS": 1512,
+   "trigger": [
+    6,
+    -4
+   ],
+   "triggerRadius": 30,
+   "enemy": "Mixed",
+   "mix": {
+    "Crawler": 164,
+    "Spitter": 21,
+    "Burrower": 20,
+    "Sporeling": 42,
+    "Carapace": 11,
+    "Stalker": 16,
+    "Hollow": 10,
+    "Mimic": 9
+   },
+   "count": 293,
+   "spawns": [
+    {
+     "kind": "rim_drop",
+     "enemy": "Mixed",
+     "pos": [
+      80,
+      -28
+     ],
+     "count": 0
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Mixed",
+     "pos": [
+      58,
+      50
+     ],
+     "count": 0
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Mixed",
+     "pos": [
+      10,
+      70
+     ],
+     "count": 0
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Mixed",
+     "pos": [
+      -48,
+      58
+     ],
+     "count": 0
+    },
+    {
+     "kind": "hive_vent",
+     "enemy": "Mixed",
+     "pos": [
+      -76,
+      2
+     ],
+     "count": 0
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Mixed",
+     "pos": [
+      -45,
+      -58
+     ],
+     "count": 0
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Mixed",
+     "pos": [
+      10,
+      -72
+     ],
+     "count": 0
+    }
+   ],
+   "pacing": "see Survival stand: 8 waves, 480 s, every alien type.",
+   "waves": [
+    {
+     "n": 1,
+     "tS": 0,
+     "mix": {
+      "Crawler": 24
+     },
+     "spawnIds": [
+      "SP1",
+      "SP2",
+      "SP7"
+     ],
+     "note": "Welcome: the hive tests the defence from the east."
+    },
+    {
+     "n": 2,
+     "tS": 55,
+     "mix": {
+      "Crawler": 20,
+      "Spitter": 4
+     },
+     "spawnIds": [
+      "SP1",
+      "SP3",
+      "SP10"
+     ],
+     "note": "Spitters on the ledges force Kai to move."
+    },
+    {
+     "n": 3,
+     "tS": 110,
+     "mix": {
+      "Crawler": 14,
+      "Burrower": 6,
+      "Sporeling": 12
+     },
+     "spawnIds": [
+      "SP8",
+      "SP4",
+      "SP6"
+     ],
+     "note": "Burrowers erupt inside the ring; Sporelings drift in with the ash."
+    },
+    {
+     "n": 4,
+     "tS": 165,
+     "mix": {
+      "Crawler": 18,
+      "Carapace": 3,
+      "Spitter": 5
+     },
+     "spawnIds": [
+      "SP1",
+      "SP2",
+      "SP9",
+      "SP10"
+     ],
+     "note": "Armour: Carapaces walk straight at the hull; roll behind. Auto-save at wave end."
+    },
+    {
+     "n": 5,
+     "tS": 225,
+     "mix": {
+      "Crawler": 16,
+      "Stalker": 8,
+      "Sporeling": 10
+     },
+     "spawnIds": [
+      "SP5",
+      "SP6",
+      "SP7"
+     ],
+     "note": "Power surge: floodlights die for 25 s, only fires and the flashlight; Stalkers hunt in the dark."
+    },
+    {
+     "n": 6,
+     "tS": 290,
+     "mix": {
+      "Crawler": 20,
+      "Carapace": 4,
+      "Hollow": 6
+     },
+     "spawnIds": [
+      "SP3",
+      "SP5",
+      "SP8"
+     ],
+     "note": "Hollows come to the noise of the fight; keep rolling, do not stand still."
+    },
+    {
+     "n": 7,
+     "tS": 360,
+     "mix": {
+      "Crawler": 16,
+      "Mimic": 6,
+      "Burrower": 8,
+      "Spitter": 6
+     },
+     "spawnIds": [
+      "SP1",
+      "SP4",
+      "SP8",
+      "SP10"
+     ],
+     "note": "Mimics appear on the rim as Lyra silhouettes calling for Kai; they transform on approach."
+    },
+    {
+     "n": 8,
+     "tS": 430,
+     "mix": {
+      "Crawler": 36,
+      "Carapace": 4,
+      "Stalker": 8,
+      "Spitter": 6,
+      "Hollow": 4,
+      "Sporeling": 20,
+      "Mimic": 3,
+      "Burrower": 6
+     },
+     "spawnIds": [
+      "SP1",
+      "SP2",
+      "SP3",
+      "SP4",
+      "SP5",
+      "SP6",
+      "SP7",
+      "SP8"
+     ],
+     "note": "Everything at once from all eight directions; the burn bar hits 100% at 480 s and the membrane to the west glows white."
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "name": "Throat Descent",
+   "area": "C1",
+   "pathS": 1739,
+   "trigger": [
+    51.9,
+    13.9
+   ],
+   "triggerRadius": 22,
+   "enemy": "Mixed",
+   "mix": {
+    "Crawler": 16,
+    "Hollow": 4,
+    "Stalker": 6,
+    "Sporeling": 10,
+    "Carapace": 2,
+    "Spitter": 4
+   },
+   "count": 42,
+   "spawns": [
+    {
+     "kind": "membrane",
+     "enemy": "Hollow",
+     "pos": [
+      32.0,
+      55.4
+     ],
+     "count": 4
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Stalker",
+     "pos": [
+      61.8,
+      16.6
+     ],
+     "count": 6
+    },
+    {
+     "kind": "hive_vent",
+     "enemy": "Sporeling",
+     "pos": [
+      51.2,
+      -9.0
+     ],
+     "count": 10
+    },
+    {
+     "kind": "membrane",
+     "enemy": "Carapace",
+     "pos": [
+      52.4,
+      -36.7
+     ],
+     "count": 2
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      -5.6,
+      63.8
+     ],
+     "count": 4
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      -28.2,
+      -10.3
+     ],
+     "count": 8
+    },
+    {
+     "kind": "membrane",
+     "enemy": "Crawler",
+     "pos": [
+      -41.1,
+      49.0
+     ],
+     "count": 8
+    }
+   ],
+   "pacing": "on the spiral: 2 waves of 20+22 from the funnel wall membranes and the pit; the arena below is visible and glowing. CP4 at the landing."
+  },
+  {
+   "id": "E14",
+   "name": "Heart of the Hive",
+   "area": "C2",
+   "pathS": 1874,
+   "trigger": [
+    -22,
+    -26
+   ],
+   "triggerRadius": 16,
+   "enemy": "Mixed",
+   "mix": {
+    "Crawler": 24,
+    "Spitter": 4,
+    "Carapace": 2,
+    "Boss": 1
+   },
+   "count": 31,
+   "spawns": [
+    {
+     "kind": "hive_vent",
+     "enemy": "Crawler",
+     "pos": [
+      21.9,
+      26.0
+     ],
+     "count": 6
+    },
+    {
+     "kind": "hive_vent",
+     "enemy": "Crawler",
+     "pos": [
+      -24.0,
+      24.0
+     ],
+     "count": 6
+    },
+    {
+     "kind": "hive_vent",
+     "enemy": "Crawler",
+     "pos": [
+      -27.9,
+      -19.5
+     ],
+     "count": 6
+    },
+    {
+     "kind": "hive_vent",
+     "enemy": "Crawler",
+     "pos": [
+      27.9,
+      -19.5
+     ],
+     "count": 6
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      -12,
+      24
+     ],
+     "count": 2
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      8,
+      24
+     ],
+     "count": 2
+    },
+    {
+     "kind": "membrane",
+     "enemy": "Carapace",
+     "pos": [
+      0.0,
+      38.0
+     ],
+     "count": 1
+    },
+    {
+     "kind": "membrane",
+     "enemy": "Carapace",
+     "pos": [
+      -0.0,
+      -38.0
+     ],
+     "count": 1
+    },
+    {
+     "kind": "boss",
+     "enemy": "Boss",
+     "pos": [
+      6,
+      -6
+     ],
+     "count": 1
+    }
+   ],
+   "pacing": "boss fight, three phases (see Boss arena); adds from 4 egg spawners, 2 ledges and 2 wall membranes."
+  }
+ ],
+ "secrets": [
+  {
+   "id": "S1",
+   "type": "memory_shard",
+   "piece": "Memory_Shard 8 (Lyra, last)",
+   "pos": [
+    -110,
+    -255
+   ],
+   "branch": "B1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S2",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    -85,
+    -285
+   ],
+   "branch": "B1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S3",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    -95,
+    -270
+   ],
+   "branch": "B1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S4",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    240,
+    20
+   ],
+   "branch": "B2",
+   "guardCrawlers": 6
+  },
+  {
+   "id": "S5",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    250,
+    25
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S6",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    262,
+    -20
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S7",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    66,
+    60
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S8",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    58,
+    52
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S9",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    74,
+    22
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S10",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    -21.2,
+    -31.5
+   ],
+   "branch": "B4",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S11",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    -17.2,
+    -42.7
+   ],
+   "branch": "B4",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S12",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    -9.4,
+    -53.2
+   ],
+   "branch": "B4",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S13",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    -340,
+    -460
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S14",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    -340,
+    -410
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S15",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    -265,
+    -545
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S16",
+   "type": "scrap_cache",
+   "piece": "Scrap cache (on path)",
+   "pos": [
+    -266,
+    -360
+   ],
+   "branch": "A6",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S17",
+   "type": "scrap_cache",
+   "piece": "Scrap cache (on path)",
+   "pos": [
+    30,
+    -300
+   ],
+   "branch": "M1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S18",
+   "type": "ember",
+   "piece": "Ember_Orb (ledge)",
+   "pos": [
+    -170,
+    -80
+   ],
+   "branch": "A7",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S19",
+   "type": "scrap_cache",
+   "piece": "Scrap cache (on path)",
+   "pos": [
+    196,
+    -60
+   ],
+   "branch": "A2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S20",
+   "type": "scrap_cache",
+   "piece": "Scrap cache (stand, ship hold)",
+   "pos": [
+    10,
+    8
+   ],
+   "branch": "A1",
+   "guardCrawlers": 0
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "LM1",
+   "type": "ship",
+   "name": "Crashed ship + Hive_Spire_Giant",
+   "pos": [
+    0,
+    0
+   ],
+   "note": "40 m hive column and burning hull; seen from every area, the goal",
+   "area": "A1"
+  },
+  {
+   "id": "LM2",
+   "type": "beacon",
+   "name": "Fallen Signal_Beacon_Tower",
+   "pos": [
+    -285,
+    -300
+   ],
+   "note": "toppled across the upper ramp, red/white stutter",
+   "area": "A6"
+  },
+  {
+   "id": "LM3",
+   "type": "gap",
+   "name": "Cliff Gap entrance",
+   "pos": [
+    -270,
+    40
+   ],
+   "note": "3-4 m, 30 m rock gap walked in reverse; the one narrow place",
+   "area": "A7"
+  },
+  {
+   "id": "LM4",
+   "type": "overlook",
+   "name": "Rim Collapse glow",
+   "pos": [
+    -140,
+    -55
+   ],
+   "note": "40 m chasm of glowing hive flesh east of the ledge",
+   "area": "A7"
+  },
+  {
+   "id": "LM5",
+   "type": "spire",
+   "name": "Split Hive Spire",
+   "pos": [
+    -60,
+    -385
+   ],
+   "note": "a spire wrapped in hive and split in two, framing the Massif Cut",
+   "area": "M1"
+  },
+  {
+   "id": "LM6",
+   "type": "wing_fin",
+   "name": "Leaning Wing Spire (hive-grown)",
+   "pos": [
+    150,
+    -20
+   ],
+   "note": "hanging wing still threatens (Ch1 callback)",
+   "area": "A2"
+  },
+  {
+   "id": "LM7",
+   "type": "gap",
+   "name": "Sink Mouth",
+   "pos": [
+    -59,
+    0
+   ],
+   "note": "glowing membrane in the west rim that burns open after the stand",
+   "area": "A1"
+  },
+  {
+   "id": "LM8",
+   "type": "cockpit",
+   "name": "Cockpit pod on the Dais",
+   "pos": [
+    -2,
+    31.5
+   ],
+   "note": "root-wrapped pod, seen from the whole descent; reveal location",
+   "area": "C2"
+  },
+  {
+   "id": "LM9",
+   "type": "heart",
+   "name": "Heart of the Hive",
+   "pos": [
+    6,
+    -6
+   ],
+   "note": "pulsing red-pink core, the arena landmark",
+   "area": "C2"
+  }
+ ],
+ "heightFeatures": [
+  {
+   "id": "H1",
+   "name": "Cliff gap approach (A7)",
+   "pos": [
+    -285,
+    50
+   ],
+   "desc": "rim path rises +8 to +14 over 96 m, ends in the 30 m cliff gap walked in reverse (hive veins on the walls)",
+   "pathRange": "s 0-132"
+  },
+  {
+   "id": "H2",
+   "name": "Rim Collapse (A7)",
+   "pos": [
+    -140,
+    -55
+   ],
+   "desc": "the east lip has slumped into a 40 m wide chasm, 20 m deep, floored with glowing hive flesh; path detours along the ledge, no way down here any more",
+   "pathRange": "s 190-327"
+  },
+  {
+   "id": "H3",
+   "name": "Broken ramp gap (A6)",
+   "pos": [
+    -268,
+    -356
+   ],
+   "desc": "mid-span of the switchback ramp snapped: 6 m gap; a 24 m wide ledge detour 4 m below, rubble climb-down (path descends +14 to +6)",
+   "pathRange": "s 516-602"
+  },
+  {
+   "id": "H4",
+   "name": "Rise descent (A6)",
+   "pos": [
+    -225,
+    -440
+   ],
+   "desc": "lower ramp +6 to -1 over 110 m, 5 Ramp_Rock_8m abreast (40 m), Ch1 H5 walked down",
+   "pathRange": "s 602-710"
+  },
+  {
+   "id": "H5",
+   "name": "Massif Cut terraces (M1)",
+   "pos": [
+    -15,
+    -345
+   ],
+   "desc": "valley floor -3, entered by a 4 m step of Massif_Scar_Slab terraces, tilted slabs form ledges for Spitters",
+   "pathRange": "s 793-1066"
+  },
+  {
+   "id": "H6",
+   "name": "Crater lip (A1)",
+   "pos": [
+    79.8,
+    -28.1
+   ],
+   "desc": "ramp up +5 then down to 0 over 60 m, 3 Ramp_Rock_8m abreast (Ch1 H1 reversed); vantage reveals the ship and the stand ground",
+   "pathRange": "s 1417-1478"
+  },
+  {
+   "id": "H7",
+   "name": "Throat spiral ramp (C1)",
+   "pos": [
+    0,
+    0
+   ],
+   "desc": "24 m wide spiral on the funnel wall, 315 degrees clockwise, r 59 to 49, drops 0 to -22 over 297 m (grade 4.2 degrees), 21 segments of 15 degrees",
+   "pathRange": "s 1577-1874"
+  },
+  {
+   "id": "H8",
+   "name": "Dais fan ramp (C2)",
+   "pos": [
+    -3,
+    12
+   ],
+   "desc": "arena floor -22 up to the dais at -18 over 16 m, 26 m wide at the base; the reveal stage",
+   "pathRange": "s end"
+  }
+ ],
+ "storyBeats": [
+  {
+   "id": "SB1",
+   "pathS": 0,
+   "pos": [
+    -345,
+    100
+   ],
+   "text": "Arrival on the outer rim: the crater glows orange beyond the ridge, the radio beacon is almost a continuous tone now, louder than ever. Kai: 'Same crater. The signal's under the ship.' HUD heart beats normally. No tutorial."
+  },
+  {
+   "id": "SB2",
+   "pathS": 60,
+   "pos": [
+    -295,
+    55
+   ],
+   "text": "The Cliff Gap in reverse: 3-4 m wide, 30 m long, hive veins on the walls, the burning crater at the far end; Kai: 'I came out of here running.' (the one narrow place)."
+  },
+  {
+   "id": "SB3",
+   "pathS": 190,
+   "pos": [
+    -209,
+    -30
+   ],
+   "text": "Overlook vantage (camera nudge 3 s): the crater is a burning bowl, a 40 m hive column grows from the ship, the east slope has collapsed; far on the NE rim two searchlight beams sweep and vanish. Kai: 'Hive lights. Or someone's out there.'"
+  },
+  {
+   "id": "SB4",
+   "pathS": 327,
+   "pos": [
+    -193.3,
+    -164.4
+   ],
+   "text": "CP1: workbench, Scrap upgrade; Kai: \"Everything on this planet came here. All of it, following the core.\""
+  },
+  {
+   "id": "SB5",
+   "pathS": 500,
+   "pos": [
+    -292,
+    -306
+   ],
+   "text": "Fallen beacon: the tower from Ch1 lies across the ramp, the red/white pulse stutters, the radio spikes; Kai tries it again: static, then the loop. Sets the objective: 'Reach the ship.'"
+  },
+  {
+   "id": "SB6",
+   "pathS": 718,
+   "pos": [
+    -187.6,
+    -468.9
+   ],
+   "text": "CP2 + quiet: a woman silhouette stands on the far scar rim (a Mimic bait). Kai: \"Not again.\" It dissolves in the smoke."
+  },
+  {
+   "id": "SB7",
+   "pathS": 900,
+   "pos": [
+    -40,
+    -367
+   ],
+   "text": "Massif Cut: fresh boot prints on the scar floor (the real rescue team, cover: the hive copies), a dropped glove stick light. Kai follows them without suspecting."
+  },
+  {
+   "id": "SB8",
+   "pathS": 960,
+   "pos": [
+    -10,
+    -340
+   ],
+   "text": "Branch B1 sign: a faint green lantern glow up a side pocket: Lyra's Camp (optional, the last Lyra memory)."
+  },
+  {
+   "id": "SB9",
+   "pathS": 1282,
+   "pos": [
+    205,
+    -75
+   ],
+   "text": "Wing tombstones: a lone searchlight crosses the field; Mimics stand among wings. Kai: 'Ch6 taught me.'"
+  },
+  {
+   "id": "SB10",
+   "pathS": 1434,
+   "pos": [
+    79.8,
+    -28.1
+   ],
+   "text": "Crater lip vantage: the ship wrapped in hive, the Cyan beacon pulsing from the hold. Kai decides: 'If I overload the reactor core, the membrane over the shaft burns.' Objective: Hold the ship."
+  },
+  {
+   "id": "SB11",
+   "pathS": 1470,
+   "pos": [
+    43.7,
+    -20.5
+   ],
+   "text": "CP3: last workbench before the stand (Scrap upgrades). The stand starts when Kai interacts with the Reactor_Burn_Console at the hold hatch."
+  },
+  {
+   "id": "SB12",
+   "pathS": 1512,
+   "pos": [
+    6,
+    -4
+   ],
+   "text": "The stand: Reactor_Burn_Console ring fills in 480 s; HUD shows the burn bar and wave number; Kai: \"Drawn to the core. Fine. Come get it.\" After wave 8 the west membrane burns away and the Throat opens."
+  },
+  {
+   "id": "SB13",
+   "pathS": 1623,
+   "pos": [
+    -40.3,
+    40.3
+   ],
+   "text": "Descent: from the spiral Kai sees the root-wrapped cockpit hanging over the pit: 'That's my cockpit. Something's holding it.' (the Heart's pulse starts in the audio, in time with the HUD heart)."
+  },
+  {
+   "id": "SB14",
+   "pathS": 1874,
+   "pos": [
+    -43.6,
+    -43.6
+   ],
+   "text": "CP4: landing workbench; the arena floor, the dais and the pod lie ahead, quiet before the boss."
+  },
+  {
+   "id": "SB15",
+   "pathS": 1904,
+   "pos": [
+    12,
+    -14
+   ],
+   "text": "Boss intro: the Heart opens its ribs, the cockpit roots tighten; Kai: 'Let her go.' (he believes Lyra is inside)."
+  },
+  {
+   "id": "SB16",
+   "pathS": 1964,
+   "pos": [
+    -4,
+    22
+   ],
+   "text": "The reveal (see Reveal staging R0-R7): Heart dies, cockpit opens on Kai's body, HUD flatlines and fades, searchlights, Lyra runs through Kai, kneels, turns, white fade to the Prolog cockpit; credits; the post-credit static \"...I'll take you home, Kai.\""
+  }
+ ],
+ "survivalStand": {
+  "area": "A1",
+  "centre": [
+   0,
+   0
+  ],
+  "trigger": "interact with Reactor_Burn_Console at the ship hold [6,-4]",
+  "durationS": 480,
+  "waveCount": 8,
+  "story": "Kai overloads the cracked reactor core to burn the hive membrane that seals the Sink Mouth (the way to the signal). The core draws every alien; the burn bar fills for 480 s and the stand ends when it is full and wave 8 is below 25% alive (the rest flee into the Throat).",
+  "spawnPoints": [
+   {
+    "id": "SP1",
+    "name": "East Lip",
+    "kind": "rim_drop",
+    "pos": [
+     80,
+     -28
+    ],
+    "bearing": 0
+   },
+   {
+    "id": "SP2",
+    "name": "NE Rim",
+    "kind": "rim_drop",
+    "pos": [
+     58,
+     50
+    ],
+    "bearing": 45
+   },
+   {
+    "id": "SP3",
+    "name": "North Rim",
+    "kind": "rim_drop",
+    "pos": [
+     10,
+     70
+    ],
+    "bearing": 90
+   },
+   {
+    "id": "SP4",
+    "name": "NW Rim",
+    "kind": "rim_drop",
+    "pos": [
+     -48,
+     58
+    ],
+    "bearing": 135
+   },
+   {
+    "id": "SP5",
+    "name": "West Membrane (future Sink Mouth)",
+    "kind": "hive_vent",
+    "pos": [
+     -76,
+     2
+    ],
+    "bearing": 180
+   },
+   {
+    "id": "SP6",
+    "name": "SW Rim",
+    "kind": "rim_drop",
+    "pos": [
+     -45,
+     -58
+    ],
+    "bearing": 225
+   },
+   {
+    "id": "SP7",
+    "name": "South Rim",
+    "kind": "rim_drop",
+    "pos": [
+     10,
+     -72
+    ],
+    "bearing": 270
+   },
+   {
+    "id": "SP8",
+    "name": "Floor burrow ring",
+    "kind": "burrow",
+    "pos": [
+     0,
+     -40
+    ],
+    "bearing": null,
+    "note": "ring r 38-44 around the ship, 6 burrow points at 60 deg steps"
+   },
+   {
+    "id": "SP9",
+    "name": "Wreck piles",
+    "kind": "wreck",
+    "pos": [
+     24,
+     -30
+    ],
+    "bearing": null,
+    "note": "4 points: [24,-30], [-30,24], [38,26], [-34,-26]"
+   },
+   {
+    "id": "SP10",
+    "name": "Rim ledges (Spitters)",
+    "kind": "ledge",
+    "pos": [
+     60,
+     -48
+    ],
+    "bearing": null,
+    "note": "3 points: [60,-48], [-60,40], [20,66]"
+   }
+  ],
+  "waves": [
+   {
+    "n": 1,
+    "tS": 0,
+    "mix": {
+     "Crawler": 24
+    },
+    "total": 24,
+    "spawnIds": [
+     "SP1",
+     "SP2",
+     "SP7"
+    ],
+    "note": "Welcome: the hive tests the defence from the east."
+   },
+   {
+    "n": 2,
+    "tS": 55,
+    "mix": {
+     "Crawler": 20,
+     "Spitter": 4
+    },
+    "total": 24,
+    "spawnIds": [
+     "SP1",
+     "SP3",
+     "SP10"
+    ],
+    "note": "Spitters on the ledges force Kai to move."
+   },
+   {
+    "n": 3,
+    "tS": 110,
+    "mix": {
+     "Crawler": 14,
+     "Burrower": 6,
+     "Sporeling": 12
+    },
+    "total": 32,
+    "spawnIds": [
+     "SP8",
+     "SP4",
+     "SP6"
+    ],
+    "note": "Burrowers erupt inside the ring; Sporelings drift in with the ash."
+   },
+   {
+    "n": 4,
+    "tS": 165,
+    "mix": {
+     "Crawler": 18,
+     "Carapace": 3,
+     "Spitter": 5
+    },
+    "total": 26,
+    "spawnIds": [
+     "SP1",
+     "SP2",
+     "SP9",
+     "SP10"
+    ],
+    "note": "Armour: Carapaces walk straight at the hull; roll behind. Auto-save at wave end."
+   },
+   {
+    "n": 5,
+    "tS": 225,
+    "mix": {
+     "Crawler": 16,
+     "Stalker": 8,
+     "Sporeling": 10
+    },
+    "total": 34,
+    "spawnIds": [
+     "SP5",
+     "SP6",
+     "SP7"
+    ],
+    "note": "Power surge: floodlights die for 25 s, only fires and the flashlight; Stalkers hunt in the dark."
+   },
+   {
+    "n": 6,
+    "tS": 290,
+    "mix": {
+     "Crawler": 20,
+     "Carapace": 4,
+     "Hollow": 6
+    },
+    "total": 30,
+    "spawnIds": [
+     "SP3",
+     "SP5",
+     "SP8"
+    ],
+    "note": "Hollows come to the noise of the fight; keep rolling, do not stand still."
+   },
+   {
+    "n": 7,
+    "tS": 360,
+    "mix": {
+     "Crawler": 16,
+     "Mimic": 6,
+     "Burrower": 8,
+     "Spitter": 6
+    },
+    "total": 36,
+    "spawnIds": [
+     "SP1",
+     "SP4",
+     "SP8",
+     "SP10"
+    ],
+    "note": "Mimics appear on the rim as Lyra silhouettes calling for Kai; they transform on approach."
+   },
+   {
+    "n": 8,
+    "tS": 430,
+    "mix": {
+     "Crawler": 36,
+     "Carapace": 4,
+     "Stalker": 8,
+     "Spitter": 6,
+     "Hollow": 4,
+     "Sporeling": 20,
+     "Mimic": 3,
+     "Burrower": 6
+    },
+    "total": 87,
+    "spawnIds": [
+     "SP1",
+     "SP2",
+     "SP3",
+     "SP4",
+     "SP5",
+     "SP6",
+     "SP7",
+     "SP8"
+    ],
+    "note": "Everything at once from all eight directions; the burn bar hits 100% at 480 s and the membrane to the west glows white."
+   }
+  ],
+  "totalsByType": {
+   "Crawler": 164,
+   "Spitter": 21,
+   "Burrower": 20,
+   "Sporeling": 42,
+   "Carapace": 11,
+   "Stalker": 16,
+   "Hollow": 10,
+   "Mimic": 9
+  },
+  "totalEnemies": 293,
+  "props": {
+   "barricades": {
+    "piece": "Defense_Barricade_Plate",
+    "count": 18,
+    "note": "3 chevrons of 6 at r 18-22 from the ship opening toward E, N and W; destructible, rebuilt free at the workbench between waves"
+   },
+   "explosiveBarrels": {
+    "piece": "Supply_Barrel",
+    "positions": [
+     [
+      28,
+      6
+     ],
+     [
+      24,
+      -18
+     ],
+     [
+      -26,
+      20
+     ],
+     [
+      -30,
+      -14
+     ],
+     [
+      6,
+      30
+     ],
+     [
+      -6,
+      -30
+     ]
+    ],
+    "note": "energy barrels, orange core"
+   },
+   "cargoPockets": {
+    "piece": "Wreck_Cargo_Container",
+    "count": 6,
+    "note": "kill pockets with 6 m gaps NE and SW"
+   },
+   "floodlights": {
+    "piece": "Floodlight_Post",
+    "count": 8,
+    "ringRadiusM": 26,
+    "note": "die in wave 5 (power surge 25 s)"
+   },
+   "workbench": {
+    "piece": "Checkpoint_Workbench",
+    "pos": [
+     -10,
+     -8
+    ],
+    "note": "upgrade station between waves; not a respawn (CP3 is)"
+   },
+   "console": {
+    "piece": "Reactor_Burn_Console",
+    "pos": [
+     6,
+     -4
+    ]
+   },
+   "ship": {
+    "piece": "CrashedShip_Hive",
+    "pos": [
+     0,
+     0
+    ],
+    "note": "hull cracked at the hold, Hive_Spire_Giant wrapped around"
+   }
+  },
+  "rules": "Survival wave mode inside the story: Kai may roam r 60 around the ship; the burn bar does not pause; dying respawns at CP3 and resets the stand; an auto-save marker at the end of wave 4 does not heal.",
+  "sinkMouth": {
+   "pos": [
+    -59,
+    0
+   ],
+   "note": "west rim membrane; Hive_Membrane_Wall burns white at 480 s and the Throat opens"
+  }
+ },
+ "descent": {
+  "from": "Sink Mouth [-59,0] at y 0",
+  "to": "arena landing [-34.6,-34.6] at y -22",
+  "depthM": 22,
+  "centre": [
+   0,
+   0
+  ],
+  "direction": "clockwise seen from above: west, north, east, south, landing south-west",
+  "rampWidthM": 24,
+  "radiusStartM": 59,
+  "radiusEndM": 49,
+  "sweepDeg": 315,
+  "lengthM": 297,
+  "gradeDeg": 4.2,
+  "ramp": [
+   {
+    "k": 0,
+    "pos": [
+     -59.0,
+     0.0
+    ],
+    "y": 0.0
+   },
+   {
+    "k": 1,
+    "pos": [
+     -56.5,
+     15.1
+    ],
+    "y": -1.0
+   },
+   {
+    "k": 2,
+    "pos": [
+     -50.3,
+     29.0
+    ],
+    "y": -2.1
+   },
+   {
+    "k": 3,
+    "pos": [
+     -40.7,
+     40.7
+    ],
+    "y": -3.1
+   },
+   {
+    "k": 4,
+    "pos": [
+     -28.5,
+     49.4
+    ],
+    "y": -4.2
+   },
+   {
+    "k": 5,
+    "pos": [
+     -14.7,
+     54.7
+    ],
+    "y": -5.2
+   },
+   {
+    "k": 6,
+    "pos": [
+     0.0,
+     56.1
+    ],
+    "y": -6.3
+   },
+   {
+    "k": 7,
+    "pos": [
+     14.4,
+     53.8
+    ],
+    "y": -7.3
+   },
+   {
+    "k": 8,
+    "pos": [
+     27.6,
+     47.8
+    ],
+    "y": -8.4
+   },
+   {
+    "k": 9,
+    "pos": [
+     38.7,
+     38.7
+    ],
+    "y": -9.4
+   },
+   {
+    "k": 10,
+    "pos": [
+     47.0,
+     27.1
+    ],
+    "y": -10.5
+   },
+   {
+    "k": 11,
+    "pos": [
+     51.9,
+     13.9
+    ],
+    "y": -11.5
+   },
+   {
+    "k": 12,
+    "pos": [
+     53.3,
+     0.0
+    ],
+    "y": -12.6
+   },
+   {
+    "k": 13,
+    "pos": [
+     51.0,
+     -13.7
+    ],
+    "y": -13.6
+   },
+   {
+    "k": 14,
+    "pos": [
+     45.3,
+     -26.2
+    ],
+    "y": -14.7
+   },
+   {
+    "k": 15,
+    "pos": [
+     36.7,
+     -36.7
+    ],
+    "y": -15.7
+   },
+   {
+    "k": 16,
+    "pos": [
+     25.7,
+     -44.5
+    ],
+    "y": -16.8
+   },
+   {
+    "k": 17,
+    "pos": [
+     13.2,
+     -49.2
+    ],
+    "y": -17.8
+   },
+   {
+    "k": 18,
+    "pos": [
+     0.0,
+     -50.4
+    ],
+    "y": -18.9
+   },
+   {
+    "k": 19,
+    "pos": [
+     -12.9,
+     -48.3
+    ],
+    "y": -19.9
+   },
+   {
+    "k": 20,
+    "pos": [
+     -24.7,
+     -42.8
+    ],
+    "y": -21.0
+   },
+   {
+    "k": 21,
+    "pos": [
+     -34.6,
+     -34.6
+    ],
+    "y": -22.0
+   }
+  ],
+  "lighting": "surface fire fades after 60 degrees; roof closes over at about 100 degrees; 6 firelight shafts from roof light-wells (r 3 m) at north; hive veins; Heart glow from below; flashlight main light",
+  "view": "the arena and the cockpit pod hang below/ahead for the whole spiral; at the north (y -6) the pod is 28 m away and 12 m below",
+  "encounter": "E13",
+  "checkpoint": "CP4"
+ },
+ "bossArena": {
+  "name": "Heart of the Hive",
+  "centre": [
+   0,
+   0
+  ],
+  "ellipseRadiiM": [
+   42,
+   38
+  ],
+  "sizeM": [
+   84,
+   76
+  ],
+  "floorY": -22,
+  "roofCutAwayY": -8,
+  "heart": {
+   "pos": [
+    6,
+    -6
+   ],
+   "baseSizeM": [
+    5.2,
+    5.2,
+    5
+   ],
+   "coreWorldY": -18.3,
+   "yawDeg": -55,
+   "rootLimbBearingsLocalDeg": [
+    310,
+    6,
+    62,
+    118,
+    174,
+    230
+   ],
+   "rootLimbBearingsWorldDeg": [
+    255,
+    311,
+    7,
+    63,
+    119,
+    175
+   ],
+   "note": "Per HeartOfTheHive.py: base 5.2 m, 6 rib plates (armour), 4 pores (weak spots), top Core (Glow_Weak), 6 root limbs 4.4 m. Boss front (-Y) faces the landing; static in place."
+  },
+  "cockpit": {
+   "pod": [
+    -2,
+    31.5
+   ],
+   "door": [
+    -2,
+    28.5
+   ],
+   "sizeM": [
+    6,
+    3.6,
+    3
+   ],
+   "dais": {
+    "centre": [
+     -3,
+     29
+    ],
+    "radiusM": 9.5,
+    "topY": -18
+   },
+   "seat": [
+    -2,
+    31.2
+   ],
+   "kneel": [
+    -1.9,
+    26.0
+   ],
+   "kaiMark": [
+    -4.0,
+    22.0
+   ]
+  },
+  "cockpitRoots": [
+   {
+    "from": [
+     6,
+     -6
+    ],
+    "to": [
+     -2,
+     28
+    ],
+    "note": "3 giant roots (Root_Giant_Straight/Curve) cable the Heart to the pod; they pulse in time with the heartbeat; wrapped by Root_Cockpit_Wrap"
+   }
+  ],
+  "pillars": {
+   "piece": "Root_Pillar",
+   "ringRadiusM": 22,
+   "positions": [
+    [
+     26.3,
+     2.4
+    ],
+    [
+     14.4,
+     14.3
+    ],
+    [
+     -14.3,
+     2.4
+    ],
+    [
+     -14.3,
+     -14.4
+    ],
+    [
+     -2.4,
+     -26.3
+    ],
+    [
+     14.4,
+     -26.3
+    ],
+    [
+     26.3,
+     -14.4
+    ],
+    [
+     -4.3,
+     -34.2
+    ]
+   ],
+   "note": "5 m tall, block shots and root lanes; all crumble when the Heart dies so the reveal run line is clear"
+  },
+  "lowCover": {
+   "piece": "Wreck_Panel_B (fallen hull slabs) / Defense_Barricade_Plate",
+   "heightM": 1.1,
+   "positions": [
+    [
+     30.5,
+     4.9
+    ],
+    [
+     23.7,
+     18.0
+    ],
+    [
+     -19.9,
+     21.4
+    ],
+    [
+     -29.1,
+     9.6
+    ],
+    [
+     -30.5,
+     -4.9
+    ],
+    [
+     5.4,
+     -27.6
+    ],
+    [
+     19.9,
+     -21.4
+    ],
+    [
+     29.1,
+     -9.6
+    ]
+   ]
+  },
+  "wallRootSockets": {
+   "piece": "Root_Wall_Socket + Root_Lane_Lunge",
+   "positions": [
+    [
+     37.9,
+     14.2
+    ],
+    [
+     15.7,
+     34.2
+    ],
+    [
+     -15.7,
+     34.2
+    ],
+    [
+     -37.9,
+     14.2
+    ],
+    [
+     -37.9,
+     -14.2
+    ],
+    [
+     -15.7,
+     -34.2
+    ],
+    [
+     15.7,
+     -34.2
+    ],
+    [
+     37.9,
+     -14.2
+    ]
+   ],
+   "lane": {
+    "widthM": 4,
+    "lengthM": 36,
+    "telegraphS": 1.2,
+    "activeS": 0.5,
+    "retractS": 1.0
+   }
+  },
+  "spokeLanes": {
+   "count": 6,
+   "bearingsWorldDeg": [
+    255,
+    311,
+    7,
+    63,
+    119,
+    175
+   ],
+   "widthM": 3.5,
+   "lengthM": 14,
+   "telegraphS": 1.0,
+   "note": "root limbs slam in 60 degree rotations, lanes are readable red cracks from Root_Lane_Telegraph_Decal"
+  },
+  "hazards": {
+   "sporeVents": {
+    "piece": "Spore_Vent",
+    "positions": [
+     [
+      8.5,
+      13.0
+     ],
+     [
+      -14.7,
+      7.5
+     ],
+     [
+      -8.5,
+      -13.0
+     ],
+     [
+      14.7,
+      -7.5
+     ]
+    ],
+    "note": "poison puffs 6 s on / 10 s off, 2 active at a time in phase 2, all in phase 3"
+   },
+   "acidPools": {
+    "positions": [
+     [
+      -27.6,
+      -4.3
+     ],
+     [
+      14.0,
+      -21.7
+     ],
+     [
+      27.6,
+      -4.3
+     ]
+    ],
+    "radiusM": 3.5,
+    "note": "Glow_Green acid, static damage zones"
+   }
+  },
+  "eggSpawners": [
+   [
+    21.9,
+    26.0
+   ],
+   [
+    -24.0,
+    24.0
+   ],
+   [
+    -27.9,
+    -19.5
+   ],
+   [
+    27.9,
+    -19.5
+   ]
+  ],
+  "spitterLedges": [
+   [
+    -12,
+    24
+   ],
+   [
+    8,
+    24
+   ]
+  ],
+  "entrance": {
+   "landing": [
+    -34.6,
+    -34.6
+   ],
+   "workbench": [
+    -43.6,
+    -43.6
+   ],
+   "note": "the only entrance is the Throat ramp landing at the SW (bearing 225 degrees)"
+  },
+  "phases": [
+   {
+    "id": "P1",
+    "name": "Guarded Heart",
+    "hpPercent": [
+     100,
+     66
+    ],
+    "behaviour": "Rib plates closed; shoot the 4 pores (weak spots) to open the ribs. Spoke slam (6 lanes, 60 degree rotations, 1.0 s telegraph) and pore spore volleys (4 pores, arc bolts, 0.8 s tell). A pack of 6 Crawlers from one egg spawner every 25 s. Cover: pillars and low slabs.",
+    "lighting": "green hive glow, red pulse"
+   },
+   {
+    "id": "P2",
+    "name": "Feeding",
+    "hpPercent": [
+     66,
+     33
+    ],
+    "behaviour": "Ribs open: the core is exposed for 5 s after every wall-root volley. 2 Wall Root lanes at a time every 6 s (aimed at the player position at telegraph start), spore vents pulse, 2 Carapaces (roll for the back) and 4 Spitters on the ledges join. The cockpit roots tighten and the camera shakes with the heartbeat.",
+    "lighting": "heartbeat flicker, magenta crystals brighten"
+   },
+   {
+    "id": "P3",
+    "name": "Last Light",
+    "hpPercent": [
+     33,
+     0
+    ],
+    "behaviour": "Arena goes near-black: only the core, the flashlight and fires from the breach. A shockwave ring leaves the Heart every 8 s (14 m/s, up to r 40): roll over it, or hide behind a pillar. Spoke lanes sweep continuously at 20 degrees/s, packs of 8 Crawlers every 15 s, all vents active. At 0% the roots release the cockpit.",
+    "lighting": "near black, core red-pink, breach firelight"
+   }
+  ],
+  "deathStaging": "Heart collapses to a husk at [6,-6]; pillars crumble; all hive glow drops to dim; cockpit roots go limp and swap to Root_Cockpit_Wrap_Withered; 3 s of silence with a held tone; interaction marker appears at the Dais edge [-4,22].",
+  "hideTwistNote": "Heart pulse audio is mixed in time with the HUD heart beat from the Throat on (cover: the suit HUD reacts to nearby bio-signals); no on-screen text names the occupant of the cockpit before R1."
+ },
+ "reveal": {
+  "positions": {
+   "heartDeath": [
+    6,
+    -6
+   ],
+   "kaiMark": [
+    -4.0,
+    22.0
+   ],
+   "podCentre": [
+    -2,
+    31.5
+   ],
+   "podDoor": [
+    -2,
+    28.5
+   ],
+   "lyraKneel": [
+    -1.9,
+    26.0
+   ],
+   "rescueLanding": [
+    -34.6,
+    -34.6
+   ],
+   "roverPark": [
+    -27,
+    -44
+   ],
+   "floodlightAim": [
+    0,
+    0
+   ],
+   "breachCentre": [
+    -3,
+    29
+   ],
+   "breachRadiusM": 12,
+   "runDirection": [
+    0.476,
+    0.88
+   ],
+   "runLengthM": 64.3,
+   "collinear": "landing [-34.6, -34.6] -> Kai mark [-4, 22] -> kneel [-1.9, 26.0] are on one straight line; Lyra passes exactly through Kai at t 65.7 s"
+  },
+  "rescueTeam": {
+   "approach": "Sink Mouth (west rim) -> Throat spiral clockwise (west, north, east, south) -> landing at the south-west; 297 m at 12 m/s = 25 s, visible from the arena the whole way",
+   "members": "Lyra + 4 Rescue_Trooper + Rescue_Rover with Floodlight_Rig and 2 Searchlights; 2 Searchlight_Tower on the crater rim above sweep the sky",
+   "lights": "roving white-blue searchlight beams (Searchlight_Beam_Cone), rig floods the arena white-blue, headlamps on the troopers"
+  },
+  "steps": [
+   {
+    "id": "R0",
+    "storyStep": "setup",
+    "tS": [
+     0,
+     6
+    ],
+    "shot": "gameplay camera, then cut-in on the Heart",
+    "cam": {
+     "pos": [
+      6,
+      -8,
+      -30
+     ],
+     "lookAt": [
+      6,
+      -18,
+      -6
+     ],
+     "fov": 36,
+     "move": "slow push 3 m"
+    },
+    "action": "Heart collapses at [6,-6]; pillars crumble; lights dim; roots to the cockpit go limp (Withered swap); silence with a held tone. Control returns for 3 s only to walk to the marker at [-4,22], then locks."
+   },
+   {
+    "id": "R1",
+    "storyStep": "1 The cockpit opens",
+    "tS": [
+     6,
+     16
+    ],
+    "shot": "push-in to the pod",
+    "cam": {
+     "pos": [
+      -4,
+      -8,
+      12
+     ],
+     "lookAt": [
+      -2,
+      -16.8,
+      30.5
+     ],
+     "fov": 32,
+     "move": "dolly to [-3.5,-9.5,16] over 8 s"
+    },
+    "action": "Interact at the marker; Cockpit_Pod_Wreck Open clip at t 8; the canopy lifts, dead cockpit light flickers on; Kai_Body_Seated at [-2,-17.4,31.2] holding Lyra_Photo. Kai (player model) at [-4,-18,22] stands lower left, silent. No text."
+   },
+   {
+    "id": "R2",
+    "storyStep": "2 HUD flatlines, fades",
+    "tS": [
+     16,
+     26
+    ],
+    "shot": "insert on the photo, HUD overlay",
+    "cam": {
+     "pos": [
+      -2,
+      -12,
+      24.5
+     ],
+     "lookAt": [
+      -2,
+      -17,
+      31
+     ],
+     "fov": 24,
+     "move": "push 4 m over 5 s"
+    },
+    "action": "The HUD heart flatlines with one long tone, then HUD elements fade one by one over 4 s (heat, ammo, HP, buttons, stick) until the screen is clean letterbox; the Heart pulse audio is gone."
+   },
+   {
+    "id": "R3a",
+    "storyStep": "3 Searchlights",
+    "tS": [
+     26,
+     33
+    ],
+    "shot": "wide, looking at the Sink Mouth",
+    "cam": {
+     "pos": [
+      -6,
+      -15,
+      16
+     ],
+     "lookAt": [
+      -59,
+      -2,
+      0
+     ],
+     "fov": 42,
+     "move": "static"
+    },
+    "action": "Silence broken: two white beams stab down the funnel from the Sink Mouth at [-59,0] (y 0), sweep across the wall and the roof breach; engine hum."
+   },
+   {
+    "id": "R3b",
+    "storyStep": "3 Searchlights",
+    "tS": [
+     33,
+     45
+    ],
+    "shot": "slow pan following the lights around the funnel",
+    "cam": {
+     "pos": [
+      -2,
+      -15,
+      14
+     ],
+     "lookAt": [
+      0,
+      -5.5,
+      59
+     ],
+     "fov": 45,
+     "move": "pan from north to east, 90 degrees over 12 s"
+    },
+    "action": "the Rover and its beams circle the spiral: north [0,59] at t 34.7, east [59,0] at 42.3; beams cross the pod and the roots; Kai (standing) is lit and casts no reaction."
+   },
+   {
+    "id": "R3c",
+    "storyStep": "3 Searchlights",
+    "tS": [
+     45,
+     56
+    ],
+    "shot": "low wide at the landing",
+    "cam": {
+     "pos": [
+      -14,
+      -21,
+      -12
+     ],
+     "lookAt": [
+      -34.6,
+      -22,
+      -34.6
+     ],
+     "fov": 34,
+     "move": "static, slight rise"
+    },
+    "action": "Rover arrives at the landing, parks at [-27,-44]; Floodlight_Rig turns the arena white-blue; troopers dismount; Lyra first, flashlight in hand, sees the cockpit and the pod. CP4 workbench lit."
+   },
+   {
+    "id": "R4a",
+    "storyStep": "3 Lyra runs",
+    "tS": [
+     56,
+     65.7
+    ],
+    "shot": "tracking behind and above Lyra",
+    "cam": {
+     "pos": [
+      -42,
+      -10,
+      -46
+     ],
+     "lookAt": [
+      -34.6,
+      -22,
+      -34.6
+     ],
+     "fov": 32,
+     "move": "dolly along the run line 9 m behind, 10 m above, ends at [-9,-10,16]"
+    },
+    "action": "Lyra sprints from [-34.6,-34.6] straight toward the Dais at 7 m/s (9.2 s), through ramp and fan ramp; troopers follow 5 m behind."
+   },
+   {
+    "id": "R4b",
+    "storyStep": "3 Through Kai",
+    "tS": [
+     65.7,
+     67.5
+    ],
+    "shot": "locked side shot at Kai",
+    "cam": {
+     "pos": [
+      -12,
+      -16.3,
+      16
+     ],
+     "lookAt": [
+      -4,
+      -17,
+      22
+     ],
+     "fov": 26,
+     "move": "static"
+    },
+    "action": "Lyra runs straight through Kai at [-4,22] without a flicker of reaction from either (a short radio static spike on the audio only); she carries on to the kneel point."
+   },
+   {
+    "id": "R5",
+    "storyStep": "3 Kneels, 4 Turns",
+    "tS": [
+     67.5,
+     80
+    ],
+    "shot": "over the pilot's shoulder (pod eye)",
+    "cam": {
+     "pos": [
+      -2,
+      -16.4,
+      32.2
+     ],
+     "lookAt": [
+      -3.5,
+      -17.5,
+      24.5
+     ],
+     "fov": 30,
+     "move": "static"
+    },
+    "action": "Lyra kneels at [-1.9,26.0] hands on the pod rim, calls 'Kai.' (subtitle KAI), t 74: she turns her head and shoulders about 150 degrees to look back at Kai's spot for 3 s, as if she felt something, then turns back to the cockpit."
+   },
+   {
+    "id": "R6",
+    "storyStep": "final in-level shot",
+    "tS": [
+     80,
+     94
+    ],
+    "shot": "crane pull-up out of the pit",
+    "cam": {
+     "pos": [
+      -2,
+      -11,
+      18
+     ],
+     "lookAt": [
+      -2,
+      -17,
+      28
+     ],
+     "fov": 40,
+     "move": "crane up the axis x -2..-3 / z 18..29, through the roof breach, to [-3,70,29] pitch 55 to 90 degrees"
+    },
+    "action": "The camera rises through the ship's torn nose and the breach to the night sky; below: the crater with the burning hull, the hive column dying, rescue floodlights and 2 Searchlight_Tower; stars. White fade 92-95 s."
+   },
+   {
+    "id": "R7",
+    "storyStep": "5 Prolog cockpit",
+    "tS": [
+     95,
+     103
+    ],
+    "shot": "Prolog cockpit interior (not in the level)",
+    "cam": {
+     "pos": [
+      0,
+      1.2,
+      1.5
+     ],
+     "lookAt": [
+      0,
+      1.0,
+      0
+     ],
+     "fov": 40,
+     "move": "static"
+    },
+    "action": "Cockpit_Interior_Set with Lyra_Photo on the dashboard, the storm outside; cut to credits. After credits (step 6): radio static, \"...I'll take you home, Kai.\""
+   }
+  ]
+ },
+ "lightSources": [
+  {
+   "name": "Ship column",
+   "pos": [
+    0,
+    0
+   ],
+   "note": "orange hull strobes + hive-green veins on the 40 m Hive_Spire_Giant; the chapter's beacon, visible from A7, A6, M1, A2"
+  },
+  {
+   "name": "Fires",
+   "pos": "all",
+   "note": "Fire_Burn_Large / Fire_Patch_Ground (point light 2200 K flicker, 8 m range) in every surface area"
+  },
+  {
+   "name": "Searchlights (far)",
+   "pos": [
+    330,
+    120
+   ],
+   "note": "two distant beams sweep the NE rim every 40-60 s from A7 on (the real rescue team approaching); never explained until R3"
+  },
+  {
+   "name": "Floodlights",
+   "pos": [
+    0,
+    0
+   ],
+   "note": "Floodlight_Post ring at the stand dies in wave 5; Floodlight_Rig at R3c floods the arena white-blue"
+  },
+  {
+   "name": "Hive glow",
+   "pos": "all",
+   "note": "Glow_Green veins/pods, Glow_Magenta crystals, Glow_Spore dust; strongest in M1, C1, C2"
+  },
+  {
+   "name": "Moon",
+   "pos": "sky",
+   "note": "dim alien moon, Directional rim light 12%, cold blue-violet; no sun"
+  },
+  {
+   "name": "Flashlight",
+   "pos": "Kai",
+   "note": "suit cone range +25% in M1 and C1/C2 where it is the main light"
+  },
+  {
+   "name": "Heart",
+   "pos": "[6,-6]",
+   "note": "Glow_Weak pulse light, intensity follows the heartbeat; the only strong light in the arena in phase 3"
+  }
+ ],
+ "kitNeeds": [
+  {
+   "id": "K01",
+   "piece": "Wreck_Fuselage_Chunk_Burnt",
+   "group": "wreck",
+   "sizeM": [
+    8,
+    4,
+    3.2
+   ],
+   "triBudget": 800,
+   "areas": "A7,A6,A2,A1",
+   "note": "Burning variant of Wreck_Fuselage_Chunk: charred Metal_Hull, Glow_Orange cracks, flame socket."
+  },
+  {
+   "id": "K02",
+   "piece": "Wreck_Wing_Burnt",
+   "group": "wreck",
+   "sizeM": [
+    14,
+    7,
+    5
+   ],
+   "triBudget": 800,
+   "areas": "A2,A1",
+   "note": "Leaning, half-melted wing (Ch1 Wreck_Wing, burnt); tombstone silhouettes."
+  },
+  {
+   "id": "K03",
+   "piece": "Wreck_Engine_Burning",
+   "group": "wreck",
+   "sizeM": [
+    6,
+    4.5,
+    4.5
+   ],
+   "triBudget": 800,
+   "areas": "A2,A1,A6",
+   "note": "Engine half with an open Glow_Orange core; socket for Fire_Burn_Large."
+  },
+  {
+   "id": "K04",
+   "piece": "Wreck_Panel_Burnt",
+   "group": "wreck",
+   "sizeM": [
+    3,
+    0.3,
+    2
+   ],
+   "triBudget": 300,
+   "areas": "A7,A6,A2,A1",
+   "note": "Single panel, charred; 2 vertex-colour variants A/B."
+  },
+  {
+   "id": "K05",
+   "piece": "Wreck_Fuselage_Hive",
+   "group": "wreck",
+   "sizeM": [
+    8,
+    4,
+    4.5
+   ],
+   "triBudget": 800,
+   "areas": "A2,A1,M1",
+   "note": "Hive-covered fuselage: Hive_Flesh growth over Metal_Hull with Glow_Green veins."
+  },
+  {
+   "id": "K06",
+   "piece": "Wreck_Wing_Hive",
+   "group": "wreck",
+   "sizeM": [
+    14,
+    7,
+    6
+   ],
+   "triBudget": 800,
+   "areas": "A2",
+   "note": "Hive-furred wing for the tombstone field."
+  },
+  {
+   "id": "K07",
+   "piece": "Hive_Overgrowth_Large",
+   "group": "hive",
+   "sizeM": [
+    10,
+    8,
+    6
+   ],
+   "triBudget": 600,
+   "areas": "A7,A6,M1,A2,A1,C1",
+   "note": "Free-standing hive mound with pods; overlays any wreck."
+  },
+  {
+   "id": "K08",
+   "piece": "Hive_Spire_Giant",
+   "group": "hive",
+   "sizeM": [
+    6,
+    6,
+    40
+   ],
+   "triBudget": 600,
+   "areas": "A1,M1",
+   "note": "Tapered 40 m hive column (ship landmark) with a glowing vein spiral; also the Split Hive Spire in M1."
+  },
+  {
+   "id": "K09",
+   "piece": "Hive_Membrane_Wall",
+   "group": "hive",
+   "sizeM": [
+    8,
+    6,
+    1.2
+   ],
+   "triBudget": 600,
+   "areas": "A1,C1,C2",
+   "note": "Translucent flesh curtain with veins; the burn-through door at the Sink Mouth and funnel wall lining."
+  },
+  {
+   "id": "K10",
+   "piece": "Ground_Patch_Hive_A",
+   "group": "walls",
+   "sizeM": [
+    7.8,
+    0.1,
+    7.8
+   ],
+   "triBudget": 60,
+   "areas": "all",
+   "note": "Hive-flesh ground patch with veins (same 60-tri class as Ground_Patch_A)."
+  },
+  {
+   "id": "K11",
+   "piece": "Ground_Patch_Hive_B",
+   "group": "walls",
+   "sizeM": [
+    7.8,
+    0.1,
+    7.8
+   ],
+   "triBudget": 60,
+   "areas": "all",
+   "note": "second variant with pustules."
+  },
+  {
+   "id": "K12",
+   "piece": "Ground_Collapse_Edge_A",
+   "group": "walls",
+   "sizeM": [
+    8,
+    4,
+    3
+   ],
+   "triBudget": 600,
+   "areas": "A7,A6,A2,A1",
+   "note": "Crumbled rim: snapped edge with a hanging slab; frames the Rim Collapse and the ramp gap."
+  },
+  {
+   "id": "K13",
+   "piece": "Ground_Collapse_Edge_Corner",
+   "group": "walls",
+   "sizeM": [
+    8,
+    8,
+    3
+   ],
+   "triBudget": 600,
+   "areas": "A7,A6,A1",
+   "note": "Corner variant of the collapse edge."
+  },
+  {
+   "id": "K14",
+   "piece": "Ramp_Rock_8m_Broken",
+   "group": "walls",
+   "sizeM": [
+    8,
+    8,
+    3.5
+   ],
+   "triBudget": 600,
+   "areas": "A6,A7",
+   "note": "Snapped ramp section with a 3 m gap and a tilted slab (two abreast make the 6 m ramp gap)."
+  },
+  {
+   "id": "K15",
+   "piece": "Cliff_Wall_Landslide",
+   "group": "walls",
+   "sizeM": [
+    12,
+    6,
+    8
+   ],
+   "triBudget": 600,
+   "areas": "A6,M1",
+   "note": "Scar piece: a cliff face with a rubble fan at its foot."
+  },
+  {
+   "id": "K16",
+   "piece": "Massif_Scar_Slab",
+   "group": "walls",
+   "sizeM": [
+    8,
+    8,
+    4
+   ],
+   "triBudget": 600,
+   "areas": "M1,A6",
+   "note": "Tilted Plateau_Rock_8x8 variant forming the ledges of the Massif Cut."
+  },
+  {
+   "id": "K17",
+   "piece": "Rock_Spire_Tall_Broken",
+   "group": "walls",
+   "sizeM": [
+    5,
+    5,
+    14
+   ],
+   "triBudget": 600,
+   "areas": "A7,A6,M1,A2",
+   "note": "Snapped Rock_Spire_Tall."
+  },
+  {
+   "id": "K18",
+   "piece": "Signal_Beacon_Tower_Fallen",
+   "group": "land",
+   "sizeM": [
+    16,
+    4,
+    6
+   ],
+   "triBudget": 800,
+   "areas": "A6",
+   "note": "Toppled beacon segment across the ramp; Glow_Red/Glow_White stutter sockets."
+  },
+  {
+   "id": "K19",
+   "piece": "Cavern_Wall_Straight_A",
+   "group": "walls",
+   "sizeM": [
+    12,
+    4,
+    16
+   ],
+   "triBudget": 600,
+   "areas": "C1,C2",
+   "note": "Cavern wall, hive-veined rock 16 m tall (Ch1 cliff-wall class, kit budget 600)."
+  },
+  {
+   "id": "K20",
+   "piece": "Cavern_Wall_Straight_B",
+   "group": "walls",
+   "sizeM": [
+    12,
+    5,
+    16
+   ],
+   "triBudget": 600,
+   "areas": "C1,C2",
+   "note": "Variant with an alcove and a root veil."
+  },
+  {
+   "id": "K21",
+   "piece": "Cavern_Wall_Corner_In",
+   "group": "walls",
+   "sizeM": [
+    10,
+    10,
+    16
+   ],
+   "triBudget": 600,
+   "areas": "C1,C2",
+   "note": "Inner corner."
+  },
+  {
+   "id": "K22",
+   "piece": "Cavern_Wall_Corner_Out",
+   "group": "walls",
+   "sizeM": [
+    10,
+    10,
+    16
+   ],
+   "triBudget": 600,
+   "areas": "C1,C2",
+   "note": "Outer corner."
+  },
+  {
+   "id": "K23",
+   "piece": "Cavern_Floor_Tile_16",
+   "group": "walls",
+   "sizeM": [
+    16,
+    16,
+    0.6
+   ],
+   "triBudget": 400,
+   "areas": "C1,C2",
+   "note": "16 m cracked cave floor tile (Backdrop_Ground_Tile_32 class)."
+  },
+  {
+   "id": "K24",
+   "piece": "Cavern_Ramp_Segment_24",
+   "group": "walls",
+   "sizeM": [
+    24,
+    14,
+    1.2
+   ],
+   "triBudget": 600,
+   "areas": "C1",
+   "note": "One 15-degree arc segment of the Throat spiral ramp at r 54, 24 m wide, with an edge lip; 21 segments."
+  },
+  {
+   "id": "K25",
+   "piece": "Cavern_Pit_Rim_Edge",
+   "group": "walls",
+   "sizeM": [
+    8,
+    3,
+    2.5
+   ],
+   "triBudget": 600,
+   "areas": "C1,C2",
+   "note": "Drop edge between the ramp and the arena floor, hanging roots."
+  },
+  {
+   "id": "K26",
+   "piece": "Cavern_Ceiling_Edge",
+   "group": "hive",
+   "sizeM": [
+    12,
+    6,
+    4
+   ],
+   "triBudget": 600,
+   "areas": "C1,C2",
+   "note": "Roof fringe with stalactites and hanging roots; frames the cut-away roof and the breach."
+  },
+  {
+   "id": "K27",
+   "piece": "Dais_Rock_Platform",
+   "group": "walls",
+   "sizeM": [
+    19,
+    19,
+    4
+   ],
+   "triBudget": 600,
+   "areas": "C2",
+   "note": "Round dais for the cockpit (r 9.5, +4 m)."
+  },
+  {
+   "id": "K28",
+   "piece": "Dais_Fan_Ramp",
+   "group": "walls",
+   "sizeM": [
+    26,
+    16,
+    4
+   ],
+   "triBudget": 600,
+   "areas": "C2",
+   "note": "Fan ramp 26 m wide up to the dais."
+  },
+  {
+   "id": "K29",
+   "piece": "Root_Giant_Straight",
+   "group": "hive",
+   "sizeM": [
+    14,
+    2.4,
+    2.4
+   ],
+   "triBudget": 600,
+   "areas": "C1,C2",
+   "note": "Giant root, 14 m; Heart-to-cockpit cables and wall roots."
+  },
+  {
+   "id": "K30",
+   "piece": "Root_Giant_Curve",
+   "group": "hive",
+   "sizeM": [
+    12,
+    12,
+    2.4
+   ],
+   "triBudget": 600,
+   "areas": "C2",
+   "note": "90-degree arc root."
+  },
+  {
+   "id": "K31",
+   "piece": "Root_Cockpit_Wrap",
+   "group": "hive",
+   "sizeM": [
+    8,
+    6,
+    6
+   ],
+   "triBudget": 600,
+   "areas": "C2",
+   "note": "Three root bands and four arms clamping the pod; wrapped state."
+  },
+  {
+   "id": "K32",
+   "piece": "Root_Cockpit_Wrap_Withered",
+   "group": "hive",
+   "sizeM": [
+    8,
+    6,
+    6
+   ],
+   "triBudget": 400,
+   "areas": "C2",
+   "note": "Withered swap mesh used after the Heart dies (roots release, then the canopy opens)."
+  },
+  {
+   "id": "K33",
+   "piece": "Root_Pillar",
+   "group": "hive",
+   "sizeM": [
+    4,
+    4,
+    5
+   ],
+   "triBudget": 600,
+   "areas": "C2",
+   "note": "Root column r 2, 5 m tall, boss cover; crumbles on the Heart death (Gib_01..)."
+  },
+  {
+   "id": "K34",
+   "piece": "Root_Wall_Socket",
+   "group": "hive",
+   "sizeM": [
+    6,
+    5,
+    4
+   ],
+   "triBudget": 600,
+   "areas": "C2",
+   "note": "Wall socket hole from which a wall root lunges."
+  },
+  {
+   "id": "K35",
+   "piece": "Root_Lane_Lunge",
+   "group": "hive",
+   "sizeM": [
+    3.5,
+    3.5,
+    14
+   ],
+   "triBudget": 1500,
+   "areas": "C2",
+   "note": "Animated hazard root (regular alien budget): clips Idle, Telegraph, Lunge, Retract; lane 4 m wide x 30 m."
+  },
+  {
+   "id": "K36",
+   "piece": "Root_Lane_Telegraph_Decal",
+   "group": "scatter",
+   "sizeM": [
+    4,
+    0.05,
+    30
+   ],
+   "triBudget": 60,
+   "areas": "C2",
+   "note": "Flat strip of Glow_Weak cracks for the 1.2 s telegraph."
+  },
+  {
+   "id": "K37",
+   "piece": "Cockpit_Pod_Wreck",
+   "group": "ship",
+   "sizeM": [
+    6,
+    3.6,
+    3
+   ],
+   "triBudget": 2500,
+   "areas": "C2",
+   "note": "Cockpit pod of the Ch1 ship (ship class <= 5000): glass canopy, pilot seat, dashboard. Sockets Canopy_Hinge, Seat, Door_Mark, Photo_Mount; clip Open (1.6 s). Interior readable from the camera."
+  },
+  {
+   "id": "K38",
+   "piece": "Cockpit_Interior_Set",
+   "group": "ship",
+   "sizeM": [
+    4,
+    3,
+    2.4
+   ],
+   "triBudget": 2000,
+   "areas": "Prolog shot",
+   "note": "Prolog/finale cockpit interior set: dashboard with Lyra_Photo, seat, window; used for the last white-fade shot."
+  },
+  {
+   "id": "K39",
+   "piece": "Kai_Body_Seated",
+   "group": "ship",
+   "sizeM": [
+    1,
+    0.8,
+    1.2
+   ],
+   "triBudget": 1200,
+   "areas": "C2",
+   "note": "Kai as a body in the pilot seat: helmet, suit, hand holding the photo (below the 3000 Player budget)."
+  },
+  {
+   "id": "K40",
+   "piece": "Lyra_Photo",
+   "group": "scatter",
+   "sizeM": [
+    0.15,
+    0.1,
+    0.01
+   ],
+   "triBudget": 80,
+   "areas": "C2, Prolog",
+   "note": "Photo frame prop (Memory_Shard class, 80 tris)."
+  },
+  {
+   "id": "K41",
+   "piece": "Rescue_Rover",
+   "group": "ship",
+   "sizeM": [
+    6.5,
+    3.2,
+    3.2
+   ],
+   "triBudget": 2500,
+   "areas": "C1,C2",
+   "note": "Rescue team tracked vehicle; sockets Searchlight_L, Searchlight_R, Floodlight_Mount, Door_Side; drives the ramp (24 m wide)."
+  },
+  {
+   "id": "K42",
+   "piece": "Floodlight_Rig",
+   "group": "land",
+   "sizeM": [
+    2.4,
+    2.4,
+    6
+   ],
+   "triBudget": 800,
+   "areas": "C2,A1",
+   "note": "Mast with four lamps (Glow_White); mounted on the Rover and ground tripod variant; the white-blue flood of the reveal."
+  },
+  {
+   "id": "K43",
+   "piece": "Searchlight_Tower",
+   "group": "land",
+   "sizeM": [
+    2,
+    2,
+    9
+   ],
+   "triBudget": 800,
+   "areas": "A1",
+   "note": "Rotating searchlight tower of the surface rescue team (final pull-up shot)."
+  },
+  {
+   "id": "K44",
+   "piece": "Searchlight_Beam_Cone",
+   "group": "smoke",
+   "sizeM": [
+    4,
+    40,
+    4
+   ],
+   "triBudget": 48,
+   "areas": "C1,C2,A1",
+   "note": "Additive light-shaft cone, 2 sizes (searchlight 4x40 m, handheld 1.5x12 m); animated sweep in Unity."
+  },
+  {
+   "id": "K45",
+   "piece": "Lyra_NPC",
+   "group": "ship",
+   "sizeM": [
+    0.7,
+    0.5,
+    1.7
+   ],
+   "triBudget": 3000,
+   "areas": "C2",
+   "note": "Lyra, parka and flashlight (Player-class 3000): clips Run, Kneel, TurnBack, Call."
+  },
+  {
+   "id": "K46",
+   "piece": "Rescue_Trooper",
+   "group": "ship",
+   "sizeM": [
+    0.7,
+    0.5,
+    1.8
+   ],
+   "triBudget": 1500,
+   "areas": "C2",
+   "note": "Rescue team member (regular budget 1500); 4 instances share the mesh."
+  },
+  {
+   "id": "K47",
+   "piece": "CrashedShip_Hive",
+   "group": "ship",
+   "sizeM": [
+    24,
+    12,
+    9
+   ],
+   "triBudget": 5000,
+   "areas": "A1",
+   "note": "Ch1 ship, hive-wrapped and nose-down: cracked open at the hold, torn nose over the breach; ship budget 5000."
+  },
+  {
+   "id": "K48",
+   "piece": "Reactor_Burn_Console",
+   "group": "land",
+   "sizeM": [
+    2.2,
+    1.6,
+    1.8
+   ],
+   "triBudget": 800,
+   "areas": "A1",
+   "note": "The interactive console at the hold with a Glow_White burn ring (stand progress)."
+  },
+  {
+   "id": "K49",
+   "piece": "Defense_Barricade_Plate",
+   "group": "scatter",
+   "sizeM": [
+    6,
+    0.6,
+    1.1
+   ],
+   "triBudget": 500,
+   "areas": "A1",
+   "note": "Stand barricade with Hazard_Yellow stripes (barricade <= 600), low cover waist height <= 1.1 m."
+  },
+  {
+   "id": "K50",
+   "piece": "Fire_Burn_Large",
+   "group": "smoke",
+   "sizeM": [
+    3,
+    3,
+    4
+   ],
+   "triBudget": 120,
+   "areas": "A7,A6,M1,A2,A1",
+   "note": "Flame cards + Glow_Orange point light socket (Smoke group budget 300)."
+  },
+  {
+   "id": "K51",
+   "piece": "Fire_Patch_Ground",
+   "group": "smoke",
+   "sizeM": [
+    2,
+    2,
+    1
+   ],
+   "triBudget": 80,
+   "areas": "A7,A6,M1,A2,A1",
+   "note": "Small ground flames."
+  },
+  {
+   "id": "K52",
+   "piece": "Floodlight_Post_Broken",
+   "group": "land",
+   "sizeM": [
+    0.6,
+    0.6,
+    4
+   ],
+   "triBudget": 300,
+   "areas": "A7,A6,A2,A1",
+   "note": "Askew post, sparking."
+  },
+  {
+   "id": "K53",
+   "piece": "Critter_Husk",
+   "group": "scatter",
+   "sizeM": [
+    0.6,
+    0.5,
+    0.3
+   ],
+   "triBudget": 150,
+   "areas": "all",
+   "note": "Dead/twitching Critter_Skitter pile for the eerie living world (scatter budget 200)."
+  }
+ ],
+ "boundaries": {
+  "centralMassif": {
+   "centre": [
+    80,
+    -330
+   ],
+   "radiusM": 140,
+   "desc": "Ch1 impassable rough rock field, now cut by the Massif Cut (M1) scar valley, soft inner boundary elsewhere."
+  },
+  "outerCliffRing": {
+   "centre": [
+    30,
+    -295
+   ],
+   "radiiM": [
+    650,
+    620
+   ],
+   "piece": "Backdrop_Cliff_Ring_Segment",
+   "segmentCount": 249,
+   "note": "Always >= 200 m from any playable point; double layer, fog hides it."
+  },
+  "perArea": {
+   "A7": "East: the Rim Collapse (hive-flesh chasm, finished glowing terrain below, no void) with Ground_Collapse_Edge pieces; north and west: the Ch1 Cliff_Wall chain, the cliff gap NW; south: Cliff_Wall with the connector gap to A6. Beyond: backdrop tiles and mesas lit by fire.",
+   "A6": "Left of the ramp: Cliff_Wall face (the 14 m rim); right: steep Cliff_Wall drop and rock fields; the landslide scar has Cliff_Wall_Landslide and Massif_Scar_Slab blockers. Ramp 40 m wide (5 Ramp_Rock_8m abreast) except the 24 m ledge detour.",
+   "M1": "Both sides: tall Cliff_Wall_Landslide/Cliff_Wall chain and Massif_Scar_Slab terraces (soft inner boundary is still the rest of the Central Massif); valley ends in rubble fans. Floor 110 m wide, no corridor.",
+   "A2": "North: Cliff_Wall chain with Rock_Spire_Tall (spire garden B2 behind a rubble gap); south: rock field with the Massif Cut mouth; east: talus to the Ch1 A3 approach, now a wall of hive growth; west: the crater lip.",
+   "A1": "Rim ridge crest ring (r 95-105) of Cliff_Wall pieces, +5 m; the east lip ramp is the only way in or out; west rim gets the membrane wall of the Sink Mouth. Beyond: backdrop ground and burning mesas.",
+   "C1": "Outside: funnel wall of Cavern_Wall pieces (r 62-70) hung with Hive_Membrane_Wall; inside: Cavern_Pit_Rim_Edge drop to the arena floor (finished terrain below, no void). Roof is cut-away for the camera, edged with Cavern_Ceiling_Edge.",
+   "C2": "Full ring of Cavern_Wall pieces at r 40-44 with Root_Wall_Socket every 45 degrees; the south-west landing is the only entry; the north edge is the Dais. Roof cut-away with Cavern_Ceiling_Edge, rock continues past every wall."
+  }
+ },
+ "backdrop": {
+  "groundTile": {
+   "piece": "Backdrop_Ground_Tile_32",
+   "approxCount": 911,
+   "rule": "grid 32 m, every tile within 130 m of the playable region plus the central massif; beyond that a far ground plane with fog."
+  },
+  "mesas": [
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     477.3,
+     -21.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -463.7,
+     -151.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     156.5,
+     221.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -527.7,
+     -193.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -538.0,
+     -325.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     572.9,
+     -293.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     249.2,
+     208.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     542.0,
+     -527.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -74.6,
+     224.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -525.5,
+     -399.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -141.0,
+     -807.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     566.7,
+     -148.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     472.1,
+     -598.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     587.3,
+     -220.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -451.2,
+     -82.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     592.9,
+     -361.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     67.3,
+     239.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -128.3,
+     181.3
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -491.1,
+     -278.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -6.0,
+     226.4
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     540.2,
+     -89.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     445.6,
+     -668.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     568.6,
+     -463.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     538.6,
+     -393.4
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -465.1,
+     -217.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -206.1,
+     -789.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -505.9,
+     -471.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     458.4,
+     42.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -79.7,
+     -825.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     466.7,
+     -533.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -406.9,
+     -123.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_A",
+    "pos": [
+     -505.8,
+     -107.9
+    ]
+   },
+   {
+    "piece": "Backdrop_Mesa_B",
+    "pos": [
+     -180.7,
+     211.3
+    ]
+   }
+  ],
+  "fog": {
+   "surface": {
+    "color": "#150f22",
+    "startM": 30,
+    "endM": 150,
+    "farPlaneM": 210,
+    "note": "night: thick distance fog tinted by fires; low ground fog in M1 and the A2 hollows"
+   },
+   "underground": {
+    "color": "#0a0612",
+    "startM": 20,
+    "endM": 90,
+    "farPlaneM": 120,
+    "note": "cave: dark hive fog; roof cut-away, no void visible"
+   }
+  },
+  "skybox": "night: dark violet sky, dim alien moon, starfield, red-orange glow over the burning crater, far hive-green glow on the east horizon where Ch1 A3-A5 lie (not entered)",
+  "ghostAreas": [
+   "A3",
+   "A4",
+   "A5 of Ch1 stay in the backdrop as hive-overrun silhouettes; no gameplay there"
+  ]
+ },
+ "dressingTotals": {
+  "Alien_Flower_Glow": 72,
+  "Alien_Grass_A": 23,
+  "Alien_Grass_B": 11,
+  "Alien_Skeleton_Big": 3,
+  "Bones_Small": 89,
+  "Cavern_Ceiling_Edge": 42,
+  "Cavern_Floor_Tile_16": 22,
+  "Cavern_Pit_Rim_Edge": 39,
+  "Cavern_Ramp_Segment_24": 21,
+  "Cavern_Wall_Corner_In": 13,
+  "Cavern_Wall_Corner_Out": 13,
+  "Cavern_Wall_Straight_A": 64,
+  "Cavern_Wall_Straight_B": 64,
+  "Checkpoint_Workbench": 3,
+  "Cliff_Low_A": 71,
+  "Cliff_Low_B": 56,
+  "Cliff_Wall_Corner_In": 35,
+  "Cliff_Wall_Corner_Out": 38,
+  "Cliff_Wall_End": 15,
+  "Cliff_Wall_Landslide": 54,
+  "Cliff_Wall_Straight_A": 143,
+  "Cliff_Wall_Straight_B": 143,
+  "Cockpit_Pod_Wreck": 1,
+  "CrashedShip_Hive": 1,
+  "Critter_Husk": 61,
+  "Dais_Fan_Ramp": 1,
+  "Dais_Rock_Platform": 1,
+  "Dead_Shrub_A": 62,
+  "Dead_Shrub_B": 76,
+  "Debris_Scrap_A": 134,
+  "Debris_Scrap_B": 134,
+  "Defense_Barricade_Plate": 21,
+  "Ember_Orb": 6,
+  "Fire_Burn_Large": 31,
+  "Fire_Patch_Ground": 68,
+  "Floodlight_Post": 14,
+  "Floodlight_Post_Broken": 14,
+  "Floodlight_Rig": 2,
+  "Ground_Collapse_Edge_A": 47,
+  "Ground_Collapse_Edge_Corner": 16,
+  "Ground_Patch_A": 50,
+  "Ground_Patch_B": 17,
+  "Ground_Patch_C": 26,
+  "Ground_Patch_Hive_A": 102,
+  "Ground_Patch_Hive_B": 75,
+  "Hive_Egg_Cluster": 59,
+  "Hive_Membrane_Wall": 23,
+  "Hive_Overgrowth_Large": 50,
+  "Hive_Pod_Tall": 49,
+  "Hive_Spire_Giant": 3,
+  "Hive_Tendrils": 88,
+  "Kai_Body_Seated": 1,
+  "Lyra_NPC": 1,
+  "Lyra_Photo": 1,
+  "Massif_Scar_Slab": 40,
+  "Pebbles_Cluster": 242,
+  "Plateau_Rock_8x8": 32,
+  "Ramp_Rock_8m": 23,
+  "Ramp_Rock_8m_Broken": 6,
+  "Reactor_Burn_Console": 1,
+  "Rescue_Rover": 1,
+  "Rescue_Trooper": 4,
+  "Rock_Arch": 1,
+  "Rock_Small_A": 274,
+  "Rock_Small_B": 230,
+  "Rock_Small_C": 133,
+  "Rock_Spire_Tall": 37,
+  "Rock_Spire_Tall_Broken": 18,
+  "Root_Cockpit_Wrap": 1,
+  "Root_Cockpit_Wrap_Withered": 1,
+  "Root_Giant_Curve": 11,
+  "Root_Giant_Straight": 25,
+  "Root_Lane_Lunge": 8,
+  "Root_Lane_Telegraph_Decal": 13,
+  "Root_Pillar": 8,
+  "Root_Wall_Socket": 8,
+  "Searchlight_Beam_Cone": 4,
+  "Searchlight_Tower": 2,
+  "Signal_Beacon_Tower_Fallen": 1,
+  "Smoke_Column_Base": 12,
+  "Smoke_Puff_A": 29,
+  "Smoke_Puff_B": 36,
+  "Smoke_Puff_C": 21,
+  "Spore_Vent": 31,
+  "Supply_Barrel": 20,
+  "Supply_Crate": 26,
+  "Wreck_Cable_Pile": 29,
+  "Wreck_Cargo_Container": 13,
+  "Wreck_Engine_Burning": 7,
+  "Wreck_Fuselage_Chunk_Burnt": 13,
+  "Wreck_Fuselage_Hive": 14,
+  "Wreck_Panel_A": 51,
+  "Wreck_Panel_B": 40,
+  "Wreck_Panel_Burnt": 84,
+  "Wreck_Seat": 10,
+  "Wreck_Wing_Burnt": 16,
+  "Wreck_Wing_Hive": 9
+ },
+ "chapterAliens": {
+  "Crawler": 338,
+  "Spitter": 43,
+  "Burrower": 38,
+  "Sporeling": 74,
+  "Carapace": 22,
+  "Stalker": 32,
+  "Hollow": 19,
+  "Mimic": 13,
+  "Boss": 1
+ }
+}

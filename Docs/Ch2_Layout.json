@@ -1,0 +1,4171 @@
+{
+ "meta": {
+  "chapter": "Ch2 Whispering Canyon",
+  "units": "metres",
+  "axes": "Unity: x right, z forward, y up; chapter start at origin; north = +z",
+  "mainPathLengthM": 2135,
+  "note": "Positions are [x,z]; y comes from groundHeightProfile / heightFeatures. Camera sees ~30x18 m; all spawns lie inside their area nav box and the playable region."
+ },
+ "mainPath": {
+  "polyline": [
+   [
+    0,
+    0
+   ],
+   [
+    5,
+    45
+   ],
+   [
+    -30,
+    110
+   ],
+   [
+    -90,
+    160
+   ],
+   [
+    -170,
+    175
+   ],
+   [
+    -225,
+    235
+   ],
+   [
+    -210,
+    320
+   ],
+   [
+    -150,
+    385
+   ],
+   [
+    -70,
+    400
+   ],
+   [
+    10,
+    445
+   ],
+   [
+    95,
+    430
+   ],
+   [
+    165,
+    470
+   ],
+   [
+    240,
+    540
+   ],
+   [
+    230,
+    630
+   ],
+   [
+    160,
+    690
+   ],
+   [
+    80,
+    705
+   ],
+   [
+    40,
+    735
+   ],
+   [
+    40,
+    800
+   ],
+   [
+    0,
+    860
+   ],
+   [
+    -70,
+    900
+   ],
+   [
+    -60,
+    990
+   ],
+   [
+    10,
+    1050
+   ],
+   [
+    90,
+    1090
+   ],
+   [
+    130,
+    1170
+   ],
+   [
+    110,
+    1250
+   ],
+   [
+    140,
+    1330
+   ],
+   [
+    185,
+    1415
+   ]
+  ],
+  "lengthM": 2135,
+  "turnsDeg": [
+   35,
+   22,
+   29,
+   -37,
+   -53,
+   -33,
+   -37,
+   19,
+   -39,
+   40,
+   13,
+   53,
+   43,
+   30,
+   -26,
+   -53,
+   34,
+   27,
+   -67,
+   -43,
+   -14,
+   37,
+   41,
+   -35,
+   -7
+  ],
+  "groundHeightProfile": [
+   {
+    "s": 0,
+    "y": 0
+   },
+   {
+    "s": 130,
+    "y": 0
+   },
+   {
+    "s": 200,
+    "y": -5
+   },
+   {
+    "s": 380,
+    "y": -5
+   },
+   {
+    "s": 470,
+    "y": 3
+   },
+   {
+    "s": 590,
+    "y": 3
+   },
+   {
+    "s": 650,
+    "y": 0
+   },
+   {
+    "s": 940,
+    "y": 0
+   },
+   {
+    "s": 1010,
+    "y": 6
+   },
+   {
+    "s": 1650,
+    "y": 6
+   },
+   {
+    "s": 1750,
+    "y": -3
+   },
+   {
+    "s": 1960,
+    "y": -3
+   },
+   {
+    "s": 2020,
+    "y": -6
+   }
+  ],
+  "widthM": 100,
+  "note": "Playable corridor is a 50 m radius capsule around the polyline plus the area outlines (never a corridor in practice: open areas 60-150 m)."
+ },
+ "areas": [
+  {
+   "id": "A1",
+   "name": "Gap Mouth Plaza",
+   "centre": [
+    -10.8,
+    53.2
+   ],
+   "size": [
+    150,
+    130
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 0,
+   "rimHeightM": 6,
+   "outline": [
+    [
+     61.0,
+     53.2
+    ],
+    [
+     61.3,
+     69.9
+    ],
+    [
+     56.3,
+     86.8
+    ],
+    [
+     43.5,
+     100.3
+    ],
+    [
+     27.7,
+     111.1
+    ],
+    [
+     8.5,
+     115.5
+    ],
+    [
+     -10.8,
+     120.5
+    ],
+    [
+     -30.3,
+     116.2
+    ],
+    [
+     -46.4,
+     106.7
+    ],
+    [
+     -63.6,
+     98.9
+    ],
+    [
+     -72.2,
+     83.9
+    ],
+    [
+     -87.0,
+     70.9
+    ],
+    [
+     -89.8,
+     53.2
+    ],
+    [
+     -81.8,
+     36.7
+    ],
+    [
+     -74.3,
+     21.4
+    ],
+    [
+     -65.5,
+     5.8
+    ],
+    [
+     -47.0,
+     -1.1
+    ],
+    [
+     -29.5,
+     -7.2
+    ],
+    [
+     -10.8,
+     -9.4
+    ],
+    [
+     8.3,
+     -8.4
+    ],
+    [
+     27.3,
+     -3.9
+    ],
+    [
+     45.2,
+     4.7
+    ],
+    [
+     51.9,
+     21.8
+    ],
+    [
+     65.6,
+     35.5
+    ]
+   ],
+   "mood": "Rose-violet twilight, the last sun streaking down the canyon from the west, ochre dust haze, cold teal shadows; the wind starts to whisper.",
+   "memorable": "The tail of the Ch1 cliff gap (3-4 m wide, 30 m long, the only tight moment of the level start) opens into a wide plaza of fallen slabs and wind-carved rock bowls; the canyon's first tall layered wall rises on the east.",
+   "lightSources": "Low sun glow through the gap (directional rim light), 2 Floodlight_Post stuck in the sand (one flickering), Glow_Cyan blinking of a dead drone beacon, Spore_Vent glints on the walls.",
+   "boundaries": "West: Canyon_Wall chain 60 m off the line (the gap wall); east: tall layered Canyon_Wall 24 m with talus; south: the gap itself (closed behind the player by a rockfall); north: broken rock field with Canyon_Pillar_Short. Beyond: backdrop canyon floor and mesas.",
+   "livingWorld": "4 Critter_Skitter between slabs, 1 Critter_Flyer flock (6) riding the canyon updraft, 6 Critter_Floater in the dust, grit blowing in ribbons, Scrap_Windchime ringing in gusts, dust gust every ~25 s.",
+   "dressing": {
+    "Alien_Grass_A": 8,
+    "Alien_Grass_C": 7,
+    "Bones_Small": 4,
+    "Canyon_Boulder_Large": 8,
+    "Canyon_Pillar_Short": 8,
+    "Canyon_Pillar_Tall": 4,
+    "Canyon_Wall_Corner_In": 8,
+    "Canyon_Wall_Corner_Out": 8,
+    "Canyon_Wall_End": 4,
+    "Canyon_Wall_Straight_A": 30,
+    "Canyon_Wall_Straight_B": 30,
+    "Checkpoint_Workbench": 1,
+    "Cliff_Low_A": 14,
+    "Dead_Shrub_A": 14,
+    "Dead_Shrub_B": 14,
+    "Debris_Scrap_A": 11,
+    "Debris_Scrap_B": 11,
+    "Floodlight_Post": 3,
+    "Ground_Patch_A": 11,
+    "Ground_Patch_B": 8,
+    "Pebbles_Cluster": 33,
+    "Ramp_Rock_8m": 2,
+    "Rock_Small_A": 35,
+    "Rock_Small_B": 30,
+    "Rock_Small_C": 16,
+    "Scrap_Windchime": 5,
+    "Supply_Crate": 4,
+    "Wreck_Panel_A": 8
+   },
+   "navBounds": {
+    "centre": [
+     -12,
+     56
+    ],
+    "halfExtents": [
+     90,
+     75
+    ]
+   },
+   "pathSRange": [
+    0,
+    130
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "Wind Pillar Floor",
+   "centre": [
+    -164.3,
+    158.7
+   ],
+   "size": [
+    150,
+    130
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": -20,
+   "groundHeightM": -5,
+   "rimHeightM": 3,
+   "outline": [
+    [
+     -93.1,
+     132.8
+    ],
+    [
+     -93.2,
+     150.1
+    ],
+    [
+     -88.1,
+     167.5
+    ],
+    [
+     -95.4,
+     185.0
+    ],
+    [
+     -110.0,
+     198.6
+    ],
+    [
+     -123.8,
+     212.1
+    ],
+    [
+     -142.8,
+     217.7
+    ],
+    [
+     -161.2,
+     222.1
+    ],
+    [
+     -179.9,
+     222.8
+    ],
+    [
+     -199.2,
+     221.4
+    ],
+    [
+     -212.5,
+     209.6
+    ],
+    [
+     -230.1,
+     201.6
+    ],
+    [
+     -231.1,
+     183.0
+    ],
+    [
+     -235.4,
+     167.3
+    ],
+    [
+     -232.9,
+     150.8
+    ],
+    [
+     -232.0,
+     132.8
+    ],
+    [
+     -217.9,
+     119.3
+    ],
+    [
+     -203.9,
+     106.5
+    ],
+    [
+     -186.1,
+     98.9
+    ],
+    [
+     -167.6,
+     92.0
+    ],
+    [
+     -148.5,
+     93.7
+    ],
+    [
+     -131.4,
+     99.5
+    ],
+    [
+     -114.8,
+     106.4
+    ],
+    [
+     -103.4,
+     119.1
+    ]
+   ],
+   "mood": "Cold violet shadows in a sunken floor, ochre dust streaming through, the sun only on the high walls; the whisper rises: wind in a thousand pipes.",
+   "memorable": "A forest of wind-swept rock pillars (6-14 m) on a sunken sandy floor; Spitters stand on stone ledges high up the walls (+6 m) and shell the floor while the player kites between pillars.",
+   "lightSources": "Sun-struck wall tops (warm rim), 3 Glow_Cyan drone beacons blinking in pillar shadows, 2 Floodlight_Post at the descent, Glow_Spore dust motes.",
+   "boundaries": "North-west: Canyon_Wall 28 m with ledge shelves 55-70 m off the line; south-east: the stepped wall and the first mesa block; east: talus up to the next shelf (A3 approach). Pillar clusters thin the gaps so no wall is ever a straight line.",
+   "livingWorld": "6 Critter_Skitter between pillars, 2 Critter_Flyer flocks (8) circling the tallest pillar, 10 Critter_Floater, dust devils crossing the floor, Scrap_Windchime strings singing, pebbles trickling off the walls.",
+   "dressing": {
+    "Alien_Grass_A": 5,
+    "Bones_Small": 5,
+    "Canyon_Boulder_Large": 7,
+    "Canyon_Ledge_Spitter": 7,
+    "Canyon_Pillar_Short": 20,
+    "Canyon_Pillar_Tall": 32,
+    "Canyon_Wall_Corner_In": 7,
+    "Canyon_Wall_Corner_Out": 7,
+    "Canyon_Wall_End": 5,
+    "Canyon_Wall_Straight_A": 30,
+    "Canyon_Wall_Straight_B": 30,
+    "Cliff_Low_A": 15,
+    "Dead_Shrub_A": 15,
+    "Dead_Shrub_B": 15,
+    "Floodlight_Post": 2,
+    "Ground_Patch_A": 10,
+    "Ground_Patch_C": 10,
+    "Pebbles_Cluster": 30,
+    "Ramp_Rock_8m": 3,
+    "Rock_Small_A": 27,
+    "Rock_Small_B": 25,
+    "Rock_Small_C": 12,
+    "Rock_Spire_Tall": 6,
+    "Scrap_Windchime": 10,
+    "Spore_Vent": 2
+   },
+   "navBounds": {
+    "centre": [
+     -171,
+     157
+    ],
+    "halfExtents": [
+     95,
+     80
+    ]
+   },
+   "pathSRange": [
+    200,
+    330
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "Drone Boneyard",
+   "centre": [
+    -174.7,
+    387.7
+   ],
+   "size": [
+    150,
+    120
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 20,
+   "groundHeightM": 3,
+   "rimHeightM": 7,
+   "outline": [
+    [
+     -107.2,
+     412.3
+    ],
+    [
+     -111.1,
+     427.6
+    ],
+    [
+     -125.9,
+     436.1
+    ],
+    [
+     -138.5,
+     447.2
+    ],
+    [
+     -157.0,
+     450.2
+    ],
+    [
+     -176.3,
+     448.0
+    ],
+    [
+     -195.5,
+     444.9
+    ],
+    [
+     -213.1,
+     435.9
+    ],
+    [
+     -224.8,
+     421.7
+    ],
+    [
+     -239.3,
+     409.5
+    ],
+    [
+     -247.0,
+     393.8
+    ],
+    [
+     -248.3,
+     377.5
+    ],
+    [
+     -248.4,
+     360.9
+    ],
+    [
+     -239.2,
+     347.2
+    ],
+    [
+     -224.7,
+     338.0
+    ],
+    [
+     -208.9,
+     331.6
+    ],
+    [
+     -191.4,
+     328.8
+    ],
+    [
+     -173.1,
+     324.3
+    ],
+    [
+     -153.7,
+     330.0
+    ],
+    [
+     -136.1,
+     339.3
+    ],
+    [
+     -122.1,
+     351.9
+    ],
+    [
+     -110.3,
+     366.0
+    ],
+    [
+     -105.8,
+     381.9
+    ],
+    [
+     -101.0,
+     397.9
+    ]
+   ],
+   "mood": "Rust-orange under violet dust, sickly cyan blinks from dead machines, wind groans in the hulls; eerie and sad, a graveyard of Lyra's research.",
+   "memorable": "A raised shelf (+3 m) where a whole fleet of Lyra's research drones crashed in a canyon storm; the huge Drone_Wreck_B carrier lies cracked open, still holding Power Cell 1 and a log terminal.",
+   "lightSources": "Red/cyan strobes on the carrier (Glow_Red, Glow_Cyan), 3 Floodlight_Post dying, sparks from Wreck_Cable_Pile, Glow_Orange coals in a drone engine, faint Glow_Cyan from the Power_Cell.",
+   "boundaries": "West and north: stepped Canyon_Wall with Spitter ledges at +6 m; south: ramp edges and a Cliff_Low skirt dropping back to the floor; east: Canyon_Mesa_Block rock field then the next wall. The shelf is reached by two 24 m ramps.",
+   "livingWorld": "6 Critter_Skitter nosing the wrecks (they flee), 1 Critter_Flyer flock (10), 8 Critter_Floater, sparks on cut cables, creaking hull plates, a rotor spinning idly in the wind.",
+   "dressing": {
+    "Bones_Small": 4,
+    "Canyon_Boulder_Large": 6,
+    "Canyon_Ledge_Spitter": 5,
+    "Canyon_Mesa_Block": 4,
+    "Canyon_Pillar_Short": 9,
+    "Canyon_Pillar_Tall": 6,
+    "Canyon_Wall_Corner_In": 6,
+    "Canyon_Wall_Corner_Out": 6,
+    "Canyon_Wall_End": 3,
+    "Canyon_Wall_Straight_A": 24,
+    "Canyon_Wall_Straight_B": 24,
+    "Checkpoint_Workbench": 1,
+    "Cliff_Low_A": 11,
+    "Dead_Shrub_A": 9,
+    "Dead_Shrub_B": 9,
+    "Debris_Scrap_A": 26,
+    "Debris_Scrap_B": 26,
+    "Drone_Log_Terminal": 1,
+    "Drone_Wreck_A": 15,
+    "Drone_Wreck_B": 1,
+    "Floodlight_Post": 3,
+    "Ground_Patch_A": 9,
+    "Ground_Patch_B": 9,
+    "Pebbles_Cluster": 26,
+    "Plateau_Rock_8x8": 4,
+    "Power_Cell": 1,
+    "Ramp_Rock_8m": 6,
+    "Rock_Small_A": 19,
+    "Rock_Small_B": 17,
+    "Rock_Small_C": 9,
+    "Scrap_Windchime": 4,
+    "Supply_Barrel": 4,
+    "Supply_Crate": 4,
+    "Wreck_Cable_Pile": 9,
+    "Wreck_Cargo_Container": 4,
+    "Wreck_Panel_A": 15,
+    "Wreck_Panel_B": 15
+   },
+   "navBounds": {
+    "centre": [
+     -147,
+     377
+    ],
+    "halfExtents": [
+     115,
+     85
+    ]
+   },
+   "pathSRange": [
+    460,
+    580
+   ]
+  },
+  {
+   "id": "A4",
+   "name": "Burrower Flats",
+   "centre": [
+    126.0,
+    447.7
+   ],
+   "size": [
+    140,
+    130
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 0,
+   "rimHeightM": 4,
+   "outline": [
+    [
+     200.0,
+     447.7
+    ],
+    [
+     193.3,
+     464.4
+    ],
+    [
+     188.2,
+     481.1
+    ],
+    [
+     176.9,
+     495.0
+    ],
+    [
+     159.8,
+     502.1
+    ],
+    [
+     143.2,
+     507.3
+    ],
+    [
+     126.0,
+     513.5
+    ],
+    [
+     108.7,
+     507.6
+    ],
+    [
+     91.5,
+     503.2
+    ],
+    [
+     74.2,
+     495.8
+    ],
+    [
+     62.7,
+     481.7
+    ],
+    [
+     61.5,
+     463.8
+    ],
+    [
+     59.5,
+     447.7
+    ],
+    [
+     60.6,
+     431.4
+    ],
+    [
+     63.0,
+     413.9
+    ],
+    [
+     79.3,
+     404.4
+    ],
+    [
+     92.2,
+     393.3
+    ],
+    [
+     108.7,
+     387.9
+    ],
+    [
+     126.0,
+     385.6
+    ],
+    [
+     144.2,
+     384.7
+    ],
+    [
+     159.7,
+     393.5
+    ],
+    [
+     175.0,
+     402.2
+    ],
+    [
+     188.3,
+     414.3
+    ],
+    [
+     195.4,
+     430.4
+    ]
+   ],
+   "mood": "Flat copper dusk, long cold shadows, thin swirling dust over pocked sand; quiet that feels watched; the whisper becomes a low hum from the ground.",
+   "memorable": "A wide pocked plain where the ground itself ambushes: Burrow_Mound craters ring a shallow bowl; the Hollow Wind Cave (Cave_Mouth_Rock, 14 m wide mouth) opens in the south wall with Power Cell 2 inside.",
+   "lightSources": "Glow_Spore dust shimmer at the burrow mounds, 1 Floodlight_Post (last light before the climb, CP), Glow_Green glints from the cave back, red work-light on a wrecked drone.",
+   "boundaries": "South: wall with the cave mouth and fallen slabs; north: stepped wall and Canyon_Pillar clusters; east and west: rough rock fields and Cliff_Low, then the climb ramp to the chasm plateau. All 60+ m from the main line.",
+   "livingWorld": "8 Critter_Skitter that dive into holes when the player nears, 1 Critter_Flyer flock (8), 12 Critter_Floater, sand puffs from sleeping Burrowers (a tell), wind-chime whisper from the cave mouth.",
+   "dressing": {
+    "Alien_Grass_A": 7,
+    "Alien_Grass_C": 6,
+    "Bones_Small": 11,
+    "Burrow_Mound": 25,
+    "Canyon_Boulder_Large": 7,
+    "Canyon_Pillar_Short": 9,
+    "Canyon_Pillar_Tall": 5,
+    "Canyon_Wall_Corner_In": 7,
+    "Canyon_Wall_Corner_Out": 7,
+    "Canyon_Wall_End": 3,
+    "Canyon_Wall_Straight_A": 25,
+    "Canyon_Wall_Straight_B": 25,
+    "Cave_Mouth_Rock": 1,
+    "Cliff_Low_A": 14,
+    "Cliff_Low_B": 9,
+    "Dead_Shrub_A": 14,
+    "Dead_Shrub_B": 14,
+    "Drone_Log_Terminal": 1,
+    "Drone_Wreck_A": 5,
+    "Floodlight_Post": 1,
+    "Ground_Patch_A": 11,
+    "Ground_Patch_C": 11,
+    "Hive_Egg_Cluster": 3,
+    "Pebbles_Cluster": 32,
+    "Power_Cell": 1,
+    "Ramp_Rock_8m": 4,
+    "Rock_Small_A": 25,
+    "Rock_Small_B": 23,
+    "Rock_Small_C": 11,
+    "Scrap_Windchime": 3,
+    "Spore_Vent": 5
+   },
+   "navBounds": {
+    "centre": [
+     130,
+     444
+    ],
+    "halfExtents": [
+     85,
+     80
+    ]
+   },
+   "pathSRange": [
+    760,
+    900
+   ]
+  },
+  {
+   "id": "A5",
+   "name": "Chasm Rim",
+   "centre": [
+    116.9,
+    703.2
+   ],
+   "size": [
+    160,
+    100
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 6,
+   "rimHeightM": 10,
+   "outline": [
+    [
+     201.3,
+     703.2
+    ],
+    [
+     197.6,
+     716.7
+    ],
+    [
+     188.1,
+     728.9
+    ],
+    [
+     171.6,
+     737.4
+    ],
+    [
+     156.1,
+     745.6
+    ],
+    [
+     138.1,
+     752.7
+    ],
+    [
+     116.9,
+     755.0
+    ],
+    [
+     97.4,
+     748.7
+    ],
+    [
+     78.5,
+     744.8
+    ],
+    [
+     57.6,
+     740.2
+    ],
+    [
+     50.8,
+     727.1
+    ],
+    [
+     38.2,
+     716.4
+    ],
+    [
+     38.5,
+     703.2
+    ],
+    [
+     38.3,
+     690.0
+    ],
+    [
+     44.6,
+     677.1
+    ],
+    [
+     59.8,
+     667.5
+    ],
+    [
+     77.4,
+     660.5
+    ],
+    [
+     96.6,
+     655.9
+    ],
+    [
+     116.9,
+     652.5
+    ],
+    [
+     137.9,
+     654.2
+    ],
+    [
+     156.5,
+     660.4
+    ],
+    [
+     173.2,
+     668.0
+    ],
+    [
+     186.5,
+     678.1
+    ],
+    [
+     191.9,
+     690.6
+    ]
+   ],
+   "mood": "Wind at full strength, amber-violet last light, dust streaming over the edge; the chasm breathes cold mist; tension and scale.",
+   "memorable": "The south rim of a 34 m wide, 60 m deep chasm: the broken bridge stands as two cyan-lit anchor towers with torn cables over the gap; the Power_Pylon (socket for 2 cells) stands 15 m from the edge.",
+   "lightSources": "Power_Pylon (dark until powered, then Glow_Cyan beam 50 m up), 2 Bridge_Anchor_Tower lamps, 3 Floodlight_Post along the rim, mist glow from the depths, sparking cable ends of the broken bridge.",
+   "boundaries": "South and west: layered Canyon_Wall and mesas; east: Chasm_Edge to the east-running gorge; north: the chasm itself with a finished floor (Chasm_Floor_Tile, mist) and the far rim 34 m away. No void: the chasm bottom is lit terrain under mist.",
+   "livingWorld": "4 Critter_Skitter on the rim (flee), 2 Critter_Flyer flocks (12) soaring along the chasm, 6 Critter_Floater lifted by the updraft, mist plumes, loose stones falling into the depths, deep wind roar.",
+   "dressing": {
+    "Alien_Grass_A": 4,
+    "Bones_Small": 3,
+    "Bridge_Anchor_Tower": 1,
+    "Bridge_Broken_End_L": 1,
+    "Bridge_Metal_Span_8m": 5,
+    "Canyon_Boulder_Large": 4,
+    "Canyon_Ledge_Spitter": 5,
+    "Canyon_Pillar_Short": 6,
+    "Canyon_Pillar_Tall": 8,
+    "Canyon_Wall_Corner_In": 6,
+    "Canyon_Wall_Corner_Out": 6,
+    "Canyon_Wall_End": 3,
+    "Canyon_Wall_Straight_A": 20,
+    "Canyon_Wall_Straight_B": 20,
+    "Chasm_Edge_Corner": 4,
+    "Chasm_Edge_Straight": 16,
+    "Chasm_Floor_Tile_32": 14,
+    "Checkpoint_Workbench": 1,
+    "Cliff_Low_A": 10,
+    "Dead_Shrub_A": 10,
+    "Dead_Shrub_B": 10,
+    "Debris_Scrap_A": 6,
+    "Debris_Scrap_B": 6,
+    "Floodlight_Post": 3,
+    "Ground_Patch_A": 8,
+    "Ground_Patch_B": 8,
+    "Pebbles_Cluster": 24,
+    "Power_Pylon": 1,
+    "Rock_Small_A": 22,
+    "Rock_Small_B": 20,
+    "Rock_Small_C": 10,
+    "Rope_Bridge_Hanging_8m": 2,
+    "Scrap_Windchime": 3,
+    "Supply_Crate": 4,
+    "Wreck_Cable_Pile": 4,
+    "Wreck_Panel_B": 6
+   },
+   "navBounds": {
+    "centre": [
+     120,
+     673
+    ],
+    "halfExtents": [
+     95,
+     95
+    ]
+   },
+   "pathSRange": [
+    1130,
+    1280
+   ]
+  },
+  {
+   "id": "A6",
+   "name": "Far Rim Flats",
+   "centre": [
+    13.2,
+    840.3
+   ],
+   "size": [
+    170,
+    120
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": 6,
+   "rimHeightM": 11,
+   "outline": [
+    [
+     102.1,
+     840.3
+    ],
+    [
+     93.8,
+     855.5
+    ],
+    [
+     89.4,
+     871.3
+    ],
+    [
+     76.6,
+     885.0
+    ],
+    [
+     54.7,
+     891.1
+    ],
+    [
+     35.9,
+     900.1
+    ],
+    [
+     13.2,
+     899.1
+    ],
+    [
+     -7.9,
+     895.9
+    ],
+    [
+     -28.5,
+     891.3
+    ],
+    [
+     -48.7,
+     884.0
+    ],
+    [
+     -57.3,
+     869.0
+    ],
+    [
+     -70.5,
+     856.1
+    ],
+    [
+     -70.3,
+     840.3
+    ],
+    [
+     -65.6,
+     825.4
+    ],
+    [
+     -59.8,
+     810.6
+    ],
+    [
+     -46.1,
+     798.5
+    ],
+    [
+     -29.1,
+     788.6
+    ],
+    [
+     -9.8,
+     779.7
+    ],
+    [
+     13.2,
+     777.3
+    ],
+    [
+     34.5,
+     784.2
+    ],
+    [
+     58.2,
+     785.3
+    ],
+    [
+     74.1,
+     797.3
+    ],
+    [
+     90.9,
+     808.6
+    ],
+    [
+     98.4,
+     824.2
+    ]
+   ],
+   "mood": "Deep blue shade under red-gold wall tops, wind lighter, a strange hush after the bridge; Lyra's footprints give the quiet a purpose.",
+   "memorable": "The north rim flats after the bridge: a wide dusty plateau where fresh boot prints begin at the bridge end and wind east through rock gardens; the Whisper Arch (Rock_Arch with wind chimes) sings the loudest here.",
+   "lightSources": "Bridge_Anchor_Tower lamps behind, Glow_Cyan from Lyra's dropped flare stub, 3 Floodlight_Post on the old survey line, sun-struck wall tops, 2 Spore_Vent glints.",
+   "boundaries": "North and east: Canyon_Wall with Spitter ledges 55-75 m off the line; west: Chasm_Edge and a mesa shoulder; south: the chasm. The plateau narrows only gradually toward A7, always 60+ m wide.",
+   "livingWorld": "6 Critter_Skitter, 2 Critter_Flyer flocks (8) gliding along the gorge, 10 Critter_Floater, dust ribbons erasing and revealing footprints, windchime whispers, distant Titan bellow far east (once).",
+   "dressing": {
+    "Alien_Grass_A": 4,
+    "Bones_Small": 5,
+    "Bridge_Anchor_Tower": 1,
+    "Bridge_Broken_End_R": 1,
+    "Canyon_Boulder_Large": 8,
+    "Canyon_Ledge_Spitter": 8,
+    "Canyon_Pillar_Short": 13,
+    "Canyon_Pillar_Tall": 21,
+    "Canyon_Wall_Corner_In": 8,
+    "Canyon_Wall_Corner_Out": 8,
+    "Canyon_Wall_End": 4,
+    "Canyon_Wall_Straight_A": 29,
+    "Canyon_Wall_Straight_B": 29,
+    "Chasm_Edge_Corner": 3,
+    "Chasm_Edge_Straight": 10,
+    "Chasm_Floor_Tile_32": 10,
+    "Cliff_Low_A": 16,
+    "Dead_Shrub_A": 16,
+    "Dead_Shrub_B": 16,
+    "Debris_Scrap_A": 5,
+    "Floodlight_Post": 4,
+    "Footprint_Pair": 105,
+    "Ground_Patch_A": 10,
+    "Ground_Patch_C": 10,
+    "Pebbles_Cluster": 34,
+    "Ramp_Rock_8m": 3,
+    "Rock_Arch": 1,
+    "Rock_Small_A": 29,
+    "Rock_Small_B": 26,
+    "Rock_Small_C": 13,
+    "Scrap_Windchime": 10,
+    "Spore_Vent": 3
+   },
+   "navBounds": {
+    "centre": [
+     -2,
+     930
+    ],
+    "halfExtents": [
+     115,
+     165
+    ]
+   },
+   "pathSRange": [
+    1340,
+    1480
+   ]
+  },
+  {
+   "id": "A7",
+   "name": "Dead-End Amphitheatre",
+   "centre": [
+    129.6,
+    1169.1
+   ],
+   "size": [
+    140,
+    130
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": -3,
+   "rimHeightM": 8,
+   "outline": [
+    [
+     201.4,
+     1169.1
+    ],
+    [
+     200.5,
+     1186.7
+    ],
+    [
+     186.7,
+     1199.7
+    ],
+    [
+     181.7,
+     1217.5
+    ],
+    [
+     165.9,
+     1227.6
+    ],
+    [
+     146.8,
+     1228.5
+    ],
+    [
+     129.6,
+     1236.5
+    ],
+    [
+     110.8,
+     1234.2
+    ],
+    [
+     95.9,
+     1223.3
+    ],
+    [
+     77.3,
+     1217.7
+    ],
+    [
+     70.0,
+     1201.1
+    ],
+    [
+     62.4,
+     1185.8
+    ],
+    [
+     58.3,
+     1169.1
+    ],
+    [
+     60.4,
+     1151.9
+    ],
+    [
+     67.2,
+     1135.6
+    ],
+    [
+     81.4,
+     1124.4
+    ],
+    [
+     94.7,
+     1112.9
+    ],
+    [
+     112.3,
+     1109.0
+    ],
+    [
+     129.6,
+     1105.9
+    ],
+    [
+     147.7,
+     1106.4
+    ],
+    [
+     162.8,
+     1115.7
+    ],
+    [
+     178.2,
+     1124.0
+    ],
+    [
+     192.5,
+     1135.4
+    ],
+    [
+     194.6,
+     1152.9
+    ]
+   ],
+   "mood": "Dim blood-orange glow trapped in a bowl of rock, shadows pooled, wind muffled; the whisper turns into a heartbeat-like thump from the north wall.",
+   "memorable": "A horseshoe amphitheatre ringed by ledges: the footprints walk straight to a sheer blocking wall (Titan_Breach_Wall) and stop. Behind the wall the nest glows through the cracks.",
+   "lightSources": "Glow_Orange seams in the Titan_Breach_Wall (cracks pulsing), 2 Hive_Egg_Cluster glows, 4 Floodlight_Post marking the old survey end, Glow_Green drips, lights flicker when the heartbeat thumps.",
+   "boundaries": "A closed horseshoe of Canyon_Wall (28 m) with 6 Spitter ledges around the rim, entered through the wide south mouth (60 m); the north wall is Titan_Breach_Wall (intact). The bowl is 110 m across so the ambush can be kited.",
+   "livingWorld": "Wind stops (silence is the tell), 3 Critter_Skitter flee north, 1 Critter_Flyer flock (6) leaves the amphitheatre as the player enters, 6 Critter_Floater, dust trembling with each thump, small stones dancing.",
+   "dressing": {
+    "Bones_Small": 15,
+    "Burrow_Mound": 13,
+    "Canyon_Boulder_Large": 10,
+    "Canyon_Ledge_Spitter": 9,
+    "Canyon_Pillar_Short": 10,
+    "Canyon_Pillar_Tall": 10,
+    "Canyon_Wall_Corner_In": 10,
+    "Canyon_Wall_Corner_Out": 10,
+    "Canyon_Wall_End": 3,
+    "Canyon_Wall_Straight_A": 28,
+    "Canyon_Wall_Straight_B": 28,
+    "Cliff_Low_A": 13,
+    "Cliff_Low_B": 8,
+    "Dead_Shrub_A": 10,
+    "Dead_Shrub_B": 10,
+    "Floodlight_Post": 5,
+    "Footprint_Pair": 40,
+    "Ground_Patch_A": 8,
+    "Ground_Patch_C": 8,
+    "Hive_Egg_Cluster": 6,
+    "Hive_Tendrils": 8,
+    "Pebbles_Cluster": 30,
+    "Ramp_Rock_8m": 2,
+    "Rock_Small_A": 25,
+    "Rock_Small_B": 23,
+    "Rock_Small_C": 13,
+    "Scrap_Windchime": 4,
+    "Titan_Breach_Wall_Intact": 1
+   },
+   "navBounds": {
+    "centre": [
+     130,
+     1171
+    ],
+    "halfExtents": [
+     85,
+     80
+    ]
+   },
+   "pathSRange": [
+    1810,
+    1930
+   ]
+  },
+  {
+   "id": "A8",
+   "name": "Brood Titan Arena",
+   "centre": [
+    134.0,
+    1328.1
+   ],
+   "size": [
+    130,
+    120
+   ],
+   "shape": "blob (ellipse with +-6% radial jitter)",
+   "rotationDeg": 0,
+   "groundHeightM": -6,
+   "rimHeightM": 8,
+   "outline": [
+    [
+     197.0,
+     1328.1
+    ],
+    [
+     197.4,
+     1343.8
+    ],
+    [
+     193.5,
+     1359.8
+    ],
+    [
+     180.8,
+     1371.3
+    ],
+    [
+     166.4,
+     1380.0
+    ],
+    [
+     150.4,
+     1384.7
+    ],
+    [
+     134.0,
+     1385.5
+    ],
+    [
+     116.2,
+     1389.5
+    ],
+    [
+     100.5,
+     1381.6
+    ],
+    [
+     89.4,
+     1369.3
+    ],
+    [
+     77.1,
+     1358.4
+    ],
+    [
+     69.6,
+     1344.0
+    ],
+    [
+     65.8,
+     1328.1
+    ],
+    [
+     72.9,
+     1313.0
+    ],
+    [
+     79.0,
+     1298.8
+    ],
+    [
+     89.8,
+     1287.3
+    ],
+    [
+     101.1,
+     1275.6
+    ],
+    [
+     116.3,
+     1267.2
+    ],
+    [
+     134.0,
+     1266.4
+    ],
+    [
+     150.1,
+     1272.7
+    ],
+    [
+     166.0,
+     1276.9
+    ],
+    [
+     177.6,
+     1287.8
+    ],
+    [
+     188.0,
+     1299.3
+    ],
+    [
+     196.7,
+     1312.6
+    ]
+   ],
+   "mood": "Red-orange hive glow under torn rock, dust haze lit from below, heavy and loud; the whisper becomes a roar.",
+   "memorable": "The Titan's nest bowl (see BOSS ARENA): a 100 m wide oval with a hive-flesh floor in the centre, broken breach wall to the south, wrecked drone hulls and rock pillars for cover, an exit ramp climbing north-east.",
+   "lightSources": "Glow_Orange/Glow_Green hive seams, 6 Hive_Egg_Cluster pulsing, Hive_Pod_Tall glow, Glow_Weak on the Titan's weak spots, 4 Floodlight_Post on the pillar tops (cover markers), ember glints.",
+   "boundaries": "Closed oval of Canyon_Wall 18-28 m high all round except the breach (south) and the exit ramp (north-east, locked until the Titan dies); rim shelves above with finished rock; nothing but terrain beyond.",
+   "livingWorld": "Crawlers spill from burrows, small Critter_Skitter flee at the start, Critter_Flyer flock above the rim panics, dust and egg-sac spores drift, nest breathing audio.",
+   "dressing": {
+    "Bones_Small": 24,
+    "Burrow_Mound": 9,
+    "Canyon_Boulder_Large": 9,
+    "Canyon_Pillar_Tall": 9,
+    "Canyon_Wall_Corner_In": 9,
+    "Canyon_Wall_Corner_Out": 9,
+    "Canyon_Wall_End": 2,
+    "Canyon_Wall_Straight_A": 28,
+    "Canyon_Wall_Straight_B": 28,
+    "Checkpoint_Workbench": 1,
+    "Cliff_Low_A": 9,
+    "Drone_Wreck_A": 4,
+    "Drone_Wreck_B": 2,
+    "Floodlight_Post": 4,
+    "Ground_Patch_A": 7,
+    "Ground_Patch_C": 7,
+    "Hive_Egg_Cluster": 11,
+    "Hive_Pod_Tall": 4,
+    "Hive_Tendrils": 11,
+    "Pebbles_Cluster": 20,
+    "Plateau_Rock_8x8": 4,
+    "Ramp_Rock_8m": 3,
+    "Rock_Small_A": 15,
+    "Rock_Small_B": 13,
+    "Rock_Small_C": 9,
+    "Spore_Vent": 3,
+    "Titan_Breach_Wall_Broken": 1
+   },
+   "navBounds": {
+    "centre": [
+     132,
+     1328
+    ],
+    "halfExtents": [
+     80,
+     75
+    ]
+   },
+   "pathSRange": [
+    1980,
+    2090
+   ]
+  }
+ ],
+ "navGrids": [
+  {
+   "area": "A1",
+   "centre": [
+    -12,
+    56
+   ],
+   "halfExtents": [
+    90,
+    75
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A2",
+   "centre": [
+    -171,
+    157
+   ],
+   "halfExtents": [
+    95,
+    80
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A3",
+   "centre": [
+    -147,
+    377
+   ],
+   "halfExtents": [
+    115,
+    85
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A4",
+   "centre": [
+    130,
+    444
+   ],
+   "halfExtents": [
+    85,
+    80
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A5",
+   "centre": [
+    120,
+    673
+   ],
+   "halfExtents": [
+    95,
+    95
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A6",
+   "centre": [
+    -2,
+    930
+   ],
+   "halfExtents": [
+    115,
+    165
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A7",
+   "centre": [
+    130,
+    1171
+   ],
+   "halfExtents": [
+    85,
+    80
+   ],
+   "cellSizeSuggestion": 2.0
+  },
+  {
+   "area": "A8",
+   "centre": [
+    132,
+    1328
+   ],
+   "halfExtents": [
+    80,
+    75
+   ],
+   "cellSizeSuggestion": 2.0
+  }
+ ],
+ "playableRegion": {
+  "rule": "union of: area outlines, 50 m capsule around mainPath.polyline, branch capsules (radius per branch). Invisible colliders on the union boundary, rock/wall/fog dressing visible within 8 m outside; backdrop continues >= 60 m beyond.",
+  "mainCapsuleRadiusM": 50,
+  "branchCapsuleRadiiM": {
+   "B1": 22,
+   "R1": 26,
+   "B2": 22,
+   "B3": 22,
+   "B4": 24,
+   "L1": 24
+  }
+ },
+ "branches": [
+  {
+   "id": "B1",
+   "name": "Chime Gallery",
+   "area": "A2",
+   "polyline": [
+    [
+     -122.2,
+     166.0
+    ],
+    [
+     -144.7,
+     127.5
+    ],
+    [
+     -175.4,
+     99.7
+    ],
+    [
+     -254.5,
+     126.6
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Ember_Orb + 1 Scrap cache",
+   "note": "A side alcove of Scrap_Windchime strings that sing in unison; the Ember glows at the end between pillars.",
+   "startPathS": 230
+  },
+  {
+   "id": "R1",
+   "name": "Hollow Wind Cave (required)",
+   "area": "A4",
+   "polyline": [
+    [
+     100.0,
+     432.8
+    ],
+    [
+     123.2,
+     402.3
+    ],
+    [
+     156.8,
+     393.9
+    ],
+    [
+     190.5,
+     375.2
+    ]
+   ],
+   "capsuleRadiusM": 26,
+   "reward": "Power Cell 2 (REQUIRED for the bridge) + Ember_Orb optional",
+   "note": "Wide cave mouth (14 m) in the south wall, a 60 m wide nest chamber, E7 Hollow Wind Nest inside; not a corridor, the chamber has room to roll.",
+   "startPathS": 800
+  },
+  {
+   "id": "B2",
+   "name": "Shelf Aerie",
+   "area": "A3",
+   "polyline": [
+    [
+     -135.0,
+     387.8
+    ],
+    [
+     -116.9,
+     345.4
+    ],
+    [
+     -92.3,
+     322.6
+    ],
+    [
+     -63.5,
+     304.6
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Memory_Shard 3 (Lyra) + 2 Scrap caches",
+   "note": "Climb a ramp onto the +6 ledge east of the shelf where Spitters nest; the shard glows beside a dead drone pilot's seat. 3 hidden Spitters guard it.",
+   "startPathS": 510
+  },
+  {
+   "id": "B3",
+   "name": "Old Rope Bridge",
+   "area": "A5",
+   "polyline": [
+    [
+     106.2,
+     700.1
+    ],
+    [
+     117.0,
+     649.2
+    ],
+    [
+     133.4,
+     601.4
+    ],
+    [
+     88.4,
+     590.7
+    ]
+   ],
+   "capsuleRadiusM": 22,
+   "reward": "Ember_Orb + 3 Scrap caches",
+   "note": "Along the rim's south wall to the ruins of the original rope bridge hanging down the cliff; a stash of survey supplies.",
+   "startPathS": 1215
+  },
+  {
+   "id": "B4",
+   "name": "Lyra's Camp",
+   "area": "A6",
+   "polyline": [
+    [
+     -64.4,
+     950.3
+    ],
+    [
+     -102.5,
+     969.7
+    ],
+    [
+     -106.8,
+     1044.7
+    ],
+    [
+     -106.0,
+     1082.3
+    ]
+   ],
+   "capsuleRadiusM": 24,
+   "reward": "Memory_Shard 4 (Lyra) + Ember_Orb",
+   "note": "Where the prints split: a little windbreak camp (bedroll, flare stub, tin cup, still warm). Cover: 'she is a day ahead'. 6 hidden Crawlers guard it.",
+   "startPathS": 1560
+  }
+ ],
+ "optionalLoop": {
+  "id": "L1",
+  "name": "Windward Shelf Loop (optional)",
+  "polyline": [
+   [
+    -211.5,
+    220.3
+   ],
+   [
+    -302.9,
+    253.8
+   ],
+   [
+    -350.7,
+    328.3
+   ],
+   [
+    -270.2,
+    475.9
+   ],
+   [
+    -106.2,
+    505.1
+   ],
+   [
+    -49.2,
+    411.7
+   ]
+  ],
+  "capsuleRadiusM": 24,
+  "startPathS": 340,
+  "rejoinPathS": 640,
+  "reward": "2 Ember_Orb + 1 Scrap cache + Pillar Vista",
+  "note": "Optional detour along the high ledge west of A2/A3 (behind the canyon wall), rejoining at the Boneyard exit; lookout over the whole floor. No encounters (enemies leash)."
+ },
+ "secrets": [
+  {
+   "id": "S1",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    -254.5,
+    126.6
+   ],
+   "branch": "B1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S2",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    -175.4,
+    99.7
+   ],
+   "branch": "B1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S3",
+   "type": "power_cell",
+   "piece": "Power_Cell 2",
+   "pos": [
+    190.5,
+    375.2
+   ],
+   "branch": "R1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S4",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    156.8,
+    393.9
+   ],
+   "branch": "R1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S5",
+   "type": "memory_shard",
+   "piece": "Memory_Shard 3",
+   "pos": [
+    -63.5,
+    304.6
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S6",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    -92.3,
+    322.6
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S7",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    -116.9,
+    345.4
+   ],
+   "branch": "B2",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S8",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    88.4,
+    590.7
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S9",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    133.4,
+    601.4
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S10",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    117.0,
+    649.2
+   ],
+   "branch": "B3",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S11",
+   "type": "memory_shard",
+   "piece": "Memory_Shard 4",
+   "pos": [
+    -106.0,
+    1082.3
+   ],
+   "branch": "B4",
+   "guardCrawlers": 6
+  },
+  {
+   "id": "S12",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    -106.8,
+    1044.7
+   ],
+   "branch": "B4",
+   "guardCrawlers": 6
+  },
+  {
+   "id": "S13",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    -350.7,
+    328.3
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S14",
+   "type": "ember",
+   "piece": "Ember_Orb",
+   "pos": [
+    -106.2,
+    505.1
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  },
+  {
+   "id": "S15",
+   "type": "scrap_cache",
+   "piece": "Scrap cache",
+   "pos": [
+    -270.2,
+    475.9
+   ],
+   "branch": "L1",
+   "guardCrawlers": 0
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "CP0",
+   "name": "CP0 Start workbench",
+   "pos": [
+    -4.1,
+    35.7
+   ],
+   "pathS": 35,
+   "area": "A1"
+  },
+  {
+   "id": "CP1",
+   "name": "CP1 Boneyard exit",
+   "pos": [
+    -44.8,
+    403.8
+   ],
+   "pathS": 640,
+   "area": "A3"
+  },
+  {
+   "id": "CP2",
+   "name": "CP2 Pylon rim",
+   "pos": [
+    103.2,
+    668.1
+   ],
+   "pathS": 1212,
+   "area": "A5"
+  },
+  {
+   "id": "CP3",
+   "name": "CP3 Breach threshold",
+   "pos": [
+    130.1,
+    1275.1
+   ],
+   "pathS": 1984,
+   "area": "A8"
+  }
+ ],
+ "encounters": [
+  {
+   "id": "E1",
+   "name": "Gap Greeting",
+   "area": "A1",
+   "pathS": 75,
+   "trigger": [
+    -9.1,
+    71.2
+   ],
+   "triggerRadius": 16,
+   "enemy": "Crawler",
+   "enemyMix": {
+    "Crawler": 8
+   },
+   "count": 8,
+   "spawns": [
+    {
+     "kind": "rim_drop",
+     "enemy": "Crawler",
+     "pos": [
+      2.5,
+      103.1
+     ],
+     "count": 4
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Crawler",
+     "pos": [
+      -27.1,
+      102.4
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "shoot warm-up after the gap: 8 Crawlers slide down the wall talus; quiet after, the plaza walk."
+  },
+  {
+   "id": "E2",
+   "name": "First Spit",
+   "area": "A2",
+   "pathS": 240,
+   "trigger": [
+    -132.1,
+    167.9
+   ],
+   "triggerRadius": 18,
+   "enemy": "Spitter+Crawler",
+   "enemyMix": {
+    "Spitter": 2,
+    "Crawler": 8
+   },
+   "count": 10,
+   "spawns": [
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      -169.7,
+      181.6
+     ],
+     "count": 1
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      -166.5,
+      143.8
+     ],
+     "count": 1
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      -144.1,
+      188.7
+     ],
+     "count": 3
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      -141.0,
+      143.5
+     ],
+     "count": 3
+    },
+    {
+     "kind": "wreck",
+     "enemy": "Crawler",
+     "pos": [
+      -117.1,
+      141.9
+     ],
+     "count": 2
+    }
+   ],
+   "pacing": "Spitter tutorial: 2 Spitters on the ledge, kite behind pillars, crawlers keep the player moving."
+  },
+  {
+   "id": "E3",
+   "name": "Whisper Gallery",
+   "area": "A2",
+   "pathS": 330,
+   "trigger": [
+    -204.7,
+    212.9
+   ],
+   "triggerRadius": 18,
+   "enemy": "Spitter+Crawler",
+   "enemyMix": {
+    "Spitter": 4,
+    "Crawler": 8
+   },
+   "count": 12,
+   "spawns": [
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      -165.2,
+      227.3
+     ],
+     "count": 2
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      -219.7,
+      232
+     ],
+     "count": 2
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      -225.4,
+      205.4
+     ],
+     "count": 4
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      -182.2,
+      199.9
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "4 Spitters on two ledges plus 8 Crawlers; use the pillar gallery as cover, break line of sight to stop the acid."
+  },
+  {
+   "id": "E4",
+   "name": "Drone Wake",
+   "area": "A3",
+   "pathS": 470,
+   "trigger": [
+    -193.9,
+    337.4
+   ],
+   "triggerRadius": 18,
+   "enemy": "Burrower+Spitter+Crawler",
+   "enemyMix": {
+    "Burrower": 3,
+    "Spitter": 4,
+    "Crawler": 6
+   },
+   "count": 13,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      -190.1,
+      359.1
+     ],
+     "count": 3
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      -228.5,
+      357.4
+     ],
+     "count": 2
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      -226.8,
+      318.4
+     ],
+     "count": 2
+    },
+    {
+     "kind": "wreck",
+     "enemy": "Crawler",
+     "pos": [
+      -193.9,
+      307.4
+     ],
+     "count": 6
+    }
+   ],
+   "pacing": "first Burrower surprise in the wreck field: 3 ground eruptions, ledges shell from above; wave of 6 crawlers from under hulls."
+  },
+  {
+   "id": "E5",
+   "name": "Carrier Guard",
+   "area": "A3",
+   "pathS": 565,
+   "trigger": [
+    -118.4,
+    380.7
+   ],
+   "triggerRadius": 20,
+   "enemy": "Burrower+Spitter+Crawler",
+   "enemyMix": {
+    "Burrower": 2,
+    "Spitter": 4,
+    "Crawler": 10
+   },
+   "count": 16,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      -118.4,
+      404.7
+     ],
+     "count": 2
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      -154.8,
+      401.7
+     ],
+     "count": 2
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      -156.0,
+      367.0
+     ],
+     "count": 2
+    },
+    {
+     "kind": "wreck",
+     "enemy": "Crawler",
+     "pos": [
+      -128.0,
+      354.4
+     ],
+     "count": 5
+    },
+    {
+     "kind": "wreck",
+     "enemy": "Crawler",
+     "pos": [
+      -95.9,
+      367.7
+     ],
+     "count": 5
+    }
+   ],
+   "pacing": "fires when Power Cell 1 is lifted: 16 mixed enemies in 2 waves (8+8, 6 s apart); CP1 right after."
+  },
+  {
+   "id": "E6",
+   "name": "Flat Ambush",
+   "area": "A4",
+   "pathS": 760,
+   "trigger": [
+    61.3,
+    436.0
+   ],
+   "triggerRadius": 20,
+   "enemy": "Burrower+Crawler",
+   "enemyMix": {
+    "Burrower": 5,
+    "Crawler": 8
+   },
+   "count": 13,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      72.3,
+      455.1
+     ],
+     "count": 3
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      50,
+      427.1
+     ],
+     "count": 2
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      50,
+      462.0
+     ],
+     "count": 4
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      76.3,
+      410.0
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "sand puffs warn the sharp-eyed; 5 Burrowers erupt under the player's feet; open plain to kite."
+  },
+  {
+   "id": "E7",
+   "name": "Hollow Wind Nest",
+   "area": "A4",
+   "pathS": 830,
+   "trigger": [
+    148.4,
+    408.7
+   ],
+   "triggerRadius": 18,
+   "enemy": "Burrower+Crawler",
+   "enemyMix": {
+    "Burrower": 8,
+    "Crawler": 10
+   },
+   "count": 18,
+   "spawns": [
+    {
+     "kind": "cave_mouth",
+     "enemy": "Burrower",
+     "pos": [
+      122.4,
+      408.7
+     ],
+     "count": 4
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      141.6,
+      427.5
+     ],
+     "count": 4
+    },
+    {
+     "kind": "cave_mouth",
+     "enemy": "Crawler",
+     "pos": [
+      127.6,
+      396.7
+     ],
+     "count": 5
+    },
+    {
+     "kind": "cave_mouth",
+     "enemy": "Crawler",
+     "pos": [
+      127.6,
+      420.7
+     ],
+     "count": 5
+    }
+   ],
+   "pacing": "inside the cave pocket guarding Power Cell 2: 18 enemies (10+8), dead end is wide (60 m) so the player can roll out."
+  },
+  {
+   "id": "E8",
+   "name": "Open Ground",
+   "area": "A4",
+   "pathS": 880,
+   "trigger": [
+    168.7,
+    473.5
+   ],
+   "triggerRadius": 22,
+   "enemy": "Burrower+Spitter+Crawler",
+   "enemyMix": {
+    "Burrower": 6,
+    "Spitter": 4,
+    "Crawler": 8
+   },
+   "count": 18,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      176.9,
+      496.1
+     ],
+     "count": 3
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      159.8,
+      449.1
+     ],
+     "count": 3
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      146.7,
+      511.6
+     ],
+     "count": 2
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      190.7,
+      511.6
+     ],
+     "count": 2
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      192.9,
+      459.5
+     ],
+     "count": 4
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      139.2,
+      468.3
+     ],
+     "count": 4
+    }
+   ],
+   "pacing": "the biggest flat fight: 6 Burrowers, 4 Spitters on the south ledges, 8 Crawlers; full 130 m kiting before the climb."
+  },
+  {
+   "id": "E9",
+   "name": "Rim Guard",
+   "area": "A5",
+   "pathS": 1160,
+   "trigger": [
+    160.2,
+    689.9
+   ],
+   "triggerRadius": 20,
+   "enemy": "Spitter+Crawler",
+   "enemyMix": {
+    "Spitter": 6,
+    "Crawler": 12
+   },
+   "count": 18,
+   "spawns": [
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      160.2,
+      731.9
+     ],
+     "count": 3
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      125.6,
+      709.9
+     ],
+     "count": 3
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Crawler",
+     "pos": [
+      192.1,
+      701.5
+     ],
+     "count": 6
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Crawler",
+     "pos": [
+      192.1,
+      678.3
+     ],
+     "count": 6
+    }
+   ],
+   "pacing": "first sight of the pylon: 6 Spitters on the rim ledges, 12 Crawlers; clear the rim so the player can work the Pylon in peace."
+  },
+  {
+   "id": "E10",
+   "name": "Power Up",
+   "area": "A5",
+   "pathS": 1255,
+   "trigger": [
+    74.1,
+    719.4
+   ],
+   "triggerRadius": 22,
+   "enemy": "Burrower+Crawler",
+   "enemyMix": {
+    "Burrower": 4,
+    "Crawler": 20
+   },
+   "count": 24,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      49.9,
+      733.4
+     ],
+     "count": 2
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      49.9,
+      705.4
+     ],
+     "count": 2
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Crawler",
+     "pos": [
+      92.1,
+      750.6
+     ],
+     "count": 6
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Crawler",
+     "pos": [
+      55.1,
+      752.3
+     ],
+     "count": 7
+    },
+    {
+     "kind": "wreck",
+     "enemy": "Crawler",
+     "pos": [
+      101.8,
+      703.4
+     ],
+     "count": 7
+    }
+   ],
+   "pacing": "HOLD 30 s while the bridge powers (progress bar at the Pylon): 24 attackers in 3 waves (8+8+8), the Pylon beam draws them; CP2 beside."
+  },
+  {
+   "id": "E11",
+   "name": "Far Rim",
+   "area": "A6",
+   "pathS": 1455,
+   "trigger": [
+    -22.8,
+    873.0
+   ],
+   "triggerRadius": 20,
+   "enemy": "Spitter+Crawler",
+   "enemyMix": {
+    "Spitter": 6,
+    "Crawler": 10
+   },
+   "count": 16,
+   "spawns": [
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      -0.8,
+      911.1
+     ],
+     "count": 3
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      -44.8,
+      911.1
+     ],
+     "count": 3
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      -47.2,
+      864.1
+     ],
+     "count": 5
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Crawler",
+     "pos": [
+      1.4,
+      859.0
+     ],
+     "count": 5
+    }
+   ],
+   "pacing": "immediately past the bridge: Spitters on the north ledges, 10 Crawlers; the footprints begin after it is quiet."
+  },
+  {
+   "id": "E12",
+   "name": "Rock Garden",
+   "area": "A7",
+   "pathS": 1830,
+   "trigger": [
+    111.7,
+    1133.3
+   ],
+   "triggerRadius": 20,
+   "enemy": "Burrower+Spitter+Crawler",
+   "enemyMix": {
+    "Burrower": 4,
+    "Spitter": 4,
+    "Crawler": 10
+   },
+   "count": 18,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      111.7,
+      1157.3
+     ],
+     "count": 4
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      149.8,
+      1155.3
+     ],
+     "count": 2
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      73.6,
+      1155.3
+     ],
+     "count": 2
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Crawler",
+     "pos": [
+      105.1,
+      1170.7
+     ],
+     "count": 5
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Crawler",
+     "pos": [
+      98.7,
+      1097.6
+     ],
+     "count": 5
+    }
+   ],
+   "pacing": "in the amphitheatre mouth, following the prints: 18 enemies; the lure is that everything seems to point at the dead end."
+  },
+  {
+   "id": "E13",
+   "name": "Dead-End Ambush",
+   "area": "A7",
+   "pathS": 1945,
+   "trigger": [
+    112.0,
+    1241.8
+   ],
+   "triggerRadius": 24,
+   "enemy": "Burrower+Spitter+Crawler",
+   "enemyMix": {
+    "Burrower": 8,
+    "Spitter": 6,
+    "Crawler": 14
+   },
+   "count": 28,
+   "spawns": [
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      131.9,
+      1246
+     ],
+     "count": 4
+    },
+    {
+     "kind": "burrow",
+     "enemy": "Burrower",
+     "pos": [
+      87.6,
+      1232.9
+     ],
+     "count": 4
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      155.2,
+      1246
+     ],
+     "count": 2
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      112.0,
+      1246
+     ],
+     "count": 2
+    },
+    {
+     "kind": "ledge",
+     "enemy": "Spitter",
+     "pos": [
+      68.8,
+      1246
+     ],
+     "count": 2
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Crawler",
+     "pos": [
+      143.2,
+      1223.8
+     ],
+     "count": 7
+    },
+    {
+     "kind": "rim_drop",
+     "enemy": "Crawler",
+     "pos": [
+      94.0,
+      1246
+     ],
+     "count": 7
+    }
+   ],
+   "pacing": "the prints stop at the wall: 28 enemies in 2 waves (14+14) close in from all sides of the bowl; the wall cracks afterwards (BOSS)."
+  }
+ ],
+ "bossEncounter": {
+  "id": "BOSS",
+  "name": "Brood Titan",
+  "area": "A8",
+  "s": 2040,
+  "off": 0,
+  "r": 40,
+  "enemy": "Brood Titan (boss) + Crawler summons",
+  "mix": {
+   "Brood Titan": 1,
+   "Crawler": "summoned 6-10 per call (phase 2-3)"
+  },
+  "pacing": "see BOSS ARENA: 3 phases, no checkpoint inside the fight; CP3 just before the breach.",
+  "trigger": [
+   140.5,
+   1331.0
+  ]
+ },
+ "landmarks": [
+  {
+   "id": "LM1",
+   "type": "pillar",
+   "name": "Gap tail cliff",
+   "pos": [
+    0,
+    35
+   ],
+   "note": "Last tall wall of Ch1's gap, seen behind the player; the whisper's first source",
+   "area": "A1"
+  },
+  {
+   "id": "LM2",
+   "type": "pillar",
+   "name": "Leaning Wind Pillar",
+   "pos": [
+    -151.4,
+    227.5
+   ],
+   "note": "Tallest pillar (30 m) leaning over the floor; light pools on its top; guide across A2",
+   "area": "A2"
+  },
+  {
+   "id": "LM3",
+   "type": "wreck",
+   "name": "Carrier strobes",
+   "pos": [
+    -182.1,
+    394.5
+   ],
+   "note": "Red/cyan strobes on the Drone_Wreck_B carrier hull, visible from the shelf climb",
+   "area": "A3"
+  },
+  {
+   "id": "LM4",
+   "type": "cave",
+   "name": "Hollow Wind Cave mouth",
+   "pos": [
+    139.4,
+    384.0
+   ],
+   "note": "Dark mouth with Glow_Green glints; the low hum draws the player",
+   "area": "A4"
+  },
+  {
+   "id": "LM5",
+   "type": "tower",
+   "name": "Bridge Anchor Towers",
+   "pos": [
+    58.0,
+    763.4
+   ],
+   "note": "Twin cyan-lit towers over the broken bridge; seen from H4",
+   "area": "A5"
+  },
+  {
+   "id": "LM6",
+   "type": "pylon",
+   "name": "Power Pylon beam",
+   "pos": [
+    51.3,
+    689.0
+   ],
+   "note": "Cyan beam rising 50 m once powered; goal of the puzzle",
+   "area": "A5"
+  },
+  {
+   "id": "LM7",
+   "type": "arch",
+   "name": "Whisper Arch",
+   "pos": [
+    -47.0,
+    921.4
+   ],
+   "note": "Rock_Arch with windchimes; the sound locates the arch before the eye does",
+   "area": "A6"
+  },
+  {
+   "id": "LM8",
+   "type": "wall",
+   "name": "Titan Wall",
+   "pos": [
+    72.0,
+    1237.0
+   ],
+   "note": "Blocking wall pulsing with orange cracks; heartbeat sound",
+   "area": "A7"
+  },
+  {
+   "id": "LM9",
+   "type": "exit",
+   "name": "Exit ramp",
+   "pos": [
+    153.3,
+    1380.8
+   ],
+   "note": "North-east ramp leading out of the nest; goal after the boss",
+   "area": "A8"
+  }
+ ],
+ "heightFeatures": [
+  {
+   "id": "H1",
+   "name": "Canyon descent (A1/A2)",
+   "pos": [
+    -61.4,
+    136.2
+   ],
+   "desc": "ramp down 0 to -5 over 60 m, 3 Ramp_Rock_8m abreast (24 m); vantage on the lip reveals the pillar floor and the first Spitter ledges",
+   "pathRange": "path s 130-200"
+  },
+  {
+   "id": "H2",
+   "name": "Shelf climb (A2/A3)",
+   "pos": [
+    -213.7,
+    299.0
+   ],
+   "desc": "ramp up -5 to +3 over 90 m (two switchbacks), 3 abreast; vantage reveals the Drone Boneyard strobes",
+   "pathRange": "path s 380-470"
+  },
+  {
+   "id": "H3",
+   "name": "Shelf descent (A3/A4)",
+   "pos": [
+    -66.7,
+    401.9
+   ],
+   "desc": "ramp down +3 to 0 over 60 m, 3 abreast; vantage over the Burrower Flats (sand puffs are visible from here)",
+   "pathRange": "path s 590-650"
+  },
+  {
+   "id": "H4",
+   "name": "Chasm climb (A4/A5)",
+   "pos": [
+    238.2,
+    538.3
+   ],
+   "desc": "ramp up 0 to +6 over 70 m, 4 abreast (32 m); vantage at the top reveals the chasm, the broken bridge and the cyan Pylon beacon",
+   "pathRange": "path s 940-1010"
+  },
+  {
+   "id": "H5",
+   "name": "Bridge (A5/A6)",
+   "pos": [
+    40.0,
+    763.4
+   ],
+   "desc": "level bridge deck at +6 over the 34 m chasm (5 spans of 8 m, 10 m wide with rails); the only walk over the drop, spans appear when powered",
+   "pathRange": "path s 1295-1350"
+  },
+  {
+   "id": "H6",
+   "name": "Amphitheatre descent (A6/A7)",
+   "pos": [
+    17.1,
+    1053.5
+   ],
+   "desc": "ramp down +6 to -3 over 100 m, 5 abreast (40 m); vantage reveals the horseshoe and the blocking wall",
+   "pathRange": "path s 1650-1750"
+  },
+  {
+   "id": "H7",
+   "name": "Arena bowl (A7/A8)",
+   "pos": [
+    128.1,
+    1298.3
+   ],
+   "desc": "breach slope down -3 to -6 over 40 m, 5 abreast, the bowl floor below; vantage at the breach shows the whole Titan nest",
+   "pathRange": "path s 1980-2020"
+  }
+ ],
+ "storyBeats": [
+  {
+   "id": "SB1",
+   "pathS": 5,
+   "pos": [
+    0.6,
+    5.0
+   ],
+   "text": "Gap exit: Kai pauses at the edge of the canyon; radio crackles on the looping beacon (stronger, as if from the north). Kai: 'Wind's loud here. Almost sounds like voices.'"
+  },
+  {
+   "id": "SB2",
+   "pathS": 190,
+   "pos": [
+    -88.3,
+    150.8
+   ],
+   "text": "Descent vantage: the pillar floor and the whisper. Short camera nudge to the far Spitter ledges (2 s), a hint of the first fight."
+  },
+  {
+   "id": "SB3",
+   "pathS": 485,
+   "pos": [
+    -192.6,
+    356.6
+   ],
+   "text": "Drone log at the Carrier terminal (Lyra's research drone): 'Specimens strip the wrecks first... metal, fuel, whatever's left inside...' Kai glances at the burning wrecks and mutters about the aliens' appetite (cover for the Ch1 ship)."
+  },
+  {
+   "id": "SB4",
+   "pathS": 575,
+   "pos": [
+    -107.1,
+    374.7
+   ],
+   "text": "Power Cell 1 lifted from the carrier; E-guard fires. Kai: 'Still warm. Somebody wanted this to work.' Bridge requires 2 cells (HUD hint appears)."
+  },
+  {
+   "id": "SB5",
+   "pathS": 645,
+   "pos": [
+    -44.9,
+    414.1
+   ],
+   "text": "CP1 bench: Scrap upgrade; a distant Titan bellow shakes dust (first scare, no sight)."
+  },
+  {
+   "id": "SB6",
+   "pathS": 815,
+   "pos": [
+    135.3,
+    401.2
+   ],
+   "text": "Cave log (second drone): 'Cell 2 in the nest. Do not use the south side after dark.' Power Cell 2 on a rock shelf; the cave hums."
+  },
+  {
+   "id": "SB7",
+   "pathS": 1015,
+   "pos": [
+    230.9,
+    576.7
+   ],
+   "text": "Rim vantage: first sight of the chasm, the broken bridge and the Pylon beacon (cyan pulse). Kai: 'Bridge is out. Needs power.'"
+  },
+  {
+   "id": "SB8",
+   "pathS": 1250,
+   "pos": [
+    66.1,
+    700.4
+   ],
+   "text": "Power Pylon: insert Cell 1 and Cell 2 (interact), the HOLD fight begins; the bridge deploys span by span, cyan beam on."
+  },
+  {
+   "id": "SB9",
+   "pathS": 1355,
+   "pos": [
+    40.0,
+    798.4
+   ],
+   "text": "Bridge crossed: the far end reveals the first fresh boot prints in the dust. Kai: 'Fresh. Small boots... Lyra.' (The prints are real; the player assumes a hive trail.)"
+  },
+  {
+   "id": "SB10",
+   "pathS": 1520,
+   "pos": [
+    -71.8,
+    910.9
+   ],
+   "text": "Prints wind past the Whisper Arch; Kai calls her name, only wind answers back. HUD heart beats; no mark of anything odd."
+  },
+  {
+   "id": "SB11",
+   "pathS": 1700,
+   "pos": [
+    17.1,
+    1053.5
+   ],
+   "text": "Descent H6: the horseshoe appears; the prints go straight into the bowl. Kai hesitates: 'Why would she go in there?'"
+  },
+  {
+   "id": "SB12",
+   "pathS": 1950,
+   "pos": [
+    122.5,
+    1249.6
+   ],
+   "text": "Dead end: prints stop at a sheer wall; scuffed circles in the dust (she turned around, cover: a hive ambush). Ambush fires."
+  },
+  {
+   "id": "SB13",
+   "pathS": 1990,
+   "pos": [
+    128.5,
+    1282.1
+   ],
+   "text": "The wall shatters: the Brood Titan emerges, boss title card, camera zoom out (BOSS ARENA)."
+  },
+  {
+   "id": "SB14",
+   "pathS": 2095,
+   "pos": [
+    155.6,
+    1385.2
+   ],
+   "text": "After the Titan: its roar fades, a faint flashlight flick far off the north rim (1 s, unclear). Exit ramp to the next chapter opens (exit s end)."
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "PZ1",
+   "name": "Two Power Cells, One Bridge",
+   "summary": "The bridge over the Chasm (A5/A6) is dead: collect Power Cell 1 (Drone Boneyard, A3) and Power Cell 2 (Hollow Wind Cave, A4), carry both to the Power_Pylon at the south rim, insert, hold out the 30 s power-up fight (E10), then cross.",
+   "elements": [
+    {
+     "type": "power_cell",
+     "id": "PC1",
+     "pos": [
+      -117.0,
+      372.9
+     ],
+     "area": "A3",
+     "guard": "Carrier Guard fight (fires when lifted)",
+     "note": "in the cracked Drone_Wreck_B cargo bay; glows Glow_Cyan; log terminal 4 m away"
+    },
+    {
+     "type": "power_cell",
+     "id": "PC2",
+     "pos": [
+      190.5,
+      375.2
+     ],
+     "area": "A4",
+     "guard": "Hollow Wind Nest fight (fires on entry)",
+     "note": "on a rock shelf at the back of the cave chamber; HUD cell icon fills"
+    },
+    {
+     "type": "power_pylon",
+     "id": "PY1",
+     "pos": [
+      51.3,
+      689.0
+     ],
+     "area": "A5",
+     "guard": "Power Up hold fight E10",
+     "note": "2 sockets; each cell insert lights one ring; both = bridge deploys (5 Bridge_Metal_Span_8m unfold from the anchor towers over 8 s)"
+    },
+    {
+     "type": "bridge",
+     "id": "BR1",
+     "polyline": [
+      [
+       40,
+       752
+      ],
+      [
+       40,
+       788
+      ]
+     ],
+     "widthM": 10,
+     "lengthM": 36,
+     "area": "A5-A6",
+     "note": "deck at +6 m, 5 spans of 8 m with abutments; broken stubs (Bridge_Broken_End_L south, _R north) visible from vantage H4"
+    },
+    {
+     "type": "chasm",
+     "id": "CH1",
+     "polyline": [
+      [
+       -440,
+       775
+      ],
+      [
+       -260,
+       762
+      ],
+      [
+       -110,
+       772
+      ],
+      [
+       40,
+       770
+      ],
+      [
+       190,
+       781
+      ],
+      [
+       340,
+       766
+      ],
+      [
+       470,
+       790
+      ]
+     ],
+     "widthM": 34,
+     "depthM": 60,
+     "note": "the only crossing is the bridge; chasm floor is finished mist-lit terrain (no void); the player cannot fall in (soft invisible rail) except by design: roll lands short of the edge"
+    }
+   ],
+   "flow": "Cells can be taken in either order; the HUD shows 0/2, then 1/2; the Pylon hint arrow appears only after seeing the chasm from H4. Total detour for the cave: ~170 m return from the main line."
+  },
+  {
+   "id": "PZ2",
+   "name": "Lyra's Footprints to the Dead End",
+   "summary": "Fresh boot prints start at the north end of the bridge and wind through A6 and A7 to the Titan Wall, where they stop (ambush trap, then the breach).",
+   "elements": [
+    {
+     "type": "footprints",
+     "id": "FP1",
+     "polyline": [
+      [
+       35.0,
+       798.4
+      ],
+      [
+       14.5,
+       829.2
+      ],
+      [
+       -7.9,
+       858.8
+      ],
+      [
+       -42.7,
+       878.6
+      ],
+      [
+       -74.3,
+       906.2
+      ],
+      [
+       -69.9,
+       945.9
+      ],
+      [
+       -65.5,
+       985.7
+      ],
+      [
+       -36.6,
+       1016.6
+      ],
+      [
+       -6.2,
+       1042.7
+      ],
+      [
+       28.2,
+       1064.7
+      ],
+      [
+       64.0,
+       1082.6
+      ],
+      [
+       91.5,
+       1104.3
+      ],
+      [
+       109.4,
+       1140.0
+      ],
+      [
+       124.2,
+       1172.7
+      ],
+      [
+       114.5,
+       1211.5
+      ],
+      [
+       105.9,
+       1253.2
+      ]
+     ],
+     "spacingM": 4,
+     "pieceCount": 145,
+     "note": "Footprint_Pair every 4 m, alternating offsets, 2 variants of stride; they vanish under dust gusts and reappear, so the player must follow the flow"
+    },
+    {
+     "type": "trap",
+     "id": "TR1",
+     "pos": [
+      122.5,
+      1249.6
+     ],
+     "area": "A7",
+     "note": "prints end at the wall; scuffed circles show she turned back; ambush E13 triggers on reaching the last print"
+    },
+    {
+     "type": "camp",
+     "id": "CMP1",
+     "pos": [
+      -106.0,
+      1082.3
+     ],
+     "area": "A6",
+     "note": "B4 Lyra's Camp, optional side branch"
+    }
+   ],
+   "flow": "No marker needed: the prints are the guide. They are a story beat only; the real route to the arena is through the wall after the ambush."
+  }
+ ],
+ "bossArena": {
+  "name": "Brood Titan arena (A8)",
+  "centre": [
+   134.0,
+   1328.1
+  ],
+  "shape": "oval, 110 x 96 m, floor -6 m (bowl), rim walls 18-28 m",
+  "rotationDeg": 0,
+  "entry": "Breach slope in the south wall (60 m wide, ramps down -3 to -6 over 40 m, 5 Ramp_Rock_8m abreast); sealed by falling rock after the player enters",
+  "exit": "North-east exit ramp 30 m wide (Plateau_Rock_8x8 + Ramp_Rock_8m x3) opens when the Titan dies; chapter exit at the top",
+  "cover": [
+   "6 Canyon_Pillar_Tall (r 2.5 m, 14 m) as large cover: block the acid spit line; each crumbles after 3 Titan hits so the cover shrinks",
+   "4 Drone_Wreck_A/B hulls (low cover, 8-12 m long) that stop crawler lines but not the stomp wave",
+   "3 rock shelves (Plateau_Rock_8x8 clusters) 1 m high as roll targets",
+   "Ring of Hive_Egg_Cluster at the edge (do not stand: crawler spawn)"
+  ],
+  "hazards": [
+   "Acid pools left by the spit (3 m radius, 4 s, ticks damage)",
+   "Stomp shockwave ring (14 m, 0.8 s tell with dust ring) crossed by rolling",
+   "Phase 3 rockfall: red ground markers (2 s) then Canyon_Boulder_Large impacts",
+   "3 burrow holes (radius 35 m ring) spawn Crawlers in phase 2-3"
+  ],
+  "attackLanes": [
+   "Stomp: circle, radius 14 m around the Titan (read: raised foot, dust, rolling is safe)",
+   "Acid spit fan: 3 globs in a 40 degree cone out to 45 m (read: head back, green glow); lanes aimed at the player and 20 degrees either side",
+   "Charge lane: 4 m wide, 60 m long straight line from a wall to the opposite side (telegraph: red line 1 s); the Titan crashes into a pillar and stuns 2 s (weak spot Glow_Weak on the back opens)",
+   "Crawler summon: roar, 3 burrow holes spit 6-10 Crawlers"
+  ],
+  "phases": [
+   "P1 100-65% HP: stomps and acid fans only; arena fully open; learn the lanes",
+   "P2 65-30% HP: adds the summon (every 20 s) and the charge lane; pillars crumble so cover shrinks",
+   "P3 30-0% HP: enraged, faster stomps chained in 2s, rockfall markers; weak spot open longer after each charge"
+  ],
+  "camera": "Camera zoom-out nudge from ~30 m to ~38 m wide view (arena fits), 2 s ease at the intro; the Titan (14 m long) always fits the frame; keep the camera follow tight on the player otherwise; no ceiling; shake on stomps (light).",
+  "spawn": [
+   0,
+   -40
+  ],
+  "title": "Boss intro at the breach, health bar appears. Death respawns at CP3 (breach threshold)."
+ },
+ "boundaries": {
+  "centralMassif": {
+   "centre": [
+    60,
+    780
+   ],
+   "radiusM": 400,
+   "desc": "No single central massif: the canyon is a serpentine between five impassable Canyon_Mesa_Block rock masses (see massifs) that fill the bends; soft inner boundaries of rubble slopes, 60+ m from the path."
+  },
+  "massifs": [
+   {
+    "name": "Mesa Block South-East",
+    "centre": [
+     270,
+     340
+    ],
+    "radiusM": 70
+   },
+   {
+    "name": "Mesa Block Centre",
+    "centre": [
+     110,
+     600
+    ],
+    "radiusM": 80
+   },
+   {
+    "name": "Mesa Block East",
+    "centre": [
+     330,
+     820
+    ],
+    "radiusM": 100
+   },
+   {
+    "name": "Mesa Block Rim",
+    "centre": [
+     -190,
+     1010
+    ],
+    "radiusM": 80
+   },
+   {
+    "name": "Mesa Block Nest",
+    "centre": [
+     -60,
+     1250
+    ],
+    "radiusM": 80
+   }
+  ],
+  "outerCliffRing": {
+   "centre": [
+    10,
+    690
+   ],
+   "radiiM": [
+    690,
+    960
+   ],
+   "piece": "Backdrop_Canyon_Wall_Ring_Segment",
+   "segmentCount": 326,
+   "note": "Always >= 200 m from any playable point; double layer, fog hides it."
+  },
+  "perArea": {
+   "A1": "West: Canyon_Wall chain 60 m off the line (the gap wall); east: tall layered Canyon_Wall 24 m with talus; south: the gap itself (closed behind the player by a rockfall); north: broken rock field with Canyon_Pillar_Short. Beyond: backdrop canyon floor and mesas.",
+   "A2": "North-west: Canyon_Wall 28 m with ledge shelves 55-70 m off the line; south-east: the stepped wall and the first mesa block; east: talus up to the next shelf (A3 approach). Pillar clusters thin the gaps so no wall is ever a straight line.",
+   "A3": "West and north: stepped Canyon_Wall with Spitter ledges at +6 m; south: ramp edges and a Cliff_Low skirt dropping back to the floor; east: Canyon_Mesa_Block rock field then the next wall. The shelf is reached by two 24 m ramps.",
+   "A4": "South: wall with the cave mouth and fallen slabs; north: stepped wall and Canyon_Pillar clusters; east and west: rough rock fields and Cliff_Low, then the climb ramp to the chasm plateau. All 60+ m from the main line.",
+   "A5": "South and west: layered Canyon_Wall and mesas; east: Chasm_Edge to the east-running gorge; north: the chasm itself with a finished floor (Chasm_Floor_Tile, mist) and the far rim 34 m away. No void: the chasm bottom is lit terrain under mist.",
+   "A6": "North and east: Canyon_Wall with Spitter ledges 55-75 m off the line; west: Chasm_Edge and a mesa shoulder; south: the chasm. The plateau narrows only gradually toward A7, always 60+ m wide.",
+   "A7": "A closed horseshoe of Canyon_Wall (28 m) with 6 Spitter ledges around the rim, entered through the wide south mouth (60 m); the north wall is Titan_Breach_Wall (intact). The bowl is 110 m across so the ambush can be kited.",
+   "A8": "Closed oval of Canyon_Wall 18-28 m high all round except the breach (south) and the exit ramp (north-east, locked until the Titan dies); rim shelves above with finished rock; nothing but terrain beyond."
+  }
+ },
+ "backdrop": {
+  "groundTile": {
+   "piece": "Backdrop_Ground_Tile_32",
+   "approxCount": 820,
+   "rule": "grid 32 m, every tile within 130 m of the playable region plus the capsule; load per zone, then a far ground plane"
+  },
+  "mesas": [
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     207.9,
+     -89.9
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -569.5,
+     703.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -596.3,
+     569.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -89.0,
+     1286.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -483.2,
+     185.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     480.0,
+     306.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -241.1,
+     1266.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -408.6,
+     838.8
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -233.7,
+     846.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     395.9,
+     1053.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     310.8,
+     303.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -97.3,
+     1159.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -446.2,
+     669.9
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     356.9,
+     823.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     266.0,
+     862.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -133.0,
+     1367.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -280.5,
+     535.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -339.6,
+     662.6
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     126.8,
+     257.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -509.8,
+     934.9
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -371.8,
+     74.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -512.5,
+     441.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     159.5,
+     49.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -168.1,
+     2.1
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     441.1,
+     72.5
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     486.3,
+     1047.9
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -303.2,
+     446.9
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -426.5,
+     1186.0
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     472.3,
+     1248.3
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     -305.7,
+     1041.2
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     608.5,
+     593.7
+    ]
+   },
+   {
+    "piece": "Backdrop_Canyon_Mesa_Tall",
+    "pos": [
+     456.3,
+     652.6
+    ]
+   }
+  ],
+  "fog": {
+   "color": "#4a3040",
+   "startM": 45,
+   "endM": 210,
+   "note": "Warm dust haze; ground mist in the chasm and the cave; far plane 280 m; wind-driven dust ribbons."
+  },
+  "skybox": "rose-violet twilight with ochre dust, low sun streaking from the west over the canyon walls, turning red-orange by the nest"
+ },
+ "dressingTotals": {
+  "Alien_Grass_A": 28,
+  "Alien_Grass_C": 13,
+  "Bones_Small": 71,
+  "Canyon_Boulder_Large": 59,
+  "Canyon_Pillar_Short": 75,
+  "Canyon_Pillar_Tall": 95,
+  "Canyon_Wall_Corner_In": 61,
+  "Canyon_Wall_Corner_Out": 61,
+  "Canyon_Wall_End": 27,
+  "Canyon_Wall_Straight_A": 214,
+  "Canyon_Wall_Straight_B": 214,
+  "Checkpoint_Workbench": 4,
+  "Cliff_Low_A": 102,
+  "Dead_Shrub_A": 88,
+  "Dead_Shrub_B": 88,
+  "Debris_Scrap_A": 48,
+  "Debris_Scrap_B": 43,
+  "Floodlight_Post": 25,
+  "Ground_Patch_A": 74,
+  "Ground_Patch_B": 25,
+  "Pebbles_Cluster": 229,
+  "Ramp_Rock_8m": 23,
+  "Rock_Small_A": 197,
+  "Rock_Small_B": 177,
+  "Rock_Small_C": 93,
+  "Scrap_Windchime": 39,
+  "Supply_Crate": 12,
+  "Wreck_Panel_A": 23,
+  "Canyon_Ledge_Spitter": 34,
+  "Ground_Patch_C": 46,
+  "Rock_Spire_Tall": 6,
+  "Spore_Vent": 13,
+  "Canyon_Mesa_Block": 4,
+  "Drone_Log_Terminal": 2,
+  "Drone_Wreck_A": 24,
+  "Drone_Wreck_B": 3,
+  "Plateau_Rock_8x8": 8,
+  "Power_Cell": 2,
+  "Supply_Barrel": 4,
+  "Wreck_Cable_Pile": 13,
+  "Wreck_Cargo_Container": 4,
+  "Wreck_Panel_B": 21,
+  "Burrow_Mound": 47,
+  "Cave_Mouth_Rock": 1,
+  "Cliff_Low_B": 17,
+  "Hive_Egg_Cluster": 20,
+  "Bridge_Anchor_Tower": 2,
+  "Bridge_Broken_End_L": 1,
+  "Bridge_Metal_Span_8m": 5,
+  "Chasm_Edge_Corner": 7,
+  "Chasm_Edge_Straight": 26,
+  "Chasm_Floor_Tile_32": 24,
+  "Power_Pylon": 1,
+  "Rope_Bridge_Hanging_8m": 2,
+  "Bridge_Broken_End_R": 1,
+  "Footprint_Pair": 145,
+  "Rock_Arch": 1,
+  "Hive_Tendrils": 19,
+  "Titan_Breach_Wall_Intact": 1,
+  "Hive_Pod_Tall": 4,
+  "Titan_Breach_Wall_Broken": 1
+ },
+ "kitNeeds": [
+  {
+   "name": "Canyon_Wall_Straight_A",
+   "group": "walls",
+   "sizeM": [
+    8,
+    24,
+    6
+   ],
+   "triBudget": 700,
+   "materials": "Rock_Cliff, Ground_Dark (layered strata bands)",
+   "usage": "tall layered canyon wall, snaps on 4 m",
+   "plannedInstances": 214
+  },
+  {
+   "name": "Canyon_Wall_Straight_B",
+   "group": "walls",
+   "sizeM": [
+    8,
+    28,
+    6
+   ],
+   "triBudget": 700,
+   "materials": "Rock_Cliff, Ground_Dark",
+   "usage": "taller variant, different strata offset",
+   "plannedInstances": 214
+  },
+  {
+   "name": "Canyon_Wall_Corner_In",
+   "group": "walls",
+   "sizeM": [
+    8,
+    24,
+    8
+   ],
+   "triBudget": 700,
+   "materials": "Rock_Cliff, Ground_Dark",
+   "usage": "inner corner",
+   "plannedInstances": 61
+  },
+  {
+   "name": "Canyon_Wall_Corner_Out",
+   "group": "walls",
+   "sizeM": [
+    8,
+    24,
+    8
+   ],
+   "triBudget": 700,
+   "materials": "Rock_Cliff, Ground_Dark",
+   "usage": "outer corner",
+   "plannedInstances": 61
+  },
+  {
+   "name": "Canyon_Wall_End",
+   "group": "walls",
+   "sizeM": [
+    8,
+    24,
+    6
+   ],
+   "triBudget": 700,
+   "materials": "Rock_Cliff",
+   "usage": "tapered end where walls break at pillars",
+   "plannedInstances": 27
+  },
+  {
+   "name": "Canyon_Ledge_Spitter",
+   "group": "walls",
+   "sizeM": [
+    10,
+    5,
+    6
+   ],
+   "triBudget": 600,
+   "materials": "Rock_Cliff",
+   "usage": "stone ledge at +5-6 m on a wall with a 1 m lip for Spitters to stand behind; ramp-less (only reachable via side climbs)",
+   "plannedInstances": 34
+  },
+  {
+   "name": "Canyon_Pillar_Tall",
+   "group": "walls",
+   "sizeM": [
+    4,
+    14,
+    4
+   ],
+   "triBudget": 450,
+   "materials": "Rock_Cliff",
+   "usage": "wind-swept leaning pillar (cover and landmark)",
+   "plannedInstances": 95
+  },
+  {
+   "name": "Canyon_Pillar_Short",
+   "group": "walls",
+   "sizeM": [
+    3,
+    6,
+    3
+   ],
+   "triBudget": 300,
+   "materials": "Rock_Cliff",
+   "usage": "short pillar, cover",
+   "plannedInstances": 75
+  },
+  {
+   "name": "Canyon_Mesa_Block",
+   "group": "walls",
+   "sizeM": [
+    24,
+    12,
+    24
+   ],
+   "triBudget": 600,
+   "materials": "Rock_Cliff, Ground_Dark",
+   "usage": "impassable block filling bends (massifs)",
+   "plannedInstances": 4
+  },
+  {
+   "name": "Canyon_Boulder_Large",
+   "group": "scatter",
+   "sizeM": [
+    4,
+    3,
+    4
+   ],
+   "triBudget": 300,
+   "materials": "Rock_Cliff",
+   "usage": "big boulder, rockfall ammunition",
+   "plannedInstances": 59
+  },
+  {
+   "name": "Chasm_Edge_Straight",
+   "group": "walls",
+   "sizeM": [
+    8,
+    6,
+    6
+   ],
+   "triBudget": 600,
+   "materials": "Rock_Cliff",
+   "usage": "chasm lip with a sheer drop face 30 m down",
+   "plannedInstances": 26
+  },
+  {
+   "name": "Chasm_Edge_Corner",
+   "group": "walls",
+   "sizeM": [
+    8,
+    6,
+    8
+   ],
+   "triBudget": 600,
+   "materials": "Rock_Cliff",
+   "usage": "chasm lip corner",
+   "plannedInstances": 7
+  },
+  {
+   "name": "Chasm_Floor_Tile_32",
+   "group": "back",
+   "sizeM": [
+    32,
+    0.5,
+    32
+   ],
+   "triBudget": 200,
+   "materials": "Ground_Dark",
+   "usage": "finished chasm floor 60 m below (mist-covered), no void",
+   "plannedInstances": 24
+  },
+  {
+   "name": "Bridge_Metal_Span_8m",
+   "group": "land",
+   "sizeM": [
+    8,
+    1,
+    10
+   ],
+   "triBudget": 500,
+   "materials": "Metal_Hull, Hazard_Yellow, Metal_Gun",
+   "usage": "metal bridge span with rails, 10 m wide; 5 used",
+   "plannedInstances": 5
+  },
+  {
+   "name": "Bridge_Anchor_Tower",
+   "group": "land",
+   "sizeM": [
+    4,
+    12,
+    4
+   ],
+   "triBudget": 700,
+   "materials": "Metal_Hull, Glow_Cyan",
+   "usage": "tower with lamp and winch, both rims",
+   "plannedInstances": 2
+  },
+  {
+   "name": "Bridge_Broken_End_L",
+   "group": "land",
+   "sizeM": [
+    6,
+    3,
+    10
+   ],
+   "triBudget": 500,
+   "materials": "Metal_Hull, Wreck cables",
+   "usage": "south broken stub with hanging cables",
+   "plannedInstances": 1
+  },
+  {
+   "name": "Bridge_Broken_End_R",
+   "group": "land",
+   "sizeM": [
+    6,
+    3,
+    10
+   ],
+   "triBudget": 500,
+   "materials": "Metal_Hull",
+   "usage": "north broken stub",
+   "plannedInstances": 1
+  },
+  {
+   "name": "Rope_Bridge_Hanging_8m",
+   "group": "land",
+   "sizeM": [
+    8,
+    10,
+    3
+   ],
+   "triBudget": 400,
+   "materials": "Metal_Gun, Dead wood colour",
+   "usage": "rope bridge ruins hanging on the wall (branch B3 and set dressing)",
+   "plannedInstances": 2
+  },
+  {
+   "name": "Power_Pylon",
+   "group": "land",
+   "sizeM": [
+    2,
+    4,
+    2
+   ],
+   "triBudget": 700,
+   "materials": "Metal_Hull, Glow_Cyan, Glow_Orange",
+   "usage": "control mast, 2 sockets; dark/powered variants via glow toggle",
+   "plannedInstances": 1
+  },
+  {
+   "name": "Power_Cell",
+   "group": "land",
+   "sizeM": [
+    0.5,
+    0.7,
+    0.5
+   ],
+   "triBudget": 120,
+   "materials": "Metal_Light, Glow_Cyan",
+   "usage": "pickup, glows Glow_Cyan",
+   "plannedInstances": 2
+  },
+  {
+   "name": "Drone_Wreck_A",
+   "group": "wreck",
+   "sizeM": [
+    3,
+    1.5,
+    3
+   ],
+   "triBudget": 700,
+   "materials": "Metal_Hull, Metal_Gun, Glow_Cyan",
+   "usage": "crashed quad drone",
+   "plannedInstances": 24
+  },
+  {
+   "name": "Drone_Wreck_B",
+   "group": "wreck",
+   "sizeM": [
+    8,
+    3,
+    5
+   ],
+   "triBudget": 800,
+   "materials": "Metal_Hull, Hazard_Yellow, Glow_Red",
+   "usage": "carrier drone, hollow cargo bay",
+   "plannedInstances": 3
+  },
+  {
+   "name": "Drone_Log_Terminal",
+   "group": "land",
+   "sizeM": [
+    2,
+    1.5,
+    1
+   ],
+   "triBudget": 400,
+   "materials": "Metal_Gun, Glow_Cyan",
+   "usage": "screen terminal for story logs",
+   "plannedInstances": 2
+  },
+  {
+   "name": "Footprint_Pair",
+   "group": "scatter",
+   "sizeM": [
+    0.7,
+    0.02,
+    0.4
+   ],
+   "triBudget": 30,
+   "materials": "Ground_Dark, Ground_Sand",
+   "usage": "flat decal-like pair; ~145 used",
+   "plannedInstances": 145
+  },
+  {
+   "name": "Burrow_Mound",
+   "group": "scatter",
+   "sizeM": [
+    5,
+    1,
+    5
+   ],
+   "triBudget": 250,
+   "materials": "Ground_Dark",
+   "usage": "pocked mound / crater, Burrower tell",
+   "plannedInstances": 47
+  },
+  {
+   "name": "Cave_Mouth_Rock",
+   "group": "walls",
+   "sizeM": [
+    14,
+    10,
+    8
+   ],
+   "triBudget": 800,
+   "materials": "Rock_Cliff, Ground_Dark",
+   "usage": "cave mouth frame, 10 m wide opening",
+   "plannedInstances": 1
+  },
+  {
+   "name": "Titan_Breach_Wall_Intact",
+   "group": "walls",
+   "sizeM": [
+    24,
+    18,
+    6
+   ],
+   "triBudget": 800,
+   "materials": "Rock_Cliff, Glow_Orange",
+   "usage": "dead-end wall with glowing cracks",
+   "plannedInstances": 1
+  },
+  {
+   "name": "Titan_Breach_Wall_Broken",
+   "group": "walls",
+   "sizeM": [
+    24,
+    18,
+    6
+   ],
+   "triBudget": 800,
+   "materials": "Rock_Cliff, Hive_Flesh",
+   "usage": "same wall shattered, rubble slope",
+   "plannedInstances": 1
+  },
+  {
+   "name": "Scrap_Windchime",
+   "group": "scatter",
+   "sizeM": [
+    1,
+    3,
+    1
+   ],
+   "triBudget": 250,
+   "materials": "Metal_Light, Metal_Gun",
+   "usage": "hanging metal strips that whisper in gusts",
+   "plannedInstances": 39
+  },
+  {
+   "name": "Backdrop_Canyon_Mesa_Tall",
+   "group": "back",
+   "sizeM": [
+    60,
+    50,
+    50
+   ],
+   "triBudget": 800,
+   "materials": "Rock_Cliff",
+   "usage": "tall far mesa for the canyon backdrop",
+   "plannedInstances": 32
+  },
+  {
+   "name": "Backdrop_Canyon_Wall_Ring_Segment",
+   "group": "back",
+   "sizeM": [
+    60,
+    70,
+    16
+   ],
+   "triBudget": 700,
+   "materials": "Rock_Cliff",
+   "usage": "outer cliff ring segment, double layer",
+   "plannedInstances": 326
+  }
+ ],
+ "kitNeedsTotals": {
+  "pieces": 31,
+  "byGroup": {
+   "back": 3,
+   "land": 8,
+   "scatter": 4,
+   "walls": 14,
+   "wreck": 2
+  },
+  "totalTriBudget": 16900
+ }
+}
