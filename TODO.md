@@ -32,3 +32,9 @@
 - [ ] Interior storytelling props: dark stains, broken window with creeping frost, open cage door, overturned cart;
       orange cable strips read like hazard tape; Red vs Green keycard doors look identical; Lyra's room still sparse.
 
+## Zone streaming (user 2026-12-04: implement now, right after the instanced vegetation)
+- [ ] Ch1: each area A1-A7 as an additive scene (dressing, vegetation data, lights, critters, encounters' local
+      objects); main scene keeps terrain, mountains, player, camera, systems, checkpoints. ChapterZone triggers load
+      the next area(s) ahead and unload areas behind; respawn at a checkpoint loads its area before placing Kai.
+- [ ] Measure device memory before/after; same pattern for Ch2-Ch8.
+
