@@ -20,9 +20,12 @@ small puzzles, workbenches (checkpoint + save + upgrades) and a boss arena. Stor
   from Kai's suit that lights the way. Each chapter has its own lighting profile (Ch1 dusk dust-haze, Ch3 sickly
   green fog, Ch4 pale moonlit glass, Ch5 dark hive glow, Ch6 cold blue night, Ch7 flooded dark with red alarms).
 - Checkpoints: 3 to 4 workbenches per chapter (refill HP, save, respawn point; death respawns there in Story mode).
-- Same top-down follow camera. Cliffs and walls bound the path; big landmarks show the direction.
+- Open and wide, never corridors: the chapter is a chain of large open areas (60 to 150 m across) joined by broad
+  passages, with room to roam, explore off the main line and kite enemies. Boundaries are soft and natural and sit far
+  from the path: distant cliffs, chasms, rough rock fields, dense alien forest, deep water. The player is guided by
+  landmarks (spires, beacon lights, smoke columns), light and the terrain's flow, not by walls. Same top-down camera.
 - One scene per chapter, split into zones loaded in turn so phones stay light.
-- Navigation: the flow field covers one zone at a time (the current 37 m crater grid does not scale to a full map).
+- Navigation: the flow field covers one area at a time and must be large enough for a 150 m open area.
 - Workflow: greybox blockout first (simple shapes), play-test on the phone, then biome art from Blender.
   Order: Ch1, Ch2, Ch3 and onward.
 
