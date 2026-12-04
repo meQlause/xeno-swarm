@@ -7,6 +7,7 @@ namespace ALS.Enemies
 {
     public class BossController : MonoBehaviour
     {
+        private const float MinHeadingSqr = 0.0001f;
         private static readonly int _deathId = Animator.StringToHash("Death");
         private static readonly int[] _clipIds =
         {
@@ -130,7 +131,7 @@ namespace ALS.Enemies
 
         private void Turn(Vector3 heading, float deltaTime)
         {
-            if (heading.sqrMagnitude < Mathf.Epsilon)
+            if (heading.sqrMagnitude < MinHeadingSqr)
             {
                 return;
             }

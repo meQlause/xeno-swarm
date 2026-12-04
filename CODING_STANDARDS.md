@@ -61,14 +61,14 @@ Editor ──> any runtime module      Tests ──> the module under test
 | UI | `ALS.UI` | HUD views, joystick views, menus |
 | Game | `ALS.Game` | `GameBootstrap`, scene wiring |
 | Editor | `ALS.Editor` | asset builders, importers (Editor platform only) |
-| Tests | `ALS.Tests.EditMode`, `ALS.Tests.PlayMode` | Unity Test Framework tests |
+| Tests | `ALS.Tests.EditMode` (add `ALS.Tests.PlayMode` with the first PlayMode test) | Unity Test Framework tests |
 
 ## 5. Folder structure
 ```
 Assets/
   Scripts/<Module>/            runtime code, one folder per module, each with its .asmdef
   Editor/                      editor-only tools (ALS.Editor.asmdef)
-  Tests/EditMode/  Tests/PlayMode/
+  Tests/EditMode/
   Data/<Module>/               ScriptableObject assets (weapons, enemies, waves, upgrades)
   Prefabs/<Module>/            gameplay prefabs (UI prefabs stay in UI/Prefabs)
   Dev/                         preview harnesses (AssetShowcase, UIDemo) — excluded from release builds

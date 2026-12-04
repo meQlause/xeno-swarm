@@ -6,6 +6,7 @@ namespace ALS.Enemies
 {
     public class CrawlerController : MonoBehaviour
     {
+        private const float MinHeadingSqr = 0.0001f;
         private static readonly int _baseColorId = Shader.PropertyToID("_BaseColor");
         private static readonly int _attackId = Animator.StringToHash("Attack");
         private static readonly int _hitId = Animator.StringToHash("Hit");
@@ -134,7 +135,7 @@ namespace ALS.Enemies
 
         private void Turn(Vector3 heading, float deltaTime)
         {
-            if (heading.sqrMagnitude < Mathf.Epsilon)
+            if (heading.sqrMagnitude < MinHeadingSqr)
             {
                 return;
             }
