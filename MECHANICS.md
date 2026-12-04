@@ -157,6 +157,17 @@ Solid scenery (boulders, crashed ship, ship debris, damaged barricades) has box 
 | Player died | `GameOverScreen.Show(wave, kills, seconds)`; RetryRequested → reload |
 Game state: Playing → Paused / LevelUp → Playing → GameOver.
 
+Story mode has no level-up cards: in chapters (a `ChapterDirector` is present) `GameBootstrap` skips the XP tracker,
+`LevelUpFlow` and orb drops, the orb field stays disabled and the game never pauses for a level-up. Story
+progression is Scrap and Ember (STORY.md). Survival (CrashSite) is unchanged.
+
+## 9b. Critters (`ALS.Critters`) - data `CritterData`
+Ambient wildlife on the CraterKit critter prefabs (no colliders, never block bolts or the player).
+- `FlyerCritter`: circles its placed position (per-individual radius, height, speed, direction), with a slight bob.
+- `SkitterCritter`: wanders within a leash around its home, flees Kai inside the flee radius, calms down after
+  `CalmSeconds`, then wanders again.
+- Beyond `CullDistance` (40 m) from Kai a critter does not update. Pure rules in `CritterRules` and `FleeTimer`.
+
 ## 10. Implementation tasks (one agent each, run in order, each ends with `lint.ps1` green + play-test)
 | # | Task | Module | Done when |
 |---|------|--------|-----------|

@@ -117,7 +117,7 @@ game, and the story actively points suspicion somewhere else.
                                         INSTINCT (utility)
                               Sixth Sense, Scavenger, Perfect Dodge, Shockwave, Echo, LAST BREATH
   ```
-  - PHANTOM (fast, agile): Quick Step (move +12%), Ghost Roll (roll cooldown 2 to 1.3 s), Flicker (two rolls in a
+  - PHANTOM (fast, agile): Quick Step (move +12%), Ghost Roll (roll cooldown 2.5 to 1.6 s), Flicker (two rolls in a
     row), Hunter's Eye (15% crit, x2), Glass Cannon (trade-off: crit x3, max HP -20%). Capstone Run & Gun: while
     moving, fire rate +25% and heat -30%; standing still loses the bonus.
   - JUGGERNAUT (slow, big damage): Heavy Frame (trade-off: damage +30%, move -10%), Stagger Shot (bolts knock back
