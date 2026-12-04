@@ -29,5 +29,17 @@ namespace ALS.Audio
         JumpStart,
         JumpLand,
         JumpReady,
+        Shockwave,
+        EchoDeploy,
+        EchoBlast,
+        SiegePlant,
+        SiegeUnplant,
+        BraceReady,
+        PerfectDodge,
+        LastBreath,
+        SixthSense,
+        FlickerRoll,
+        DancerShot,
+        BlitzPunch,
     }
 }

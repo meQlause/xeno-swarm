@@ -1,4 +1,5 @@
 using System;
+using ALS.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,7 +17,24 @@ namespace ALS.UI
         [SerializeField]
         private Button _interact;
 
+        [SerializeField]
+        private Button _active;
+
+        [SerializeField]
+        private ActionButton _activeRing;
+
+        [SerializeField]
+        private Image _activeIcon;
+
+        [SerializeField]
+        private Sprite _shockwaveIcon;
+
+        [SerializeField]
+        private Sprite _echoIcon;
+
         public event Action InteractPressed;
+
+        public event Action ActivePressed;
 
         public void SetScrap(int amount)
         {
@@ -28,6 +46,21 @@ namespace ALS.UI
             _ember.text = amount.ToString();
         }
 
+        public void ShowActive(bool isVisible)
+        {
+            _active.gameObject.SetActive(isVisible);
+        }
+
+        public void SetActiveIcon(ActiveKind kind)
+        {
+            _activeIcon.sprite = kind == ActiveKind.Echo ? _echoIcon : _shockwaveIcon;
+        }
+
+        public void SetActiveFill(float fill)
+        {
+            _activeRing.SetFill(fill);
+        }
+
         public void ShowInteract(bool isVisible)
         {
             _interact.gameObject.SetActive(isVisible);
@@ -36,6 +69,7 @@ namespace ALS.UI
         private void Awake()
         {
             _interact.onClick.AddListener(() => InteractPressed?.Invoke());
+            _active.onClick.AddListener(() => ActivePressed?.Invoke());
         }
     }
 }

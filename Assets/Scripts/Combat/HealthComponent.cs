@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace ALS.Combat
@@ -12,6 +13,8 @@ namespace ALS.Combat
 
         private InvulnerabilityWindow _window;
 
+        public event Action Evaded;
+
         public Health Health { get; private set; }
 
         public void ReceiveDamage(DamageInfo info)
@@ -19,7 +22,10 @@ namespace ALS.Combat
             if (_window.TryHit(Time.time))
             {
                 Health.Damage(info);
+                return;
             }
+
+            Evaded?.Invoke();
         }
 
         public void GrantInvulnerability(float seconds)

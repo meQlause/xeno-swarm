@@ -160,9 +160,10 @@ namespace ALS.Game
 
             presenter.HideSurvival();
             _chapter.Bind(_navigation, _burrows, _hud.Banner, _data.CheckpointBanner);
-            _flow.BindStory(_chapter, scale);
-            _storyKit.Bind(_chapter, services, states, _playerHealth);
-            _storyKit.BindDrops(_burrows, _bosses);
+            var scene = new SkillScene(_player, _dodge, _playerHealth, _weapon);
+            var world = new SkillWorld(_burrows, _bosses, _chapter, scale);
+            var outputs = new SkillOutputs(_sfx, _shaker, _hud.Banner, _visuals.Bodies);
+            new StoryWiring(_storyKit, _flow, services, states).Bind(scene, world, outputs);
         }
 
         private void BindAudio(GameStateMachine states, WaveDirector director, IRandomSource random)

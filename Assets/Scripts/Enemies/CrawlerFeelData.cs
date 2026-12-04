@@ -72,6 +72,9 @@ namespace ALS.Enemies
         private float _staggerSeconds = 0.15f;
 
         [SerializeField]
+        private float _pushSeconds = 0.25f;
+
+        [SerializeField]
         private float _launchSpeed = 4f;
 
         [SerializeField]
@@ -126,6 +129,8 @@ namespace ALS.Enemies
         public float StaggerSpeedScale => _staggerSpeedScale;
 
         public float StaggerSeconds => _staggerSeconds;
+
+        public float PushSeconds => _pushSeconds;
 
         public float LaunchSpeed => _launchSpeed;
 

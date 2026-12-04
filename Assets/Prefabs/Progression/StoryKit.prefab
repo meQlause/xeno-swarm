@@ -146,6 +146,15 @@ MonoBehaviour:
   _scrapField: {fileID: 9171563238071229604}
   _emberField: {fileID: 1505982096556686722}
   _ui: {fileID: 6119433866354004458}
+  _tuning: {fileID: 11400000, guid: fd4ea6216d83f0440ad1a1c432fa0b0f, type: 2}
+  _active: {fileID: 11400000, guid: 0121c8c1ab2a1ba4990a7cabea37fdef, type: 2}
+  _fx:
+    _shockwave: {fileID: 3850968880605972524, guid: f289b847e9411254f8e8f3cd6e2e775a, type: 3}
+    _echo: {fileID: 3528942453183743145, guid: e8967f5c420c84a4582acef94e01ff3c, type: 3}
+    _explosion: {fileID: 6596769134763192564, guid: 9ae14d5d58345584ea77b867be995312, type: 3}
+    _blitz: {fileID: 4752437955624801866, guid: f69ae585b1eeec04d848b30fccd34866, type: 3}
+    _revive: {fileID: 7148760928068457172, guid: 9c949b558c4f1984290dabb4d7a86e8e, type: 3}
+    _hologram: {fileID: 2100000, guid: b0ee22fc232124b44827b24a94fbb44c, type: 2}
 --- !u!1001 &7396235863309001205
 PrefabInstance:
   m_ObjectHideFlags: 0

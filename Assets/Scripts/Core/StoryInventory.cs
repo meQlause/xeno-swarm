@@ -19,6 +19,15 @@ namespace ALS.Core
         [SerializeField]
         private List<string> _upgrades = new List<string>();
 
+        [SerializeField]
+        private ActiveKind _activeSkill;
+
+        public ActiveKind ActiveSkill
+        {
+            get => _activeSkill;
+            set => _activeSkill = value;
+        }
+
         public int Scrap
         {
             get => _scrap;

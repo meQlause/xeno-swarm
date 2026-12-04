@@ -25,6 +25,7 @@ namespace ALS.Player
         [SerializeField]
         private Transform _gunArm;
 
+        private SkinnedMeshRenderer[] _bodies;
         private BodyPose _pose;
         private VentPose _vent;
         private Vector3 _previousVelocity;
@@ -32,6 +33,8 @@ namespace ALS.Player
         private Quaternion _armatureRotation;
         private Vector3 _armatureScale;
         private Vector3 _spinePosition;
+
+        public SkinnedMeshRenderer[] Bodies => _bodies;
 
         public void Recoil()
         {
@@ -60,6 +63,7 @@ namespace ALS.Player
 
         private void Awake()
         {
+            _bodies = _controller.GetComponentsInChildren<SkinnedMeshRenderer>();
             _pose = new BodyPose(_data);
             _vent = new VentPose(_data);
             _pose.SnapYaw(transform.eulerAngles.y);

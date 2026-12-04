@@ -23,6 +23,28 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
+        public void StanceBuffsMultiplyDamageAndAddRateHeatAndExplosion()
+        {
+            _stats.Apply(UpgradeEffect.Damage, 0.3f);
+            _stats.Stance.DamageMultiplier = 2f;
+            _stats.Stance.FireRateBonus = 0.25f;
+            _stats.Stance.HeatReduction = 0.3f;
+            _stats.Stance.IsExplosive = true;
+            Assert.AreEqual(1.6f, _stats.DamageBonus, 0.0001f);
+            Assert.AreEqual(0.25f, _stats.FireRateBonus, 0.0001f);
+            Assert.AreEqual(0.3f, _stats.HeatReduction, 0.0001f);
+            Assert.IsTrue(_stats.HasExplosion);
+        }
+
+        [Test]
+        public void ResetDoesNotClearTheStance()
+        {
+            _stats.Stance.DamageMultiplier = 2f;
+            _stats.Reset();
+            Assert.AreEqual(1f, _stats.DamageBonus, 0.0001f);
+        }
+
+        [Test]
         public void StacksAddUp()
         {
             _stats.Apply(UpgradeEffect.Damage, 0.15f);

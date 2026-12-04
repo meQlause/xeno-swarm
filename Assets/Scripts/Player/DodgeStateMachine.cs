@@ -10,6 +10,8 @@ namespace ALS.Player
         private readonly DodgeTiming _timing;
         private float _elapsed;
         private float _cooldownReduction;
+        private int _charges = 1;
+        private int _used;
 
         public DodgeStateMachine(DodgeTiming timing)
         {
@@ -37,6 +39,21 @@ namespace ALS.Player
             }
         }
 
+        public bool IsChained => _used > 1;
+
+        public float RollSeconds
+        {
+            get
+            {
+                return Phase switch
+                {
+                    DodgePhase.Anticipation => _elapsed,
+                    DodgePhase.Airborne => _timing.Anticipation + _elapsed,
+                    _ => float.MaxValue,
+                };
+            }
+        }
+
         private float CooldownSeconds => Mathf.Max(MinimumCooldown, _timing.Cooldown - _cooldownReduction);
 
         public void SetCooldownReduction(float seconds)
@@ -44,13 +61,20 @@ namespace ALS.Player
             _cooldownReduction = Mathf.Max(0f, seconds);
         }
 
+        public void SetCharges(int charges)
+        {
+            _charges = Math.Max(1, charges);
+        }
+
         public bool TryStart()
         {
-            if (Phase != DodgePhase.Ready)
+            var isChain = Phase == DodgePhase.Cooldown && _used < _charges;
+            if (Phase != DodgePhase.Ready && !isChain)
             {
                 return false;
             }
 
+            _used = Phase == DodgePhase.Ready ? 1 : _used + 1;
             _elapsed = 0f;
             Enter(DodgePhase.Anticipation);
             return true;
@@ -91,6 +115,7 @@ namespace ALS.Player
         private void Enter(DodgePhase phase)
         {
             Phase = phase;
+            _used = phase == DodgePhase.Ready ? 0 : _used;
             PhaseChanged?.Invoke(phase);
         }
     }

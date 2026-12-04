@@ -74,6 +74,15 @@ namespace ALS.Weapons
         private LayerMask _blastMask;
 
         [SerializeField]
+        private float _staggerDistance = 1.2f;
+
+        [SerializeField]
+        private float _staggerSlowScale = 0.5f;
+
+        [SerializeField]
+        private float _staggerSeconds = 1.5f;
+
+        [SerializeField]
         [Range(0.001f, 1f)]
         private float _heatPerShot = 0.045f;
 
@@ -131,6 +140,12 @@ namespace ALS.Weapons
         public int BlastCapacity => _blastCapacity;
 
         public LayerMask BlastMask => _blastMask;
+
+        public float StaggerDistance => _staggerDistance;
+
+        public float StaggerSlowScale => _staggerSlowScale;
+
+        public float StaggerSeconds => _staggerSeconds;
 
         public float HeatPerShot => _heatPerShot;
 

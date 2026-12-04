@@ -50,6 +50,7 @@ namespace ALS.Editor
             UiFactory.Wire(hud, "_scrap", scrap);
             UiFactory.Wire(hud, "_ember", ember);
             UiFactory.Wire(hud, "_interact", interact);
+            ActiveButtonBuilder.Add(hud);
             return hud;
         }
 

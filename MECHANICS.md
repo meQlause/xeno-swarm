@@ -219,15 +219,41 @@ multiplier +1 (x3) and max HP -20%; Heavy Frame damage +30%, move -10%; Iron Ski
 bolts" visual is not built); Scavenger Scrap +25% and pickup radius +50%. Weapon tracks use fire rate, damage and heat
 (`HeatGauge.SetHeatScale`).
 
-**TODO (effect id exists in `UpgradeEffect`, no mechanic yet, node unlocks and applies the flag only):**
-Flicker (`FlickerRoll`, two rolls in a row), Stagger Shot (`StaggerShot`, bolt knockback and slow; enemies have no
-knockback), Brace (`Brace`, stand still 1 s for damage +25% and no knockback), Siege (`Siege`, plant: no move, damage
-x2, explosive bolts), Run & Gun (`RunAndGun`, moving: fire rate +25%, heat -30%), Sixth Sense (`SixthSense`, ambush
-warning), Perfect Dodge (`PerfectDodge`, slow time 1 s), Shockwave (`Shockwave`, active, 6 m push, 1 s stun), Echo
-(`Echo`, active decoy), Last Breath (`LastBreath`, one revive per checkpoint), Blitz (`Blitz`, blast at roll start),
-Rampage (`Rampage`, kills cut the active cooldown 1 s), Bullet Dancer (`BulletDancer`, 3 shots after a roll x2),
-Unstoppable (`Unstoppable`). The equipped-active-skill HUD button is not built. Weapons other than the Plasma Blaster do
-not exist yet, so the three tracks (below) apply to the blaster only. No pickup sound or collect VFX yet.
+**Skill mechanics** (all numbers in `SkillTuning` / `ActiveSkillData` SOs under `Assets/Data/Progression/Story/`, bolt
+stagger in `WeaponData`, plant hold in `DodgeData`, crawler push time in `CrawlerFeelData`). `StoryKit` builds a
+`SkillKit` (Game) in `BindWorld`; it resolves the scene objects once with `FindAnyObjectByType` (player, dodge, weapon,
+sfx, shaker, HUD) and ticks from `StoryKit.Update`. Skills are Story only.
+- Conditional buffs live in `StatModifiers.Stance` (`StanceBuffs`), which `Reset()` never clears: damage multiplier (x),
+  fire rate, heat reduction, explosive, move scale, knockback immunity. `StanceCalculator` (pure) recomputes it every
+  frame from `StanceState` (moving, still, planted, dancer shots left). `PlasmaBolt` snapshots damage, explosive and
+  stagger at launch, so a shot keeps the buff it was fired with.
+- **Flicker**: `DodgeStateMachine.SetCharges(2)`; a second roll may start during the cooldown after the first roll,
+  the full cooldown follows the second. Charges refill when the cooldown ends.
+- **Stagger Shot**: bolts call `IStaggerable.Stagger` (Core) on the target: push 1.2 m, speed x0.5 for 1.5 s. Crawlers
+  implement it (`CrawlerStatus` + `CrawlerLocomotion.Push`); bosses do not, so they resist.
+- **Brace**: `StillnessTimer`; standing still 1 s: damage x1.25 and no player knockback (`Knock` ignores it).
+- **Siege**: hold the roll button 0.5 s (`PlantHold`; the press still rolls at once, no latency) to plant while not
+  rolling or jumping; planted: move scale 0, damage x2, bolts explode, no knockback. Release unplants.
+- **Run & Gun**: speed above 0.5 m/s: fire rate +25% and heat -30% (added to other bonuses); stops when still.
+- **Sixth Sense**: Burrower and Stalker do not exist yet, so it warns on every burrow rumble (spawn and boss
+  telegraph, `BurrowSpawner.RumbleStarted`): banner "AMBUSH" plus a chime, at most one per 6 s.
+- **Perfect Dodge**: `HealthComponent.Evaded` fires when a hit is rejected by invulnerability; if the roll is airborne
+  and started at most 0.25 s ago, time scale 0.3 for 1 s (real time, stops while paused; `TimeScaleSource.PerfectDodge`).
+- **Shockwave** (active): radius 6 m, push 3 m, 1 s stun (speed 0 and no attack), cooldown 12 s. Bosses resist.
+- **Echo** (active): decoy at Kai's position for 3 s; every 0.5 s it lures crawlers within 12 m (`ILurable`, they walk
+  to it) and at the end explodes for 40 damage in 4 m, cooldown 14 s. The decoy is a holographic afterimage of Kai (EchoHologram: the player's skinned meshes baked once per deploy into preallocated meshes, additive cyan-teal fresnel ALS/EchoHologram shader with scanlines, flicker, vertical jitter, soft ground ring, fade in/out by HologramFade) plus a spark effect.
+- **Equipped active**: HUD button `Active` (StoryHudView, left of Jump, `ActionButton` ring = cooldown), shown once
+  Shockwave or Echo is owned. The equipped skill is chosen at the workbench (SkillTreeScreen `ACTIVE SKILL` selector, shown when both are owned), saved in `StoryInventory.ActiveSkill` (old saves load as none; `ActiveSlot.Resolve` falls back to the owned one, Shockwave first). The button shows the equipped skill's icon.
+- **Last Breath**: `Health.SetDeathSave(IDeathSave)`; `LastBreath` rescues at 50% max HP instead of `Died`, once per
+  checkpoint (re-armed by `ChapterDirector.CheckpointReached` and `Respawned`), 2 s invulnerability (`Health.Rescued`).
+- **Blitz**: each roll start deals 25 damage and a 1.5 m push to enemies within 2.5 m of the start point.
+- **Rampage**: each crawler or boss kill reduces the active cooldown by 1 s.
+- **Bullet Dancer**: after a roll lands, the next 3 shots deal x2 (`ShotCharges`).
+- **Unstoppable**: while planted, move scale 0.35 instead of 0; Run & Gun keeps working because it reads real speed.
+- Effects reused: Shockwave VFX_BossStomp, Echo VFX_ElectricSparks and VFX_BarrelExplosion, Blitz VFX_PlasmaHit, Last Breath VFX_LevelUp. Every skill has its own `SoundId` with 3 generated variations (Shockwave, EchoDeploy, EchoBlast, SiegePlant, SiegeUnplant, BraceReady, PerfectDodge, LastBreath, SixthSense, FlickerRoll, DancerShot, BlitzPunch).
+
+**TODO (not built):** the "bigger bolts" visual of Big Bore, all skills play-tested (hologram look and skill sounds especially). Weapons other than the Plasma Blaster do not exist yet, so
+the three tracks (below) apply to the blaster only. No pickup sound or collect VFX yet.
 
 **Workbench and weapon upgrades.** `Workbench` prefab = art + `Checkpoint` (save point, refills on first reach, must
 also be added to `ChapterDirector._checkpoints` with a unique id) + `Workbench` (presence check against the

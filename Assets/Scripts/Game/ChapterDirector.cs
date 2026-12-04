@@ -42,6 +42,8 @@ namespace ALS.Game
 
         public event Action Respawned;
 
+        public event Action CheckpointReached;
+
         public StoryProgress Progress => _progress;
 
         public void Bind(FlowFieldService flow, BurrowSpawner spawner, BannerView banner, string bannerText)
@@ -162,6 +164,7 @@ namespace ALS.Game
             _player.Refill();
             _banner.Show(_bannerText);
             SaveProgress();
+            CheckpointReached?.Invoke();
         }
 
         private void OnZoneEntered(ChapterZone zone)

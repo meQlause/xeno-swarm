@@ -20,6 +20,9 @@ namespace ALS.UI
         private UpgradePage _upgrades;
 
         [SerializeField]
+        private ActiveSkillPicker _activePicker;
+
+        [SerializeField]
         private GameObject _skillsPage;
 
         [SerializeField]
@@ -49,6 +52,8 @@ namespace ALS.UI
 
         public event Action RespecRequested;
 
+        public event Action<int> ActivePicked;
+
         public event Action Closed;
 
         public void Build(SkillNodeData[] nodes, SkillLinkData[] links)
@@ -62,6 +67,11 @@ namespace ALS.UI
             _popup.Show();
             ShowSkills(true);
             _graph.Recenter();
+        }
+
+        public void ShowActivePicker(bool isVisible, int selected)
+        {
+            _activePicker.Show(isVisible, selected);
         }
 
         public void Close()
@@ -106,6 +116,7 @@ namespace ALS.UI
             _upgrades.BuyPressed += trackId => UpgradeRequested?.Invoke(trackId);
             _skillsTab.onClick.AddListener(() => ShowSkills(true));
             _weaponTab.onClick.AddListener(() => ShowSkills(false));
+            _activePicker.Picked += index => ActivePicked?.Invoke(index);
             _respec.onClick.AddListener(() => RespecRequested?.Invoke());
             _close.onClick.AddListener(() => Closed?.Invoke());
         }

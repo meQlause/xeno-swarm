@@ -1,6 +1,5 @@
 using ALS.Combat;
 using ALS.Core;
-using ALS.Enemies;
 using ALS.Progression;
 using ALS.UI;
 using UnityEngine;
@@ -27,7 +26,19 @@ namespace ALS.Game
         [SerializeField]
         private StoryUi _ui;
 
+        [SerializeField]
+        private SkillTuning _tuning;
+
+        [SerializeField]
+        private ActiveSkillData _active;
+
+        [SerializeField]
+        private SkillFx _fx;
+
         private StoryPickups _pickups;
+        private SkillKit _skills;
+        private SessionServices _services;
+        private TimeScaleController _scale;
 
         public void Bind(
             ChapterDirector chapter,
@@ -36,22 +47,36 @@ namespace ALS.Game
             HealthComponent player
         )
         {
+            _services = services;
             var defs = new StoryDefinitions(_tree, _tracks, _economy);
             var ledgers = new StoryLedgers(defs, chapter.Progress.Inventory);
             var stats = new StoryStats(defs, ledgers, services.Stats, player.Health);
             stats.Apply();
             ledgers.Skills.Changed += stats.Apply;
             ledgers.Upgrades.Changed += stats.Apply;
-            var presenter = new SkillScreenPresenter(_ui.Screen, defs, ledgers);
+            var presenter = new SkillScreenPresenter(_ui.Screen, defs, ledgers, services.Stats);
             var flow = new WorkbenchFlow(states, _ui, chapter, presenter);
             flow.Bind(FindObjectsByType<Workbench>(), player.transform);
             BindPickups(defs, ledgers.Wallet, services, player.transform);
             _pickups.BindPlaced(FindObjectsByType<PlacedPickup>(), chapter.Progress, player.transform, services.Stats);
         }
 
-        public void BindDrops(BurrowSpawner burrows, BossSpawner bosses)
+        public void BindWorld(SkillScene scene, SkillWorld world, SkillOutputs outputs)
         {
-            _pickups.BindDrops(burrows, bosses);
+            _pickups.BindDrops(world.Burrows, world.Bosses);
+            _scale = world.Scale;
+            _fx.Bind(_tuning.EffectPoolSize, _services.Spawner, outputs.Bodies);
+            var feedback = new SkillFeedback(outputs.Sfx, outputs.Shaker, outputs.Banner, _fx);
+            _skills = new SkillKit(new SkillRig(_services.Stats, scene, world, feedback), _tuning, _active, _ui.Hud);
+            _skills.Bind();
+        }
+
+        private void Update()
+        {
+            if (_skills != null)
+            {
+                _skills.Tick(Time.deltaTime, _scale.Current > 0f ? Time.unscaledDeltaTime : 0f);
+            }
         }
 
         private void BindPickups(StoryDefinitions defs, Wallet wallet, SessionServices services, Transform player)
