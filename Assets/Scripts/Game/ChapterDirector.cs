@@ -48,7 +48,6 @@ namespace ALS.Game
         private Vector3 _startPosition;
 
         public event Action Respawned;
-
         public event Action CheckpointReached;
 
         public StoryProgress Progress => _progress;

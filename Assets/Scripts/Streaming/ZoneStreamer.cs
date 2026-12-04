@@ -18,6 +18,7 @@ namespace ALS.Streaming
         private bool _isPendingLoad;
         private int _current = -1;
         private bool _isPinned;
+        private RetryBackoff _backoff;
 
         public event Action<int> AreaLoaded;
 
@@ -27,12 +28,14 @@ namespace ALS.Streaming
 
         public WaitUntil Settled => _settled;
 
-        public bool IsSettled => _operation == null && !_plan.TryNext(_current, _loaded, out _, out _);
+        public bool IsSettled =>
+            _backoff.IsGivenUp || (_operation == null && !_plan.TryNext(_current, _loaded, out _, out _));
 
         public void Bind(Transform player)
         {
             _player = player;
             _plan = new StreamingPlan(_layout.Behind, _layout.Ahead);
+            _backoff = new RetryBackoff(_layout.RetryDelaySeconds, _layout.MaxLoadTries);
             _loaded = new bool[_layout.Count];
             _settled = new WaitUntil(() => IsSettled);
             _current = _layout.AreaAt(player.position, -1);
@@ -80,7 +83,10 @@ namespace ALS.Streaming
                 return;
             }
 
-            if (_plan.TryNext(_current, _loaded, out _pendingArea, out _isPendingLoad))
+            if (
+                _backoff.IsReady(Time.unscaledTime)
+                && _plan.TryNext(_current, _loaded, out _pendingArea, out _isPendingLoad)
+            )
             {
                 StartOperation();
             }
@@ -94,6 +100,7 @@ namespace ALS.Streaming
             }
 
             _operation = null;
+            _backoff.Succeed();
             _loaded[_pendingArea] = _isPendingLoad;
             if (_isPendingLoad)
             {
@@ -110,13 +117,22 @@ namespace ALS.Streaming
         private void StartOperation()
         {
             var sceneName = _layout.Area(_pendingArea).SceneName;
-            if (_isPendingLoad)
+            _operation = _isPendingLoad
+                ? SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive)
+                : SceneManager.UnloadSceneAsync(sceneName);
+            if (_operation == null)
             {
-                _operation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
-                return;
+                RegisterFailure();
             }
+        }
 
-            _operation = SceneManager.UnloadSceneAsync(sceneName);
+        private void RegisterFailure()
+        {
+            _backoff.Fail(Time.unscaledTime);
+            if (_backoff.IsGivenUp)
+            {
+                Debug.LogError("Streaming gave up loading an area scene, check Build Settings", this);
+            }
         }
     }
 }

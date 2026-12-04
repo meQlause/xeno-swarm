@@ -26,6 +26,14 @@ namespace ALS.Streaming
         [Min(0f)]
         private float _holdSeconds = 0.3f;
 
+        [SerializeField]
+        [Min(0.1f)]
+        private float _retryDelaySeconds = 2f;
+
+        [SerializeField]
+        [Min(1)]
+        private int _maxLoadTries = 3;
+
         public int Count => _areas.Count;
 
         public int Behind => _behind;
@@ -35,6 +43,10 @@ namespace ALS.Streaming
         public float FadeSeconds => _fadeSeconds;
 
         public float HoldSeconds => _holdSeconds;
+
+        public float RetryDelaySeconds => _retryDelaySeconds;
+
+        public int MaxLoadTries => _maxLoadTries;
 
         public StreamingArea Area(int index)
         {
