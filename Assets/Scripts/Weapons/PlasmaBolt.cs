@@ -47,7 +47,8 @@ namespace ALS.Weapons
             _travelled = 0f;
             _pierceLeft = _services.Stats.Pierce;
             _direction = BoltRules.FlightDirection(aim, FlightSlope(shooter.position, aim));
-            var flightHeight = shooter.position.y + _data.BoltHeight;
+            var flightHeight =
+                Mathf.Max(shooter.position.y, _ground.Height(origin, shooter.position.y)) + _data.BoltHeight;
             var gameplayOrigin = new Vector3(origin.x, flightHeight, origin.z);
             transform.SetPositionAndRotation(gameplayOrigin, Quaternion.LookRotation(_direction));
             _visual.localPosition = new Vector3(0f, origin.y - flightHeight, 0f);
