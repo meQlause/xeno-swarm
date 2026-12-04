@@ -5,8 +5,11 @@ small puzzles, workbenches (checkpoint + save + upgrades) and a boss arena. Stor
 
 ## Principles
 - Rhythm per zone: explore, fight, a quiet story beat, workbench, a bigger fight.
-- Length: about 1 km of main path per chapter plus side branches (the player runs 6 m/s, so 300 m is under a minute),
-  20 to 35 minutes of play with fights, secrets and puzzles. Dense dressing: wreckage, rocks, alien growth, scatter.
+- Length: about 2 km from start to end per chapter (the player runs 6 m/s, so 300 m is under a minute), plus side
+  branches; 20 to 35 minutes of play with fights, secrets and puzzles. The path winds and changes direction; never a
+  straight or parallel corridor. Dense dressing: wreckage, rocks, alien grass and trees, smoke, alien growth, scatter.
+- No black void: everything the camera can see is finished terrain. Outside the playable path the ground continues
+  (backdrop ground tiles, mesas, outer cliffs), distance fog hides the far edge, and the camera never looks past it.
 - Checkpoints: 3 to 4 workbenches per chapter (refill HP, save, respawn point; death respawns there in Story mode).
 - Same top-down follow camera. Cliffs and walls bound the path; big landmarks show the direction.
 - One scene per chapter, split into zones loaded in turn so phones stay light.
