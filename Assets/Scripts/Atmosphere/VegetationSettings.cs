@@ -7,9 +7,6 @@ namespace ALS.Atmosphere
     public class VegetationSettings : ScriptableObject
     {
         [SerializeField]
-        private List<TextAsset> _areaData = new List<TextAsset>();
-
-        [SerializeField]
         private List<VegetationPiece> _pieces = new List<VegetationPiece>();
 
         [SerializeField]
@@ -26,8 +23,6 @@ namespace ALS.Atmosphere
 
         [SerializeField]
         private float _boundsHeight = 400f;
-
-        public IReadOnlyList<TextAsset> AreaData => _areaData;
 
         public IReadOnlyList<VegetationPiece> Pieces => _pieces;
 

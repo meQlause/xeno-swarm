@@ -8,6 +8,7 @@ namespace ALS.Atmosphere
         private const int MaxInstancesPerCall = 500;
 
         private readonly Plane[] _planes = new Plane[6];
+        private readonly VegetationAreaSet _areas = new VegetationAreaSet();
 
         [SerializeField]
         private VegetationSettings _settings;
@@ -18,15 +19,31 @@ namespace ALS.Atmosphere
         [SerializeField]
         private Transform _focus;
 
-        private VegetationData[] _areas;
         private Matrix4x4[][] _matrices;
         private RenderParams[][] _renderParams;
         private int[] _counts;
-        private int[] _cells;
+        private int[] _cells = System.Array.Empty<int>();
         private Vector3 _builtFocus;
         private Vector3 _builtCameraPosition;
         private Quaternion _builtCameraRotation;
         private bool _hasBuilt;
+
+        public void Add(TextAsset data)
+        {
+            if (_areas.Add(data))
+            {
+                _cells = _cells.Length < _areas.LargestCellCount ? new int[_areas.LargestCellCount] : _cells;
+                _hasBuilt = false;
+            }
+        }
+
+        public void Remove(TextAsset data)
+        {
+            if (_areas.Remove(data))
+            {
+                _hasBuilt = false;
+            }
+        }
 
         private static RenderParams[] CreateRenderParams(Material[] materials)
         {
@@ -46,7 +63,6 @@ namespace ALS.Atmosphere
         private void Awake()
         {
             var pieces = _settings.Pieces;
-            LoadAreas();
             _counts = new int[pieces.Count];
             _matrices = new Matrix4x4[pieces.Count][];
             _renderParams = new RenderParams[pieces.Count][];
@@ -55,20 +71,6 @@ namespace ALS.Atmosphere
                 _matrices[piece] = new Matrix4x4[_settings.InstanceCapacity];
                 _renderParams[piece] = CreateRenderParams(pieces[piece].Materials);
             }
-        }
-
-        private void LoadAreas()
-        {
-            var assets = _settings.AreaData;
-            _areas = new VegetationData[assets.Count];
-            var largest = 0;
-            for (var index = 0; index < assets.Count; index++)
-            {
-                _areas[index] = new VegetationData(assets[index].bytes);
-                largest = Mathf.Max(largest, _areas[index].Grid.CellCount);
-            }
-
-            _cells = new int[largest];
         }
 
         private void LateUpdate()
@@ -122,7 +124,7 @@ namespace ALS.Atmosphere
         private int CollectPiece(int piece)
         {
             var count = 0;
-            for (var area = 0; area < _areas.Length; area++)
+            for (var area = 0; area < _areas.Count; area++)
             {
                 count = CollectArea(piece, _areas[area], count);
             }

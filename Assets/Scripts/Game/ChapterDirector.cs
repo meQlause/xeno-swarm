@@ -1,9 +1,10 @@
 using System;
-using System.Collections.Generic;
+using ALS.Atmosphere;
 using ALS.Core;
 using ALS.Enemies;
 using ALS.Navigation;
 using ALS.Player;
+using ALS.Streaming;
 using ALS.UI;
 using UnityEngine;
 
@@ -11,8 +12,6 @@ namespace ALS.Game
 {
     public class ChapterDirector : MonoBehaviour
     {
-        private readonly List<ActiveEncounter> _active = new List<ActiveEncounter>();
-
         [SerializeField]
         private string _chapterId = "ch1";
 
@@ -29,10 +28,18 @@ namespace ALS.Game
         private PlayerRespawn _player;
 
         [SerializeField]
+        private ZoneStreamer _streamer;
+
+        [SerializeField]
+        private VegetationRenderer _vegetation;
+
+        [SerializeField]
         private string _completeMessage = "Ch1 complete";
 
         private FlowFieldService _flow;
         private BurrowSpawner _spawner;
+        private EncounterTracker _encounters;
+        private StreamedArrival _arrival;
         private BannerView _banner;
         private StorySaveFile _file;
         private StoryProgress _progress;
@@ -48,9 +55,11 @@ namespace ALS.Game
         {
             _flow = flow;
             _spawner = spawner;
+            _encounters = new EncounterTracker(spawner, zone => _progress.Complete(zone.ZoneId));
             _banner = banner;
             _bannerText = bannerText;
             _startPosition = _player.transform.position;
+            BindStreaming();
             LoadProgress();
             foreach (var zone in _zones)
             {
@@ -71,10 +80,29 @@ namespace ALS.Game
         public void RespawnPlayer()
         {
             _spawner.ReleaseAll();
-            _active.Clear();
+            _encounters.Clear();
             RestoreZones();
-            PlacePlayer();
-            Respawned?.Invoke();
+            Arrive();
+        }
+
+        private void BindStreaming()
+        {
+            if (_streamer != null)
+            {
+                new StreamingWiring(_streamer, _vegetation).Bind(_player.transform);
+                _arrival = new StreamedArrival(_streamer, ScreenFade.Create());
+            }
+        }
+
+        private void Arrive()
+        {
+            if (_arrival == null)
+            {
+                PlacePlayer();
+                return;
+            }
+
+            StartCoroutine(_arrival.Run(_track.Current, RespawnPoint(), PlacePlayer));
         }
 
         [ContextMenu("Clear story save")]
@@ -95,9 +123,9 @@ namespace ALS.Game
             }
 
             RestoreZones();
-            if (_track.Current != null)
+            if (_arrival != null || _track.Current != null)
             {
-                PlacePlayer();
+                Arrive();
             }
         }
 
@@ -106,6 +134,7 @@ namespace ALS.Game
             var point = RespawnPoint();
             _flow.Recentre(point);
             _player.Respawn(point);
+            Respawned?.Invoke();
         }
 
         private void RestoreZones()
@@ -135,21 +164,7 @@ namespace ALS.Game
                 checkpoint.Tick(position);
             }
 
-            TickEncounters();
-        }
-
-        private void TickEncounters()
-        {
-            for (var index = _active.Count - 1; index >= 0; index--)
-            {
-                var encounter = _active[index];
-                SpawnDue(encounter, encounter.Run.Advance(Time.deltaTime));
-                if (encounter.Run.IsCleared(_spawner.AliveCount))
-                {
-                    _progress.Complete(encounter.Zone.ZoneId);
-                    _active.RemoveAt(index);
-                }
-            }
+            _encounters.Tick(Time.deltaTime);
         }
 
         private void OnCheckpointReached(Checkpoint checkpoint)
@@ -176,20 +191,7 @@ namespace ALS.Game
                 Debug.Log(_completeMessage);
             }
 
-            var data = zone.TakeEncounter();
-            if (data != null)
-            {
-                _active.Add(new ActiveEncounter(zone, data.CreateRun()));
-            }
-        }
-
-        private void SpawnDue(ActiveEncounter encounter, int due)
-        {
-            var first = encounter.Run.Spawned - due;
-            for (var offset = 0; offset < due; offset++)
-            {
-                _spawner.SpawnAt(encounter.Zone.SpawnPointAt(first + offset));
-            }
+            _encounters.Begin(zone);
         }
     }
 }
