@@ -45,6 +45,7 @@ namespace ALS.Weapons
             transform.SetPositionAndRotation(gameplayOrigin, Quaternion.LookRotation(direction));
             _visual.localPosition = new Vector3(0f, origin.y - _data.BoltHeight, 0f);
             _trail.Clear();
+            _trail.emitting = true;
         }
 
         private void Update()
@@ -71,13 +72,21 @@ namespace ALS.Weapons
             _travelled += distance;
             if (_travelled >= _data.Range)
             {
-                _release(this);
+                Release();
             }
+        }
+
+        private void Release()
+        {
+            _trail.emitting = false;
+            _trail.Clear();
+            _release(this);
         }
 
         private void Strike(RaycastHit hit)
         {
             var stats = _services.Stats;
+            var point = ImpactPoint(hit);
             var isDamageable = hit.collider.TryGetComponent<IDamageable>(out var target);
             if (isDamageable)
             {
@@ -87,10 +96,10 @@ namespace ALS.Weapons
                     _data.CritChance + stats.CritChanceBonus,
                     _data.CritMultiplier
                 );
-                target.ReceiveDamage(_services.Rules.Roll(hitStats, hit.point, _direction));
+                target.ReceiveDamage(_services.Rules.Roll(hitStats, point, _direction));
             }
 
-            _hitEffects.Play(hit.point, Quaternion.LookRotation(hit.normal));
+            _hitEffects.Play(point, Quaternion.LookRotation(hit.normal));
             if (stats.HasExplosion)
             {
                 _blast.Detonate(hit.point, stats.DamageBonus);
@@ -99,12 +108,18 @@ namespace ALS.Weapons
             if (isDamageable && _pierceLeft > 0)
             {
                 _pierceLeft--;
-                transform.position = hit.point;
+                transform.position += _direction * hit.distance;
                 _travelled += hit.distance;
                 return;
             }
 
-            _release(this);
+            Release();
+        }
+
+        private Vector3 ImpactPoint(RaycastHit hit)
+        {
+            var tip = _visual.position + (_direction * hit.distance);
+            return BoltImpact.Resolve(hit.collider, _services.Camera.position, tip, hit.point);
         }
     }
 }

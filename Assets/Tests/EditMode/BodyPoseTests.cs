@@ -31,7 +31,7 @@ namespace ALS.Tests.EditMode
             var pitch = 0f;
             for (var index = 0; index < 240; index++)
             {
-                _pose.Step(Step, new PoseInput(Vector3.zero, Vector3.zero, 0f));
+                _pose.Step(Step, new PoseInput(Vector3.zero, 0f));
                 deepest = Mathf.Min(deepest, _pose.SpineOffset.z);
                 pitch = Mathf.Min(pitch, _pose.SpineEuler.x);
             }
@@ -46,7 +46,7 @@ namespace ALS.Tests.EditMode
         {
             for (var index = 0; index < 240; index++)
             {
-                _pose.Step(Step, new PoseInput(Vector3.forward * 40f, Vector3.zero, 0f));
+                _pose.Step(Step, new PoseInput(Vector3.forward * 40f, 0f));
             }
 
             Assert.AreEqual(10f, _pose.LeanEuler.x, 0.3f);
@@ -57,7 +57,7 @@ namespace ALS.Tests.EditMode
         {
             for (var index = 0; index < 240; index++)
             {
-                _pose.Step(Step, new PoseInput(Vector3.right * 40f, Vector3.zero, 0f));
+                _pose.Step(Step, new PoseInput(Vector3.right * 40f, 0f));
             }
 
             Assert.AreEqual(-10f, _pose.LeanEuler.z, 0.3f);
@@ -70,7 +70,7 @@ namespace ALS.Tests.EditMode
             var peak = 0f;
             for (var index = 0; index < 600; index++)
             {
-                _pose.Step(Step, new PoseInput(Vector3.zero, Vector3.zero, 0f));
+                _pose.Step(Step, new PoseInput(Vector3.zero, 0f));
                 peak = Mathf.Max(peak, _pose.SpineEuler.x);
             }
 
@@ -82,11 +82,11 @@ namespace ALS.Tests.EditMode
         public void YawLagsBehindAnInstantTurn()
         {
             _pose.SnapYaw(0f);
-            _pose.Step(Step, new PoseInput(Vector3.zero, Vector3.zero, 90f));
+            _pose.Step(Step, new PoseInput(Vector3.zero, 90f));
             Assert.Less(_pose.YawOffset, -80f);
             for (var index = 0; index < 600; index++)
             {
-                _pose.Step(Step, new PoseInput(Vector3.zero, Vector3.zero, 90f));
+                _pose.Step(Step, new PoseInput(Vector3.zero, 90f));
             }
 
             Assert.AreEqual(0f, _pose.YawOffset, 0.5f);
@@ -100,28 +100,10 @@ namespace ALS.Tests.EditMode
             _pose.OnPhase(DodgePhase.Cooldown);
             for (var index = 0; index < 600; index++)
             {
-                _pose.Step(Step, new PoseInput(Vector3.zero, Vector3.zero, 0f));
+                _pose.Step(Step, new PoseInput(Vector3.zero, 0f));
             }
 
             Assert.AreEqual(1f, _pose.Scale.y, 0.01f);
-        }
-
-        [Test]
-        public void TakeOffStretchesTall()
-        {
-            _pose.OnPhase(DodgePhase.Airborne);
-            Assert.AreEqual(1.15f, _pose.Scale.y, 0.0001f);
-        }
-
-        [Test]
-        public void AirborneTravelPitchesIntoTheJump()
-        {
-            for (var index = 0; index < 240; index++)
-            {
-                _pose.Step(Step, new PoseInput(Vector3.zero, Vector3.forward, 0f));
-            }
-
-            Assert.AreEqual(15f, _pose.LeanEuler.x, 0.3f);
         }
     }
 }

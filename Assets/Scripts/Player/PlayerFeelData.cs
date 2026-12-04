@@ -60,7 +60,25 @@ namespace ALS.Player
         private float _legClipSpeed = 6f;
 
         [SerializeField]
-        private float _travelPitch = 15f;
+        private float _ventPitch = -45f;
+
+        [SerializeField]
+        private float _ventRoll = 40f;
+
+        [SerializeField]
+        private float _ventFrequency = 7f;
+
+        [SerializeField]
+        private float _ventDamping = 0.55f;
+
+        [SerializeField]
+        private float _ventShakeDegrees = 4f;
+
+        [SerializeField]
+        private float _ventShakeFrequency = 110f;
+
+        [SerializeField]
+        private float _rackKickDegrees = 25f;
 
         [SerializeField]
         private float _scaleFrequency = 5f;
@@ -70,9 +88,6 @@ namespace ALS.Player
 
         [SerializeField]
         private Vector3 _crouchScale = new Vector3(1f, 0.9f, 1f);
-
-        [SerializeField]
-        private Vector3 _stretchScale = new Vector3(0.93f, 1.15f, 0.93f);
 
         [SerializeField]
         private Vector3 _squashScale = new Vector3(1.08f, 0.85f, 1.08f);
@@ -113,15 +128,25 @@ namespace ALS.Player
 
         public float LegClipSpeed => _legClipSpeed;
 
-        public float TravelPitch => _travelPitch;
+        public float VentPitch => _ventPitch;
+
+        public float VentRoll => _ventRoll;
+
+        public float VentFrequency => _ventFrequency;
+
+        public float VentDamping => _ventDamping;
+
+        public float VentShakeDegrees => _ventShakeDegrees;
+
+        public float VentShakeFrequency => _ventShakeFrequency;
+
+        public float RackKickDegrees => _rackKickDegrees;
 
         public float ScaleFrequency => _scaleFrequency;
 
         public float ScaleDamping => _scaleDamping;
 
         public Vector3 CrouchScale => _crouchScale;
-
-        public Vector3 StretchScale => _stretchScale;
 
         public Vector3 SquashScale => _squashScale;
     }

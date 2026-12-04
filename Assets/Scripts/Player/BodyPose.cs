@@ -53,11 +53,7 @@ namespace ALS.Player
         public void OnPhase(DodgePhase phase)
         {
             _scaleTarget = phase == DodgePhase.Anticipation ? _data.CrouchScale : Vector3.one;
-            if (phase == DodgePhase.Airborne)
-            {
-                _scale.Snap(_data.StretchScale);
-            }
-            else if (phase == DodgePhase.Landing)
+            if (phase == DodgePhase.Landing)
             {
                 _scale.Snap(_data.SquashScale);
             }
@@ -79,8 +75,9 @@ namespace ALS.Player
         {
             var lean = input.LocalAcceleration / _data.LeanReferenceAcceleration;
             lean = Vector3.ClampMagnitude(lean, 1f) * _data.LeanMaxDegrees;
-            var travel = input.LocalTravel * _data.TravelPitch;
-            return new Vector3(lean.z + travel.z, 0f, -lean.x - travel.x);
+            var pitch = lean.z;
+            var roll = -lean.x;
+            return new Vector3(pitch, 0f, roll);
         }
     }
 }

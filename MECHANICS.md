@@ -26,11 +26,14 @@ Every number below is a starting value, stored in a ScriptableObject under `Asse
   - Lean: body tilts toward acceleration, max 10 degrees (full at 15 m/s^2), spring f 3 Hz, zeta 0.6.
   - Turning: the visual body yaw follows the gameplay yaw through a spring f 5 Hz, zeta 0.7.
   - Hit flinch: spine pushed 10 degrees along the damage direction, spring f 4 Hz, zeta 0.4, plus 0.3 m knockback (v0 = 3.6 m/s, decay 12 /s) moved through the CharacterController.
-- Dodge jump (`DodgeController`, data `DodgeData`; input action `Jump`: Space, gamepad south, HUD button above the aim stick with a cooldown ring):
-  - Leap 4 m along the move stick (facing when the stick is under 0.3), 0.45 s, arc height 1.2 m (h = 4H t (1 - t), visual only), 0.04 s anticipation crouch (scale y 0.9), 0.12 s landing, 2 s cooldown after landing.
-  - Phases: Ready, Anticipation, Airborne, Landing, Cooldown (`DodgeStateMachine`). No jump while dead, paused or in level-up (time scale 0). Firing stays possible.
+- Dodge roll (`DodgeController`, data `DodgeData`; input action `Jump`: Space, gamepad south, HUD button above the aim stick with a cooldown ring):
+  - Roll 4 m along the move stick (facing when the stick is under 0.3), 0.45 s, 0.04 s anticipation crouch (scale y 0.9), 0.12 s landing, 2 s cooldown after landing.
+  - Phases: Ready, Anticipation, Airborne, Landing, Cooldown (`DodgeStateMachine`). No roll while dead, paused or in level-up (time scale 0). Firing stays possible and still follows the aim stick.
   - Invulnerable for the whole airborne phase. Enemy colliders are ignored while airborne (`excludeLayers`), solids still block; on landing overlapping enemies push the player out by 0.6 m.
-  - Feel: take-off stretch (y 1.15, xz 0.93), body pitches 15 degrees into the travel direction, landing squash (y 0.85, xz 1.08) recovering through a spring (f 5 Hz, zeta 0.4), landing dust, camera impulse 0.25, sounds `jump_whoosh` and `land_thud`.
+  - Visual only (`PlayerVisuals`): a forward roll, one full 360 degrees around the axis perpendicular to the travel direction, pivoting about the body centre (0.9 m up, `DodgeData.RollPivotHeight`), smoothstep eased so it starts and ends upright (`DodgeRules.RollAngle`). Low hop arc 0.3 m (h = 4H t (1 - t)), tucked to scale y 0.75 eased in and out over the first and last 20% (`DodgeRules.TuckScale`).
+  - Feel: landing squash (y 0.85, xz 1.08) recovering through a spring (f 5 Hz, zeta 0.4), landing dust, camera impulse 0.25, sounds `jump_whoosh` and `land_thud`.
+- Overheat feedback (visual only, `WeaponHeatFx` + `VentPose` + `OverheatLabel`, wired by `HeatWiring` from `WeaponMount.Heat` events; data `HeatFxData`, `PlayerFeelData`): the blaster coil tints from cyan to orange-red with heat (`MaterialPropertyBlock`), red flash and steam burst on overheat, light vapour from the muzzle while locked, blinking OVERHEAT label above the player, gun arm raised 45 degrees muzzle-up and tilted 40 degrees with a small shake while locked, rack-back kick plus a cyan ready sparkle on cool down.
+- Bolt impacts (`BoltImpact`): hit VFX and damage numbers appear where the camera ray through the bolt's visual tip meets the hit collider (fallback: closest point on the collider), so the flash sits on the visible surface of the enemy.
 
 ## 2. Combat rules (`ALS.Combat`, plain C#, tested first)
 - `damage = round(base × (1 + damageBonus) × (isCrit ? critMultiplier : 1))`, crit when `roll < critChance`.

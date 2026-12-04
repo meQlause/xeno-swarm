@@ -12,7 +12,16 @@ namespace ALS.Player
         private float _airSeconds = 0.45f;
 
         [SerializeField]
-        private float _peakHeight = 1.2f;
+        private float _peakHeight = 0.3f;
+
+        [SerializeField]
+        private float _rollPivotHeight = 0.9f;
+
+        [SerializeField]
+        private float _tuckScale = 0.75f;
+
+        [SerializeField]
+        private float _tuckEdge = 0.2f;
 
         [SerializeField]
         private float _anticipationSeconds = 0.04f;
@@ -31,6 +40,12 @@ namespace ALS.Player
         public float AirSeconds => _airSeconds;
 
         public float PeakHeight => _peakHeight;
+
+        public float RollPivotHeight => _rollPivotHeight;
+
+        public float TuckScale => _tuckScale;
+
+        public float TuckEdge => _tuckEdge;
 
         public float StickThreshold => _stickThreshold;
 

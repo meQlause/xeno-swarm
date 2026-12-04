@@ -40,6 +40,12 @@ namespace ALS.Player
 
         public float Height => IsAirborne ? DodgeRules.ArcHeight(_machine.Progress, _data.PeakHeight) : 0f;
 
+        public float RollDegrees => IsAirborne ? DodgeRules.RollAngle(_machine.Progress) : 0f;
+
+        public float Tuck => IsAirborne ? DodgeRules.TuckScale(_machine.Progress, _data.TuckScale, _data.TuckEdge) : 1f;
+
+        public Vector3 PivotOffset => Vector3.up * (_data.RollPivotHeight + Height);
+
         public void Halt()
         {
             _machine.Reset();

@@ -40,6 +40,9 @@ namespace ALS.UI
         [SerializeField]
         private DodgeButton _dodge;
 
+        [SerializeField]
+        private OverheatLabel _overheat;
+
         public HealthBar Health => _health;
 
         public WaveLabel Wave => _wave;
@@ -63,5 +66,7 @@ namespace ALS.UI
         public BossBar Boss => _boss;
 
         public DodgeButton Dodge => _dodge;
+
+        public OverheatLabel Overheat => _overheat;
     }
 }

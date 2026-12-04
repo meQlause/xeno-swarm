@@ -14,7 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ALS.Player::ALS.Player.DodgeData
   _distance: 4
   _airSeconds: 0.45
-  _peakHeight: 1.2
+  _peakHeight: 0.3
+  _rollPivotHeight: 0.9
+  _tuckScale: 0.75
+  _tuckEdge: 0.2
   _anticipationSeconds: 0.04
   _landingSeconds: 0.12
   _cooldownSeconds: 2

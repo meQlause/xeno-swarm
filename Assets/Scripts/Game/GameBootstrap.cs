@@ -37,6 +37,9 @@ namespace ALS.Game
         private LandingDust _landingDust;
 
         [SerializeField]
+        private WeaponHeatFx _heatFx;
+
+        [SerializeField]
         private XpOrbField _orbs;
 
         [SerializeField]
@@ -85,7 +88,8 @@ namespace ALS.Game
             var stats = new StatModifiers();
             _player.Bind(stats);
             _regen.Bind(stats);
-            _weapon.Bind(_player, new WeaponServices(new DamageRules(random), random, stats), spawner);
+            var services = new WeaponServices(new DamageRules(random), random, stats, Camera.main.transform);
+            _weapon.Bind(_player, services, spawner);
             var settings = _waves.ToSettings();
             var rules = new WaveRules(settings);
             var director = new WaveDirector(rules, settings);
@@ -113,6 +117,8 @@ namespace ALS.Game
             feedback.Bind(_weapon, _playerHealth.Health, _props, _bosses);
             feedback.BindDodge(_dodge, _landingDust);
             _landingDust.Bind(services.Spawner, _feedback.DustPoolSize);
+            _heatFx.Bind(services.Spawner);
+            HeatWiring.Bind(_weapon.Heat, _heatFx, _visuals, _hud);
             new PlayerWiring(_hud).Bind(_weapon, _visuals, _dodge);
             BindAudio(states, director, services.Random);
             _flow = new RunFlow(states, new SessionStats(), _hud, _data);

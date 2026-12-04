@@ -19,7 +19,11 @@ namespace ALS.Player
         [SerializeField]
         private Transform _spine;
 
+        [SerializeField]
+        private Transform _gunArm;
+
         private BodyPose _pose;
+        private VentPose _vent;
         private Vector3 _previousVelocity;
         private Vector3 _armaturePosition;
         private Quaternion _armatureRotation;
@@ -36,6 +40,16 @@ namespace ALS.Player
             _pose.Flinch(transform.InverseTransformDirection(worldDirection));
         }
 
+        public void BeginVent()
+        {
+            _vent.Begin();
+        }
+
+        public void EndVent()
+        {
+            _vent.End();
+        }
+
         public void OnPhase(DodgePhase phase)
         {
             _pose.OnPhase(phase);
@@ -44,6 +58,7 @@ namespace ALS.Player
         private void Awake()
         {
             _pose = new BodyPose(_data);
+            _vent = new VentPose(_data);
             _pose.SnapYaw(transform.eulerAngles.y);
             _armaturePosition = _armature.localPosition;
             _armatureRotation = _armature.localRotation;
@@ -62,15 +77,11 @@ namespace ALS.Player
             var velocity = _controller.Velocity;
             var acceleration = (velocity - _previousVelocity) / deltaTime;
             _previousVelocity = velocity;
-            var travel = _dodge.IsAirborne ? _dodge.Direction : Vector3.zero;
-            var input = new PoseInput(
-                transform.InverseTransformDirection(acceleration),
-                transform.InverseTransformDirection(travel),
-                transform.eulerAngles.y
-            );
+            var input = new PoseInput(transform.InverseTransformDirection(acceleration), transform.eulerAngles.y);
             _pose.Step(deltaTime, input);
             ApplyArmature();
             ApplySpine();
+            ApplyGunArm(deltaTime);
         }
 
         private void ApplyArmature()
@@ -80,9 +91,23 @@ namespace ALS.Player
                 _armaturePosition + (Vector3.up * _dodge.Height),
                 lean * _armatureRotation
             );
-            var axes = Quaternion.Inverse(_armatureRotation) * _pose.Scale;
+            var tucked = _pose.Scale;
+            tucked.y *= _dodge.Tuck;
+            var axes = Quaternion.Inverse(_armatureRotation) * tucked;
             var local = new Vector3(Mathf.Abs(axes.x), Mathf.Abs(axes.y), Mathf.Abs(axes.z));
             _armature.localScale = Vector3.Scale(_armatureScale, local);
+            ApplyRoll();
+        }
+
+        private void ApplyRoll()
+        {
+            if (_dodge.RollDegrees <= 0f)
+            {
+                return;
+            }
+
+            var pivot = transform.position + _dodge.PivotOffset;
+            _armature.RotateAround(pivot, Vector3.Cross(Vector3.up, _dodge.Direction), _dodge.RollDegrees);
         }
 
         private void ApplySpine()
@@ -92,6 +117,13 @@ namespace ALS.Player
             _spine.localPosition = _spinePosition + offset;
             var bend = transform.rotation * Quaternion.Euler(_pose.SpineEuler) * Quaternion.Inverse(transform.rotation);
             _spine.rotation = bend * _spine.rotation;
+        }
+
+        private void ApplyGunArm(float deltaTime)
+        {
+            _vent.Step(deltaTime);
+            var bend = transform.rotation * Quaternion.Euler(_vent.ArmEuler) * Quaternion.Inverse(transform.rotation);
+            _gunArm.rotation = bend * _gunArm.rotation;
         }
     }
 }

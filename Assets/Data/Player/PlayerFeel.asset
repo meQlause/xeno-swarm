@@ -30,9 +30,14 @@ MonoBehaviour:
   _knockbackDistance: 0.3
   _knockbackDecay: 12
   _legClipSpeed: 6
-  _travelPitch: 15
+  _ventPitch: -45
+  _ventRoll: 40
+  _ventFrequency: 7
+  _ventDamping: 0.55
+  _ventShakeDegrees: 4
+  _ventShakeFrequency: 110
+  _rackKickDegrees: 25
   _scaleFrequency: 5
   _scaleDamping: 0.4
   _crouchScale: {x: 1, y: 0.9, z: 1}
-  _stretchScale: {x: 0.93, y: 1.15, z: 0.93}
   _squashScale: {x: 1.08, y: 0.85, z: 1.08}
