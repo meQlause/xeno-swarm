@@ -32,6 +32,9 @@ namespace ALS.Player
         [SerializeField]
         private float _stickThreshold = 0.3f;
 
+        [SerializeField]
+        private float _plantHoldSeconds = 0.5f;
+
         public float Distance => _distance;
 
         public float AirSeconds => _airSeconds;
@@ -43,6 +46,8 @@ namespace ALS.Player
         public float TuckEdge => _tuckEdge;
 
         public float StickThreshold => _stickThreshold;
+
+        public float PlantHoldSeconds => _plantHoldSeconds;
 
         public DodgeTiming ToTiming()
         {

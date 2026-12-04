@@ -6,9 +6,11 @@ namespace ALS.Core
     {
         private readonly float[] _totals = new float[Enum.GetValues(typeof(UpgradeEffect)).Length];
 
-        public float DamageBonus => Total(UpgradeEffect.Damage);
+        public StanceBuffs Stance { get; } = new StanceBuffs();
 
-        public float FireRateBonus => Total(UpgradeEffect.FireRate);
+        public float DamageBonus => ((1f + Total(UpgradeEffect.Damage)) * Stance.DamageMultiplier) - 1f;
+
+        public float FireRateBonus => Total(UpgradeEffect.FireRate) + Stance.FireRateBonus;
 
         public float MoveSpeedBonus => Total(UpgradeEffect.MoveSpeed);
 
@@ -28,7 +30,7 @@ namespace ALS.Core
 
         public float RollCooldownReduction => Total(UpgradeEffect.RollCooldown);
 
-        public float HeatReduction => Total(UpgradeEffect.HeatReduction);
+        public float HeatReduction => Total(UpgradeEffect.HeatReduction) + Stance.HeatReduction;
 
         public float MaxHealthBonus => Total(UpgradeEffect.MaxHealth);
 
@@ -36,7 +38,7 @@ namespace ALS.Core
 
         public float ScrapGainBonus => Total(UpgradeEffect.ScrapGain);
 
-        public bool HasExplosion => Total(UpgradeEffect.Explosive) > 0f;
+        public bool HasExplosion => Total(UpgradeEffect.Explosive) > 0f || Stance.IsExplosive;
 
         public void Apply(UpgradeEffect effect, float amount)
         {

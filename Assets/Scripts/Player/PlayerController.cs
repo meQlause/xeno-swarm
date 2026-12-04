@@ -37,6 +37,7 @@ namespace ALS.Player
         private AimAssist _aimAssist;
         private Knockback _knockback;
         private StatModifiers _stats;
+        private EnemyPushOut _pushOut;
         private Collider[] _hits;
         private Vector3[] _targets;
         private Vector3 _velocity;
@@ -67,12 +68,15 @@ namespace ALS.Player
         {
             _isLeaping = false;
             _body.excludeLayers = 0;
-            PushOutOfEnemies();
+            _pushOut.Apply(_data.LandingPushOut);
         }
 
         public void Knock(Vector3 direction)
         {
-            _knockback.Hit(direction);
+            if (!_stats.Stance.IsKnockbackImmune)
+            {
+                _knockback.Hit(direction);
+            }
         }
 
         public void Bind(StatModifiers stats)
@@ -95,6 +99,7 @@ namespace ALS.Player
             _aimRules = new AimRules(_data.AimThreshold, _data.TurnSpeed, _data.IdleSpeed);
             _aimAssist = new AimAssist(_data.AssistAngle, _data.AssistRange);
             _knockback = new Knockback(_feel.KnockbackDistance, _feel.KnockbackDecay);
+            _pushOut = new EnemyPushOut(_body, _enemyMask, _data.AssistCandidates);
             _hits = new Collider[_data.AssistCandidates];
             _targets = new Vector3[_data.AssistCandidates];
             _yaw = transform.eulerAngles.y;
@@ -131,6 +136,7 @@ namespace ALS.Player
         {
             _worldStick = MoveRules.ToWorld(_moveInput.ReadValue<Vector2>(), _data.ViewYaw);
             var scale = MoveRules.SpeedScale(_stats.MoveSpeedBonus, IsAiming, _feel.FiringSpeedScale);
+            scale *= _stats.Stance.MoveScale;
             _velocity = _isLeaping ? _leapVelocity : _moveRules.Step(_velocity, _worldStick, deltaTime, scale);
             var start = transform.position;
             var end = MoveRules.ClampToArena(start + (_velocity * deltaTime), _data.ArenaCenter, _data.ArenaRadius);
@@ -146,21 +152,6 @@ namespace ALS.Player
             var origin = transform.position;
             var target = origin + _knockback.Step(deltaTime);
             _body.Move(MoveRules.ClampToArena(target, _data.ArenaCenter, _data.ArenaRadius) - origin);
-        }
-
-        private void PushOutOfEnemies()
-        {
-            var center = transform.TransformPoint(_body.center);
-            var count = Physics.OverlapSphereNonAlloc(center, _body.radius, _hits, _enemyMask);
-            var push = Vector3.zero;
-            for (var index = 0; index < count; index++)
-            {
-                var away = center - _hits[index].transform.position;
-                away.y = 0f;
-                push += away.normalized;
-            }
-
-            _body.Move(Vector3.ClampMagnitude(push, 1f) * _data.LandingPushOut);
         }
 
         private Vector3 ResolveAim(Vector2 stick)

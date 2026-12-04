@@ -6,6 +6,7 @@ namespace ALS.Core
         LevelUp,
         Workbench,
         Hitstop,
+        PerfectDodge,
         Death,
     }
 }

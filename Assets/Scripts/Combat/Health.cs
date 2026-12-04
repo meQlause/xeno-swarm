@@ -4,6 +4,8 @@ namespace ALS.Combat
 {
     public class Health
     {
+        private IDeathSave _deathSave;
+
         public Health(int maxHealth)
         {
             Max = maxHealth;
@@ -16,6 +18,8 @@ namespace ALS.Combat
 
         public event Action Died;
 
+        public event Action Rescued;
+
         public int Current { get; private set; }
 
         public int Max { get; private set; }
@@ -23,6 +27,11 @@ namespace ALS.Combat
         public float Armor { get; private set; }
 
         public bool IsDead => Current <= 0;
+
+        public void SetDeathSave(IDeathSave deathSave)
+        {
+            _deathSave = deathSave;
+        }
 
         public void SetArmor(float fraction)
         {
@@ -37,9 +46,16 @@ namespace ALS.Combat
             }
 
             Current = Math.Max(0, Current - Mitigated(info.Amount));
+            var rescuedHealth = 0;
+            var isRescued = IsDead && _deathSave != null && _deathSave.TryRescue(Max, out rescuedHealth);
+            Current = isRescued ? rescuedHealth : Current;
             Damaged?.Invoke(info);
             Changed?.Invoke(Current, Max);
-            if (IsDead)
+            if (isRescued)
+            {
+                Rescued?.Invoke();
+            }
+            else if (IsDead)
             {
                 Died?.Invoke();
             }

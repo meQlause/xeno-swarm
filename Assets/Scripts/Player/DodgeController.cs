@@ -27,6 +27,8 @@ namespace ALS.Player
 
         private InputAction _rollInput;
         private DodgeStateMachine _machine;
+        private PlantHold _plant;
+        private bool _wasPlanted;
         private Vector3 _direction;
         private StatModifiers _stats;
         private float _lastFill;
@@ -39,9 +41,15 @@ namespace ALS.Player
 
         public event Action<float> CooldownChanged;
 
+        public event Action<bool> PlantChanged;
+
         public bool IsBusy => _machine.IsBusy;
 
         public bool IsAirborne => _machine.Phase == DodgePhase.Airborne;
+
+        public bool IsPlanted => _plant.IsPlanted;
+
+        public float RollSeconds => _machine.RollSeconds;
 
         public Vector3 Direction => _direction;
 
@@ -59,6 +67,8 @@ namespace ALS.Player
         public void Halt()
         {
             _machine.Reset();
+            _plant.Tick(0f, false, false);
+            RaisePlant();
             _player.Land();
             enabled = false;
         }
@@ -68,6 +78,7 @@ namespace ALS.Player
             _rollInput = _controls.FindAction(RollActionName, true);
             _machine = new DodgeStateMachine(_data.ToTiming());
             _machine.PhaseChanged += OnPhaseChanged;
+            _plant = new PlantHold(_data.PlantHoldSeconds);
         }
 
         private void OnEnable()
@@ -94,8 +105,21 @@ namespace ALS.Player
             }
 
             _machine.SetCooldownReduction(_stats.RollCooldownReduction);
+            _machine.SetCharges(_stats.IsActive(UpgradeEffect.FlickerRoll) ? 2 : 1);
             _machine.Tick(deltaTime);
             RaiseCooldown();
+            var canPlant = _stats.IsActive(UpgradeEffect.Siege) && !IsBusy && !_jump.IsBusy;
+            _plant.Tick(deltaTime, _rollInput.IsPressed(), canPlant);
+            RaisePlant();
+        }
+
+        private void RaisePlant()
+        {
+            if (_plant.IsPlanted != _wasPlanted)
+            {
+                _wasPlanted = _plant.IsPlanted;
+                PlantChanged?.Invoke(_wasPlanted);
+            }
         }
 
         private void RaiseCooldown()

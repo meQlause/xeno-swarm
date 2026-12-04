@@ -123,5 +123,61 @@ namespace ALS.Tests.EditMode
             _machine.Tick(0.04f + 0.45f + 0.12f + 0.01f);
             Assert.AreEqual(DodgePhase.Cooldown, _machine.Phase);
         }
+
+        [Test]
+        public void SecondChargeLetsAnotherRollStartDuringTheCooldown()
+        {
+            _machine.SetCharges(2);
+            _machine.TryStart();
+            _machine.Tick(0.7f);
+            Assert.AreEqual(DodgePhase.Cooldown, _machine.Phase);
+            Assert.IsTrue(_machine.TryStart());
+            Assert.AreEqual(DodgePhase.Anticipation, _machine.Phase);
+        }
+
+        [Test]
+        public void SecondChargeDoesNotAllowAThirdRoll()
+        {
+            _machine.SetCharges(2);
+            _machine.TryStart();
+            _machine.Tick(0.7f);
+            _machine.TryStart();
+            _machine.Tick(0.7f);
+            Assert.AreEqual(DodgePhase.Cooldown, _machine.Phase);
+            Assert.IsFalse(_machine.TryStart());
+        }
+
+        [Test]
+        public void ChargesRefillWhenTheCooldownEnds()
+        {
+            _machine.SetCharges(2);
+            _machine.TryStart();
+            _machine.Tick(0.7f);
+            _machine.TryStart();
+            _machine.Tick(10f);
+            Assert.AreEqual(DodgePhase.Ready, _machine.Phase);
+            _machine.TryStart();
+            _machine.Tick(0.7f);
+            Assert.IsTrue(_machine.TryStart());
+        }
+
+        [Test]
+        public void ASingleChargeCannotChain()
+        {
+            _machine.TryStart();
+            _machine.Tick(0.7f);
+            Assert.IsFalse(_machine.TryStart());
+        }
+
+        [Test]
+        public void RollSecondsCountsFromTheStartOfTheRoll()
+        {
+            Assert.AreEqual(float.MaxValue, _machine.RollSeconds);
+            _machine.TryStart();
+            _machine.Tick(0.1f);
+            Assert.AreEqual(0.1f, _machine.RollSeconds, 0.0001f);
+            _machine.Tick(0.5f);
+            Assert.AreEqual(float.MaxValue, _machine.RollSeconds);
+        }
     }
 }
