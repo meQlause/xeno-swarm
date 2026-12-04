@@ -15,3 +15,7 @@
 - [ ] New weapons in game: Shotgun, Laser Rifle, Rocket Launcher (firing behaviour, projectiles, muzzle flash,
       sounds, weapon switch, upgrade tiers), using the imported models.
 - [ ] Skill tree system: the skill tree screen and its effects.
+
+## Story follow-ups (from the checkpoint work)
+- [ ] Story mode: stop level-up cards (XP orbs) in Story; progression there is Scrap + Ember.
+- [ ] Checkpoint: own sound, screen fade on death/respawn, respawn facing the path, tunables into a ScriptableObject.
