@@ -18,8 +18,8 @@ namespace ALS.Editor
                 { "rifle", "LaserRifle" },
                 { "shotgun", "Shotgun" },
                 { "launcher", "RocketLauncher" },
-                { "railgun", "LaserRifle" },
-                { "flamer", "RocketLauncher" },
+                { "railgun", "Railgun" },
+                { "flamer", "Flamer" },
             };
         private static readonly Color _pickupColor = new Color(0.1f, 0.9f, 1f, 1f);
 
@@ -37,6 +37,7 @@ namespace ALS.Editor
 
         public static HeavyPickup BuildPickups()
         {
+            HeavyArtBuilder.BuildAll();
             var drop = BuildPickup("HeavyPickup", string.Empty);
             foreach (var spec in HeavySpecs.All)
             {
@@ -54,27 +55,44 @@ namespace ALS.Editor
             visual.transform.SetParent(root.transform, false);
             visual.transform.localPosition = Vector3.up * 0.05f;
             visual.transform.localScale = _pickupSize;
-            AddArt(root.transform, weaponId);
             visual.GetComponent<MeshRenderer>().sharedMaterial = PickupMaterial();
             var pickup = root.AddComponent<HeavyPickup>();
             var serialized = new SerializedObject(pickup);
             serialized.FindProperty("_weaponId").stringValue = weaponId;
+            serialized.FindProperty("_models").objectReferenceValue = AddModels(root.transform);
             serialized.ApplyModifiedPropertiesWithoutUndo();
             return GraphBuilder.SaveTo(root, Folder, name).GetComponent<HeavyPickup>();
         }
 
-        private static void AddArt(Transform root, string weaponId)
+        private static HeavyModels AddModels(Transform root)
         {
-            if (!_art.TryGetValue(weaponId, out var artName))
+            var holder = new GameObject("Models");
+            holder.transform.SetParent(root, false);
+            var models = holder.AddComponent<HeavyModels>();
+            var serialized = new SerializedObject(models);
+            var entries = serialized.FindProperty("_models");
+            entries.arraySize = _art.Count;
+            var index = 0;
+            foreach (var pair in _art)
             {
-                return;
+                var entry = entries.GetArrayElementAtIndex(index++);
+                entry.FindPropertyRelative("_weaponId").stringValue = pair.Key;
+                entry.FindPropertyRelative("_model").objectReferenceValue = AddArt(holder.transform, pair.Value);
             }
 
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            return models;
+        }
+
+        private static GameObject AddArt(Transform holder, string artName)
+        {
             var source = AssetDatabase.LoadAssetAtPath<GameObject>(ArtFolder + artName + ".prefab");
             var art = (GameObject)PrefabUtility.InstantiatePrefab(source);
-            art.transform.SetParent(root, false);
+            art.transform.SetParent(holder, false);
             art.transform.localPosition = Vector3.up * ArtHeight;
             art.transform.localScale = Vector3.one * ArtScale;
+            art.SetActive(false);
+            return art;
         }
 
         private static Material PickupMaterial()

@@ -282,7 +282,7 @@ non-breakable props. Persistence key `brk:<id>` in `StoryProgress`; bound at run
 (area scenes hold only prefab and SO refs). Prefabs in `Assets/Prefabs/Progression/Loot/`, data in `Assets/Data/Map/Loot/`.
 - Supply crate (hp 20, Scrap 0-10, 8% small medkit) and cargo container (hp 45, Scrap 6-20, 20% medkit).
 - Fuel barrel: `Barrel` + `BarrelLeak` (sparks on first non-lethal hit); blast radius 5, 70 to enemies, 25 to Kai, chain delay
-  0.3 s, also breaks crates. Not persisted (respawns when its area reloads).
+  0.3 s, also breaks crates. Persisted as `barrel:<id>` once exploded (ids `barrel_A#_NN`, `WorldKeys`).
 - Egg sac (hp 15): Kai within 9 m and not destroyed in 4 s hatches 2-3 crawlers (`EggSac`); destroyed drops 2-4 Scrap, never
   Ember (Ch1 Ember budget stays 12).
 - Nest mouth (hp 150, Scrap 25-40, 50% medkit): destroying it seals its spawn slots in its `ChapterZone._nests`
@@ -292,8 +292,8 @@ non-breakable props. Persistence key `brk:<id>` in `StoryProgress`; bound at run
 **Ch1 population** (area scenes A1..A7, `A#/Loot`): 34 crates, 6 containers, 12 fuel barrels, 6 egg sacs, 3 caches, 2 nests,
 ids unique (`crate_A1_00`), grounded by raycast, kept off checkpoints, paths and dense foliage.
 `PlasmaBlaster.asset` `_blastMask` changed 257 to 769 (adds Props): a one-bit weapon-data merge point.
-Rebuild UI additions with menu `ALS/Story/Patch Loot Prefabs`. Skipped: dedicated sounds (existing ids reused), optional
-"Nests destroyed x/y" HUD text.
+Rebuild UI additions with menu `ALS/Story/Patch Loot Prefabs`. Dedicated sounds: crate and container (`BreakSounds`) have own hit and break clips (`crate_*`, `barrel_*`, made by
+`tools/make_sfx.py`, procedural); egg, nest and lock keep reused ids. Skipped: optional "Nests destroyed x/y" HUD text.
 
 ## 9d. Zone streaming (`ALS.Streaming`, `ALS.Game`) - data `ChapterLayout`
 Chapters are streamed area by area: `ZoneStreamer` keeps the current area plus `Ahead`/`Behind` neighbours loaded (default
@@ -307,7 +307,7 @@ Story mode only (Survival keeps the single Plasma Blaster and the card upgrades)
 **Loadout** (`WeaponLoadout`, pure, state lives in `StoryInventory`: `HeavyId`, `HeavyMagazine`, `HeavyReserve`, `Weapons`).
 - Slot 1 is always the plasma pistol (unlimited, overheats through `HeatGauge`, numbers unchanged from section 3).
 - Slot 2 holds at most one heavy weapon with limited ammo (magazine + reserve). `Equip` swaps: the old heavy is raised
-  through `Displaced(HeavyStack)` and `HeavyPickups` drops it as a world pickup with its ammo. Equipping the same weapon id
+  through `Displaced(HeavyStack)` and `HeavyPickups` drops it as a world pickup with its ammo. The dropped pickup shows that weapon's own model (`HeavyModels` on the pickup prefab, driven by `HeavyPickup`). Railgun and flamer have their own models (`Prefabs/Art/Railgun`, `Flamer`, built from primitives by `HeavyArtBuilder`). Equipping the same weapon id
   adds the ammo to the reserve instead (capped at max, a full weapon ignores the pickup).
 - `Toggle()` switches slots (refused without a heavy or with an empty one). An empty heavy (magazine and reserve 0)
   auto-switches to the pistol on the last shot. Events: `ActiveChanged` (slot or heavy), `AmmoChanged`, `Displaced`.
@@ -334,7 +334,7 @@ price once owned. Pickup reserve of a placed heavy = `PickupReserveShare` (50%) 
 
 **Ammo.** `IAmmoReceiver` (Core): `bool AddAmmoShare(float share)`. `WeaponLoadout` implements it: adds
 `ceil(maxReserve x share)` to the current heavy reserve, returns false (pickup stays in the world) without a heavy, with a
-full reserve or a share <= 0. An ammo pickup prefab only needs a reference to the receiver (given by `GameBootstrap` /
+full reserve or a share <= 0. Scene-placed ammo pickups with an `_id` are saved as `ammo:<id>` once collected; dropped ones (no id) are transient. An ammo pickup prefab only needs a reference to the receiver (given by `GameBootstrap` /
 `StoryKit`: `StoryLedgers.Loadout`) and a share (suggested 25%). Refills at the workbench cost Scrap in proportion to the
 missing rounds (`AmmoPricing.RefillCost`, at least 1, full price in `HeavyWeaponData.RefillPrice`).
 
@@ -382,8 +382,7 @@ heavy. `AmmoPickupData._ammoShare` is 25% of max reserve. Four placed `AmmoPicku
 Workbench rows: 3 weapon rows + Medkit, row height 90 so the info panel does not overlap.
 **Readability.** `GlowPulse` (Map) pulses the emission of egg sacs and nests; the nest has a dark pit with a glowing orange rim.
 
-**TODO (not built):** drop prefab shows a generic box (displaced weapons), reload sound, the signature effects, flame cone
-line-of-sight against walls, persisted world ammo pickups, a separate survival-mode weapon bar still shows locked slots.
+**TODO (not built):** reload sound, the signature effects, flame cone line-of-sight against walls.
 
 ## 10. Implementation tasks (one agent each, run in order, each ends with `lint.ps1` green + play-test)
 | # | Task | Module | Done when |

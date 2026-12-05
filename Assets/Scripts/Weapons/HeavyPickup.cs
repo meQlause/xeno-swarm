@@ -12,6 +12,9 @@ namespace ALS.Weapons
         private string _weaponId;
 
         [SerializeField]
+        private HeavyModels _models;
+
+        [SerializeField]
         private float _contactDistance = 1.2f;
 
         [SerializeField]
@@ -33,6 +36,7 @@ namespace ALS.Weapons
         public void Bind(Transform player)
         {
             _player = player;
+            _models.Show(WeaponId);
         }
 
         public void Place(HeavyStack stack, Vector3 position)
@@ -40,6 +44,7 @@ namespace ALS.Weapons
             Stack = stack;
             _isArmed = false;
             transform.position = position;
+            _models.Show(stack.WeaponId);
         }
 
         private void Update()
