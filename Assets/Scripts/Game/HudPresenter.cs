@@ -25,6 +25,7 @@ namespace ALS.Game
             for (var slot = 1; slot < _data.WeaponSlotCount; slot++)
             {
                 _hud.Weapons.SetLocked(slot, true);
+                _hud.Weapons.SetVisible(slot, WeaponSlotRules.IsShown(_hud.Weapons.IsLocked(slot)));
             }
 
             playerHealth.Changed += _hud.Health.SetHealth;

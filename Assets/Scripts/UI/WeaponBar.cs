@@ -29,6 +29,16 @@ namespace ALS.UI
             _slots[index].SetLocked(isLocked);
         }
 
+        public bool IsLocked(int index)
+        {
+            return _slots[index].IsLocked;
+        }
+
+        public void SetVisible(int index, bool isVisible)
+        {
+            _slots[index].gameObject.SetActive(isVisible);
+        }
+
         public void SetCooldown(int index, float remaining01)
         {
             _slots[index].SetCooldown(remaining01);
