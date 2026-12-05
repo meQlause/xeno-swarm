@@ -7,6 +7,9 @@ namespace ALS.Map
     public class Barrel : MonoBehaviour
     {
         [SerializeField]
+        private string _id;
+
+        [SerializeField]
         private PropData _data;
 
         [SerializeField]
@@ -26,6 +29,13 @@ namespace ALS.Map
         private Collider[] _hits;
 
         public event Action<Vector3> Exploded;
+
+        public string BarrelId => _id ?? string.Empty;
+
+        public void Restore()
+        {
+            gameObject.SetActive(false);
+        }
 
         public void Bind(BarrelContext context)
         {

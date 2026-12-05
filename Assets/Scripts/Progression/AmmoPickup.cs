@@ -7,12 +7,17 @@ namespace ALS.Progression
     public class AmmoPickup : MonoBehaviour
     {
         [SerializeField]
+        private string _id;
+
+        [SerializeField]
         private AmmoPickupData _data;
 
         private IAmmoReceiver _receiver;
         private Transform _player;
 
         public event Action<AmmoPickup> Collected;
+
+        public string PickupId => _id ?? string.Empty;
 
         public void Bind(IAmmoReceiver receiver, Transform player)
         {

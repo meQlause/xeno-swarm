@@ -5586,6 +5586,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FuelBarrel
       objectReference: {fileID: 0}
+    - target: {fileID: 443254503136221376, guid: 8b85ac4816984d246b6853778bb97495, type: 3}
+      propertyPath: _id
+      value: barrel_A3_00
+      objectReference: {fileID: 0}
     - target: {fileID: 8258351727231762966, guid: 8b85ac4816984d246b6853778bb97495, type: 3}
       propertyPath: m_LocalPosition.x
       value: 331.4331
@@ -8628,6 +8632,10 @@ PrefabInstance:
     - target: {fileID: 13330249749082214, guid: 8b85ac4816984d246b6853778bb97495, type: 3}
       propertyPath: m_Name
       value: FuelBarrel
+      objectReference: {fileID: 0}
+    - target: {fileID: 443254503136221376, guid: 8b85ac4816984d246b6853778bb97495, type: 3}
+      propertyPath: _id
+      value: barrel_A3_01
       objectReference: {fileID: 0}
     - target: {fileID: 8258351727231762966, guid: 8b85ac4816984d246b6853778bb97495, type: 3}
       propertyPath: m_LocalPosition.x

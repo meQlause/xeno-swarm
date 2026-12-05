@@ -35,7 +35,7 @@ namespace ALS.Game
             _pickups = new HeavyPickups(_defs.Catalog, loadout, _assets.Drop, services.Spawner);
             _pickups.Bind(progress, scene.Player.transform);
             _ammo = new AmmoPickups(loadout, scene.Player.transform, _assets.Ammo, services.Spawner);
-            _ammo.Bind();
+            _ammo.Bind(progress);
             _hud.Bind();
         }
 

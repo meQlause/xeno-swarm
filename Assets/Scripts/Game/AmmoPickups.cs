@@ -12,6 +12,7 @@ namespace ALS.Game
         private readonly WeaponLoadout _loadout;
         private readonly Transform _player;
         private readonly ObjectPool<AmmoPickup> _drops;
+        private StoryProgress _progress;
 
         public AmmoPickups(WeaponLoadout loadout, Transform player, AmmoPickup prefab, ISpawner spawner)
         {
@@ -25,8 +26,9 @@ namespace ALS.Game
             );
         }
 
-        public void Bind()
+        public void Bind(StoryProgress progress)
         {
+            _progress = progress;
             for (var index = 0; index < SceneManager.sceneCount; index++)
             {
                 BindScene(SceneManager.GetSceneAt(index), LoadSceneMode.Additive);
@@ -61,9 +63,25 @@ namespace ALS.Game
         {
             foreach (var root in scene.GetRootGameObjects())
             {
-                foreach (var pickup in root.GetComponentsInChildren<AmmoPickup>(true))
+                BindPlaced(root.GetComponentsInChildren<AmmoPickup>(true));
+            }
+        }
+
+        private void BindPlaced(AmmoPickup[] placed)
+        {
+            foreach (var pickup in placed)
+            {
+                var key = WorldKeys.KeyFor(WorldKeys.Ammo, pickup.PickupId);
+                if (key.Length > 0 && _progress.IsCompleted(key))
                 {
-                    pickup.Bind(_loadout, _player);
+                    pickup.gameObject.SetActive(false);
+                    continue;
+                }
+
+                pickup.Bind(_loadout, _player);
+                if (key.Length > 0)
+                {
+                    pickup.Collected += _ => _progress.Complete(key);
                 }
             }
         }
