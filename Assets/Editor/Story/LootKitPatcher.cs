@@ -56,6 +56,7 @@ namespace ALS.Editor
             UiFactory.Wire(kit, "_barrelBlast", Particle("VFX_BarrelExplosion"));
             UiFactory.Wire(kit, "_hatchBurst", Particle("VFX_CrawlerDeath"));
             UiFactory.Wire(kit, "_heavyFeel", HeavyAudioBuilder.Build());
+            HeavyAudioBuilder.BuildWorld();
             UiFactory.Wire(
                 kit,
                 "_ammoPrefab",

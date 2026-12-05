@@ -47,10 +47,12 @@ namespace ALS.Game
 
         public void PlaySound(BreakKind kind, Vector3 position)
         {
-            _sfx.Play(
-                kind == BreakKind.Egg || kind == BreakKind.Lock ? SoundId.CrystalShatter : SoundId.BarricadeBreak,
-                position
-            );
+            _sfx.Play(BreakSounds.Break(kind), position);
+        }
+
+        public void PlayHitSound(BreakKind kind, Vector3 position)
+        {
+            _sfx.Play(BreakSounds.Hit(kind), position);
         }
 
         public void PlayBlastSound(Vector3 position)

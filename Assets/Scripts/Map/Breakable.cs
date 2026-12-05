@@ -22,6 +22,8 @@ namespace ALS.Map
         private EffectPool _debris;
         private IRandomSource _random;
 
+        public event Action<Breakable> Hit;
+
         public event Action<Breakable> Broken;
 
         public event Action<Breakable> Finished;
@@ -41,6 +43,7 @@ namespace ALS.Map
             _debris = debris;
             _random = random;
             _health.ResetHealth(_data.Health);
+            _health.Health.Damaged += OnDamaged;
             _health.Health.Died += OnDied;
         }
 
@@ -49,6 +52,14 @@ namespace ALS.Map
             IsFinished = true;
             Finished?.Invoke(this);
             gameObject.SetActive(false);
+        }
+
+        private void OnDamaged(DamageInfo info)
+        {
+            if (!_health.Health.IsDead)
+            {
+                Hit?.Invoke(this);
+            }
         }
 
         private void OnDied()

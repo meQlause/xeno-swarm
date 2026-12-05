@@ -46,5 +46,9 @@ namespace ALS.Audio
         LauncherShot,
         RailgunShot,
         FlamerShot,
+        CrateHit,
+        CrateBreak,
+        BarrelHit,
+        BarrelBreak,
     }
 }

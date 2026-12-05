@@ -63,6 +63,7 @@ namespace ALS.Game
 
                 breakable.Bind(_effects.DebrisFor(breakable.Data), _actors.Random);
                 breakable.Finished += _ => _progress.Complete(key);
+                breakable.Hit += OnHit;
                 breakable.Broken += OnBroken;
             }
         }
@@ -72,8 +73,19 @@ namespace ALS.Game
             var context = new BarrelContext(_effects.Blast, _actors.Player, _actors.Victim);
             foreach (var barrel in barrels)
             {
+                var key = WorldKeys.KeyFor(WorldKeys.Barrel, barrel.BarrelId);
+                if (key.Length > 0 && _progress.IsCompleted(key))
+                {
+                    barrel.Restore();
+                    continue;
+                }
+
                 barrel.Bind(context);
                 barrel.Exploded += _effects.PlayBlastSound;
+                if (key.Length > 0)
+                {
+                    barrel.Exploded += _ => _progress.Complete(key);
+                }
             }
         }
 
@@ -85,6 +97,11 @@ namespace ALS.Game
                 egg.Hatched += OnHatched;
                 egg.CrawlerReleased += _actors.Burrows.SpawnAt;
             }
+        }
+
+        private void OnHit(Breakable breakable)
+        {
+            _effects.PlayHitSound(breakable.Data.Kind, breakable.Position);
         }
 
         private void OnBroken(Breakable breakable)

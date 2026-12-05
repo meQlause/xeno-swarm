@@ -38,6 +38,21 @@ namespace ALS.Editor
             return feel;
         }
 
+        public static void BuildWorld()
+        {
+            var bank = AssetDatabase.LoadAssetAtPath<SoundBank>(DataFolder + "SoundBank.asset");
+            var serialized = new SerializedObject(bank);
+            var list = serialized.FindProperty("_sounds");
+            foreach (var sound in WorldSounds.All)
+            {
+                list.arraySize = Mathf.Max(list.arraySize, (int)sound.Sound + 1);
+                list.GetArrayElementAtIndex((int)sound.Sound).objectReferenceValue = BuildSound(sound);
+            }
+
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(bank);
+        }
+
         private static void FillEntry(SerializedProperty entry, HeavySound sound)
         {
             entry.FindPropertyRelative("_weaponId").stringValue = sound.WeaponId;
