@@ -4,7 +4,11 @@ namespace ALS.Combat
 {
     public class Health
     {
+        private const float MinVulnerability = 0.1f;
+        private const float MaxVulnerability = 5f;
+
         private IDeathSave _deathSave;
+        private float _vulnerability = 1f;
 
         public Health(int maxHealth)
         {
@@ -26,6 +30,8 @@ namespace ALS.Combat
 
         public float Armor { get; private set; }
 
+        public int Shield { get; private set; }
+
         public bool IsDead => Current <= 0;
 
         public void SetDeathSave(IDeathSave deathSave)
@@ -45,7 +51,7 @@ namespace ALS.Combat
                 return;
             }
 
-            Current = Math.Max(0, Current - Mitigated(info.Amount));
+            Current = Math.Max(0, Current - Absorb(Mitigated(info.Amount)));
             var rescuedHealth = 0;
             var isRescued = IsDead && _deathSave != null && _deathSave.TryRescue(Max, out rescuedHealth);
             Current = isRescued ? rescuedHealth : Current;
@@ -61,6 +67,12 @@ namespace ALS.Combat
             }
         }
 
+        public void SetShield(int amount)
+        {
+            Shield = Math.Max(0, amount);
+            Changed?.Invoke(Current, Max);
+        }
+
         public void Heal(int amount)
         {
             if (IsDead)
@@ -72,10 +84,17 @@ namespace ALS.Combat
             Changed?.Invoke(Current, Max);
         }
 
+        public void SetVulnerability(float multiplier)
+        {
+            _vulnerability = Math.Clamp(multiplier, MinVulnerability, MaxVulnerability);
+        }
+
         public void Reset(int newMax)
         {
             Max = newMax;
             Current = newMax;
+            Shield = 0;
+            _vulnerability = 1f;
             Changed?.Invoke(Current, Max);
         }
 
@@ -88,9 +107,17 @@ namespace ALS.Combat
             Changed?.Invoke(Current, Max);
         }
 
+        private int Absorb(int amount)
+        {
+            var absorbed = Math.Min(Shield, amount);
+            Shield -= absorbed;
+            return amount - absorbed;
+        }
+
         private int Mitigated(int amount)
         {
-            return Armor <= 0f ? amount : Math.Max(1, (int)Math.Round(amount * (1f - Armor)));
+            var scaled = amount * (1f - Armor) * _vulnerability;
+            return Armor <= 0f && _vulnerability <= 1f ? amount : Math.Max(1, (int)Math.Round(scaled));
         }
     }
 }

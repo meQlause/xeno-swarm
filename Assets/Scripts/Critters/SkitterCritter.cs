@@ -4,6 +4,9 @@ namespace ALS.Critters
 {
     public class SkitterCritter : CritterBase
     {
+        [SerializeField]
+        private CritterAnimDriver _anim;
+
         private FleeTimer _flee;
         private Vector3 _home;
         private Vector3 _target;
@@ -14,6 +17,10 @@ namespace ALS.Critters
             _flee = new FleeTimer(Data.CalmSeconds);
             _home = transform.position;
             _target = transform.position;
+            if (_anim == null)
+            {
+                _anim = GetComponentInChildren<CritterAnimDriver>();
+            }
         }
 
         protected override void Tick(float deltaTime)
@@ -24,6 +31,7 @@ namespace ALS.Critters
             if (_flee.IsFleeing)
             {
                 Move(CritterRules.FleeDirection(position, Player.position), Data.FleeSpeed, deltaTime);
+                _anim?.Apply(Data.FleeSpeed, true, false);
                 return;
             }
 
@@ -35,6 +43,7 @@ namespace ALS.Critters
             if (_pause > 0f)
             {
                 _pause -= deltaTime;
+                _anim?.Apply(0f, false, false);
                 return;
             }
 
@@ -44,10 +53,12 @@ namespace ALS.Critters
             {
                 _pause = Random.Range(Data.WanderPause.x, Data.WanderPause.y);
                 _target = CritterRules.WanderPoint(_home, Data.WanderRadius, Random.value, Random.value);
+                _anim?.Apply(0f, false, false);
                 return;
             }
 
             Move(toTarget.normalized, Data.WanderSpeed, deltaTime);
+            _anim?.Apply(Data.WanderSpeed, false, false);
         }
 
         private void Move(Vector3 direction, float speed, float deltaTime)

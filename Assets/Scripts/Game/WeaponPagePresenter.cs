@@ -39,9 +39,9 @@ namespace ALS.Game
 
         public void Act()
         {
-            if (_selectedId == _ledgers.Loadout.HeavyId)
+            if (_selectedId == WeaponIds.Pistol || _selectedId == _ledgers.Loadout.HeavyId)
             {
-                _ledgers.Shop.TryRefill();
+                _ledgers.Shop.TryRefill(_selectedId);
             }
             else
             {
@@ -116,11 +116,11 @@ namespace ALS.Game
         {
             var data = _defs.Catalog.Find(_selectedId);
             var scrap = _ledgers.Wallet.Balance(Currency.Scrap);
-            var isHeld = _selectedId == _ledgers.Loadout.HeavyId;
+            var isHeld = _selectedId == WeaponIds.Pistol || _selectedId == _ledgers.Loadout.HeavyId;
             var price = data != null ? data.ScrapPrice : 0;
-            var cost = isHeld ? _ledgers.Shop.RefillCost() : price;
-            panel.IsActionVisible = data != null;
-            panel.IsActionEnabled = data != null && cost > 0 && scrap >= cost;
+            var cost = isHeld ? _ledgers.Shop.RefillCost(_selectedId) : price;
+            panel.IsActionVisible = isHeld || data != null;
+            panel.IsActionEnabled = panel.IsActionVisible && cost > 0 && scrap >= cost;
             panel.ActionLabel = (isHeld ? "REFILL " : "BUY ") + cost;
             panel.Info = WeaponInfo.Describe(_defs, _ledgers, _selectedId);
         }

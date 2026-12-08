@@ -13,6 +13,7 @@ namespace ALS.Game
         private readonly Hitstop _hitstop;
         private readonly CameraShaker _shaker;
         private readonly FeedbackData _data;
+        private readonly CombatVfxWiring _vfx;
 
         public FeedbackWiring(Hitstop hitstop, CameraShaker shaker, FeedbackData data)
         {
@@ -20,6 +21,7 @@ namespace ALS.Game
             _shaker = shaker;
             _data = data;
             _shaker.Bind(data);
+            _vfx = new CombatVfxWiring(shaker, data);
         }
 
         public void Bind(WeaponMount weapon, Health player, PropField props, BossSpawner bosses)
@@ -31,6 +33,12 @@ namespace ALS.Game
             bosses.Created += boss => boss.GetComponent<Footsteps>().Stepped += BossStep;
             bosses.Stomped += () => _shaker.Shake(_data.StompImpulse);
             bosses.Died += (_, _) => _hitstop.Request(_data.BossDeathHitstop);
+            _vfx.BindWorld(weapon, props, bosses);
+        }
+
+        public void BindUnits(BurrowSpawner burrows, HeavyMount heavy)
+        {
+            _vfx.BindUnits(burrows, heavy);
         }
 
         public void BindDodge(DodgeController dodge, LandingDust dust, RollFx roll)

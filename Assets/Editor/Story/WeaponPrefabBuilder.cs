@@ -7,20 +7,10 @@ namespace ALS.Editor
     public static class WeaponPrefabBuilder
     {
         private const string Folder = "Assets/Prefabs/Weapons";
-        private const string ArtFolder = "Assets/Prefabs/Art/";
         private const string BoltPath = Folder + "/PlasmaBolt.prefab";
         private const float ArtHeight = 0.45f;
         private const float ArtScale = 0.8f;
         private static readonly Vector3 _pickupSize = new Vector3(0.9f, 0.04f, 0.9f);
-        private static readonly System.Collections.Generic.Dictionary<string, string> _art =
-            new System.Collections.Generic.Dictionary<string, string>
-            {
-                { "rifle", "LaserRifle" },
-                { "shotgun", "Shotgun" },
-                { "launcher", "RocketLauncher" },
-                { "railgun", "Railgun" },
-                { "flamer", "Flamer" },
-            };
         private static readonly Color _pickupColor = new Color(0.1f, 0.9f, 1f, 1f);
 
         public static PlasmaGrenade BuildGrenade()
@@ -39,7 +29,7 @@ namespace ALS.Editor
         {
             HeavyArtBuilder.BuildAll();
             var drop = BuildPickup("HeavyPickup", string.Empty);
-            foreach (var spec in HeavySpecs.All)
+            foreach (var spec in HeavySpecsExtra.Combined())
             {
                 BuildPickup("Pickup_" + spec.WeaponId, spec.WeaponId);
             }
@@ -69,24 +59,33 @@ namespace ALS.Editor
             var holder = new GameObject("Models");
             holder.transform.SetParent(root, false);
             var models = holder.AddComponent<HeavyModels>();
+            var specs = HeavySpecsExtra.Combined();
             var serialized = new SerializedObject(models);
             var entries = serialized.FindProperty("_models");
-            entries.arraySize = _art.Count;
-            var index = 0;
-            foreach (var pair in _art)
+            entries.arraySize = specs.Length;
+            for (var index = 0; index < specs.Length; index++)
             {
-                var entry = entries.GetArrayElementAtIndex(index++);
-                entry.FindPropertyRelative("_weaponId").stringValue = pair.Key;
-                entry.FindPropertyRelative("_model").objectReferenceValue = AddArt(holder.transform, pair.Value);
+                var entry = entries.GetArrayElementAtIndex(index);
+                var weaponId = specs[index].WeaponId;
+                entry.FindPropertyRelative("_weaponId").stringValue = weaponId;
+                entry.FindPropertyRelative("_model").objectReferenceValue = AddArt(holder.transform, weaponId);
             }
 
             serialized.ApplyModifiedPropertiesWithoutUndo();
             return models;
         }
 
-        private static GameObject AddArt(Transform holder, string artName)
+        private static GameObject AddArt(Transform holder, string weaponId)
         {
-            var source = AssetDatabase.LoadAssetAtPath<GameObject>(ArtFolder + artName + ".prefab");
+            var source = WeaponV2Builder.LoadWeaponModel(weaponId);
+            if (source == null)
+            {
+                var empty = new GameObject(weaponId);
+                empty.transform.SetParent(holder, false);
+                empty.SetActive(false);
+                return empty;
+            }
+
             var art = (GameObject)PrefabUtility.InstantiatePrefab(source);
             art.transform.SetParent(holder, false);
             art.transform.localPosition = Vector3.up * ArtHeight;

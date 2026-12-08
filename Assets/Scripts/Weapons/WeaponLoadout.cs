@@ -6,41 +6,38 @@ namespace ALS.Weapons
     public class WeaponLoadout : IAmmoReceiver
     {
         private readonly StoryInventory _inventory;
+        private readonly PistolAmmo _pistol;
 
         public WeaponLoadout(StoryInventory inventory)
         {
             _inventory = inventory;
+            _pistol = new PistolAmmo(inventory);
         }
 
         public event Action ActiveChanged;
-
         public event Action AmmoChanged;
-
         public event Action<HeavyStack> Displaced;
 
         public LoadoutSlot ActiveSlot { get; private set; }
-
         public int MagazineSize { get; private set; }
-
         public int MaxReserve { get; private set; }
-
         public string HeavyId => _inventory.HeavyId;
-
         public bool HasHeavy => HeavyId.Length > 0;
-
         public int Magazine => _inventory.HeavyMagazine;
-
         public int Reserve => _inventory.HeavyReserve;
-
         public bool IsHeavyActive => ActiveSlot == LoadoutSlot.Heavy;
-
         public string ActiveWeaponId => IsHeavyActive ? HeavyId : WeaponIds.Pistol;
-
         public bool IsEmpty => HasHeavy && Magazine == 0 && Reserve == 0;
-
         public bool NeedsReload => Magazine < MagazineSize && Reserve > 0;
-
+        public PistolAmmo Pistol => _pistol;
+        public int ActiveMagazine => IsHeavyActive ? Magazine : _pistol.Magazine;
+        public int ActiveReserve => IsHeavyActive ? Reserve : _pistol.Reserve;
+        public int ActiveMagazineSize => IsHeavyActive ? MagazineSize : _pistol.MagazineSize;
+        public int ActiveMaxReserve => IsHeavyActive ? MaxReserve : _pistol.MaxReserve;
         public int MissingRounds => HasHeavy ? (MagazineSize - Magazine) + (MaxReserve - Reserve) : 0;
+
+        public void SetPistolCapacity(int magazineSize, int maxReserve) =>
+            NotifyAmmo(_pistol.SetCapacity(magazineSize, maxReserve));
 
         public void SetCapacity(int magazineSize, int maxReserve)
         {
@@ -131,15 +128,58 @@ namespace ALS.Weapons
             return true;
         }
 
+        public bool TryConsumePistol(int rounds)
+        {
+            if (!_pistol.TryConsume(rounds))
+            {
+                return false;
+            }
+
+            AmmoChanged?.Invoke();
+            if (_pistol.IsEmpty && !IsHeavyActive && HasHeavy && !IsEmpty)
+            {
+                ActiveSlot = LoadoutSlot.Heavy;
+                ActiveChanged?.Invoke();
+            }
+
+            return true;
+        }
+
+        public void ReloadPistol() => NotifyAmmo(_pistol.Reload());
+
+        public bool RefillPistol() => NotifyAmmo(_pistol.Refill());
+
         public bool AddAmmoShare(float share)
         {
-            if (!HasHeavy || Reserve >= MaxReserve || share <= 0f)
+            if (share <= 0f)
+            {
+                return false;
+            }
+
+            return IsHeavyActive
+                ? AddHeavyShare(share) || NotifyAmmo(_pistol.AddShare(share))
+                : NotifyAmmo(_pistol.AddShare(share)) || AddHeavyShare(share);
+        }
+
+        private bool AddHeavyShare(float share)
+        {
+            if (!HasHeavy || Reserve >= MaxReserve)
             {
                 return false;
             }
 
             AddRounds((int)Math.Ceiling(MaxReserve * share));
             return true;
+        }
+
+        private bool NotifyAmmo(bool changed)
+        {
+            if (changed)
+            {
+                AmmoChanged?.Invoke();
+            }
+
+            return changed;
         }
 
         private void AddRounds(int rounds)

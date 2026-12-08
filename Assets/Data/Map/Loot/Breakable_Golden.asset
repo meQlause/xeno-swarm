@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f35ddc7bb73af0242b4e67a8a6a988e5, type: 3}
+  m_Name: Breakable_Golden
+  m_EditorClassIdentifier: ALS.Map::ALS.Map.BreakableData
+  _health: 35
+  _kind: 6
+  _debrisPrefab: {fileID: 7041674520857806457, guid: 5d49b8d7821627b4681eae119d93988d, type: 3}
+  _drops: {fileID: 11400000, guid: bb764b49177d7c44ca6e7621b213dc57, type: 2}
+  _poolSize: 6

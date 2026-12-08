@@ -16,15 +16,78 @@ MonoBehaviour:
   - _weaponId: rifle
     _sound: 39
     _shake: 0.05
+    _recoilKick: 0.06
+    _muzzleColor: {r: 0.3, g: 0.9, b: 1, a: 1}
+    _ejectsShell: 1
   - _weaponId: shotgun
     _sound: 40
     _shake: 0.22
+    _recoilKick: 0.14
+    _muzzleColor: {r: 1, g: 0.7, b: 0.2, a: 1}
+    _ejectsShell: 1
   - _weaponId: launcher
     _sound: 41
     _shake: 0.3
+    _recoilKick: 0.15
+    _muzzleColor: {r: 1, g: 0.5, b: 0.1, a: 1}
+    _ejectsShell: 0
   - _weaponId: railgun
     _sound: 42
     _shake: 0.4
+    _recoilKick: 0.15
+    _muzzleColor: {r: 0.2, g: 1, b: 1, a: 1}
+    _ejectsShell: 0
   - _weaponId: flamer
     _sound: 43
     _shake: 0.03
+    _recoilKick: 0.04
+    _muzzleColor: {r: 1, g: 0.45, b: 0.05, a: 1}
+    _ejectsShell: 0
+  - _weaponId: pistol
+    _sound: 0
+    _shake: 0.04
+    _recoilKick: 0.05
+    _muzzleColor: {r: 0.2, g: 0.9, b: 1, a: 1}
+    _ejectsShell: 0
+  - _weaponId: arcgun
+    _sound: 42
+    _shake: 0.12
+    _recoilKick: 0.08
+    _muzzleColor: {r: 0.35, g: 0.85, b: 1, a: 1}
+    _ejectsShell: 0
+  - _weaponId: cryo
+    _sound: 43
+    _shake: 0.03
+    _recoilKick: 0.04
+    _muzzleColor: {r: 0.6, g: 0.95, b: 1, a: 1}
+    _ejectsShell: 0
+  - _weaponId: sawlauncher
+    _sound: 41
+    _shake: 0.16
+    _recoilKick: 0.11
+    _muzzleColor: {r: 1, g: 0.65, b: 0.2, a: 1}
+    _ejectsShell: 0
+  - _weaponId: minigun
+    _sound: 39
+    _shake: 0.07
+    _recoilKick: 0.07
+    _muzzleColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+    _ejectsShell: 1
+  - _weaponId: minelayer
+    _sound: 28
+    _shake: 0.08
+    _recoilKick: 0.06
+    _muzzleColor: {r: 1, g: 0.3, b: 0.2, a: 1}
+    _ejectsShell: 0
+  - _weaponId: blackhole
+    _sound: 29
+    _shake: 0.25
+    _recoilKick: 0.13
+    _muzzleColor: {r: 0.55, g: 0.25, b: 1, a: 1}
+    _ejectsShell: 0
+  - _weaponId: drone
+    _sound: 28
+    _shake: 0.06
+    _recoilKick: 0.05
+    _muzzleColor: {r: 0.25, g: 0.95, b: 1, a: 1}
+    _ejectsShell: 0

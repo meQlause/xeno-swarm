@@ -1,4 +1,5 @@
 using ALS.Combat;
+using ALS.Core;
 using UnityEngine;
 
 namespace ALS.Weapons
@@ -43,9 +44,34 @@ namespace ALS.Weapons
             var crit = bolt.CritChance + stats.CritChanceBonus;
             var hitStats = new HitStats(bolt.Damage, stats.DamageBonus, crit, bolt.CritMultiplier);
             var point = target.transform.position;
-            victim.ReceiveDamage(_context.Services.Rules.Roll(hitStats, point, aim));
-            _burn.Ignite(target);
+            victim.ReceiveDamage(_context.Services.Rules.Roll(hitStats, point, aim).WithKind(DamageKind.Fire));
+            if (target.TryGetComponent<IStatusTarget>(out var statusTarget))
+            {
+                statusTarget.ApplyElement(DamageKind.Fire, 1f);
+            }
+
+            ApplyStaggerAndPatch(target, point, aim, stats.HasSignature((int)_data.Signature.Mod));
             _context.HitEffects.Play(point, Quaternion.LookRotation(aim));
+        }
+
+        private void ApplyStaggerAndPatch(Collider target, Vector3 point, Vector3 aim, bool hasSignature)
+        {
+            var bolt = _data.Bolt;
+            if (bolt.AlwaysStagger && target.TryGetComponent<IStaggerable>(out var staggerable))
+            {
+                var push = aim.normalized * bolt.StaggerDistance;
+                staggerable.Stagger(new StaggerImpulse(push, bolt.StaggerSlowScale, bolt.StaggerSeconds));
+            }
+
+            if (_data.BurnDamagePerTick > 0)
+            {
+                _burn.Ignite(target);
+            }
+
+            if (hasSignature)
+            {
+                _burn.AddPatch(point, bolt.EnemyMask);
+            }
         }
     }
 }

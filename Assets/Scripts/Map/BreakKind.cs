@@ -7,5 +7,7 @@ namespace ALS.Map
         Egg,
         Nest,
         Lock,
+        Trap,
+        Golden,
     }
 }

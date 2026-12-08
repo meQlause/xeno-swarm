@@ -26,7 +26,7 @@ namespace ALS.Game
             hud.PauseButton.Pressed += OnPausePressed;
             hud.PauseMenu.Resumed += OnResumed;
             hud.PauseMenu.RestartRequested += OnRestartRequested;
-            hud.PauseMenu.QuitRequested += Application.Quit;
+            hud.PauseMenu.QuitRequested += OnQuitRequested;
             hud.GameOver.RetryRequested += SceneRestart.Reload;
         }
 
@@ -78,6 +78,12 @@ namespace ALS.Game
         {
             _states.TryEnter(GameState.Playing);
             SceneRestart.Reload();
+        }
+
+        private void OnQuitRequested()
+        {
+            _states.TryEnter(GameState.Playing);
+            SceneRestart.LoadMenu();
         }
 
         private void OnPlayerDied()

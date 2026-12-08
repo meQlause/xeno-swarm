@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6666719154439247a7740187634aac3, type: 3}
+  m_Name: AcidPod
+  m_EditorClassIdentifier: ALS.Map::ALS.Map.HazardData
+  _health: 15
+  _radius: 1
+  _damage: 0
+  _seconds: 0
+  _tickSeconds: 0.25
+  _slowScale: 1
+  _chainTargets: 3
+  _chainRange: 6
+  _waterMultiplier: 1.5
+  _healFraction: 0.2
+  _shards: 6
+  _coneHalfAngle: 35
+  _capacity: 48
+  _enemyMask:
+    serializedVersion: 2
+    m_Bits: 256
+  _waterMask:
+    serializedVersion: 2
+    m_Bits: 0

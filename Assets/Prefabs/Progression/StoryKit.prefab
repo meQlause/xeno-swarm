@@ -1,5 +1,50 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &354287867936543708
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2710321398685104492}
+  - component: {fileID: 1301349846797990692}
+  m_Layer: 0
+  m_Name: ItemField
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2710321398685104492
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354287867936543708}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3340996661973048127}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1301349846797990692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354287867936543708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6456da67821cd0e4b9edf2ab5e8ea189, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Game::ALS.Game.ItemPickupField
+  _data: {fileID: 11400000, guid: b0cc58a09c367a44894b321cf80dfc05, type: 2}
 --- !u!1 &711166074812714021
 GameObject:
   m_ObjectHideFlags: 0
@@ -176,6 +221,7 @@ Transform:
   - {fileID: 4895224954177753229}
   - {fileID: 133289217105648302}
   - {fileID: 1285826511816064622}
+  - {fileID: 2710321398685104492}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9158845682034269039
@@ -210,6 +256,27 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5b8b448c56cdde247adebb720f33d6d2, type: 2}
   - {fileID: 11400000, guid: dcd99cfe490bf39479ccf4c9dbcf3243, type: 2}
   - {fileID: 11400000, guid: 64bcdb17acd013b4f93aaf20d28af4bf, type: 2}
+  - {fileID: 11400000, guid: c1dbf790b4f2a77469b83d36a0733962, type: 2}
+  - {fileID: 11400000, guid: 4f57d7002b0b1f34b9aca0800013d944, type: 2}
+  - {fileID: 11400000, guid: 4cddda56a3f9cb0459bf05f09b63f058, type: 2}
+  - {fileID: 11400000, guid: 002dc14da017c954d90c6d0a6a1d5c13, type: 2}
+  - {fileID: 11400000, guid: 7eb78ab112425f940860a5ad3ebf56c2, type: 2}
+  - {fileID: 11400000, guid: b4237af49a9d1354ca0dd9bb189b60d9, type: 2}
+  - {fileID: 11400000, guid: 534347b1743ef0d44a38254847bee563, type: 2}
+  - {fileID: 11400000, guid: ed9b93b9a23c5c54c94e9be22bc91d9a, type: 2}
+  - {fileID: 11400000, guid: 94e772803fbe25045ae79d8b21dd7c53, type: 2}
+  - {fileID: 11400000, guid: 5516cf0a0f281d54c8006a1f62ca1723, type: 2}
+  - {fileID: 11400000, guid: 499cee40a8b3dc948945acb62f0c4ce8, type: 2}
+  - {fileID: 11400000, guid: 7b47c4659b94e3544af81cd83edf8677, type: 2}
+  - {fileID: 11400000, guid: 45ea57737e6fe4d4ca0cc17a736aa6c3, type: 2}
+  - {fileID: 11400000, guid: 96a5c2c016bc6ee4496080e1658f8be2, type: 2}
+  - {fileID: 11400000, guid: fdef848640f5dbe44b9faf9386afb6c6, type: 2}
+  - {fileID: 11400000, guid: 21787c910db673944a80b444e59e36c3, type: 2}
+  - {fileID: 11400000, guid: b1a6ec31b77fd844b9eb7d8c115c9edb, type: 2}
+  - {fileID: 11400000, guid: 368e8e5ecbd15bd4c9662cac5dfa5099, type: 2}
+  - {fileID: 11400000, guid: 1e629465880d3104d8112197b1708db9, type: 2}
+  - {fileID: 11400000, guid: b0cdd732320554d4595d0d0b6d38b006, type: 2}
+  - {fileID: 11400000, guid: 9b8d8781c4654794a91c30e42e98c88f, type: 2}
   _catalog: {fileID: 11400000, guid: deeed2507163f51409302cbd02be17dc, type: 2}
   _heavy: {fileID: 5248150928081200173}
   _dropPrefab: {fileID: 2117310041382024273, guid: de9305f667d5687459a2669c22dc65a2, type: 3}
@@ -233,6 +300,9 @@ MonoBehaviour:
     _plantDust: {fileID: 7041674520857806457, guid: 6c935cdc2784ac6449f1cacbfacf67d6, type: 3}
     _releasePuff: {fileID: 8577384219515330402, guid: 73d0f86d76a552d45b3e18d04248cf88, type: 3}
     _hologram: {fileID: 2100000, guid: b0ee22fc232124b44827b24a94fbb44c, type: 2}
+  _itemField: {fileID: 1301349846797990692}
+  _lootTuning: {fileID: 11400000, guid: 9831fc0f49a1b3641a39abdaa4a3bce5, type: 2}
+  _grenadeBlast: {fileID: 11400000, guid: b14f8b851b5fc7f4fbc9d153ee14cb9a, type: 2}
 --- !u!1 &8701255510663394726
 GameObject:
   m_ObjectHideFlags: 0

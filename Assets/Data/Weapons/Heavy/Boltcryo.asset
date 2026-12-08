@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172e1871fe483444f9c4d5187005a22d, type: 3}
+  m_Name: Boltcryo
+  m_EditorClassIdentifier: ALS.Weapons::ALS.Weapons.WeaponData
+  _damage: 6
+  _fireRate: 8
+  _boltSpeed: 40
+  _range: 18
+  _spreadDegrees: 2
+  _critChance: 0
+  _critMultiplier: 2
+  _boltRadius: 0.1
+  _boltHeight: 0.4
+  _groundMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  _groundProbeRise: 3
+  _groundProbeRange: 40
+  _poolSize: 32
+  _blockMask:
+    serializedVersion: 2
+    m_Bits: 1537
+  _enemyMask:
+    serializedVersion: 2
+    m_Bits: 256
+  _enemyReach: 40
+  _probeAhead: 2.5
+  _maxSlope: 0.7
+  _multiBoltSpreadDegrees: 10
+  _blastRadius: 1.5
+  _blastDamageFraction: 0.4
+  _blastCapacity: 32
+  _blastMask:
+    serializedVersion: 2
+    m_Bits: 769
+  _staggerDistance: 0
+  _staggerSlowScale: 0.45
+  _staggerSeconds: 2.5
+  _alwaysStagger: 1
+  _basePierce: 0
+  _piercesEnemiesOnly: 0
+  _heatPerShot: 0.045
+  _coolDelay: 0.25
+  _coolRate: 0.6
+  _overheatLockSeconds: 1.5

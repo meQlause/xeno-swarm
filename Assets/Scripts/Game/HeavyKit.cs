@@ -28,6 +28,7 @@ namespace ALS.Game
             var random = services.Random;
             var weapons = new WeaponServices(new DamageRules(random), random, services.Stats, Camera.main.transform);
             var rig = new HeavyRig(scene.Player, weapons, services.Spawner, scene.Weapon.Muzzle);
+            scene.Weapon.BindAmmo(loadout, _defs.Catalog.PistolReloadSeconds);
             _assets.Mount.Bind(rig, loadout);
             var models = scene.Weapon.transform.parent.GetComponentInChildren<HeavyModels>(true);
             var look = new HeavyPresentation(_assets.Feel, outputs.Sfx, outputs.Shaker, models);
@@ -36,7 +37,7 @@ namespace ALS.Game
             _pickups.Bind(progress, scene.Player.transform);
             _ammo = new AmmoPickups(loadout, scene.Player.transform, _assets.Ammo, services.Spawner);
             _ammo.Bind(progress);
-            _hud.Bind();
+            _hud.Bind(scene.Weapon, _assets.Mount);
         }
 
         public void Tick()
@@ -53,6 +54,7 @@ namespace ALS.Game
         {
             _pickups?.Release();
             _ammo?.Release();
+            _hud.Release();
         }
     }
 }

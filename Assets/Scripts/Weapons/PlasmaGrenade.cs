@@ -1,10 +1,13 @@
 using System;
+using ALS.Core;
 using UnityEngine;
 
 namespace ALS.Weapons
 {
     public class PlasmaGrenade : MonoBehaviour
     {
+        private readonly Vector3[] _clusters = new Vector3[SignatureRules.ClusterCount];
+
         [SerializeField]
         private TrailRenderer _trail;
 
@@ -22,7 +25,7 @@ namespace ALS.Weapons
         {
             _data = data;
             _context = context;
-            _blast = new BoltBlast(data.Bolt, context.Services.Rules);
+            _blast = new BoltBlast(data.Bolt, context.Services.Rules, context.Services.OnBlast);
             _caster = new BoltCaster(data.Bolt);
             _release = release;
         }
@@ -61,6 +64,22 @@ namespace ALS.Weapons
         {
             _blast.Detonate(point, _damageBonus);
             _context.BlastEffects.Play(point, Quaternion.identity);
+            if (_context.Services.Stats.HasSignature((int)_data.Signature.Mod))
+            {
+                SignatureRules.FillClusterOffsets(point, _data.Bolt.BlastRadius, _clusters);
+                for (var index = 0; index < _clusters.Length; index++)
+                {
+                    var offset = _clusters[index];
+                    _blast.DetonateScaled(
+                        offset,
+                        _damageBonus,
+                        SignatureRules.ClusterDamageFraction,
+                        DamageKind.Plasma
+                    );
+                    _context.BlastEffects.Play(offset, Quaternion.identity);
+                }
+            }
+
             _trail.Clear();
             _release(this);
         }

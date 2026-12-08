@@ -1,7 +1,7 @@
 {
     "name": "ALS.Critters",
     "rootNamespace": "",
-    "references": ["ALS.Player"],
+    "references": ["ALS.Player", "ALS.Combat"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

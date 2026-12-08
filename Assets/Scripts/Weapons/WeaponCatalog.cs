@@ -12,11 +12,31 @@ namespace ALS.Weapons
         private SignatureInfo _pistolSignature;
 
         [SerializeField]
+        private int _pistolMagazineSize = 15;
+
+        [SerializeField]
+        private int _pistolMaxReserve = 75;
+
+        [SerializeField]
+        private float _pistolReloadSeconds = 1.2f;
+
+        [SerializeField]
+        private int _pistolRefillPrice = 30;
+
+        [SerializeField]
         private HeavyWeaponData[] _heavies;
 
         public string PistolTitle => _pistolTitle;
 
         public SignatureInfo PistolSignature => _pistolSignature;
+
+        public int PistolMagazineSize => _pistolMagazineSize;
+
+        public int PistolMaxReserve => _pistolMaxReserve;
+
+        public float PistolReloadSeconds => _pistolReloadSeconds;
+
+        public int PistolRefillPrice => _pistolRefillPrice;
 
         public HeavyWeaponData[] Heavies => _heavies;
 

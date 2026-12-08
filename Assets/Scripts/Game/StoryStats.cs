@@ -34,8 +34,25 @@ namespace ALS.Game
             }
 
             ApplyTracks();
+            ApplySignatures();
             ApplyHealth();
             ApplyAmmo();
+        }
+
+        private void ApplySignatures()
+        {
+            if (WeaponInfo.IsSignatureUnlocked(_defs, _ledgers, WeaponIds.Pistol))
+            {
+                _stats.UnlockSignature((int)_defs.Catalog.PistolSignature.Mod);
+            }
+
+            foreach (var heavy in _defs.Catalog.Heavies)
+            {
+                if (WeaponInfo.IsSignatureUnlocked(_defs, _ledgers, heavy.WeaponId))
+                {
+                    _stats.UnlockSignature((int)heavy.Signature.Mod);
+                }
+            }
         }
 
         private void ApplyTracks()
@@ -58,7 +75,9 @@ namespace ALS.Game
 
         private void ApplyAmmo()
         {
-            var data = _defs.Catalog.Find(_ledgers.Loadout.HeavyId);
+            var catalog = _defs.Catalog;
+            _ledgers.Loadout.SetPistolCapacity(catalog.PistolMagazineSize, catalog.PistolMaxReserve);
+            var data = catalog.Find(_ledgers.Loadout.HeavyId);
             if (data != null)
             {
                 var reserve = Mathf.RoundToInt(data.MaxReserve * (1f + _stats.AmmoCapacityBonus));

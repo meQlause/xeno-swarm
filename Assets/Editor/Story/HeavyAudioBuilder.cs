@@ -1,4 +1,5 @@
 using ALS.Audio;
+using ALS.Core;
 using ALS.Game;
 using UnityEditor;
 using UnityEngine;
@@ -12,6 +13,75 @@ namespace ALS.Editor
         private const float PitchJitter = 0.05f;
         private const int Priority = 150;
 
+        private static readonly HeavySound[] _extraFeel =
+        {
+            new HeavySound
+            {
+                WeaponId = WeaponIds.Pistol,
+                Sound = SoundId.Shot,
+                Shake = 0.04f,
+                RecoilKick = 0.05f,
+                MuzzleColor = new Color(0.2f, 0.9f, 1f, 1f),
+            },
+            new HeavySound
+            {
+                WeaponId = "arcgun",
+                Sound = SoundId.RailgunShot,
+                Shake = 0.12f,
+                RecoilKick = 0.08f,
+                MuzzleColor = new Color(0.35f, 0.85f, 1f, 1f),
+            },
+            new HeavySound
+            {
+                WeaponId = "cryo",
+                Sound = SoundId.FlamerShot,
+                Shake = 0.03f,
+                RecoilKick = 0.04f,
+                MuzzleColor = new Color(0.6f, 0.95f, 1f, 1f),
+            },
+            new HeavySound
+            {
+                WeaponId = "sawlauncher",
+                Sound = SoundId.LauncherShot,
+                Shake = 0.16f,
+                RecoilKick = 0.11f,
+                MuzzleColor = new Color(1f, 0.65f, 0.2f, 1f),
+            },
+            new HeavySound
+            {
+                WeaponId = "minigun",
+                Sound = SoundId.RifleShot,
+                Shake = 0.07f,
+                RecoilKick = 0.07f,
+                MuzzleColor = new Color(1f, 0.85f, 0.35f, 1f),
+                EjectsShell = true,
+            },
+            new HeavySound
+            {
+                WeaponId = "minelayer",
+                Sound = SoundId.EchoDeploy,
+                Shake = 0.08f,
+                RecoilKick = 0.06f,
+                MuzzleColor = new Color(1f, 0.3f, 0.2f, 1f),
+            },
+            new HeavySound
+            {
+                WeaponId = "blackhole",
+                Sound = SoundId.EchoBlast,
+                Shake = 0.25f,
+                RecoilKick = 0.13f,
+                MuzzleColor = new Color(0.55f, 0.25f, 1f, 1f),
+            },
+            new HeavySound
+            {
+                WeaponId = "drone",
+                Sound = SoundId.EchoDeploy,
+                Shake = 0.06f,
+                RecoilKick = 0.05f,
+                MuzzleColor = new Color(0.25f, 0.95f, 1f, 1f),
+            },
+        };
+
         public static HeavyFeel Build()
         {
             var bank = AssetDatabase.LoadAssetAtPath<SoundBank>(DataFolder + "SoundBank.asset");
@@ -23,13 +93,18 @@ namespace ALS.Editor
             );
             var feelObject = new SerializedObject(feel);
             var entries = feelObject.FindProperty("_entries");
-            entries.arraySize = HeavySounds.All.Length;
+            entries.arraySize = HeavySounds.All.Length + _extraFeel.Length;
             for (var index = 0; index < HeavySounds.All.Length; index++)
             {
                 var sound = HeavySounds.All[index];
                 list.arraySize = Mathf.Max(list.arraySize, (int)sound.Sound + 1);
                 list.GetArrayElementAtIndex((int)sound.Sound).objectReferenceValue = BuildSound(sound);
                 FillEntry(entries.GetArrayElementAtIndex(index), sound);
+            }
+
+            for (var index = 0; index < _extraFeel.Length; index++)
+            {
+                FillEntry(entries.GetArrayElementAtIndex(HeavySounds.All.Length + index), _extraFeel[index]);
             }
 
             serialized.ApplyModifiedPropertiesWithoutUndo();
@@ -58,6 +133,9 @@ namespace ALS.Editor
             entry.FindPropertyRelative("_weaponId").stringValue = sound.WeaponId;
             entry.FindPropertyRelative("_sound").enumValueIndex = (int)sound.Sound;
             entry.FindPropertyRelative("_shake").floatValue = sound.Shake;
+            entry.FindPropertyRelative("_recoilKick").floatValue = sound.RecoilKick;
+            entry.FindPropertyRelative("_muzzleColor").colorValue = sound.MuzzleColor;
+            entry.FindPropertyRelative("_ejectsShell").boolValue = sound.EjectsShell;
         }
 
         private static SoundData BuildSound(HeavySound sound)

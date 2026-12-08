@@ -1,4 +1,5 @@
 using ALS.Audio;
+using UnityEngine;
 
 namespace ALS.Editor
 {
@@ -24,6 +25,9 @@ namespace ALS.Editor
                 Cooldown = 0.04f,
                 Voices = 6,
                 Shake = 0.05f,
+                RecoilKick = 0.06f,
+                MuzzleColor = new Color(0.3f, 0.9f, 1f, 1f),
+                EjectsShell = true,
             },
             new HeavySound
             {
@@ -35,6 +39,9 @@ namespace ALS.Editor
                 Cooldown = 0.1f,
                 Voices = 2,
                 Shake = 0.22f,
+                RecoilKick = 0.14f,
+                MuzzleColor = new Color(1f, 0.7f, 0.2f, 1f),
+                EjectsShell = true,
             },
             new HeavySound
             {
@@ -46,6 +53,8 @@ namespace ALS.Editor
                 Cooldown = 0.15f,
                 Voices = 2,
                 Shake = 0.3f,
+                RecoilKick = 0.15f,
+                MuzzleColor = new Color(1f, 0.5f, 0.1f, 1f),
             },
             new HeavySound
             {
@@ -57,6 +66,8 @@ namespace ALS.Editor
                 Cooldown = 0.2f,
                 Voices = 2,
                 Shake = 0.4f,
+                RecoilKick = 0.15f,
+                MuzzleColor = new Color(0.2f, 1f, 1f, 1f),
             },
             new HeavySound
             {
@@ -68,6 +79,8 @@ namespace ALS.Editor
                 Cooldown = 0.12f,
                 Voices = 3,
                 Shake = 0.03f,
+                RecoilKick = 0.04f,
+                MuzzleColor = new Color(1f, 0.45f, 0.05f, 1f),
             },
         };
     }

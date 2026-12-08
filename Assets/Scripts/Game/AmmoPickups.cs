@@ -44,7 +44,7 @@ namespace ALS.Game
 
         public void Drop(Vector3 position)
         {
-            if (_loadout.HasHeavy)
+            if (_loadout.HasHeavy || _loadout.Pistol.IsConfigured)
             {
                 var pickup = _drops.Get();
                 pickup.transform.position = position;

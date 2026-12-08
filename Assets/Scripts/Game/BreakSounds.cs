@@ -10,6 +10,8 @@ namespace ALS.Game
             switch (kind)
             {
                 case BreakKind.Crate:
+                case BreakKind.Trap:
+                case BreakKind.Golden:
                     return SoundId.CrateHit;
                 case BreakKind.Container:
                 case BreakKind.Lock:
@@ -24,6 +26,8 @@ namespace ALS.Game
             switch (kind)
             {
                 case BreakKind.Crate:
+                case BreakKind.Trap:
+                case BreakKind.Golden:
                     return SoundId.CrateBreak;
                 case BreakKind.Container:
                     return SoundId.BarrelBreak;

@@ -87,6 +87,9 @@ namespace ALS.Weapons
         [SerializeField]
         private SignatureInfo _signature;
 
+        [SerializeField]
+        private HeavySpecialSpec _special = new HeavySpecialSpec();
+
         public string WeaponId => _id;
 
         public string Title => _title;
@@ -136,6 +139,30 @@ namespace ALS.Weapons
         public bool IsListedInShop => _isListedInShop;
 
         public SignatureInfo Signature => _signature;
+
+        public float SpinUpSeconds => _special.SpinUpSeconds;
+
+        public int ChainTargets => _special.ChainTargets;
+
+        public float ChainRange => _special.ChainRange;
+
+        public int RicochetBounces => _special.RicochetBounces;
+
+        public int MaxActiveMines => _special.MaxActiveMines;
+
+        public float MineTriggerRadius => _special.MineTriggerRadius;
+
+        public float VortexRadius => _special.VortexRadius;
+
+        public float VortexDuration => _special.VortexDuration;
+
+        public float VortexPullSpeed => _special.VortexPullSpeed;
+
+        public float DroneDuration => _special.DroneDuration;
+
+        public float DroneOrbitRadius => _special.DroneOrbitRadius;
+
+        public float DroneRange => _special.DroneRange;
 
         public bool IsCharged => _chargeSeconds > 0f;
 

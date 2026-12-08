@@ -6,12 +6,9 @@ using UnityEngine;
 
 namespace ALS.Enemies
 {
-    public class CrawlerController : MonoBehaviour, IStaggerable, ILurable
+    public class CrawlerController : MonoBehaviour, IStaggerable, ILurable, IStatusTarget
     {
-        private static readonly int _attackId = Animator.StringToHash("Attack");
-        private static readonly int _hitId = Animator.StringToHash("Hit");
-        private static readonly int _deathId = Animator.StringToHash("Death");
-        private static readonly int _walkId = Animator.StringToHash("Walk");
+        private const int HeavyBlastMultiplier = 2;
 
         [SerializeField]
         private HealthComponent _healthComponent;
@@ -34,16 +31,13 @@ namespace ALS.Enemies
         private CrawlerSteering _steering;
         private CrawlerAttack _attack;
         private CrawlerLocomotion _locomotion;
-        private CrawlerPose _pose;
+        private CrawlerVisuals _visuals;
         private CrawlerStatus _status;
         private CrawlerCorpse _corpse;
         private FlowLayer _flow;
-        private HitFlash _flash;
-        private ArmatureRig _rig;
         private NeighbourSensor _sensor;
         private AttackPhase _lastPhase;
         private float _speed;
-        private float _bodyScale;
         private float _yawRate;
         private bool _isDead;
 
@@ -51,7 +45,17 @@ namespace ALS.Enemies
 
         public event Action<Vector3> Died;
 
+        public event Action<Vector3, DamageKind, bool> DiedWithKind;
+
         public event Action<Vector3> Attacked;
+
+        public bool IsFrozen => _status.IsFrozen;
+
+        public bool IsWet => _status.IsWet;
+
+        public bool IsOiled => _status.IsOiled;
+
+        public DamageKind LastDamageKind => _status.LastDamageKind;
 
         public void Initialize(
             EnemyData data,
@@ -67,12 +71,10 @@ namespace ALS.Enemies
             _steering = new CrawlerSteering(data.SeparationRadius, data.SeparationWeight);
             _attack = new CrawlerAttack(data.WindUpSeconds, data.CooldownSeconds);
             _locomotion = new CrawlerLocomotion(data.Feel, data.TurnSpeed, data.Knockback, data.HitFlashSeconds);
-            _pose = new CrawlerPose(data.Feel, data.WindUpSeconds);
+            _visuals = new CrawlerVisuals(_animator, _renderer, _armature, data);
             _status = new CrawlerStatus();
-            _corpse = new CrawlerCorpse(_pose, context.Effects, data.CorpseSeconds);
+            _corpse = new CrawlerCorpse(_visuals.Pose, context.Effects, data.CorpseSeconds);
             _sensor = new NeighbourSensor(data.SeparationRadius, data.NeighbourMask, data.NeighbourCapacity);
-            _flash = new HitFlash(_renderer, data.FlashColor, data.HitFlashSeconds);
-            _rig = new ArmatureRig(_armature);
             _healthComponent.Health.Damaged += OnDamaged;
             _healthComponent.Health.Died += OnDied;
         }
@@ -81,17 +83,13 @@ namespace ALS.Enemies
         {
             transform.position = _flow.Grounded(position, _data.GroundHeight);
             _speed = speed * variation.Speed;
-            _bodyScale = variation.Scale;
             _isDead = false;
             _status.Reset();
             _corpse.Begin();
             _lastPhase = AttackPhase.Chase;
-            _flash.Clear();
             _attack.Reset();
             _locomotion.Reset();
-            _pose.Begin();
-            _animator.speed = _speed / _data.Feel.ClipSpeed;
-            _animator.Play(_walkId, 0, variation.CycleOffset);
+            _visuals.Begin(_speed, variation);
             _body.enabled = true;
             _healthComponent.ResetHealth(hp);
         }
@@ -103,6 +101,12 @@ namespace ALS.Enemies
         }
 
         public void Lure(Vector3 point, float seconds) => _status.Lure(point, seconds);
+
+        public void ApplyElement(DamageKind kind, float intensity)
+        {
+            _status.ApplyElement(kind, intensity);
+            _healthComponent.Health.SetVulnerability(_status.DamageTakenMultiplier);
+        }
 
         private void Update()
         {
@@ -117,18 +121,23 @@ namespace ALS.Enemies
                 return;
             }
 
-            _flash.Tick(deltaTime);
-            _status.Tick(deltaTime);
+            _status.Tick(deltaTime, _healthComponent.Health, transform.position);
+            _visuals.Tick(deltaTime, _speed * _status.SpeedScale, _status.IsStopped);
+            if (!_isDead)
+            {
+                ChaseOrAttack(deltaTime);
+            }
+        }
+
+        private void ChaseOrAttack(float deltaTime)
+        {
             var toTarget = _context.Target.position - transform.position;
             toTarget.y = 0f;
-            var isInRange =
-                !_status.IsStunned
-                && !_context.Reach.IsOutOfReach
-                && toTarget.sqrMagnitude <= _data.AttackRange * _data.AttackRange;
+            var rangeSqr = _data.AttackRange * _data.AttackRange;
+            var isInRange = !_status.IsStopped && !_context.Reach.IsOutOfReach && toTarget.sqrMagnitude <= rangeSqr;
             var phase = _attack.Tick(deltaTime, isInRange);
             React(phase, toTarget);
-            var isAttacking = isInRange || phase == AttackPhase.WindUp;
-            var heading = isAttacking ? _locomotion.Hold(toTarget) : Walk(deltaTime);
+            var heading = (isInRange || phase == AttackPhase.WindUp) ? _locomotion.Hold(toTarget) : Walk(deltaTime);
             transform.position = _flow.Grounded(
                 transform.position + _locomotion.KickStep(deltaTime),
                 _data.GroundHeight
@@ -136,27 +145,19 @@ namespace ALS.Enemies
             _yawRate = _locomotion.Turn(transform, heading, deltaTime);
         }
 
-        private void LateUpdate()
-        {
-            _pose.Step(Time.deltaTime, _yawRate, _attack.Phase);
-            if (_pose.NeedsApply)
-            {
-                var euler = new Vector3(_pose.SpinDegrees, 0f, _pose.RollDegrees);
-                _rig.Apply(_pose.Offset, euler, _bodyScale * _pose.Scale.x);
-            }
-        }
+        private void LateUpdate() => _visuals.StepPose(Time.deltaTime, _yawRate, _attack.Phase);
 
         private void React(AttackPhase phase, Vector3 toTarget)
         {
             if (phase == AttackPhase.WindUp && _lastPhase != AttackPhase.WindUp)
             {
-                _animator.Play(_attackId, 0, 0f);
+                _visuals.PlayAttack();
             }
             else if (phase == AttackPhase.Strike)
             {
-                var point = _context.Target.position;
                 Attacked?.Invoke(transform.position);
-                _context.Victim.ReceiveDamage(new DamageInfo(_data.Damage, false, point, toTarget.normalized));
+                var damage = new DamageInfo(_data.Damage, false, _context.Target.position, toTarget.normalized);
+                _context.Victim.ReceiveDamage(damage);
             }
 
             _lastPhase = phase;
@@ -176,10 +177,9 @@ namespace ALS.Enemies
 
         private void OnDamaged(DamageInfo info)
         {
+            _status.RecordHit(info, _data.Damage * HeavyBlastMultiplier);
             Damaged?.Invoke(info);
-            _flash.Start();
-            _animator.Play(_hitId, 0, 0f);
-            _pose.Punch(info.IsCrit);
+            _visuals.PlayHit(info.IsCrit);
             var direction = info.Direction;
             direction.y = 0f;
             _locomotion.Hit(direction);
@@ -189,10 +189,9 @@ namespace ALS.Enemies
         {
             _isDead = true;
             _body.enabled = false;
-            _flash.Clear();
-            _animator.Play(_deathId, 0, 0f);
-            _pose.Launch(transform.InverseTransformDirection(_locomotion.Kick));
+            _visuals.PlayDeath(transform.InverseTransformDirection(_locomotion.Kick));
             Died?.Invoke(transform.position);
+            DiedWithKind?.Invoke(transform.position, _status.LastDamageKind, _status.IsHeavyBlast);
         }
     }
 }

@@ -22,7 +22,14 @@ namespace ALS.Weapons
 
         public void Launch(Vector3 origin, Vector3 direction, Transform shooter)
         {
-            _pool.Get().Launch(origin, direction, shooter);
+            Launch(origin, direction, shooter, SignatureMod.None);
+        }
+
+        public void Launch(Vector3 origin, Vector3 direction, Transform shooter, SignatureMod mod)
+        {
+            var bolt = _pool.Get();
+            bolt.SetSignature(mod, false);
+            bolt.Launch(origin, direction, shooter);
         }
 
         private PlasmaBolt Create(PlasmaBolt prefab, WeaponData data, FireContext context)

@@ -62,6 +62,11 @@ namespace ALS.Game
                 }
 
                 breakable.Bind(_effects.DebrisFor(breakable.Data), _actors.Random);
+                if (breakable.TryGetComponent<TrapRattle>(out var rattle))
+                {
+                    rattle.Bind(_actors.Player);
+                }
+
                 breakable.Finished += _ => _progress.Complete(key);
                 breakable.Hit += OnHit;
                 breakable.Broken += OnBroken;

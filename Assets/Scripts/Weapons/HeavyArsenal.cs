@@ -5,7 +5,7 @@ namespace ALS.Weapons
     public class HeavyArsenal
     {
         private readonly Dictionary<string, IHeavyFire> _fires = new Dictionary<string, IHeavyFire>();
-        private readonly List<FlameBurn> _burns = new List<FlameBurn>();
+        private readonly List<IHeavyTicker> _tickers = new List<IHeavyTicker>();
 
         public HeavyArsenal(WeaponCatalog catalog, FireContext context, HeavyPrefabs prefabs)
         {
@@ -22,26 +22,39 @@ namespace ALS.Weapons
 
         public void Tick(float deltaTime)
         {
-            for (var index = 0; index < _burns.Count; index++)
+            for (var index = 0; index < _tickers.Count; index++)
             {
-                _burns[index].Tick(deltaTime);
+                _tickers[index].Tick(deltaTime);
             }
         }
 
         private IHeavyFire Create(HeavyWeaponData data, FireContext context, HeavyPrefabs prefabs)
         {
-            switch (data.Style)
+            return data.Style switch
             {
-                case FireStyle.Lob:
-                    return new LobFire(data, prefabs.Grenade, context);
-                case FireStyle.Cone:
-                    var burn = new FlameBurn(data, context.Services);
-                    _burns.Add(burn);
-                    return new ConeFire(data, context, burn);
-                default:
-                    var bolts = new BoltPool(prefabs.Bolt, data.Bolt, context);
-                    return new VolleyFire(data, bolts, context.Services);
-            }
+                FireStyle.Lob => new LobFire(data, prefabs.Grenade, context),
+                FireStyle.Cone => RegisterCone(data, context),
+                FireStyle.Arc => new ArcFire(data, context),
+                FireStyle.Saw => new SawFire(data, context),
+                FireStyle.Mine => Register(new MineFire(data, context)),
+                FireStyle.Vortex => Register(new VortexFire(data, context)),
+                FireStyle.Drone => Register(new DroneFire(data, prefabs.Bolt, context)),
+                _ => new VolleyFire(data, new BoltPool(prefabs.Bolt, data.Bolt, context), context.Services),
+            };
+        }
+
+        private IHeavyFire RegisterCone(HeavyWeaponData data, FireContext context)
+        {
+            var burn = new FlameBurn(data, context.Services);
+            _tickers.Add(burn);
+            return new ConeFire(data, context, burn);
+        }
+
+        private IHeavyFire Register<TFire>(TFire fire)
+            where TFire : IHeavyFire, IHeavyTicker
+        {
+            _tickers.Add(fire);
+            return fire;
         }
     }
 }

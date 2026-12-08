@@ -24,13 +24,7 @@ namespace ALS.Editor
             "Unity.RenderPipelines.Core.Runtime",
         };
 
-        [InitializeOnLoadMethod]
-        private static void ScheduleAudit()
-        {
-            EditorApplication.update += RunAudit;
-        }
-
-        private static void RunAudit()
+        public static void RunAudit()
         {
             EditorApplication.update -= RunAudit;
             if (EditorUtility.scriptCompilationFailed || EditorApplication.isPlayingOrWillChangePlaymode)
@@ -56,6 +50,12 @@ namespace ALS.Editor
 
             Directory.CreateDirectory(Path.GetDirectoryName(OutputPath));
             File.WriteAllText(OutputPath, AuditJson.Build(issues, failed, skipped));
+        }
+
+        [InitializeOnLoadMethod]
+        private static void ScheduleAudit()
+        {
+            EditorApplication.update += RunAudit;
         }
 
         private static HashSet<string> FindSkipped(Assembly[] assemblies)

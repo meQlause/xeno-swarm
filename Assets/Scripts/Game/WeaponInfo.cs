@@ -11,7 +11,7 @@ namespace ALS.Game
             var data = defs.Catalog.Find(weaponId);
             var signature = data == null ? defs.Catalog.PistolSignature : data.Signature;
             var state = IsSignatureUnlocked(defs, ledgers, weaponId) ? "UNLOCKED" : "LOCKED: max all 9 upgrades";
-            var header = weaponId == ledgers.Loadout.HeavyId ? AmmoLine(ledgers.Loadout) : Header(data);
+            var header = Header(ledgers.Loadout, data, weaponId);
             return header + "\nSIGNATURE " + signature.Title + " (" + state + ")\n" + signature.Description;
         }
 
@@ -29,21 +29,25 @@ namespace ALS.Game
             return ids.Count > 0 && ledgers.Upgrades.AreMaxed(ids);
         }
 
-        private static string AmmoLine(WeaponLoadout loadout)
+        private static string Header(WeaponLoadout loadout, HeavyWeaponData data, string weaponId)
         {
-            return "EQUIPPED  AMMO "
-                + loadout.Magazine
-                + "/"
-                + loadout.MagazineSize
-                + "  RESERVE "
-                + loadout.Reserve
-                + "/"
-                + loadout.MaxReserve;
+            if (weaponId == WeaponIds.Pistol)
+            {
+                var pistol = loadout.Pistol;
+                return FormatAmmo(pistol.Magazine, pistol.MagazineSize, pistol.Reserve, pistol.MaxReserve);
+            }
+
+            if (weaponId == loadout.HeavyId)
+            {
+                return FormatAmmo(loadout.Magazine, loadout.MagazineSize, loadout.Reserve, loadout.MaxReserve);
+            }
+
+            return data == null ? string.Empty : "NOT EQUIPPED  MAGAZINE " + data.MagazineSize;
         }
 
-        private static string Header(HeavyWeaponData data)
+        private static string FormatAmmo(int magazine, int magazineSize, int reserve, int maxReserve)
         {
-            return data == null ? "UNLIMITED AMMO, OVERHEATS" : "NOT EQUIPPED  MAGAZINE " + data.MagazineSize;
+            return "EQUIPPED  AMMO " + magazine + "/" + magazineSize + "  RESERVE " + reserve + "/" + maxReserve;
         }
     }
 }

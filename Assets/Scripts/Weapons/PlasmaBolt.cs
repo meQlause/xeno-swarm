@@ -18,15 +18,19 @@ namespace ALS.Weapons
         private BoltBlast _blast;
         private BoltCaster _caster;
         private BoltGround _ground;
+        private ChainArcBurst _chainArc;
         private Transform _shooter;
         private EffectPool _hitEffects;
         private Action<PlasmaBolt> _release;
         private Vector3 _direction;
         private float _travelled;
         private float _damageBonus;
+        private float _damageMultiplier = 1f;
         private int _pierceLeft;
         private bool _isExplosive;
         private bool _isStaggering;
+        private bool _isCharged;
+        private SignatureMod _signatureMod;
 
         public void Initialize(
             WeaponData data,
@@ -37,19 +41,27 @@ namespace ALS.Weapons
         {
             _data = data;
             _services = services;
-            _blast = new BoltBlast(data, services.Rules);
+            _blast = new BoltBlast(data, services.Rules, services.OnBlast);
             _caster = new BoltCaster(data);
             _ground = new BoltGround(data.GroundMask, data.GroundProbeRise, data.GroundProbeRange);
+            _chainArc = new ChainArcBurst(data, services, hitEffects);
             _hitEffects = hitEffects;
             _release = release;
+        }
+
+        public void SetSignature(SignatureMod mod, bool isCharged)
+        {
+            _signatureMod = mod;
+            _isCharged = isCharged;
         }
 
         public void Launch(Vector3 origin, Vector3 aim, Transform shooter)
         {
             _shooter = shooter;
             _travelled = 0f;
-            _pierceLeft = _data.BasePierce + _services.Stats.Pierce;
+            _pierceLeft = _data.BasePierce + _services.Stats.Pierce + SignatureRules.BonusPierce(_signatureMod);
             _damageBonus = _services.Stats.DamageBonus;
+            _damageMultiplier = SignatureRules.DamageMultiplier(_signatureMod, _isCharged);
             _isExplosive = _services.Stats.HasExplosion;
             _isStaggering = _data.AlwaysStagger || _services.Stats.IsActive(UpgradeEffect.StaggerShot);
             _direction = BoltRules.FlightDirection(aim, FlightSlope(shooter.position, aim));
@@ -90,6 +102,8 @@ namespace ALS.Weapons
 
         private void Release()
         {
+            _signatureMod = SignatureMod.None;
+            _isCharged = false;
             _trail.emitting = false;
             _trail.Clear();
             _release(this);
@@ -97,18 +111,11 @@ namespace ALS.Weapons
 
         private void Strike(BoltHit hit)
         {
-            var stats = _services.Stats;
             var point = ImpactPoint(hit);
             var isDamageable = hit.Collider.TryGetComponent<IDamageable>(out var target);
             if (isDamageable)
             {
-                var hitStats = new HitStats(
-                    _data.Damage,
-                    _damageBonus,
-                    _data.CritChance + stats.CritChanceBonus,
-                    _data.CritMultiplier + stats.CritMultiplierBonus
-                );
-                target.ReceiveDamage(_services.Rules.Roll(hitStats, point, _direction));
+                DeliverStrike(hit, target, point);
             }
 
             _hitEffects.Play(point, Quaternion.LookRotation(hit.Normal));
@@ -122,6 +129,39 @@ namespace ALS.Weapons
             }
 
             Release();
+        }
+
+        private void DeliverStrike(BoltHit hit, IDamageable target, Vector3 point)
+        {
+            var stats = _services.Stats;
+            var hitStats = new HitStats(
+                _data.Damage,
+                _damageBonus,
+                _data.CritChance + stats.CritChanceBonus,
+                _data.CritMultiplier + stats.CritMultiplierBonus
+            );
+            var kind = SignatureRules.HitKind(_signatureMod);
+            var info = _services.Rules.Roll(hitStats, point, _direction).WithKind(kind);
+            if (_damageMultiplier > 1f)
+            {
+                info = info.WithAmount(Mathf.RoundToInt(info.Amount * _damageMultiplier));
+            }
+
+            target.ReceiveDamage(info);
+            var isWet = false;
+            if (hit.Collider.TryGetComponent<IStatusTarget>(out var statusTarget))
+            {
+                isWet = statusTarget.IsWet;
+                if (kind != DamageKind.Plasma)
+                {
+                    statusTarget.ApplyElement(kind, 1f);
+                }
+            }
+
+            if (_signatureMod == SignatureMod.ChainArc)
+            {
+                _chainArc.Trigger(point, hit.Collider, _damageBonus, isWet);
+            }
         }
 
         private void Splash(BoltHit hit)

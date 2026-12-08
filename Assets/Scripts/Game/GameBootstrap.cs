@@ -92,6 +92,8 @@ namespace ALS.Game
 
         private RunFlow _flow;
         private Hitstop _hitstop;
+        private TimeScaleController _scale;
+        private LivingWorldWiring _livingWorld;
 
         private void Start()
         {
@@ -123,11 +125,12 @@ namespace ALS.Game
         private void BindSession(WaveDirector director, SessionServices services)
         {
             var states = new GameStateMachine();
-            var scale = new TimeScaleController();
-            TimeScaleDriver.Bind(states, scale);
-            _hitstop = new Hitstop(scale, _feedback.HitstopScale);
+            _scale = new TimeScaleController();
+            TimeScaleDriver.Bind(states, _scale);
+            _hitstop = new Hitstop(_scale, _feedback.HitstopScale);
             var feedback = new FeedbackWiring(_hitstop, _shaker, _feedback);
             feedback.Bind(_weapon, _playerHealth.Health, _props, _bosses);
+            feedback.BindUnits(_burrows, _storyKit != null ? _storyKit.Heavy : null);
             feedback.BindDodge(_dodge, _landingDust, _jetFx.Roll);
             feedback.BindJump(_jump, _landingDust, _jetFx);
             _jetFx.Bind(services.Spawner, _feedback.DustPoolSize);
@@ -137,21 +140,20 @@ namespace ALS.Game
             new PlayerWiring(_hud).Bind(_weapon, _visuals, _dodge, _jump);
             BindAudio(states, director, services.Random);
             _flow = new RunFlow(states, new SessionStats(), _hud, _data);
-            var health = _playerHealth.Health;
-            _flow.Bind(health, director, _burrows, _bosses);
+            _flow.Bind(_playerHealth.Health, director, _burrows, _bosses);
             var presenter = new HudPresenter(_hud, _data);
-            presenter.Bind(health, director, _burrows, _bosses);
+            presenter.Bind(_playerHealth.Health, director, _burrows, _bosses);
             presenter.BindHeat(_weapon.Heat);
             BindProgression(states, presenter, services);
-            BindStory(presenter, scale, services, states);
+            BindStory(presenter, services, states);
         }
 
-        private void BindStory(
-            HudPresenter presenter,
-            TimeScaleController scale,
-            SessionServices services,
-            GameStateMachine states
-        )
+        private void OnDestroy()
+        {
+            _livingWorld?.Release();
+        }
+
+        private void BindStory(HudPresenter presenter, SessionServices services, GameStateMachine states)
         {
             if (_chapter == null)
             {
@@ -161,7 +163,7 @@ namespace ALS.Game
             presenter.HideSurvival();
             _chapter.Bind(_navigation, _burrows, _hud.Banner, _data.CheckpointBanner);
             var scene = new SkillScene(_player, _dodge, _playerHealth, _weapon);
-            var world = new SkillWorld(_burrows, _bosses, _chapter, scale);
+            var world = new SkillWorld(_burrows, _bosses, _chapter, _scale);
             var outputs = new SkillOutputs(_sfx, _shaker, _hud.Banner, _visuals.Bodies);
             new StoryWiring(_storyKit, _flow, services, states).Bind(scene, world, outputs);
         }
@@ -172,11 +174,8 @@ namespace ALS.Game
             _playerFootsteps.Bind(_sfx);
             var audio = new AudioWiring(_sfx);
             audio.BindPlayer(_weapon, _playerHealth.Health, states);
-            audio.BindDodge(_dodge);
-            audio.BindJump(_jump);
-            audio.BindCrawlers(_burrows, director);
-            audio.BindBosses(_bosses);
-            audio.BindWorld(_props, _orbs);
+            audio.BindSession(_props, _orbs, _dodge, _jump);
+            audio.BindEnemies(_burrows, director, _bosses);
         }
 
         private void BindProgression(GameStateMachine states, HudPresenter presenter, SessionServices services)
@@ -187,6 +186,7 @@ namespace ALS.Game
                 return;
             }
 
+            _livingWorld = LivingWorldWiring.BindWave(_player.transform);
             var tracker = new ExperienceTracker(new LevelCurve(_progression.ToCurve()));
             var roller = new CardRoller(services.Random, _progression.ToWeights());
             var effects = new UpgradeEffects(services.Stats, _playerHealth.Health);

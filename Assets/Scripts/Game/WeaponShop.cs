@@ -26,7 +26,27 @@ namespace ALS.Game
 
         public int RefillCost()
         {
-            var data = _catalog.Find(_loadout.HeavyId);
+            return RefillCost(_loadout.HeavyId);
+        }
+
+        public int RefillCost(string weaponId)
+        {
+            if (weaponId == WeaponIds.Pistol)
+            {
+                var pistol = _loadout.Pistol;
+                return AmmoPricing.RefillCost(
+                    pistol.MissingRounds,
+                    pistol.MagazineSize + pistol.MaxReserve,
+                    _catalog.PistolRefillPrice
+                );
+            }
+
+            if (string.IsNullOrEmpty(weaponId) || weaponId != _loadout.HeavyId)
+            {
+                return 0;
+            }
+
+            var data = _catalog.Find(weaponId);
             var total = _loadout.MagazineSize + _loadout.MaxReserve;
             return data == null ? 0 : AmmoPricing.RefillCost(_loadout.MissingRounds, total, data.RefillPrice);
         }
@@ -50,8 +70,18 @@ namespace ALS.Game
 
         public bool TryRefill()
         {
-            var cost = RefillCost();
-            return cost > 0 && _wallet.TrySpend(Currency.Scrap, cost) && _loadout.Refill();
+            return TryRefill(_loadout.HeavyId);
+        }
+
+        public bool TryRefill(string weaponId)
+        {
+            var cost = RefillCost(weaponId);
+            if (cost <= 0 || !_wallet.TrySpend(Currency.Scrap, cost))
+            {
+                return false;
+            }
+
+            return weaponId == WeaponIds.Pistol ? _loadout.RefillPistol() : _loadout.Refill();
         }
     }
 }

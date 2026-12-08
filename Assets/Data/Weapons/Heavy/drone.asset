@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c13424a0c7d58ab438341e11b2320339, type: 3}
+  m_Name: drone
+  m_EditorClassIdentifier: ALS.Weapons::ALS.Weapons.HeavyWeaponData
+  _id: drone
+  _title: Companion Drone
+  _style: 7
+  _bolt: {fileID: 11400000, guid: c61d5ca789a28d1438bab23f25744441, type: 2}
+  _fireRate: 0.6
+  _magazineSize: 2
+  _maxReserve: 8
+  _reloadSeconds: 2.6
+  _ammoPerShot: 1
+  _pellets: 1
+  _pelletFanDegrees: 4
+  _chargeSeconds: 0
+  _lobRange: 14
+  _lobSeconds: 0.8
+  _lobGravity: 20
+  _coneRange: 5.5
+  _coneHalfAngle: 20
+  _burnSeconds: 3
+  _burnTickSeconds: 0.5
+  _burnDamagePerTick: 2
+  _burnCapacity: 32
+  _scrapPrice: 700
+  _refillPrice: 120
+  _isListedInShop: 0
+  _pickupReserveShare: 0.5
+  _signature:
+    _mod: 13
+    _title: Twin Turret
+    _description: Deployed drones fire paired bolts at nearby targets.
+  _special:
+    _spinUpSeconds: 0
+    _chainTargets: 3
+    _chainRange: 12
+    _ricochetBounces: 3
+    _maxActiveMines: 5
+    _mineTriggerRadius: 1.8
+    _vortexRadius: 5
+    _vortexDuration: 3
+    _vortexPullSpeed: 6
+    _droneDuration: 45
+    _droneOrbitRadius: 2.2
+    _droneRange: 12

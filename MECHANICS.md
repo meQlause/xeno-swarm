@@ -400,3 +400,58 @@ Workbench rows: 3 weapon rows + Medkit, row height 90 so the info panel does not
 | 11 | Juice: hitstop, impulse, VFX pool, damage numbers | Feedback, Game | effects visible |
 | 12 | `SfxPlayer`, Footsteps refactor, all SFX hooked | Audio, Game | no static state left |
 | 13 | Stress test: 150 crawlers, profile; Jobs/VAT only if below target | Enemies | profiler report |
+
+## 9g. Living world: loot variety, hazards, devices, critters, ambient (`ALS.Map`, `ALS.Game`, `ALS.Feedback`, `ALS.UI`) - story mode only
+Reuses 9e (Breakable, DropTable, LootWiring, `brk:<id>` keys) and 9c (pickups). Numbers below are the design; tunables live in SOs.
+
+**Phase 1 - glowing drops and loot variety (implemented).**
+- Glow: every drop (Scrap, medkit, ammo, Ember, buff, grenade, lore) has `PickupGlow` (ALS.Feedback): bob 0.12 m at 2.2 rad/s,
+  spin 90 deg/s, emissive pulse +-35% at 3 rad/s through one shared material per type, plus a billboard additive "beam" quad
+  (`ALS/GlowSprite`, vertex-billboarded, no script cost). No real-time lights. Pop-out: on enable the pickup arcs 1.2 m to a random
+  side over 0.45 s, peak 0.9 m (`PopArc`, pure). Colours: Scrap gold, medkit green, ammo orange, Ember violet, buffs cyan,
+  grenade red-orange, lore white.
+- Buffs (`BuffLedger`, pure; `BuffTuning` SO): Overdrive +30% fire rate 15 s; Shield absorbs 25% of max HP, 20 s (`Health` shield
+  pool, spent before HP, expires with the timer); Piercing +2 bolt pierce 12 s. Re-collecting refreshes the timer (no stacking).
+  HUD: one icon + seconds row per active buff, top left under the health bar.
+- Grenade: 1-3 charges per pickup, carry max 6 (`StoryInventory._grenades`), HUD button with count. Thrown 7 m along aim, fuse
+  0.6 s, blast radius 4, 70 to enemies, 0 to Kai, also breaks crates and chains barrels (blast code of `Barrel`).
+- Lore (`StoryInventory._lore`, list of ids, deduped): crew log, Lyra photo, dog tag. Collected ones never drop again (a repeat
+  converts to 10 Scrap). Banner on pickup.
+- DropTable gains: item options (kind, amount, weight) + `_itemChance`, `_emberChance`/`_emberAmount`, `_trapMin/_trapMax`.
+  Supply crate: item 10% (weights overdrive 3, shield 3, piercing 2, grenade 4, lore 2), ember 1% x1. Container: item 22%, ember 3%.
+  Trap crate (hp 20, BreakKind.Trap): looks like a crate, rattles when Kai is within 9 m (`TrapRattle`), bursts 2-4 crawlers, small
+  Scrap. Golden crate (hp 35, BreakKind.Golden): gold glow, Scrap 40-80, Ember 3, guaranteed item, own sound id. Placement per
+  chapter: 1 golden and 2 trap crates per chapter (Ch1 test set in A3 and A5). Persisted as `brk:<id>`; buffs are not saved
+  across a quit, grenades and lore are (saved with the checkpoint inventory).
+
+**Phase 2 - hazards (components + BreakableData variants; reuse Barrel blast).** Placement counts per chapter in brackets.
+Falling rock (Ch2, 3): shoot the support (hp 25) and the rock drops, 60 damage to anything in 2.5 m. Fragile boardwalk (Ch2, Ch5, 2):
+breaks after 40 damage, 3 s later falls. Bounce mushroom (Ch3, 3): launches Kai to a target point over 0.7 s. Spore pod (Ch3, 4): cloud
+radius 4, 6 s, enemies speed x0.4 and blinded. Healing fruit (Ch3, Ch8, 3): hp 10, heals 20%. Glass crystal (Ch4, 4): hp 15, shrapnel
+cone 6 x 12 damage, 5 m. Quicksand (Ch4, 2): speed x0.5 for all. Glow sac (Ch5, 4): lights radius 12 for 20 s. Acid pod (Ch6, 3): puddle
+radius 3, 8 s, 8 damage per second to enemies. Cryo canister (Ch6, 3): radius 5, freeze 4 s. Capacitor (Ch7, 3): chain 3 targets, 30
+damage, x1.5 in water. Hive root barrier (Ch8, 3): hp 120, blocks a path until destroyed.
+
+**Phase 3 - devices.** Repairable turret (cost 40 Scrap, hp 60, fires 4 shots/s at crawlers for 45 s, 2 per chapter); floodlight (shoot
+to switch, cone 25 m / 40 deg, Stalkers and Hollows revealed and speed x0.6, 1 per chapter from Ch4); alarm panel (shoot ON: lure for
+20 s radius 40, Hollows path to it, Ch7, 2); generator (shoot 3 times to power a door, 2 per chapter).
+
+**Phase 4 - critters and ambient.** Scavenger critter (1 per area, carries 8 Scrap, flees at 7 m/s, shoot or catch drops it, timeout
+60 s). Flocks (6-12, scatter when Kai within 8 m, regroup 10 s later). Ambient pooled emitters, each with random start offset and
+period +-30%: smoke column, flickering fire, steam vent (burst every 6-12 s), sparking cable (every 2-5 s), drifting spores/embers/snow/
+dust per biome, dripping water; `AmbientScatter` places 6-14 per area on a seeded grid.
+
+## 9h. Combat variety (queued after 9g)
+**Phase 5 - unique feel per weapon.** Each weapon (pistol + heavy) gets a `WeaponFeel` entry: muzzle flash prefab, tracer/trail,
+impact VFX, shell or cell eject, recoil kick (camera impulse + model back 0.05-0.15 m), fire/reload/overheat SoundIds. Moving-part clips
+(Fire, Reload, Idle, ChargeUp, SpinUp, Overheat) are driven by an Animator on the Weapons_v2 models when they land; current visuals stay.
+**Phase 6 - explosions and deaths.** Damage types Plasma, Fire, Cryo, Shock, Acid each with explosion VFX, shockwave ring, debris,
+scorch/frost decal (pooled, max 24, fade 20 s), shake scaled by radius. Deaths: burned (ash dissolve 1.2 s), frozen (shatter into shards),
+shocked (twitch 0.6 s), acid (melt to puddle), gib (heavy blast). Meshes from Weapons_v2.
+**Phase 7 - elements and combos.** Statuses (pure `StatusLedger`): Burn 5 dmg/s 4 s; Chill slow x0.7 per stack, freeze at 3 stacks for
+2.5 s; Shock stun 0.4 s + chain 2 targets 12 m; Acid armour -30% 5 s. Combos: wet + shock chain +50%; frozen + blast shatter x2 damage;
+oil + fire spreading flames. Signature mods of 9f: pistol charged shot, rifle piercing, shotgun incendiary, launcher cluster, railgun
+chain arc, flamer lingering fire.
+**Phase 8 - new heavy weapons** (`HeavyWeaponData`, price in Scrap): Arc Gun (chain lightning, 450), Cryo Blaster (freeze, 500), Saw
+Launcher (ricochet x3, 600), Minigun (spin-up 1.2 s, 650), Mine Layer (5 mines, 400), Black-Hole Grenade (pull 5 m 3 s, 550), Companion
+Drone (45 s, 700). Appear in the shop from the chapter named in the chapter plan, one new weapon per chapter from Ch2.

@@ -1,4 +1,5 @@
 using ALS.Audio;
+using ALS.Core;
 using ALS.Feedback;
 using ALS.Weapons;
 
@@ -21,19 +22,62 @@ namespace ALS.Game
 
         public void ShowActive(WeaponLoadout loadout)
         {
-            _models.Show(loadout.IsHeavyActive ? loadout.HeavyId : string.Empty);
+            if (_models != null)
+            {
+                _models.Show(loadout.IsHeavyActive ? loadout.HeavyId : string.Empty);
+            }
         }
 
         public void PlayShot(string weaponId)
         {
-            var entry = _feel.Find(weaponId);
+            if (_models != null && _models.ActiveAnimator != null)
+            {
+                _models.ActiveAnimator.PlayFire();
+            }
+
+            var entry = _feel != null ? _feel.Find(weaponId) : null;
             if (entry == null)
             {
                 return;
             }
 
-            _sfx.Play(entry.Sound);
-            _shaker.Shake(entry.Shake);
+            if (_models != null && _models.Recoil != null)
+            {
+                _models.Recoil.Kick(entry.RecoilKick);
+            }
+
+            if (weaponId != WeaponIds.Pistol)
+            {
+                _sfx.Play(entry.Sound);
+                _shaker.Shake(entry.Shake);
+            }
+        }
+
+        public void PlayReload()
+        {
+            if (_models != null && _models.ActiveAnimator != null)
+            {
+                _models.ActiveAnimator.PlayReload();
+            }
+        }
+
+        public void SetOverheated(bool isOverheated)
+        {
+            if (_models != null && _models.ActiveAnimator != null)
+            {
+                _models.ActiveAnimator.SetOverheated(isOverheated);
+            }
+        }
+
+        public void SetWeaponState(bool isCharging, bool isSpinning)
+        {
+            if (_models == null || _models.ActiveAnimator == null)
+            {
+                return;
+            }
+
+            _models.ActiveAnimator.SetCharging(isCharging);
+            _models.ActiveAnimator.SetSpinning(isSpinning);
         }
     }
 }

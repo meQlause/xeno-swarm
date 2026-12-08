@@ -48,6 +48,8 @@ namespace ALS.Enemies
 
         public event Action<Vector3> CrawlerDied;
 
+        public event Action<Vector3, DamageKind, bool> CrawlerDiedWithKind;
+
         public event Action<Vector3> CrawlerAttacked;
 
         public event Action<CrawlerController> CrawlerCreated;
@@ -115,8 +117,9 @@ namespace ALS.Enemies
             var crawler = spawner.Spawn(_crawlerPrefab);
             crawler.Initialize(_data, context, _flow.CrawlerLayer, ReleaseCrawler);
             crawler.Died += RaiseCrawlerDied;
-            crawler.Damaged += RaiseCrawlerDamaged;
-            crawler.Attacked += RaiseCrawlerAttacked;
+            crawler.DiedWithKind += (pos, kind, isHeavy) => CrawlerDiedWithKind?.Invoke(pos, kind, isHeavy);
+            crawler.Damaged += info => CrawlerDamaged?.Invoke(info);
+            crawler.Attacked += pos => CrawlerAttacked?.Invoke(pos);
             CrawlerCreated?.Invoke(crawler);
             return crawler;
         }
@@ -132,10 +135,6 @@ namespace ALS.Enemies
             _director.NotifyKilled();
             CrawlerDied?.Invoke(position);
         }
-
-        private void RaiseCrawlerAttacked(Vector3 position) => CrawlerAttacked?.Invoke(position);
-
-        private void RaiseCrawlerDamaged(DamageInfo info) => CrawlerDamaged?.Invoke(info);
 
         private void CreateRumbles(ISpawner spawner)
         {

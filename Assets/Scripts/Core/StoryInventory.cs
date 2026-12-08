@@ -37,6 +37,26 @@ namespace ALS.Core
         [SerializeField]
         private int _heavyReserve;
 
+        [SerializeField]
+        private int _grenades;
+
+        [SerializeField]
+        private List<string> _lore = new List<string>();
+
+        [SerializeField]
+        private int _pistolMagazine = -1;
+
+        [SerializeField]
+        private int _pistolReserve = -1;
+
+        public int Grenades
+        {
+            get => _grenades;
+            set => _grenades = value;
+        }
+
+        public List<string> Lore => _lore ??= new List<string>();
+
         public int Medkits
         {
             get => _medkits;
@@ -79,11 +99,34 @@ namespace ALS.Core
             set => _heavyReserve = value;
         }
 
+        public int PistolMagazine
+        {
+            get => _pistolMagazine;
+            set => _pistolMagazine = value;
+        }
+
+        public int PistolReserve
+        {
+            get => _pistolReserve;
+            set => _pistolReserve = value;
+        }
+
         public List<string> Skills => _skills ??= new List<string>();
 
         public List<string> Upgrades => _upgrades ??= new List<string>();
 
         public List<string> Weapons => _weapons ??= new List<string>();
+
+        public bool AddLore(string loreId)
+        {
+            if (Lore.Contains(loreId))
+            {
+                return false;
+            }
+
+            Lore.Add(loreId);
+            return true;
+        }
 
         public bool OwnsWeapon(string weaponId)
         {

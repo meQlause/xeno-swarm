@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a16bbac18b4390a459d4f0527d846a25, type: 3}
+  m_Name: ItemPickup
+  m_EditorClassIdentifier: ALS.Game::ALS.Game.ItemPickupData
+  _prefabs:
+  - _kind: 1
+    _prefab: {fileID: 8289082557826595430, guid: 8de5c95da7e6e5648977524fe6c10152, type: 3}
+  - _kind: 2
+    _prefab: {fileID: 3630956861081287929, guid: 7923aedfeeb2f644ea263a5a10cdba59, type: 3}
+  - _kind: 3
+    _prefab: {fileID: 1352866336308111790, guid: f6ac1a71c2721514983fea228f1768f9, type: 3}
+  - _kind: 4
+    _prefab: {fileID: 2355180768429329107, guid: 1bd8129de8538f94293c6c90885fd03b, type: 3}
+  - _kind: 5
+    _prefab: {fileID: 359483129900825481, guid: 4aadaed10cfb0024b8ec4bca95a525d7, type: 3}
+  _cap: 16
+  _height: 0.5
+  _pullRadius: 4
+  _pullSpeed: 12
+  _contactDistance: 0.6

@@ -60,6 +60,19 @@ namespace ALS.Game
             bosses.Died += (position, _) => _sfx.Play(SoundId.BossDeath, position);
         }
 
+        public void BindSession(PropField props, XpOrbField orbs, DodgeController dodge, JumpController jump)
+        {
+            BindDodge(dodge);
+            BindJump(jump);
+            BindWorld(props, orbs);
+        }
+
+        public void BindEnemies(BurrowSpawner burrows, WaveDirector director, BossSpawner bosses)
+        {
+            BindCrawlers(burrows, director);
+            BindBosses(bosses);
+        }
+
         public void BindWorld(PropField props, XpOrbField orbs)
         {
             props.BarrelExploded += position => _sfx.Play(SoundId.Explosion, position);

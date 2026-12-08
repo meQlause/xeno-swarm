@@ -23,3 +23,34 @@ MonoBehaviour:
     _weight: 1
   _medkitChance: 0.08
   _ammoChance: 0.2
+  _items:
+  - _kind: 1
+    _minAmount: 1
+    _maxAmount: 1
+    _loreId: 
+    _weight: 3
+  - _kind: 2
+    _minAmount: 1
+    _maxAmount: 1
+    _loreId: 
+    _weight: 3
+  - _kind: 3
+    _minAmount: 1
+    _maxAmount: 1
+    _loreId: 
+    _weight: 2
+  - _kind: 4
+    _minAmount: 1
+    _maxAmount: 3
+    _loreId: 
+    _weight: 4
+  - _kind: 5
+    _minAmount: 1
+    _maxAmount: 1
+    _loreId: log_crew
+    _weight: 2
+  _itemChance: 0.1
+  _emberChance: 0.01
+  _emberAmount: 1
+  _trapMin: 0
+  _trapMax: 0

@@ -42,6 +42,9 @@ namespace ALS.Game
             _isStory = true;
             _hud.Wave.gameObject.SetActive(false);
             _hud.Experience.Hide();
+            _hud.Health.gameObject.SetActive(false);
+            _hud.Weapons.gameObject.SetActive(false);
+            _hud.Overheat.gameObject.SetActive(false);
         }
 
         public void BindHeat(HeatGauge heat)

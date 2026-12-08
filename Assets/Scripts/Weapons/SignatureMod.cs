@@ -9,5 +9,12 @@ namespace ALS.Weapons
         ClusterBomblets,
         ChainArc,
         LingeringFire,
+        OverloadChain,
+        DeepFreeze,
+        SerratedBounce,
+        DepletedRounds,
+        ShrapnelMines,
+        EventHorizon,
+        TwinTurret,
     }
 }

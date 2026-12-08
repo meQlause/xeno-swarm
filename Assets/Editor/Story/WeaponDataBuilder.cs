@@ -14,10 +14,11 @@ namespace ALS.Editor
         {
             Directory.CreateDirectory(HeavyFolder);
             var blaster = AssetDatabase.LoadAssetAtPath<WeaponData>(Folder + "/PlasmaBlaster.asset");
-            var heavies = new Object[HeavySpecs.All.Length];
+            var specs = HeavySpecsExtra.Combined();
+            var heavies = new Object[specs.Length];
             for (var index = 0; index < heavies.Length; index++)
             {
-                var spec = HeavySpecs.All[index];
+                var spec = specs[index];
                 var bolt = Ensure(HeavyFolder + "/Bolt" + spec.WeaponId + ".asset", () => Object.Instantiate(blaster));
                 Apply(bolt, spec.Bolt);
                 heavies[index] = BuildHeavy(spec, bolt);

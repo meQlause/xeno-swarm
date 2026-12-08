@@ -5,5 +5,10 @@ namespace ALS.Weapons
         Volley,
         Lob,
         Cone,
+        Arc,
+        Saw,
+        Mine,
+        Vortex,
+        Drone,
     }
 }

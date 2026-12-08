@@ -7,7 +7,21 @@ namespace ALS.Tests.EditMode
 {
     public class WeaponDataTests
     {
-        private static readonly string[] _heavyIds = { "rifle", "shotgun", "launcher", "railgun", "flamer" };
+        private static readonly string[] _heavyIds =
+        {
+            "rifle",
+            "shotgun",
+            "launcher",
+            "railgun",
+            "flamer",
+            "arcgun",
+            "cryo",
+            "sawlauncher",
+            "minigun",
+            "minelayer",
+            "blackhole",
+            "drone",
+        };
 
         [Test]
         public void CatalogHoldsTheFiveHeavyWeaponsWithTheirBoltData()
@@ -61,7 +75,7 @@ namespace ALS.Tests.EditMode
         {
             var catalog = StoryDataAssets.LoadCatalog();
             var mods = catalog.Heavies.Select(heavy => heavy.Signature.Mod).Append(catalog.PistolSignature.Mod);
-            Assert.AreEqual(6, mods.Distinct().Count());
+            Assert.AreEqual(13, mods.Distinct().Count());
             Assert.IsFalse(mods.Contains(SignatureMod.None));
             Assert.AreEqual(SignatureMod.ChargedShot, catalog.PistolSignature.Mod);
         }

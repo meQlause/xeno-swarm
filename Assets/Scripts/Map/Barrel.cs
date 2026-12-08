@@ -1,5 +1,6 @@
 using System;
 using ALS.Combat;
+using ALS.Core;
 using UnityEngine;
 
 namespace ALS.Map
@@ -50,7 +51,7 @@ namespace ALS.Map
         {
             var direction = target - center;
             direction.y = 0f;
-            return new DamageInfo(amount, false, target, direction.normalized);
+            return new DamageInfo(amount, false, target, direction.normalized).WithKind(DamageKind.Fire);
         }
 
         private void Update()
@@ -88,6 +89,11 @@ namespace ALS.Map
                 if (_hits[index].TryGetComponent<IDamageable>(out var target))
                 {
                     target.ReceiveDamage(BlastInfo(_data.EnemyDamage, center, _hits[index].transform.position));
+                }
+
+                if (_hits[index].TryGetComponent<IStatusTarget>(out var statusTarget))
+                {
+                    statusTarget.ApplyElement(DamageKind.Fire, 1f);
                 }
             }
         }

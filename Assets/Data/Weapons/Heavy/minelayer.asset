@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c13424a0c7d58ab438341e11b2320339, type: 3}
+  m_Name: minelayer
+  m_EditorClassIdentifier: ALS.Weapons::ALS.Weapons.HeavyWeaponData
+  _id: minelayer
+  _title: Mine Layer
+  _style: 5
+  _bolt: {fileID: 11400000, guid: 970e14c292481334492d9256bd828e16, type: 2}
+  _fireRate: 1.5
+  _magazineSize: 5
+  _maxReserve: 25
+  _reloadSeconds: 2.4
+  _ammoPerShot: 1
+  _pellets: 1
+  _pelletFanDegrees: 4
+  _chargeSeconds: 0
+  _lobRange: 14
+  _lobSeconds: 0.8
+  _lobGravity: 20
+  _coneRange: 5.5
+  _coneHalfAngle: 20
+  _burnSeconds: 3
+  _burnTickSeconds: 0.5
+  _burnDamagePerTick: 2
+  _burnCapacity: 32
+  _scrapPrice: 400
+  _refillPrice: 75
+  _isListedInShop: 0
+  _pickupReserveShare: 0.5
+  _signature:
+    _mod: 11
+    _title: Shrapnel Mines
+    _description: Detonations scatter secondary fragments outward.
+  _special:
+    _spinUpSeconds: 0
+    _chainTargets: 3
+    _chainRange: 12
+    _ricochetBounces: 3
+    _maxActiveMines: 5
+    _mineTriggerRadius: 1.8
+    _vortexRadius: 5
+    _vortexDuration: 3
+    _vortexPullSpeed: 6
+    _droneDuration: 45
+    _droneOrbitRadius: 2.2
+    _droneRange: 12

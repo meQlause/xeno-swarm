@@ -8,6 +8,8 @@ namespace ALS.Tests.EditMode
     public class BreakSoundsTests
     {
         [TestCase(BreakKind.Crate, SoundId.CrateHit)]
+        [TestCase(BreakKind.Trap, SoundId.CrateHit)]
+        [TestCase(BreakKind.Golden, SoundId.CrateHit)]
         [TestCase(BreakKind.Container, SoundId.BarrelHit)]
         [TestCase(BreakKind.Lock, SoundId.BarrelHit)]
         [TestCase(BreakKind.Egg, SoundId.CrawlerHit)]

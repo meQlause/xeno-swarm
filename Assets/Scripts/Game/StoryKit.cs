@@ -1,6 +1,7 @@
 using ALS.Audio;
 using ALS.Combat;
 using ALS.Core;
+using ALS.Map;
 using ALS.Progression;
 using ALS.UI;
 using ALS.Weapons;
@@ -61,6 +62,15 @@ namespace ALS.Game
         [SerializeField]
         private SkillFx _fx;
 
+        [SerializeField]
+        private ItemPickupField _itemField;
+
+        [SerializeField]
+        private LootTuning _lootTuning;
+
+        [SerializeField]
+        private PropData _grenadeBlast;
+
         private StoryPickups _pickups;
         private HeavyKit _heavyKit;
         private StoryDefinitions _defs;
@@ -72,30 +82,29 @@ namespace ALS.Game
         private MedkitKit _medkits;
         private BreakableEffects _breakables;
         private LootWiring _loot;
+        private HazardWiring _hazards;
+        private ItemKit _items;
+        private StoryVitalsHud _vitals;
+        private LivingWorldWiring _livingWorld;
 
-        public void Bind(
-            ChapterDirector chapter,
-            SessionServices services,
-            GameStateMachine states,
-            HealthComponent player
-        )
+        public HeavyMount Heavy => _heavy;
+
+        public void Bind(ChapterDirector chapter, SessionServices services, GameStateMachine states, HealthComponent hp)
         {
             _services = services;
-            var defs = new StoryDefinitions(_tree, _tracks, _economy, _catalog);
-            _defs = defs;
-            var ledgers = new StoryLedgers(defs, chapter.Progress.Inventory);
-            var stats = new StoryStats(defs, ledgers, services.Stats, player.Health);
+            _defs = new StoryDefinitions(_tree, _tracks, _economy, _catalog);
+            _ledgers = new StoryLedgers(_defs, chapter.Progress.Inventory);
+            var stats = new StoryStats(_defs, _ledgers, services.Stats, hp.Health);
             stats.Apply();
-            ledgers.Skills.Changed += stats.Apply;
-            ledgers.Upgrades.Changed += stats.Apply;
-            ledgers.Loadout.ActiveChanged += stats.Apply;
-            _ledgers = ledgers;
+            _ledgers.Skills.Changed += stats.Apply;
+            _ledgers.Upgrades.Changed += stats.Apply;
+            _ledgers.Loadout.ActiveChanged += stats.Apply;
             _progress = chapter.Progress;
-            var presenter = new SkillScreenPresenter(_ui.Screen, defs, ledgers, services.Stats);
+            var presenter = new SkillScreenPresenter(_ui.Screen, _defs, _ledgers, services.Stats);
             var flow = new WorkbenchFlow(states, _ui, chapter, presenter);
-            flow.Bind(FindObjectsByType<Workbench>(), player.transform);
-            BindPickups(defs, ledgers.Wallet, services, player.transform);
-            _pickups.BindPlaced(FindObjectsByType<PlacedPickup>(), chapter.Progress, player.transform, services.Stats);
+            flow.Bind(FindObjectsByType<Workbench>(), hp.transform);
+            BindPickups(_defs, _ledgers.Wallet, services, hp.transform);
+            _pickups.BindPlaced(FindObjectsByType<PlacedPickup>(), chapter.Progress, hp.transform, services.Stats);
         }
 
         public void BindWorld(SkillScene scene, SkillWorld world, SkillOutputs outputs)
@@ -109,6 +118,7 @@ namespace ALS.Game
             BindHealing(scene, world, outputs);
             BindHeavy(scene, outputs);
             BindLoot(scene, world, outputs);
+            _livingWorld = LivingWorldWiring.BindStory(scene.Health.transform, _scrapField);
         }
 
         private void Update()
@@ -125,6 +135,7 @@ namespace ALS.Game
             }
 
             _heavyKit?.Tick();
+            _items?.Tick(Time.deltaTime);
         }
 
         private void BindHealing(SkillScene scene, SkillWorld world, SkillOutputs outputs)
@@ -142,21 +153,34 @@ namespace ALS.Game
             _healField.Bind(scene.Health.Health, player, _services.Spawner);
             _breakables = new BreakableEffects(_services.Spawner, outputs.Sfx, _barrelBlast, _hatchBurst);
             var actors = new LootActors(player, scene.Health, _services.Random, world.Burrows);
-            var drops = new LootDrops(_scrapField, _healField, _heavyKit.DropAmmo);
+            var fields = new LootFields(_scrapField, _emberField, _healField, _itemField);
+            var drops = new LootDrops(fields, _heavyKit.DropAmmo, world.Burrows.SpawnAt);
+            var itemAssets = new ItemAssets(_itemField, _lootTuning, _grenadeBlast);
+            _items = new ItemKit(itemAssets, _ui.Hud.transform, _breakables);
+            _items.Bind(scene, outputs, _ledgers, _services);
             _loot = new LootWiring(world.Chapter.Progress, actors, _breakables, drops);
             _loot.Bind();
+            var context = new HazardContext(_breakables.Blast, player, scene.Health, scene.Health.Health);
+            _hazards = new HazardWiring(context, scene, _breakables, _ledgers.Wallet);
+            _hazards.Bind();
         }
 
         private void OnDestroy()
         {
             _loot?.Release();
+            _hazards?.Release();
             _heavyKit?.Release();
+            _vitals?.Release();
+            _livingWorld?.Release();
         }
 
         private void BindHeavy(SkillScene scene, SkillOutputs outputs)
         {
+            _ui.Hud.Heavy.SetVisible(false);
+            _vitals = new StoryVitalsHud(StoryVitalsView.Create(_ui.Hud.transform), scene.Health.Health);
+            _vitals.Bind();
+            var hud = new HeavyHud(StoryWeaponHudView.Create(_ui.Hud.transform), _defs.Catalog, _ledgers.Loadout);
             var assets = new HeavyAssets(_heavy, _dropPrefab, _ammoPrefab, _heavyFeel);
-            var hud = new HeavyHud(_ui.Hud.Heavy, _ledgers.Loadout, _heavy);
             _heavyKit = new HeavyKit(assets, _defs, _ledgers, hud);
             _heavyKit.Bind(scene, outputs, _services, _progress);
         }

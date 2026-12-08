@@ -47,7 +47,7 @@ namespace ALS.Editor
                 Load("TrackCycleRate"),
                 Load("TrackHeatSink"),
             };
-            foreach (var spec in HeavySpecs.All)
+            foreach (var spec in HeavySpecsExtra.Combined())
             {
                 foreach (var kind in _kinds)
                 {

@@ -17,9 +17,20 @@ MonoBehaviour:
     _mod: 1
     _title: Charged Shot
     _description: Hold fire to charge one heavy, piercing plasma shot. Designed, not built yet.
+  _pistolMagazineSize: 15
+  _pistolMaxReserve: 75
+  _pistolReloadSeconds: 1.2
+  _pistolRefillPrice: 30
   _heavies:
   - {fileID: 11400000, guid: 21b4c935b3f0db2428f6d4a2059ae02d, type: 2}
   - {fileID: 11400000, guid: cd17b98d75f86e2488620560f7360166, type: 2}
   - {fileID: 11400000, guid: a9436b4509f13c240b7f9569491d8b9c, type: 2}
   - {fileID: 11400000, guid: 18ae2f0f9606f43498bf80f5a771293f, type: 2}
   - {fileID: 11400000, guid: 1d9b6f7837982a84f93ee2d345b39c56, type: 2}
+  - {fileID: 11400000, guid: 9469ab7119ecf864d8efe33a847f7c55, type: 2}
+  - {fileID: 11400000, guid: 825a18da40ed253498184a574ed6a781, type: 2}
+  - {fileID: 11400000, guid: 386d673413b98a34991555d92de73b52, type: 2}
+  - {fileID: 11400000, guid: 813af81798d750c4d8138003bd367d26, type: 2}
+  - {fileID: 11400000, guid: 4d38d97871b3ec2459443f6966601f75, type: 2}
+  - {fileID: 11400000, guid: a895eda668af824478badb7f1b4a63a2, type: 2}
+  - {fileID: 11400000, guid: 4bc037e93d3d74c4980caf070c9865ce, type: 2}

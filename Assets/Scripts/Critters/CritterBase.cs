@@ -5,6 +5,8 @@ namespace ALS.Critters
 {
     public abstract class CritterBase : MonoBehaviour
     {
+        private const float DefaultCullDistance = 40f;
+
         [SerializeField]
         private CritterData _data;
 
@@ -14,15 +16,25 @@ namespace ALS.Critters
         protected CritterData Data => _data;
         protected Transform Player => _player;
 
+        public void BindPlayer(Transform player)
+        {
+            _player = player;
+        }
+
         protected abstract void Begin();
 
         protected abstract void Tick(float deltaTime);
 
         private void Start()
         {
-            var controller = FindAnyObjectByType<PlayerController>();
-            _player = controller != null ? controller.transform : null;
-            _cullSquared = _data.CullDistance * _data.CullDistance;
+            if (_player == null)
+            {
+                var controller = FindAnyObjectByType<PlayerController>();
+                _player = controller != null ? controller.transform : null;
+            }
+
+            var cull = _data != null ? _data.CullDistance : DefaultCullDistance;
+            _cullSquared = cull * cull;
             Begin();
         }
 
