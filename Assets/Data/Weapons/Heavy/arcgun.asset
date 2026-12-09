@@ -15,6 +15,7 @@ MonoBehaviour:
   _id: arcgun
   _title: Arc Gun
   _style: 3
+  _category: 5
   _bolt: {fileID: 11400000, guid: 7dce358ca9edd09488670af679d7f4f7, type: 2}
   _fireRate: 2.5
   _magazineSize: 20

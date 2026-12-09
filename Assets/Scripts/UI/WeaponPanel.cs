@@ -20,7 +20,7 @@ namespace ALS.UI
 
         public void Show(WeaponPanelData data)
         {
-            _info.text = data.Info;
+            _info.text = string.IsNullOrEmpty(data.Category) ? data.Info : data.Category + "\n" + data.Info;
             _action.gameObject.SetActive(data.IsActionVisible);
             _action.interactable = data.IsActionEnabled;
             _actionLabel.text = data.ActionLabel;

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51d93e48c6d1bf4292660f401cc9f3d, type: 3}
+  m_Name: Boss
+  m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.BossData
+  _displayName: DuneLeviathan
+  _speed: 4.6
+  _turnSpeed: 120
+  _stopDistance: 3
+  _roarSeconds: 1.5
+  _attackInterval: 3
+  _spawnSeconds: 0.8
+  _summonCount: 4
+  _summonRadius: 4
+  _hitFlashSeconds: 0.06
+  _flashColor: {r: 1, g: 1, b: 1, a: 1}
+  _corpseSeconds: 4
+  _orbCount: 20
+  _effectPoolSize: 2
+  _feel: {fileID: 11400000, guid: 6595c192ea849e047a16dcd202197116, type: 2}
+  _stomp:
+    _range: 5
+    _telegraphSeconds: 0.8
+    _recoverySeconds: 0.5
+    _cooldownSeconds: 2.5
+    _radius: 8
+    _damage: 25
+  _spit:
+    _seconds: 0.6
+    _count: 3
+    _fanAngle: 20
+    _damage: 15
+    _speed: 12
+    _range: 30
+    _hitRadius: 0.8
+    _poolSize: 9
+    _obstacleMask:
+      serializedVersion: 2
+      m_Bits: 512

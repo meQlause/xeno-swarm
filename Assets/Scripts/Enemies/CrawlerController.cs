@@ -29,14 +29,13 @@ namespace ALS.Enemies
         private CrawlerContext _context;
         private Action<CrawlerController> _release;
         private CrawlerSteering _steering;
-        private CrawlerAttack _attack;
+        private CrawlerCombat _combat;
         private CrawlerLocomotion _locomotion;
         private CrawlerVisuals _visuals;
         private CrawlerStatus _status;
         private CrawlerCorpse _corpse;
         private FlowLayer _flow;
         private NeighbourSensor _sensor;
-        private AttackPhase _lastPhase;
         private float _speed;
         private float _yawRate;
         private bool _isDead;
@@ -69,14 +68,20 @@ namespace ALS.Enemies
             _flow = flow;
             _release = release;
             _steering = new CrawlerSteering(data.SeparationRadius, data.SeparationWeight);
-            _attack = new CrawlerAttack(data.WindUpSeconds, data.CooldownSeconds);
             _locomotion = new CrawlerLocomotion(data.Feel, data.TurnSpeed, data.Knockback, data.HitFlashSeconds);
             _visuals = new CrawlerVisuals(_animator, _renderer, _armature, data);
+            _combat = new CrawlerCombat(data, context, _visuals);
             _status = new CrawlerStatus();
             _corpse = new CrawlerCorpse(_visuals.Pose, context.Effects, data.CorpseSeconds);
             _sensor = new NeighbourSensor(data.SeparationRadius, data.NeighbourMask, data.NeighbourCapacity);
             _healthComponent.Health.Damaged += OnDamaged;
             _healthComponent.Health.Died += OnDied;
+        }
+
+        public void SetStoryRole(StoryEnemyKind kind, GameObject model, ISpawner spawner)
+        {
+            _combat.Reset(kind);
+            _visuals.ShowModel(kind, model, spawner);
         }
 
         public void Activate(Vector3 position, int hp, float speed, CrawlerVariation variation)
@@ -86,8 +91,6 @@ namespace ALS.Enemies
             _isDead = false;
             _status.Reset();
             _corpse.Begin();
-            _lastPhase = AttackPhase.Chase;
-            _attack.Reset();
             _locomotion.Reset();
             _visuals.Begin(_speed, variation);
             _body.enabled = true;
@@ -133,11 +136,15 @@ namespace ALS.Enemies
         {
             var toTarget = _context.Target.position - transform.position;
             toTarget.y = 0f;
-            var rangeSqr = _data.AttackRange * _data.AttackRange;
-            var isInRange = !_status.IsStopped && !_context.Reach.IsOutOfReach && toTarget.sqrMagnitude <= rangeSqr;
-            var phase = _attack.Tick(deltaTime, isInRange);
-            React(phase, toTarget);
-            var heading = (isInRange || phase == AttackPhase.WindUp) ? _locomotion.Hold(toTarget) : Walk(deltaTime);
+            var isInRange = _combat.InRange(_status.IsStopped, toTarget, transform.position);
+            if (_combat.Advance(deltaTime, isInRange))
+            {
+                Attacked?.Invoke(transform.position);
+                _combat.Strike(transform.position, toTarget);
+            }
+
+            var isHolding = isInRange || _combat.Phase == AttackPhase.WindUp;
+            var heading = isHolding ? _locomotion.Hold(toTarget) : Walk(deltaTime);
             transform.position = _flow.Grounded(
                 transform.position + _locomotion.KickStep(deltaTime),
                 _data.GroundHeight
@@ -145,23 +152,7 @@ namespace ALS.Enemies
             _yawRate = _locomotion.Turn(transform, heading, deltaTime);
         }
 
-        private void LateUpdate() => _visuals.StepPose(Time.deltaTime, _yawRate, _attack.Phase);
-
-        private void React(AttackPhase phase, Vector3 toTarget)
-        {
-            if (phase == AttackPhase.WindUp && _lastPhase != AttackPhase.WindUp)
-            {
-                _visuals.PlayAttack();
-            }
-            else if (phase == AttackPhase.Strike)
-            {
-                Attacked?.Invoke(transform.position);
-                var damage = new DamageInfo(_data.Damage, false, _context.Target.position, toTarget.normalized);
-                _context.Victim.ReceiveDamage(damage);
-            }
-
-            _lastPhase = phase;
-        }
+        private void LateUpdate() => _visuals.StepPose(Time.deltaTime, _yawRate, _combat.Phase);
 
         private Vector3 Walk(float deltaTime)
         {

@@ -1,4 +1,5 @@
 using ALS.Core;
+using ALS.Player;
 using ALS.Weapons;
 
 namespace ALS.Game
@@ -25,6 +26,24 @@ namespace ALS.Game
             heavy.StateChanged += look.SetWeaponState;
             pistol.IsSuppressed = loadout.IsHeavyActive;
             look.ShowActive(loadout);
+        }
+
+        public static void BindVisuals(WeaponLoadout loadout, WeaponMount pistol, PlayerVisuals visuals)
+        {
+            if (visuals == null)
+            {
+                return;
+            }
+
+            pistol.ReloadStartedWithDuration += visuals.BeginReload;
+            pistol.ReloadCompleted += visuals.CancelReload;
+            loadout.ActiveChanged += () =>
+            {
+                if (loadout.IsHeavyActive)
+                {
+                    visuals.CancelReload();
+                }
+            };
         }
     }
 }

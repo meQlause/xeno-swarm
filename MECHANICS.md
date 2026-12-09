@@ -1,4 +1,4 @@
-# MECHANICS — Alien Last Stand (approved 2026-12-03)
+# MECHANICS — Xeno Swarm: Last Light (approved 2026-12-03)
 
 Endless twin-stick survival in the Crash Site crater. Survive waves of Xeno Crawlers, a Brood Titan every 5th wave.
 No win state: the run ends when the player dies. Score = wave reached, kills, seconds survived (`GameOverScreen`).

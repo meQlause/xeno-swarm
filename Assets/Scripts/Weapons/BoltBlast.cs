@@ -23,6 +23,17 @@ namespace ALS.Weapons
             _hits = new Collider[data.BlastCapacity];
         }
 
+        public static bool TryDamageable(Collider collider, out IDamageable target)
+        {
+            if (collider.TryGetComponent(out target))
+            {
+                return true;
+            }
+
+            var parent = collider.transform.parent;
+            return parent != null && parent.TryGetComponent(out target);
+        }
+
         public void Detonate(Vector3 point, float damageBonus)
         {
             DetonateScaled(point, damageBonus, 1f, DamageKind.Plasma);
@@ -44,7 +55,7 @@ namespace ALS.Weapons
 
         private void StrikeCollider(Collider collider, Vector3 point, HitStats stats, DamageKind kind)
         {
-            if (!collider.TryGetComponent<IDamageable>(out var target))
+            if (!TryDamageable(collider, out var target))
             {
                 return;
             }

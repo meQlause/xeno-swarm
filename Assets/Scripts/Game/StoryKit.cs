@@ -117,6 +117,7 @@ namespace ALS.Game
             _skills.Bind();
             BindHealing(scene, world, outputs);
             BindHeavy(scene, outputs);
+            MeleeWiring.Bind(scene, outputs, _ui.Hud);
             BindLoot(scene, world, outputs);
             _livingWorld = LivingWorldWiring.BindStory(scene.Health.transform, _scrapField);
         }

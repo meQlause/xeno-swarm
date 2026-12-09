@@ -9,12 +9,15 @@ namespace ALS.Feedback
     {
         private const int MaxActive = 24;
         private const float FadeSeconds = 20f;
+        private const float FadeStartRatio = 0.8f;
         private const float GroundOffset = 0.03f;
         private const float InitialAlpha = 0.85f;
         private const float FullAngle = 360f;
         private const float FlatRotation = 90f;
+        private const float MinScale = 0.5f;
+        private const float DiameterMultiplier = 2f;
 
-        private readonly List<ActiveDecal> _active = new List<ActiveDecal>(MaxActive);
+        private readonly List<DecalSlot> _active = new List<DecalSlot>(MaxActive);
 
         [SerializeField]
         private GameObject _scorchPrefab;
@@ -29,6 +32,18 @@ namespace ALS.Feedback
         private ObjectPool<DecalSlot> _frostPool;
         private ObjectPool<DecalSlot> _acidPool;
         private Material _fallbackMaterial;
+
+        public void Bind(FeedbackData data)
+        {
+            if (data == null)
+            {
+                return;
+            }
+
+            _scorchPrefab = data.ScorchDecalPrefab;
+            _frostPrefab = data.FrostDecalPrefab;
+            _acidPrefab = data.AcidPuddlePrefab;
+        }
 
         public void Spawn(DamageKind kind, Vector3 position, float radius)
         {
@@ -45,16 +60,46 @@ namespace ALS.Feedback
             }
 
             var slot = pool.Get();
-            var scale = Mathf.Max(0.5f, radius * 2f);
+            slot.Pool = pool;
+            slot.Age = 0f;
+            ConfigureSlot(slot, kind, position, radius);
+            _active.Add(slot);
+        }
+
+        private static void ConfigureSlot(DecalSlot slot, DamageKind kind, Vector3 position, float radius)
+        {
+            var scale = Mathf.Max(MinScale, radius * DiameterMultiplier);
+            slot.BaseScale = new Vector3(scale, 1f, scale);
             slot.Root.transform.SetPositionAndRotation(
                 new Vector3(position.x, position.y + GroundOffset, position.z),
                 Quaternion.Euler(0f, Random.Range(0f, FullAngle), 0f)
             );
-            slot.Root.transform.localScale = new Vector3(scale, 1f, scale);
+            slot.Root.transform.localScale = slot.BaseScale;
             var color = ExplosionRules.ColorFor(kind);
             color.a = InitialAlpha;
-            VfxPrimitives.SetColor(slot.Renderer, slot.Block, color);
-            _active.Add(new ActiveDecal(slot, pool, color));
+            slot.BaseColor = color;
+            if (slot.IsFallback)
+            {
+                VfxPrimitives.SetColor(slot.FallbackRenderer, slot.Block, color);
+            }
+        }
+
+        private static void FadeSlot(DecalSlot slot)
+        {
+            var progress = slot.Age / FadeSeconds;
+            if (slot.IsFallback)
+            {
+                var color = slot.BaseColor;
+                color.a = InitialAlpha * (1f - progress);
+                VfxPrimitives.SetColor(slot.FallbackRenderer, slot.Block, color);
+                return;
+            }
+
+            if (progress > FadeStartRatio)
+            {
+                var factor = 1f - ((progress - FadeStartRatio) / (1f - FadeStartRatio));
+                slot.Root.transform.localScale = slot.BaseScale * factor;
+            }
         }
 
         private void Update()
@@ -62,26 +107,21 @@ namespace ALS.Feedback
             var deltaTime = Time.deltaTime;
             for (var index = _active.Count - 1; index >= 0; index--)
             {
-                var entry = _active[index];
-                entry.Age += deltaTime;
-                if (entry.Age >= FadeSeconds)
+                var slot = _active[index];
+                slot.Age += deltaTime;
+                if (slot.Age >= FadeSeconds)
                 {
                     ReleaseAt(index);
                     continue;
                 }
 
-                var color = entry.BaseColor;
-                color.a = InitialAlpha * (1f - (entry.Age / FadeSeconds));
-                VfxPrimitives.SetColor(entry.Slot.Renderer, entry.Slot.Block, color);
+                FadeSlot(slot);
             }
         }
 
         private void OnDestroy()
         {
-            if (_fallbackMaterial != null)
-            {
-                Destroy(_fallbackMaterial);
-            }
+            VfxPrimitives.SafeDestroy(_fallbackMaterial);
         }
 
         private void EnsurePools()
@@ -91,7 +131,6 @@ namespace ALS.Feedback
                 return;
             }
 
-            _fallbackMaterial = VfxPrimitives.CreateUnlitMaterial();
             _scorchPool = CreatePool(_scorchPrefab);
             _frostPool = CreatePool(_frostPrefab);
             _acidPool = CreatePool(_acidPrefab);
@@ -112,14 +151,19 @@ namespace ALS.Feedback
 
         private DecalSlot BuildSlot(GameObject prefab)
         {
-            if (prefab != null)
-            {
-                var instance = Instantiate(prefab, transform);
-                return new DecalSlot(instance, instance.GetComponentInChildren<Renderer>());
-            }
-
             var root = new GameObject("SurfaceDecal");
             root.transform.SetParent(transform, false);
+            if (prefab != null)
+            {
+                Instantiate(prefab, root.transform, false);
+                return new DecalSlot(root, null);
+            }
+
+            if (_fallbackMaterial == null)
+            {
+                _fallbackMaterial = VfxPrimitives.CreateUnlitMaterial();
+            }
+
             var quad = VfxPrimitives.CreatePart(root.transform, PrimitiveType.Quad, _fallbackMaterial);
             quad.transform.localRotation = Quaternion.Euler(FlatRotation, 0f, 0f);
             return new DecalSlot(root, quad.GetComponent<Renderer>());
@@ -142,43 +186,9 @@ namespace ALS.Feedback
 
         private void ReleaseAt(int index)
         {
-            var entry = _active[index];
+            var slot = _active[index];
             _active.RemoveAt(index);
-            entry.Pool.Release(entry.Slot);
-        }
-
-        private sealed class DecalSlot
-        {
-            public DecalSlot(GameObject root, Renderer renderer)
-            {
-                Root = root;
-                Renderer = renderer;
-                Block = new MaterialPropertyBlock();
-            }
-
-            public GameObject Root { get; }
-
-            public Renderer Renderer { get; }
-
-            public MaterialPropertyBlock Block { get; }
-        }
-
-        private sealed class ActiveDecal
-        {
-            public ActiveDecal(DecalSlot slot, ObjectPool<DecalSlot> pool, Color baseColor)
-            {
-                Slot = slot;
-                Pool = pool;
-                BaseColor = baseColor;
-            }
-
-            public DecalSlot Slot { get; }
-
-            public ObjectPool<DecalSlot> Pool { get; }
-
-            public Color BaseColor { get; }
-
-            public float Age { get; set; }
+            slot.Pool.Release(slot);
         }
     }
 }

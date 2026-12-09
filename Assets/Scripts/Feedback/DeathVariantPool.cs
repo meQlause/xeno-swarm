@@ -9,19 +9,35 @@ namespace ALS.Feedback
     {
         private const int PoolCapacity = 32;
         private const int ShardCount = 6;
-        private const float ShardSpeed = 3.2f;
-        private const float ShardLift = 2.6f;
-        private const float ShardGravity = 11f;
-        private const float ShardScale = 0.22f;
-        private const float PuddleRadius = 1.4f;
-        private const float PuddleHeight = 0.04f;
-        private const float TwitchHz = 45f;
-        private const float TwitchOffset = 0.14f;
+        private const float FullAngle = 360f;
 
         private readonly List<DeathSlot> _active = new List<DeathSlot>(PoolCapacity);
 
-        private ObjectPool<DeathSlot> _pool;
-        private Material _material;
+        [SerializeField]
+        private GameObject _ashHuskPrefab;
+
+        [SerializeField]
+        private GameObject _iceShardsPrefab;
+
+        [SerializeField]
+        private GameObject _acidPuddlePrefab;
+
+        private ObjectPool<DeathSlot> _huskPool;
+        private ObjectPool<DeathSlot> _shardsPool;
+        private ObjectPool<DeathSlot> _puddlePool;
+        private Material _fallbackMaterial;
+
+        public void Bind(FeedbackData data)
+        {
+            if (data == null)
+            {
+                return;
+            }
+
+            _ashHuskPrefab = data.AshHuskPrefab;
+            _iceShardsPrefab = data.IceShardsPrefab;
+            _acidPuddlePrefab = data.AcidPuddlePrefab;
+        }
 
         public void Play(Vector3 position, DamageKind kind, bool isHeavyBlast)
         {
@@ -30,80 +46,17 @@ namespace ALS.Feedback
                 return;
             }
 
-            EnsurePool();
-            var slot = _pool.Get();
-            slot.Root.transform.position = position;
+            EnsurePools();
+            var pool = PoolFor(kind);
+            var slot = pool.Get();
+            slot.Pool = pool;
+            slot.Root.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, Random.Range(0f, FullAngle), 0f));
             slot.Kind = kind;
             slot.Duration = ExplosionRules.DeathDuration(kind);
             slot.Color = ExplosionRules.ColorFor(kind);
             slot.Age = 0f;
-            ConfigureVisual(slot);
+            DeathVariantAnimator.Configure(slot);
             _active.Add(slot);
-        }
-
-        private static void ConfigureVisual(DeathSlot slot)
-        {
-            var useShards = slot.Kind == DamageKind.Cryo || slot.Kind == DamageKind.Plasma;
-            slot.Body.SetActive(!useShards);
-            for (var index = 0; index < ShardCount; index++)
-            {
-                slot.Shards[index].gameObject.SetActive(useShards);
-                slot.Shards[index].localPosition = Vector3.zero;
-                slot.Shards[index].localScale = Vector3.one * ShardScale;
-            }
-
-            slot.Body.transform.localPosition = Vector3.zero;
-            slot.Body.transform.localScale = Vector3.one;
-        }
-
-        private static void AnimateSlot(DeathSlot slot)
-        {
-            var progress = Mathf.Clamp01(slot.Age / slot.Duration);
-            if (slot.Kind == DamageKind.Cryo || slot.Kind == DamageKind.Plasma)
-            {
-                AnimateShards(slot, progress);
-                return;
-            }
-
-            if (slot.Kind == DamageKind.Shock)
-            {
-                var jitter = Mathf.Sin(slot.Age * TwitchHz) * TwitchOffset;
-                slot.Body.transform.localPosition = new Vector3(jitter, 0.35f, -jitter);
-                slot.Body.transform.localScale = Vector3.one * (1f - (progress * 0.4f));
-            }
-            else if (slot.Kind == DamageKind.Acid)
-            {
-                var spread = Mathf.Lerp(0.4f, PuddleRadius, Mathf.Clamp01(progress * 3f));
-                slot.Body.transform.localScale = new Vector3(spread, PuddleHeight, spread);
-            }
-            else
-            {
-                slot.Body.transform.localScale = Vector3.one * (1f - progress);
-            }
-
-            var color = slot.Color;
-            color.a = 1f - progress;
-            VfxPrimitives.SetColor(slot.BodyRenderer, slot.Block, color);
-        }
-
-        private static void AnimateShards(DeathSlot slot, float progress)
-        {
-            var color = slot.Color;
-            color.a = 1f - progress;
-            for (var index = 0; index < ShardCount; index++)
-            {
-                var angle = (index / (float)ShardCount) * Mathf.PI * 2f;
-                var horizontal = ShardSpeed * slot.Age;
-                var vertical = (ShardLift * slot.Age) - (0.5f * ShardGravity * slot.Age * slot.Age);
-                var pos = new Vector3(
-                    Mathf.Cos(angle) * horizontal,
-                    Mathf.Max(0f, vertical),
-                    Mathf.Sin(angle) * horizontal
-                );
-                slot.Shards[index].localPosition = pos;
-                slot.Shards[index].localScale = Vector3.one * (ShardScale * (1f - progress));
-                VfxPrimitives.SetColor(slot.ShardRenderers[index], slot.Block, color);
-            }
         }
 
         private void Update()
@@ -116,32 +69,35 @@ namespace ALS.Feedback
                 if (slot.Age >= slot.Duration)
                 {
                     _active.RemoveAt(index);
-                    _pool.Release(slot);
+                    slot.Pool.Release(slot);
                     continue;
                 }
 
-                AnimateSlot(slot);
+                DeathVariantAnimator.Animate(slot);
             }
         }
 
         private void OnDestroy()
         {
-            if (_material != null)
-            {
-                Destroy(_material);
-            }
+            VfxPrimitives.SafeDestroy(_fallbackMaterial);
         }
 
-        private void EnsurePool()
+        private void EnsurePools()
         {
-            if (_pool != null)
+            if (_huskPool != null)
             {
                 return;
             }
 
-            _material = VfxPrimitives.CreateUnlitMaterial();
-            _pool = new ObjectPool<DeathSlot>(
-                BuildSlot,
+            _huskPool = CreatePool(_ashHuskPrefab);
+            _shardsPool = CreatePool(_iceShardsPrefab);
+            _puddlePool = CreatePool(_acidPuddlePrefab);
+        }
+
+        private ObjectPool<DeathSlot> CreatePool(GameObject prefab)
+        {
+            return new ObjectPool<DeathSlot>(
+                () => BuildSlot(prefab),
                 slot => slot.Root.SetActive(true),
                 slot => slot.Root.SetActive(false),
                 slot => Destroy(slot.Root),
@@ -151,47 +107,47 @@ namespace ALS.Feedback
             );
         }
 
-        private DeathSlot BuildSlot()
+        private ObjectPool<DeathSlot> PoolFor(DamageKind kind)
+        {
+            if (kind == DamageKind.Cryo)
+            {
+                return _shardsPool;
+            }
+
+            return kind == DamageKind.Acid ? _puddlePool : _huskPool;
+        }
+
+        private DeathSlot BuildSlot(GameObject prefab)
         {
             var root = new GameObject("DeathVariant");
             root.transform.SetParent(transform, false);
-            var body = VfxPrimitives.CreatePart(root.transform, PrimitiveType.Capsule, _material);
+            if (prefab != null)
+            {
+                var instance = Instantiate(prefab, root.transform, false);
+                var children = new Transform[instance.transform.childCount];
+                for (var index = 0; index < children.Length; index++)
+                {
+                    children[index] = instance.transform.GetChild(index);
+                }
+
+                return new DeathSlot(root, instance.transform, children, false);
+            }
+
+            if (_fallbackMaterial == null)
+            {
+                _fallbackMaterial = VfxPrimitives.CreateUnlitMaterial();
+            }
+
+            var body = VfxPrimitives.CreatePart(root.transform, PrimitiveType.Capsule, _fallbackMaterial);
             var shards = new Transform[ShardCount];
             for (var index = 0; index < ShardCount; index++)
             {
-                shards[index] = VfxPrimitives.CreatePart(root.transform, PrimitiveType.Cube, _material).transform;
+                shards[index] = VfxPrimitives
+                    .CreatePart(root.transform, PrimitiveType.Cube, _fallbackMaterial)
+                    .transform;
             }
 
-            return new DeathSlot(root, body, shards);
-        }
-
-        private sealed class DeathSlot
-        {
-            public DeathSlot(GameObject root, GameObject body, Transform[] shards)
-            {
-                Root = root;
-                Body = body;
-                BodyRenderer = body.GetComponent<Renderer>();
-                Shards = shards;
-                ShardRenderers = new Renderer[shards.Length];
-                for (var index = 0; index < shards.Length; index++)
-                {
-                    ShardRenderers[index] = shards[index].GetComponent<Renderer>();
-                }
-
-                Block = new MaterialPropertyBlock();
-            }
-
-            public GameObject Root { get; }
-            public GameObject Body { get; }
-            public Renderer BodyRenderer { get; }
-            public Transform[] Shards { get; }
-            public Renderer[] ShardRenderers { get; }
-            public MaterialPropertyBlock Block { get; }
-            public DamageKind Kind { get; set; }
-            public Color Color { get; set; }
-            public float Duration { get; set; }
-            public float Age { get; set; }
+            return new DeathSlot(root, body.transform, shards, true);
         }
     }
 }

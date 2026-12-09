@@ -50,5 +50,16 @@ namespace ALS.Enemies
         public int PoolSize => _poolSize;
 
         public LayerMask ObstacleMask => _obstacleMask;
+
+        internal static BossSpitData ForSpitter() =>
+            new BossSpitData
+            {
+                _count = 1,
+                _damage = 9,
+                _speed = 15f,
+                _range = 21f,
+                _poolSize = 24,
+                _obstacleMask = 1 << LayerMask.NameToLayer("Props"),
+            };
     }
 }

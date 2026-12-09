@@ -1,4 +1,4 @@
-# CODING STANDARDS — Alien Last Stand (approved 2026-12-03)
+# CODING STANDARDS — Xeno Swarm: Last Light (approved 2026-12-03)
 
 Applies to every C# file under `Assets/Scripts`, `Assets/Editor` and `Assets/Tests`.
 Base: Microsoft C# coding conventions + Unity C# style guide. Rules below override them.

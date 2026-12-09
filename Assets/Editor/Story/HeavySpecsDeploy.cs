@@ -11,6 +11,7 @@ namespace ALS.Editor
                 WeaponId = "minelayer",
                 Title = "Mine Layer",
                 Style = FireStyle.Mine,
+                Category = WeaponCategory.Explosive,
                 Weapon = new (string, float)[]
                 {
                     ("_fireRate", 1.5f),
@@ -39,6 +40,7 @@ namespace ALS.Editor
                 WeaponId = "blackhole",
                 Title = "Black-Hole Grenade",
                 Style = FireStyle.Vortex,
+                Category = WeaponCategory.Exotic,
                 Weapon = new (string, float)[]
                 {
                     ("_fireRate", 0.8f),
@@ -70,6 +72,7 @@ namespace ALS.Editor
                 WeaponId = "drone",
                 Title = "Companion Drone",
                 Style = FireStyle.Drone,
+                Category = WeaponCategory.Exotic,
                 Weapon = new (string, float)[]
                 {
                     ("_fireRate", 0.6f),

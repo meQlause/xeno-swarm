@@ -12,14 +12,13 @@ namespace ALS.Editor
     {
         private const string KitPath = "Assets/Prefabs/Progression/StoryKit.prefab";
         private const string CatalogPath = "Assets/Data/Weapons/WeaponCatalog.asset";
-        private const string ApkPath = "Builds/AlienLastStand.apk";
+        private const string ApkPath = "Builds/XenoSwarmLastLight.apk";
 
         [MenuItem("ALS/Build/Build All Assets")]
         public static void BuildAssets()
         {
             MainMenuSceneBuilder.Build();
             PruneMissingBuildScenes();
-            WeaponV2Builder.BuildControllers();
             WeaponAssetBuilder.Build();
             PatchStoryKitWeapons();
             DeathVariantBuilder.BuildPrefabs();

@@ -110,8 +110,9 @@ namespace ALS.Game
             var director = new WaveDirector(rules, settings);
             _navigation.Bind(_player.transform);
             new NavigationWiring(_navigation).Bind(_props);
-            _burrows.Bind(director, rules, _player.transform, spawner);
-            _bosses.Bind(new WaveContext(director, rules), _burrows, _player.transform, spawner);
+            var waveContext = new WaveContext(director, rules);
+            _burrows.Bind(waveContext, _player.transform, spawner, _bosses.FireChapterAcid);
+            _bosses.Bind(waveContext, _burrows, _player.transform, spawner);
             _props.Bind(_player.transform, _playerHealth, spawner);
             BindSession(director, new SessionServices(stats, random, spawner));
         }
@@ -148,10 +149,7 @@ namespace ALS.Game
             BindStory(presenter, services, states);
         }
 
-        private void OnDestroy()
-        {
-            _livingWorld?.Release();
-        }
+        private void OnDestroy() => _livingWorld?.Release();
 
         private void BindStory(HudPresenter presenter, SessionServices services, GameStateMachine states)
         {
@@ -161,11 +159,12 @@ namespace ALS.Game
             }
 
             presenter.HideSurvival();
-            _chapter.Bind(_navigation, _burrows, _hud.Banner, _data.CheckpointBanner);
             var scene = new SkillScene(_player, _dodge, _playerHealth, _weapon);
             var world = new SkillWorld(_burrows, _bosses, _chapter, _scale);
+            _chapter.Bind(world, _navigation, _hud.Banner, _data.CheckpointBanner);
             var outputs = new SkillOutputs(_sfx, _shaker, _hud.Banner, _visuals.Bodies);
             new StoryWiring(_storyKit, _flow, services, states).Bind(scene, world, outputs);
+            StoryRadar.Attach(_hud.PauseButton.transform.parent, world, _player.transform, Camera.main);
         }
 
         private void BindAudio(GameStateMachine states, WaveDirector director, IRandomSource random)

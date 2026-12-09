@@ -14132,9 +14132,16 @@ MonoBehaviour:
   - {fileID: 1948821810}
   - {fileID: 1941052679}
   - {fileID: 1742239525}
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 0
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &193780839
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20561,6 +20568,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ALS.Game::ALS.Game.ChapterDirector
   _chapterId: ch1
+  _chapterTitle: 
   _saveFileName: story_save.json
   _zones:
   - {fileID: 593926833}
@@ -20591,7 +20599,6 @@ MonoBehaviour:
   _player: {fileID: 2087299653}
   _streamer: {fileID: 2063649210}
   _vegetation: {fileID: 892837240}
-  _completeMessage: Ch1 complete
 --- !u!1001 &277770608
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21012,9 +21019,16 @@ MonoBehaviour:
   - {fileID: 1440208422}
   - {fileID: 1738708068}
   - {fileID: 601927449}
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 0
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &282472760
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -27214,9 +27228,16 @@ MonoBehaviour:
   _id: Zone_A5
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 1
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &387899905
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -42874,9 +42895,16 @@ MonoBehaviour:
   _id: Zone_A1
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 1
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &593926834
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -45328,6 +45356,85 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6931415319143743099, guid: 65d71282a45084d45b406cb80334ff9d, type: 3}
   m_PrefabInstance: {fileID: 632231390}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &633158634
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1271270518}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.00000005558038
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.27249992
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.008779298
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_Name
+      value: SidearmPistol
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+--- !u!4 &633158635 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+  m_PrefabInstance: {fileID: 633158634}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &633158636 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+  m_PrefabInstance: {fileID: 633158634}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &635932863
 PrefabInstance:
@@ -49860,9 +49967,16 @@ MonoBehaviour:
   - {fileID: 852030689}
   - {fileID: 939345874}
   - {fileID: 86916193}
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 0
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &711205333
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -56718,6 +56832,7 @@ MonoBehaviour:
     _rumble: {fileID: 1409617341}
   - _spawn: {fileID: 1051705775}
     _rumble: {fileID: 1051705774}
+  _chapterModels: []
 --- !u!4 &824318681
 Transform:
   m_ObjectHideFlags: 0
@@ -70706,9 +70821,16 @@ MonoBehaviour:
   - {fileID: 1569843473}
   - {fileID: 1695502366}
   - {fileID: 1684058886}
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 0
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1035939251
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -70926,9 +71048,16 @@ MonoBehaviour:
   _id: Zone_A3
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 1
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1037281437
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -78518,9 +78647,16 @@ MonoBehaviour:
   _id: Zone_A2
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 1
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1134002741
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -82591,6 +82727,7 @@ MonoBehaviour:
   - {fileID: 1083148284}
   - {fileID: 2119790976}
   - {fileID: 1682713362}
+  _enemyKinds: 
   _nests:
   - {fileID: 0}
   - {fileID: 0}
@@ -82606,6 +82743,12 @@ MonoBehaviour:
   - {fileID: 0}
   _isExit: 0
   _recentresFlow: 0
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1185059113
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -83870,9 +84013,16 @@ MonoBehaviour:
   - {fileID: 995990183}
   - {fileID: 99435062}
   - {fileID: 1079829802}
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 0
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1207228551
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -87167,6 +87317,7 @@ MonoBehaviour:
   - {fileID: 449516748}
   - {fileID: 513809458}
   - {fileID: 181188936}
+  _enemyKinds: 
   _nests:
   - {fileID: 1757904959}
   - {fileID: 1757904959}
@@ -87194,6 +87345,12 @@ MonoBehaviour:
   - {fileID: 0}
   _isExit: 0
   _recentresFlow: 0
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1250580934
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -88282,9 +88439,16 @@ MonoBehaviour:
   _id: Zone_A6
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 1
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1262927752
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -88742,6 +88906,7 @@ Transform:
   - {fileID: 701757372}
   - {fileID: 534213476}
   - {fileID: 2080844744}
+  - {fileID: 633158635}
   m_Father: {fileID: 2087299641}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1271270519
@@ -88768,8 +88933,9 @@ MonoBehaviour:
   - _weaponId: flamer
     _model: {fileID: 2080844743}
   _pistolParts:
-  - {fileID: 1457303134}
-  - {fileID: 1457303130}
+  - {fileID: 633158636}
+  _pistolAnimator: {fileID: 0}
+  _recoil: {fileID: 0}
 --- !u!1 &1271737229
 GameObject:
   m_ObjectHideFlags: 0
@@ -88850,9 +89016,16 @@ MonoBehaviour:
   - {fileID: 2142831152}
   - {fileID: 359751058}
   - {fileID: 1195215202}
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 0
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1271737232
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -93873,9 +94046,16 @@ MonoBehaviour:
   - {fileID: 1072637282}
   - {fileID: 1773408755}
   - {fileID: 1223810949}
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 0
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1359456820
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -98271,9 +98451,16 @@ MonoBehaviour:
   _id: Exit
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _enemyKinds: 
   _nests: []
   _isExit: 1
   _recentresFlow: 0
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1434631292
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -99999,9 +100186,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 635547659545568360, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
       propertyPath: m_Name
       value: PlasmaBlaster
+      objectReference: {fileID: 0}
+    - target: {fileID: 5873934504734136440, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -100022,11 +100217,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8708639282089872736, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
   m_PrefabInstance: {fileID: 1457303128}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1457303130 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5873934504734136440, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
-  m_PrefabInstance: {fileID: 1457303128}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1457303131 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
@@ -100044,7 +100234,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e71e4b4627db0941bda843ae30e94c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ALS.Weapons::ALS.Weapons.WeaponMount
-  _data: {fileID: 11400000, guid: d6c366ec9a55fd845971252ba3f976b9, type: 2}
+  _data: {fileID: 11400000, guid: e4762618b67ab294cbcb042109aa2350, type: 2}
   _muzzle: {fileID: 1457303129}
   _boltPrefab: {fileID: 7069097982142438008, guid: d77bda739d40eb946bb569b03356489d, type: 3}
   _muzzleEffectPrefab: {fileID: 8998951292537498210, guid: 79077398aa38ee14e849b1bc7301d983, type: 3}
@@ -100066,11 +100256,6 @@ MonoBehaviour:
   _vent: {fileID: 1760652574}
   _readyPrefab: {fileID: 1971724800545145887, guid: ecb001b704616f64194eb63f436a089a, type: 3}
   _muzzle: {fileID: 1457303129}
---- !u!1 &1457303134 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 635547659545568360, guid: 9bff090c569a3504e9298a75fd555977, type: 3}
-  m_PrefabInstance: {fileID: 1457303128}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1459337159
 GameObject:
   m_ObjectHideFlags: 0
@@ -102597,9 +102782,16 @@ MonoBehaviour:
   - {fileID: 1885967463}
   - {fileID: 1677127666}
   - {fileID: 125544958}
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 0
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1486556330
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -109448,9 +109640,16 @@ MonoBehaviour:
   _id: Zone_A7
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 1
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1599263931
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -113377,9 +113576,16 @@ MonoBehaviour:
   - {fileID: 244990929}
   - {fileID: 1044727976}
   - {fileID: 386222430}
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 0
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1654666771
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -117159,9 +117365,16 @@ MonoBehaviour:
   - {fileID: 1546202595}
   - {fileID: 804907617}
   - {fileID: 432333873}
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 0
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1708620611
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -134846,9 +135059,16 @@ MonoBehaviour:
   _id: Zone_A4
   _encounter: {fileID: 0}
   _spawnPoints: []
+  _enemyKinds: 
   _nests: []
   _isExit: 0
   _recentresFlow: 1
+  _title: 
+  _storyMessage: 
+  _prerequisites: []
+  _exitRequirement: 
+  _exitCheckpoint: 
+  _bossHealth: 0
 --- !u!65 &1953318334
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -142544,6 +142764,8 @@ MonoBehaviour:
   _deathPrefab: {fileID: 4933372144465505813, guid: a6c04fb935c93b24889f027187ce7e64, type: 3}
   _gibsPrefab: {fileID: 7406295022883412117, guid: 5d5d1c6b19275a94fb92c6343d03f32c, type: 3}
   _acidHitPrefab: {fileID: 4167977505935544872, guid: c954f25571ef3ad47a9237b580a04eb3, type: 3}
+  _storyModel: {fileID: 0}
+  _storyAnimator: {fileID: 0}
 --- !u!4 &2071056881
 Transform:
   m_ObjectHideFlags: 0
@@ -144251,7 +144473,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34b534e75e4353a49a688359697bd27c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ALS.Combat::ALS.Combat.HealthComponent
-  _maxHealth: 100
+  _maxHealth: 75
   _invulnerableSeconds: 0.5
 --- !u!114 &2087299649
 MonoBehaviour:

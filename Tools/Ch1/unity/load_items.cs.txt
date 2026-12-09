@@ -1,0 +1,15 @@
+var KIT="Assets/Prefabs/Art/CraterKit/"; var root=GameObject.Find("Ch1_Map").transform; var terrain=Terrain.activeTerrain;
+var reload=new System.Collections.Generic.HashSet<string>{"Landmarks","Boundary_Cliffs","Boundary_Rubble","Boundary_Spires","Backdrop_Peaks"};
+var old=new System.Collections.Generic.List<GameObject>(); foreach(Transform c in root) if(reload.Contains(c.name)||c.name.StartsWith("Backdrop_")||c.name=="Massif"||c.name=="Boundary_Trees") old.Add(c.gameObject); foreach(var o in old) UnityEngine.Object.DestroyImmediate(o);
+var groups=new System.Collections.Generic.Dictionary<string,Transform>(); var cache=new System.Collections.Generic.Dictionary<string,GameObject>(); var inv=System.Globalization.CultureInfo.InvariantCulture; int n=0;
+var smokePrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/VFX/Prefabs/VFX_SmokeColumn.prefab");
+foreach(var line in System.IO.File.ReadAllLines(@"D:\game\tools\ch1\out\items.tsv")){ var f=line.Split('\t'); string name=f[0], grp=f[1]; if(!reload.Contains(grp)) continue;
+ Transform parent; if(!groups.TryGetValue(grp,out parent)){ var g=new GameObject(grp); g.transform.SetParent(root,false); parent=g.transform; groups[grp]=parent; }
+ GameObject prefab; if(!cache.TryGetValue(name,out prefab)){ prefab=AssetDatabase.LoadAssetAtPath<GameObject>(KIT+name+".prefab"); cache[name]=prefab; }
+ var go=(GameObject)PrefabUtility.InstantiatePrefab(prefab,parent); var t=go.transform; System.Func<int,float> F=i=>float.Parse(f[i],inv);
+ t.position=new Vector3(F(2),F(3),F(4)); t.rotation=Quaternion.Euler(F(5),F(6),F(7)); t.localScale=new Vector3(F(8),F(9),F(10));
+ if(f.Length>11&&f[11]!="-"){ var p=f[11].Split(','); var lg=new GameObject("TreeLight"); lg.transform.SetParent(t,false); lg.transform.localPosition=new Vector3(0,2f,0); var lt=lg.AddComponent<Light>(); lt.type=LightType.Point; lt.color=new Color(float.Parse(p[0],inv),float.Parse(p[1],inv),float.Parse(p[2],inv)); lt.range=float.Parse(p[3],inv); lt.intensity=float.Parse(p[4],inv); lt.shadows=LightShadows.None; }
+ bool st=name.StartsWith("Smoke")?false:(prefab.GetComponentInChildren<ParticleSystem>()==null&&prefab.GetComponentInChildren<Light>()==null); foreach(var r in prefab.GetComponentsInChildren<Renderer>()) foreach(var m in r.sharedMaterials) if(m!=null&&m.shader.name.Contains("Sway")) st=false;
+ if(st) foreach(var tr in go.GetComponentsInChildren<Transform>()) GameObjectUtility.SetStaticEditorFlags(tr.gameObject,StaticEditorFlags.BatchingStatic);
+ n++; }
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene()); return "items "+n;

@@ -12,14 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a235f289071372449c23a8bd2ab8762, type: 3}
   m_Name: WeaponCatalog
   m_EditorClassIdentifier: ALS.Weapons::ALS.Weapons.WeaponCatalog
-  _pistolTitle: Plasma Pistol
+  _pistolTitle: Sidearm Pistol
+  _pistolCategory: 0
   _pistolSignature:
     _mod: 1
     _title: Charged Shot
     _description: Hold fire to charge one heavy, piercing plasma shot. Designed, not built yet.
-  _pistolMagazineSize: 15
-  _pistolMaxReserve: 75
-  _pistolReloadSeconds: 1.2
+  _pistolMagazineSize: 8
+  _pistolMaxReserve: 64
+  _pistolReloadSeconds: 1.5
   _pistolRefillPrice: 30
   _heavies:
   - {fileID: 11400000, guid: 21b4c935b3f0db2428f6d4a2059ae02d, type: 2}

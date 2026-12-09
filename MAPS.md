@@ -90,6 +90,14 @@ small puzzles, workbenches (checkpoint + save + upgrades) and a boss arena. Stor
 Every story chapter is one main scene plus one additive scene per area, loaded in turn. Module `ALS.Streaming`; a chapter only
 supplies data and area roots, no chapter-specific code.
 
+Chapter 2–8 scenes can be regenerated from the chapter layout JSON and the FBX kits in `../tools/blender/export`.
+With NumPy, SciPy, and Pillow installed, run `python Tools/Campaign/prepare.py` from the project root, then use
+**ALS → Campaign → Assemble Chapter 2–8** in Unity. This command regenerates the existing chapter scenes.
+
+The generated scenes use the authored routes, area outlines, checkpoints, encounters, and puzzle coordinates.
+They share the Chapter 1 player, camera, and HUD. The Chapter 8 cavern is offset horizontally so the surface
+and the underground level can use the same heightfield navigation.
+
 How it works
 - `ChapterLayout` (SO, `Assets/Data/Story/<Ch#>_Layout.asset`): ordered areas (id `A1..`, additive scene name, XZ bounds,
   vegetation data `.bytes`, ids of the checkpoints inside) plus tunables `Behind` (1), `Ahead` (1), `FadeSeconds`, `HoldSeconds`.

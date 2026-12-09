@@ -15,6 +15,7 @@ MonoBehaviour:
   _id: sawlauncher
   _title: Saw Launcher
   _style: 4
+  _category: 3
   _bolt: {fileID: 11400000, guid: 448be2fc03694224bbd7a0bce4ad2696, type: 2}
   _fireRate: 1.8
   _magazineSize: 8

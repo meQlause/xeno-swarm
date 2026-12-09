@@ -34,11 +34,12 @@ namespace ALS.Editor
         {
             var rect = UiFactory.Rect("Hud", parent);
             UiFactory.Stretch(rect, Vector2.zero, Vector2.zero);
+            rect.gameObject.AddComponent<ALS.UI.SafeArea>();
             var hud = rect.gameObject.AddComponent<StoryHudView>();
             var counters = UiFactory.Panel("Counters", rect, new Color(0f, 0f, 0f, 0.55f)).rectTransform;
-            UiFactory.Place(counters, Vector2.one, new Vector2(420f, 64f), new Vector2(-24f, -150f));
-            var scrap = CounterLabel(counters, "Scrap", _scrapColor, -105f);
-            var ember = CounterLabel(counters, "Ember", _emberColor, 105f);
+            var scrap = CounterLabel(counters, "Scrap", _scrapColor, -68f);
+            var ember = CounterLabel(counters, "Ember", _emberColor, 68f);
+            HudLayoutBuilder.ApplyCounters(counters);
             var interact = UiFactory.Button("Interact", rect, "WORKBENCH", new Vector2(380f, 96f));
             UiFactory.Place(
                 interact.GetComponent<RectTransform>(),
@@ -51,16 +52,18 @@ namespace ALS.Editor
             UiFactory.Wire(hud, "_ember", ember);
             UiFactory.Wire(hud, "_interact", interact);
             ActiveButtonBuilder.Add(hud);
+            MedkitButtonBuilder.Add(hud);
+            HudLayoutBuilder.EnsureMeleeButton(hud);
             return hud;
         }
 
         private static TMP_Text CounterLabel(Transform parent, string caption, Color color, float offset)
         {
-            var label = UiFactory.Label(caption, parent, "0", 36f);
+            var label = UiFactory.Label(caption, parent, "0", 30f);
             UiFactory.Place(
                 label.rectTransform,
                 new Vector2(0.5f, 0.5f),
-                new Vector2(190f, 56f),
+                new Vector2(128f, 48f),
                 new Vector2(offset, 0f)
             );
             label.color = color;

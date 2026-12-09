@@ -7,9 +7,9 @@ namespace ALS.UI
 {
     public class StoryWeaponHudView : MonoBehaviour
     {
-        private const float CardWidth = 310f;
-        private const float CardHeight = 124f;
-        private const float PosX = -370f;
+        private const float CardWidth = 280f;
+        private const float CardHeight = 110f;
+        private const float PosX = -560f;
         private const float PosY = 24f;
         private const float BorderPad = 2f;
         private const float StripeWidth = 4f;
@@ -23,13 +23,18 @@ namespace ALS.UI
         private static readonly Color _chargeColor = new Color(0.24f, 0.96f, 1f, 1f);
         private static readonly Color _reloadColor = new Color(1f, 0.72f, 0.2f, 1f);
         private static readonly Color _titleColor = new Color(0.76f, 0.9f, 0.95f, 1f);
+        private static readonly Color _categoryColor = new Color(0.38f, 0.84f, 0.94f, 0.95f);
 
+        private TMP_Text _category;
         private TMP_Text _title;
         private TMP_Text _ammo;
         private TMP_Text _status;
         private Button _swap;
         private GameObject _chargeRoot;
         private Image _chargeFill;
+        private GameObject _reloadRoot;
+        private Image _reloadFill;
+        private string _lastCategory;
         private string _lastTitle;
         private bool _lastHasHeavy;
         private int _lastMagazine = -1;
@@ -38,6 +43,8 @@ namespace ALS.UI
 
         public event Action SwapPressed;
 
+        public event Action ReloadPressed;
+
         public static StoryWeaponHudView Create(Transform parent)
         {
             var root = RuntimeUi.Rect("StoryWeaponHud", parent);
@@ -45,6 +52,19 @@ namespace ALS.UI
             var view = root.gameObject.AddComponent<StoryWeaponHudView>();
             view.Build();
             return view;
+        }
+
+        public void SetCategory(string category)
+        {
+            var next = string.IsNullOrEmpty(category) ? string.Empty : category.ToUpperInvariant();
+            if (next == _lastCategory)
+            {
+                return;
+            }
+
+            _lastCategory = next;
+            _category.text = next;
+            _category.gameObject.SetActive(next.Length > 0);
         }
 
         public void SetWeapon(string title, bool hasHeavy)
@@ -83,6 +103,21 @@ namespace ALS.UI
             _status.color = isAlert ? UiPalette.Overheat : _reloadColor;
         }
 
+        public void SetReloadProgress(float progress)
+        {
+            var clamped = Mathf.Clamp01(progress);
+            var isVisible = clamped > 0f;
+            if (_reloadRoot.activeSelf != isVisible)
+            {
+                _reloadRoot.SetActive(isVisible);
+            }
+
+            if (isVisible)
+            {
+                UiFill.Set(_reloadFill, clamped);
+            }
+        }
+
         public void ShowCharge(bool isVisible)
         {
             _chargeRoot.SetActive(isVisible);
@@ -93,63 +128,71 @@ namespace ALS.UI
             UiFill.Set(_chargeFill, fill);
         }
 
+        private static Image BuildBar(Transform parent, string name, float posY, float height)
+        {
+            var track = RuntimeUi.Panel(name, parent, _trackColor);
+            var size = new Vector2(CardWidth - 28f, height);
+            RuntimeUi.Place(track.rectTransform, Vector2.zero, size, new Vector2(14f, posY));
+            var fill = RuntimeUi.Panel("Fill", track.transform, Color.white);
+            RuntimeUi.Stretch(fill.rectTransform);
+            track.gameObject.SetActive(false);
+            return fill;
+        }
+
         private void Build()
         {
             var border = RuntimeUi.Panel("Border", transform, _borderColor);
             RuntimeUi.Stretch(border.rectTransform);
             var card = RuntimeUi.Panel("Card", border.transform, _cardColor);
             RuntimeUi.Stretch(card.rectTransform, BorderPad, BorderPad);
+            card.raycastTarget = true;
+            var tap = card.gameObject.AddComponent<Button>();
+            tap.transition = Selectable.Transition.None;
+            tap.targetGraphic = card;
+            tap.onClick.AddListener(() => ReloadPressed?.Invoke());
             var stripe = RuntimeUi.Panel("Stripe", card.transform, _accentColor);
             RuntimeUi.Place(stripe.rectTransform, Vector2.zero, new Vector2(StripeWidth, 0f), Vector2.zero);
             stripe.rectTransform.anchorMax = new Vector2(0f, 1f);
             BuildHeader(card.transform);
             BuildAmmo(card.transform);
-            BuildCharge(card.transform);
+            _chargeFill = BuildBar(card.transform, "Charge", 14f, 8f);
+            _chargeFill.color = _chargeColor;
+            _chargeRoot = _chargeFill.transform.parent.gameObject;
+            _reloadFill = BuildBar(card.transform, "Reload", 5f, 6f);
+            _reloadFill.color = _reloadColor;
+            _reloadRoot = _reloadFill.transform.parent.gameObject;
         }
 
         private void BuildHeader(Transform parent)
         {
-            _title = RuntimeUi.Label("Title", parent, string.Empty, 19f);
+            var topLeft = new Vector2(0f, 1f);
+            _category = RuntimeUi.Label("Category", parent, string.Empty, 13f);
+            _category.fontStyle = FontStyles.Bold;
+            _category.color = _categoryColor;
+            RuntimeUi.Place(_category.rectTransform, topLeft, new Vector2(165f, 16f), new Vector2(14f, -6f));
+            _category.gameObject.SetActive(false);
+            _title = RuntimeUi.Label("Title", parent, string.Empty, 18f);
             _title.fontStyle = FontStyles.Bold;
             _title.color = _titleColor;
-            RuntimeUi.Place(_title.rectTransform, new Vector2(0f, 1f), new Vector2(190f, 26f), new Vector2(16f, -10f));
+            RuntimeUi.Place(_title.rectTransform, topLeft, new Vector2(170f, 24f), new Vector2(14f, -22f));
             _swap = RuntimeUi.Button("Swap", parent, _buttonColor, "SWAP");
-            RuntimeUi.Place(
-                _swap.GetComponent<RectTransform>(),
-                Vector2.one,
-                new Vector2(86f, 32f),
-                new Vector2(-10f, -8f)
-            );
-            _swap.GetComponentInChildren<TMP_Text>().fontSize = 17f;
+            var swapRect = (RectTransform)_swap.transform;
+            RuntimeUi.Place(swapRect, Vector2.one, new Vector2(76f, 30f), new Vector2(-8f, -8f));
+            _swap.GetComponentInChildren<TMP_Text>().fontSize = 15f;
             _swap.onClick.AddListener(() => SwapPressed?.Invoke());
             _swap.gameObject.SetActive(false);
         }
 
         private void BuildAmmo(Transform parent)
         {
-            _ammo = RuntimeUi.Label("Ammo", parent, string.Empty, 40f);
+            _ammo = RuntimeUi.Label("Ammo", parent, string.Empty, 36f);
             _ammo.fontStyle = FontStyles.Bold;
             _ammo.color = UiPalette.Normal;
-            RuntimeUi.Place(_ammo.rectTransform, new Vector2(0f, 1f), new Vector2(175f, 48f), new Vector2(16f, -42f));
-            _status = RuntimeUi.Label("Status", parent, string.Empty, 18f);
+            RuntimeUi.Place(_ammo.rectTransform, new Vector2(0f, 1f), new Vector2(155f, 42f), new Vector2(14f, -48f));
+            _status = RuntimeUi.Label("Status", parent, string.Empty, 16f);
             _status.fontStyle = FontStyles.Bold;
             _status.alignment = TextAlignmentOptions.MidlineRight;
-            RuntimeUi.Place(_status.rectTransform, Vector2.one, new Vector2(120f, 26f), new Vector2(-12f, -56f));
-        }
-
-        private void BuildCharge(Transform parent)
-        {
-            var track = RuntimeUi.Panel("Charge", parent, _trackColor);
-            RuntimeUi.Place(
-                track.rectTransform,
-                Vector2.zero,
-                new Vector2(CardWidth - 32f, 10f),
-                new Vector2(16f, 12f)
-            );
-            _chargeFill = RuntimeUi.Panel("Fill", track.transform, _chargeColor);
-            RuntimeUi.Stretch(_chargeFill.rectTransform);
-            _chargeRoot = track.gameObject;
-            _chargeRoot.SetActive(false);
+            RuntimeUi.Place(_status.rectTransform, Vector2.one, new Vector2(110f, 24f), new Vector2(-10f, -58f));
         }
     }
 }

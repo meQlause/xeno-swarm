@@ -16,6 +16,8 @@ namespace ALS.Core
 
         public string Current => _furthest < 0 ? null : _ids[_furthest];
 
+        public bool IsReached(string id) => _reached.Contains(id);
+
         public bool TryReach(string id)
         {
             var index = IndexOf(id);

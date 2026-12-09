@@ -1,0 +1,531 @@
+{
+ "note": "9-slice borders in final px (L,T,R,B); null = not sliced. Joystick_Arrow points UP. Bar_Fill/Card_Glow/Shine/CooldownRing are white for tinting.",
+ "sprites": [
+  {
+   "name": "UI_Joystick_Base",
+   "path": "Assets/UI/Sprites/HUD/UI_Joystick_Base.png",
+   "size": [
+    256,
+    256
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Joystick_Knob",
+   "path": "Assets/UI/Sprites/HUD/UI_Joystick_Knob.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Joystick_Base_Move",
+   "path": "Assets/UI/Sprites/HUD/UI_Joystick_Base_Move.png",
+   "size": [
+    256,
+    256
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Joystick_Knob_Move",
+   "path": "Assets/UI/Sprites/HUD/UI_Joystick_Knob_Move.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Joystick_Arrow",
+   "path": "Assets/UI/Sprites/HUD/UI_Joystick_Arrow.png",
+   "size": [
+    64,
+    64
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Bar_Frame",
+   "path": "Assets/UI/Sprites/HUD/UI_Bar_Frame.png",
+   "size": [
+    512,
+    48
+   ],
+   "border_LTRB": [
+    24,
+    20,
+    24,
+    20
+   ]
+  },
+  {
+   "name": "UI_Bar_Fill",
+   "path": "Assets/UI/Sprites/HUD/UI_Bar_Fill.png",
+   "size": [
+    128,
+    32
+   ],
+   "border_LTRB": [
+    12,
+    12,
+    12,
+    12
+   ]
+  },
+  {
+   "name": "UI_Bar_FillFlash",
+   "path": "Assets/UI/Sprites/HUD/UI_Bar_FillFlash.png",
+   "size": [
+    128,
+    48
+   ],
+   "border_LTRB": [
+    20,
+    20,
+    20,
+    20
+   ]
+  },
+  {
+   "name": "UI_Bar_Segment",
+   "path": "Assets/UI/Sprites/HUD/UI_Bar_Segment.png",
+   "size": [
+    6,
+    32
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Boss_BarFrame",
+   "path": "Assets/UI/Sprites/HUD/UI_Boss_BarFrame.png",
+   "size": [
+    1024,
+    56
+   ],
+   "border_LTRB": [
+    48,
+    20,
+    48,
+    20
+   ]
+  },
+  {
+   "name": "UI_Icon_Heart",
+   "path": "Assets/UI/Sprites/HUD/UI_Icon_Heart.png",
+   "size": [
+    64,
+    64
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Icon_Skull",
+   "path": "Assets/UI/Sprites/HUD/UI_Icon_Skull.png",
+   "size": [
+    64,
+    64
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Pause",
+   "path": "Assets/UI/Sprites/HUD/UI_Pause.png",
+   "size": [
+    96,
+    96
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Panel",
+   "path": "Assets/UI/Sprites/Frames/UI_Panel.png",
+   "size": [
+    256,
+    256
+   ],
+   "border_LTRB": [
+    32,
+    32,
+    32,
+    32
+   ]
+  },
+  {
+   "name": "UI_Button_Normal",
+   "path": "Assets/UI/Sprites/Frames/UI_Button_Normal.png",
+   "size": [
+    256,
+    96
+   ],
+   "border_LTRB": [
+    36,
+    36,
+    36,
+    36
+   ]
+  },
+  {
+   "name": "UI_Button_Pressed",
+   "path": "Assets/UI/Sprites/Frames/UI_Button_Pressed.png",
+   "size": [
+    256,
+    96
+   ],
+   "border_LTRB": [
+    36,
+    36,
+    36,
+    36
+   ]
+  },
+  {
+   "name": "UI_Button_Disabled",
+   "path": "Assets/UI/Sprites/Frames/UI_Button_Disabled.png",
+   "size": [
+    256,
+    96
+   ],
+   "border_LTRB": [
+    36,
+    36,
+    36,
+    36
+   ]
+  },
+  {
+   "name": "UI_WeaponSlot_Normal",
+   "path": "Assets/UI/Sprites/Frames/UI_WeaponSlot_Normal.png",
+   "size": [
+    160,
+    160
+   ],
+   "border_LTRB": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "UI_WeaponSlot_Selected",
+   "path": "Assets/UI/Sprites/Frames/UI_WeaponSlot_Selected.png",
+   "size": [
+    160,
+    160
+   ],
+   "border_LTRB": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "UI_WeaponSlot_Locked",
+   "path": "Assets/UI/Sprites/Frames/UI_WeaponSlot_Locked.png",
+   "size": [
+    160,
+    160
+   ],
+   "border_LTRB": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "UI_WeaponSlot_CooldownRing",
+   "path": "Assets/UI/Sprites/Frames/UI_WeaponSlot_CooldownRing.png",
+   "size": [
+    160,
+    160
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Card_Frame_Common",
+   "path": "Assets/UI/Sprites/Frames/UI_Card_Frame_Common.png",
+   "size": [
+    360,
+    520
+   ],
+   "border_LTRB": [
+    40,
+    40,
+    40,
+    40
+   ]
+  },
+  {
+   "name": "UI_Card_Frame_Rare",
+   "path": "Assets/UI/Sprites/Frames/UI_Card_Frame_Rare.png",
+   "size": [
+    360,
+    520
+   ],
+   "border_LTRB": [
+    40,
+    40,
+    40,
+    40
+   ]
+  },
+  {
+   "name": "UI_Card_Frame_Epic",
+   "path": "Assets/UI/Sprites/Frames/UI_Card_Frame_Epic.png",
+   "size": [
+    360,
+    520
+   ],
+   "border_LTRB": [
+    40,
+    40,
+    40,
+    40
+   ]
+  },
+  {
+   "name": "UI_Card_Frame_Legendary",
+   "path": "Assets/UI/Sprites/Frames/UI_Card_Frame_Legendary.png",
+   "size": [
+    360,
+    520
+   ],
+   "border_LTRB": [
+    40,
+    40,
+    40,
+    40
+   ]
+  },
+  {
+   "name": "UI_Card_Glow",
+   "path": "Assets/UI/Sprites/Frames/UI_Card_Glow.png",
+   "size": [
+    440,
+    600
+   ],
+   "border_LTRB": [
+    120,
+    120,
+    120,
+    120
+   ]
+  },
+  {
+   "name": "UI_Banner",
+   "path": "Assets/UI/Sprites/Frames/UI_Banner.png",
+   "size": [
+    768,
+    128
+   ],
+   "border_LTRB": [
+    110,
+    40,
+    110,
+    40
+   ]
+  },
+  {
+   "name": "UI_Up_Damage",
+   "path": "Assets/UI/Sprites/Icons/UI_Up_Damage.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Up_FireRate",
+   "path": "Assets/UI/Sprites/Icons/UI_Up_FireRate.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Up_Multishot",
+   "path": "Assets/UI/Sprites/Icons/UI_Up_Multishot.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Up_Pierce",
+   "path": "Assets/UI/Sprites/Icons/UI_Up_Pierce.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Up_BulletSpeed",
+   "path": "Assets/UI/Sprites/Icons/UI_Up_BulletSpeed.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Up_Crit",
+   "path": "Assets/UI/Sprites/Icons/UI_Up_Crit.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Up_MaxHP",
+   "path": "Assets/UI/Sprites/Icons/UI_Up_MaxHP.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Up_Heal",
+   "path": "Assets/UI/Sprites/Icons/UI_Up_Heal.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Up_Magnet",
+   "path": "Assets/UI/Sprites/Icons/UI_Up_Magnet.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Up_Explosive",
+   "path": "Assets/UI/Sprites/Icons/UI_Up_Explosive.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Weapon_Blaster",
+   "path": "Assets/UI/Sprites/Icons/UI_Weapon_Blaster.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Weapon_Shotgun",
+   "path": "Assets/UI/Sprites/Icons/UI_Weapon_Shotgun.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Weapon_Laser",
+   "path": "Assets/UI/Sprites/Icons/UI_Weapon_Laser.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Weapon_Rocket",
+   "path": "Assets/UI/Sprites/Icons/UI_Weapon_Rocket.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Icon_XP",
+   "path": "Assets/UI/Sprites/Icons/UI_Icon_XP.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Icon_Wave",
+   "path": "Assets/UI/Sprites/Icons/UI_Icon_Wave.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Icon_Lock",
+   "path": "Assets/UI/Sprites/Icons/UI_Icon_Lock.png",
+   "size": [
+    128,
+    128
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Vignette_Damage",
+   "path": "Assets/UI/Sprites/FX/UI_Vignette_Damage.png",
+   "size": [
+    1024,
+    576
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Vignette_LowHP",
+   "path": "Assets/UI/Sprites/FX/UI_Vignette_LowHP.png",
+   "size": [
+    1024,
+    576
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Hitmarker",
+   "path": "Assets/UI/Sprites/FX/UI_Hitmarker.png",
+   "size": [
+    64,
+    64
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Spark",
+   "path": "Assets/UI/Sprites/FX/UI_Spark.png",
+   "size": [
+    32,
+    32
+   ],
+   "border_LTRB": null
+  },
+  {
+   "name": "UI_Shine",
+   "path": "Assets/UI/Sprites/FX/UI_Shine.png",
+   "size": [
+    256,
+    64
+   ],
+   "border_LTRB": null
+  }
+ ]
+}

@@ -15,6 +15,9 @@ namespace ALS.Weapons
         private FireStyle _style;
 
         [SerializeField]
+        private WeaponCategory _category;
+
+        [SerializeField]
         private WeaponData _bolt;
 
         [SerializeField]
@@ -95,6 +98,8 @@ namespace ALS.Weapons
         public string Title => _title;
 
         public FireStyle Style => _style;
+
+        public WeaponCategory Category => _category;
 
         public WeaponData Bolt => _bolt;
 

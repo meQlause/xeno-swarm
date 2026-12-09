@@ -1,0 +1,4 @@
+var t=Terrain.activeTerrain; var d=t.terrainData; int n=1025; var raw=System.IO.File.ReadAllBytes(@"D:\game\tools\ch1\out\height.raw");
+d.size=new Vector3(1440f,160f,1340f); var h=new float[n,n]; for(int z=0;z<n;z++) for(int x=0;x<n;x++) h[z,x]=(System.BitConverter.ToSingle(raw,(z*n+x)*4)+8f)/160f; d.SetHeights(0,0,h);
+int a=d.alphamapResolution; var sp=System.IO.File.ReadAllBytes(@"D:\game\tools\ch1\out\splat.raw"); var al=new float[a,a,4]; for(int z=0;z<a;z++) for(int x=0;x<a;x++) for(int l=0;l<4;l++) al[z,x,l]=System.BitConverter.ToSingle(sp,((z*a+x)*4+l)*4); d.SetAlphamaps(0,0,al);
+t.Flush(); EditorUtility.SetDirty(d); AssetDatabase.SaveAssets(); return "ok res "+a+" layers "+d.terrainLayers.Length;

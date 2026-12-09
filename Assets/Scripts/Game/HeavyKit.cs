@@ -1,5 +1,6 @@
 using ALS.Combat;
 using ALS.Core;
+using ALS.Player;
 using ALS.Weapons;
 using UnityEngine;
 
@@ -33,6 +34,7 @@ namespace ALS.Game
             var models = scene.Weapon.transform.parent.GetComponentInChildren<HeavyModels>(true);
             var look = new HeavyPresentation(_assets.Feel, outputs.Sfx, outputs.Shaker, models);
             HeavyWiring.Bind(loadout, scene.Weapon, _assets.Mount, look);
+            HeavyWiring.BindVisuals(loadout, scene.Weapon, scene.Player.GetComponentInChildren<PlayerVisuals>(true));
             _pickups = new HeavyPickups(_defs.Catalog, loadout, _assets.Drop, services.Spawner);
             _pickups.Bind(progress, scene.Player.transform);
             _ammo = new AmmoPickups(loadout, scene.Player.transform, _assets.Ammo, services.Spawner);

@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79cad55e3653d0442aaaa5021dd35e63, type: 3}
+  m_Name: Layout
+  m_EditorClassIdentifier: ALS.Streaming::ALS.Streaming.ChapterLayout
+  _areas:
+  - _id: A1
+    _sceneName: Ch4_GlassDesert_A1
+    _bounds:
+      serializedVersion: 2
+      x: -12.3
+      y: -64.7
+      width: 162.9
+      height: 130.7
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP0
+  - _id: A2
+    _sceneName: Ch4_GlassDesert_A2
+    _bounds:
+      serializedVersion: 2
+      x: 202.2
+      y: -174
+      width: 141.1
+      height: 116.3
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A3
+    _sceneName: Ch4_GlassDesert_A3
+    _bounds:
+      serializedVersion: 2
+      x: 262.9
+      y: -416.5
+      width: 144.7
+      height: 188.3
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A4
+    _sceneName: Ch4_GlassDesert_A4
+    _bounds:
+      serializedVersion: 2
+      x: 154
+      y: -577.9
+      width: 171.4
+      height: 126.6
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP1
+    - CP2
+  - _id: A5
+    _sceneName: Ch4_GlassDesert_A5
+    _bounds:
+      serializedVersion: 2
+      x: -53.3
+      y: -711.6
+      width: 205
+      height: 167.5
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A6
+    _sceneName: Ch4_GlassDesert_A6
+    _bounds:
+      serializedVersion: 2
+      x: -250.8
+      y: -760.3
+      width: 237.2
+      height: 132.4
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A7
+    _sceneName: Ch4_GlassDesert_A7
+    _bounds:
+      serializedVersion: 2
+      x: -392.3
+      y: -725.6
+      width: 185
+      height: 141.4
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A8
+    _sceneName: Ch4_GlassDesert_A8
+    _bounds:
+      serializedVersion: 2
+      x: -479.2
+      y: -577.7
+      width: 152.2
+      height: 223.4
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP3
+  - _id: A9
+    _sceneName: Ch4_GlassDesert_A9
+    _bounds:
+      serializedVersion: 2
+      x: -311.2
+      y: -342.2
+      width: 123
+      height: 113.8
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  _behind: 1
+  _ahead: 1
+  _fadeSeconds: 0.4
+  _holdSeconds: 0.3
+  _retryDelaySeconds: 2
+  _maxLoadTries: 3

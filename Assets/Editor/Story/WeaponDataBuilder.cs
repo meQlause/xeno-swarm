@@ -63,6 +63,7 @@ namespace ALS.Editor
             serialized.FindProperty("_id").stringValue = spec.WeaponId;
             serialized.FindProperty("_title").stringValue = spec.Title;
             serialized.FindProperty("_style").enumValueIndex = (int)spec.Style;
+            serialized.FindProperty("_category").enumValueIndex = (int)spec.Category;
             serialized.FindProperty("_bolt").objectReferenceValue = bolt;
             WriteSignature(
                 serialized.FindProperty("_signature"),

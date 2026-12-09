@@ -11,6 +11,7 @@ namespace ALS.Editor
                 WeaponId = "arcgun",
                 Title = "Arc Gun",
                 Style = FireStyle.Arc,
+                Category = WeaponCategory.Exotic,
                 Weapon = new (string, float)[]
                 {
                     ("_fireRate", 2.5f),
@@ -33,6 +34,7 @@ namespace ALS.Editor
                 WeaponId = "cryo",
                 Title = "Cryo Blaster",
                 Style = FireStyle.Cone,
+                Category = WeaponCategory.CloseQuarters,
                 Weapon = new (string, float)[]
                 {
                     ("_fireRate", 10f),
@@ -64,6 +66,7 @@ namespace ALS.Editor
                 WeaponId = "sawlauncher",
                 Title = "Saw Launcher",
                 Style = FireStyle.Saw,
+                Category = WeaponCategory.Precision,
                 Weapon = new (string, float)[]
                 {
                     ("_fireRate", 1.8f),
@@ -92,6 +95,7 @@ namespace ALS.Editor
                 WeaponId = "minigun",
                 Title = "Minigun",
                 Style = FireStyle.Volley,
+                Category = WeaponCategory.Automatic,
                 Weapon = new (string, float)[]
                 {
                     ("_fireRate", 18f),

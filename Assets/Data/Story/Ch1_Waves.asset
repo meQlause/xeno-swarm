@@ -16,7 +16,7 @@ MonoBehaviour:
   _countPerWave: 6
   _baseHp: 20
   _hpGrowth: 0.15
-  _baseSpeed: 3.5
+  _baseSpeed: 4.2
   _speedGrowth: 0.02
   _maxSpeed: 5.5
   _baseRate: 4

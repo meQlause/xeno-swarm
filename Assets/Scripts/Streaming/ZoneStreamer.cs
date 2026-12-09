@@ -29,7 +29,8 @@ namespace ALS.Streaming
         public WaitUntil Settled => _settled;
 
         public bool IsSettled =>
-            _backoff.IsGivenUp || (_operation == null && !_plan.TryNext(_current, _loaded, out _, out _));
+            _plan != null
+            && (_backoff.IsGivenUp || (_operation == null && !_plan.TryNext(_current, _loaded, out _, out _)));
 
         public void Bind(Transform player)
         {

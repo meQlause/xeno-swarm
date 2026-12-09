@@ -38,5 +38,209 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Story/Ch1_Wreck/Ch1_Wreck_A7.unity
     guid: 0ff4a6a13c679434482b538d041b58a3
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch2_WhisperingCanyon/Ch2_WhisperingCanyon_A1.unity
+    guid: 9acd1795c9594d449b1e4a412f765c72
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch2_WhisperingCanyon/Ch2_WhisperingCanyon_A2.unity
+    guid: b621e59a6cd37fa4f9e75ec6dbd5a08f
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch2_WhisperingCanyon/Ch2_WhisperingCanyon_A3.unity
+    guid: bc778e53962ef6d43a200ffd5108871d
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch2_WhisperingCanyon/Ch2_WhisperingCanyon_A4.unity
+    guid: 6dabecbeeee353146bee3c35aff7163e
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch2_WhisperingCanyon/Ch2_WhisperingCanyon_A5.unity
+    guid: 0c9e057abca3cc54da5838e1b71377c1
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch2_WhisperingCanyon/Ch2_WhisperingCanyon_A6.unity
+    guid: 41adae2a40931024f9313a67ebd4a16c
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch2_WhisperingCanyon/Ch2_WhisperingCanyon_A7.unity
+    guid: 590f4a3ae013a1f47a88bfa3615f2dfa
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch2_WhisperingCanyon/Ch2_WhisperingCanyon_A8.unity
+    guid: 6496ac976acdc1048aa25642af7c7a4a
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch2_WhisperingCanyon.unity
+    guid: ce4717a9160f9584a9d0e42c282ecf69
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch3_SporeMarsh/Ch3_SporeMarsh_A1.unity
+    guid: a0a0c51adf935fb49938f09101326484
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch3_SporeMarsh/Ch3_SporeMarsh_A2.unity
+    guid: 0772e52778f203a459436ff41ea322de
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch3_SporeMarsh/Ch3_SporeMarsh_A3.unity
+    guid: 5a474701c214ae24db537e86c758bd1b
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch3_SporeMarsh/Ch3_SporeMarsh_A4.unity
+    guid: dab3c2c748d5fef499720b7af61541c0
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch3_SporeMarsh/Ch3_SporeMarsh_A5.unity
+    guid: 91d0ec0fbe4243b4ebf27074f5802240
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch3_SporeMarsh/Ch3_SporeMarsh_A6.unity
+    guid: cf4ef7f76d4fcfa449d5b6b8bb2900dc
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch3_SporeMarsh/Ch3_SporeMarsh_A7.unity
+    guid: 5b116538893bde4469e0e4eb34e51437
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch3_SporeMarsh/Ch3_SporeMarsh_A8.unity
+    guid: 94a2ffb243eedfd4d92e9feddf2621eb
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch3_SporeMarsh.unity
+    guid: ae79013c2f82ebf488c0198e556cb2ed
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch4_GlassDesert/Ch4_GlassDesert_A1.unity
+    guid: db9e8c4b0de0fa243a8ea2223fbe419d
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch4_GlassDesert/Ch4_GlassDesert_A2.unity
+    guid: 5f0bc51c97c7eab48ab98489313d4395
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch4_GlassDesert/Ch4_GlassDesert_A3.unity
+    guid: 8eafbce96103e434fb2c82cc1ca34aca
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch4_GlassDesert/Ch4_GlassDesert_A4.unity
+    guid: 6e72136266ae1db48893118f6e79bf6a
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch4_GlassDesert/Ch4_GlassDesert_A5.unity
+    guid: 4ed862e19b5063b4987e391e1941f275
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch4_GlassDesert/Ch4_GlassDesert_A6.unity
+    guid: 51bfeb46e50c9ae4f90a3c2f3090fa74
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch4_GlassDesert/Ch4_GlassDesert_A7.unity
+    guid: 83950208e71e8dd43aafddee3c7a6269
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch4_GlassDesert/Ch4_GlassDesert_A8.unity
+    guid: 89695972fc238914ea5f8d46fadaf30d
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch4_GlassDesert/Ch4_GlassDesert_A9.unity
+    guid: ea42b25a42a899a4aa8b2f3115873b0d
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch4_GlassDesert.unity
+    guid: 0e378c36f74b362438115f2a6545507f
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch5_HiveTunnels/Ch5_HiveTunnels_A1.unity
+    guid: 3c040569fec0eaa4189fca93c5651230
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch5_HiveTunnels/Ch5_HiveTunnels_A2.unity
+    guid: c28bf5788d81f8e4da57d6a5bfa1ce82
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch5_HiveTunnels/Ch5_HiveTunnels_A3.unity
+    guid: a86bce76364b0a74aaa4636f6a70eac6
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch5_HiveTunnels/Ch5_HiveTunnels_A4.unity
+    guid: a50ed760ae0d14d4ab0ef7cfc43f4398
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch5_HiveTunnels/Ch5_HiveTunnels_A5.unity
+    guid: c1799a82eaa7fe3469756f7ffdc4b971
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch5_HiveTunnels/Ch5_HiveTunnels_A6.unity
+    guid: a2dd74f2dfc6a5c46b4f6bfd0364616b
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch5_HiveTunnels/Ch5_HiveTunnels_A7.unity
+    guid: e992ab8483cad064b8169746fd3162ae
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch5_HiveTunnels/Ch5_HiveTunnels_A8.unity
+    guid: 4fae8dbe85112d34ea1f7e2616c9015d
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch5_HiveTunnels/Ch5_HiveTunnels_A9.unity
+    guid: 0952da12de19f664fb13cc5195716bf0
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch5_HiveTunnels/Ch5_HiveTunnels_A10.unity
+    guid: ff8cc3e8e628eb84e90e30befe9517fb
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch5_HiveTunnels/Ch5_HiveTunnels_A11.unity
+    guid: 6693cdcaae749a348a2596e7b717fffc
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch5_HiveTunnels.unity
+    guid: 4292967a478757942929e75d05da3191
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch6_IceOutpost/Ch6_IceOutpost_A1.unity
+    guid: 0fe3874a323b6614097ad0249c7b4c05
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch6_IceOutpost/Ch6_IceOutpost_A2.unity
+    guid: b33e012a2025dab44af16f18635ae603
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch6_IceOutpost/Ch6_IceOutpost_A3.unity
+    guid: a017c53fd4013e449b7471db3b83d34b
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch6_IceOutpost/Ch6_IceOutpost_A4.unity
+    guid: 1fd7d099e997acf45b10a380cb060f3e
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch6_IceOutpost/Ch6_IceOutpost_A5.unity
+    guid: 1f0918098a3d5ac4495d61a7080d2c28
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch6_IceOutpost/Ch6_IceOutpost_A6.unity
+    guid: 0be20cee12b5efb419fe1a8445955c29
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch6_IceOutpost/Ch6_IceOutpost_A7.unity
+    guid: 3613a301ea850264aa770f56cf259574
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch6_IceOutpost/Ch6_IceOutpost_A8.unity
+    guid: b87295be4d9d6584d80fe364b9261fc9
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch6_IceOutpost/Ch6_IceOutpost_A9.unity
+    guid: 745e1897f11306b40a1a17d4202d2395
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch6_IceOutpost/Ch6_IceOutpost_A10.unity
+    guid: 1ca9d16af7eab83409e0f711d0740b4e
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch6_IceOutpost.unity
+    guid: e62747dab81fe6147bdd59276f447883
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch7_SunkenLab/Ch7_SunkenLab_A1.unity
+    guid: a2eed61295389a24286a74db67d403dc
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch7_SunkenLab/Ch7_SunkenLab_A2.unity
+    guid: 36666734b25d27d408b86640d00f07fe
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch7_SunkenLab/Ch7_SunkenLab_A3.unity
+    guid: 4879ad07e33e2934387988023861dd49
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch7_SunkenLab/Ch7_SunkenLab_A4.unity
+    guid: 596414782df003b4aac21aaf40c31219
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch7_SunkenLab/Ch7_SunkenLab_A5.unity
+    guid: 727c4a837acfe254599c48aef87b7709
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch7_SunkenLab/Ch7_SunkenLab_A6.unity
+    guid: 22e9910912fe02f489b9699303c8598f
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch7_SunkenLab/Ch7_SunkenLab_A7.unity
+    guid: 2a7fbbb52e7579a43a08cfc9846b7087
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch7_SunkenLab/Ch7_SunkenLab_A8.unity
+    guid: c204e760dff08014d80f9836a99abca3
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch7_SunkenLab.unity
+    guid: bad56fd2cf3607f49a1b29fc7ffbe78b
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch8_LastLight/Ch8_LastLight_A7.unity
+    guid: bf76de3d93f27814fabf785d0479e9f6
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch8_LastLight/Ch8_LastLight_A6.unity
+    guid: dcd1266c2b205764e818485150358ac2
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch8_LastLight/Ch8_LastLight_M1.unity
+    guid: 9fd88196bab9d7c43a5bc4f2460b7668
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch8_LastLight/Ch8_LastLight_A2.unity
+    guid: bdc7ff0cbf2611d42b10e38b3fa67f1a
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch8_LastLight/Ch8_LastLight_A1.unity
+    guid: 4d95427aed365ec41a5d92a3cac5997f
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch8_LastLight/Ch8_LastLight_C1.unity
+    guid: 5cbb474e1b1f8f14fb9f445c14fa7ce4
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch8_LastLight/Ch8_LastLight_C2.unity
+    guid: 2431e8a63b9922f4aa8e9d923b3aa48d
+  - enabled: 1
+    path: Assets/Scenes/Story/Ch8_LastLight.unity
+    guid: a6e4a794852765249b53f74af2d9049e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

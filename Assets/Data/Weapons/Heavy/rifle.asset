@@ -15,6 +15,7 @@ MonoBehaviour:
   _id: rifle
   _title: Assault Rifle
   _style: 0
+  _category: 1
   _bolt: {fileID: 11400000, guid: e807b430780624b43a2dfda93a93a6da, type: 2}
   _fireRate: 10
   _magazineSize: 30
@@ -41,3 +42,16 @@ MonoBehaviour:
     _mod: 2
     _title: Piercing Rounds
     _description: Rounds punch through the first two enemies in line.
+  _special:
+    _spinUpSeconds: 0
+    _chainTargets: 3
+    _chainRange: 12
+    _ricochetBounces: 3
+    _maxActiveMines: 5
+    _mineTriggerRadius: 1.8
+    _vortexRadius: 5
+    _vortexDuration: 3
+    _vortexPullSpeed: 6
+    _droneDuration: 45
+    _droneOrbitRadius: 2.2
+    _droneRange: 12

@@ -15,6 +15,7 @@ MonoBehaviour:
   _id: shotgun
   _title: Shotgun
   _style: 0
+  _category: 2
   _bolt: {fileID: 11400000, guid: f6543ba729d6c07429a348f9f97ab27a, type: 2}
   _fireRate: 1.6
   _magazineSize: 6
@@ -41,3 +42,16 @@ MonoBehaviour:
     _mod: 3
     _title: Incendiary Pellets
     _description: Pellets set enemies alight for a short burn.
+  _special:
+    _spinUpSeconds: 0
+    _chainTargets: 3
+    _chainRange: 12
+    _ricochetBounces: 3
+    _maxActiveMines: 5
+    _mineTriggerRadius: 1.8
+    _vortexRadius: 5
+    _vortexDuration: 3
+    _vortexPullSpeed: 6
+    _droneDuration: 45
+    _droneOrbitRadius: 2.2
+    _droneRange: 12

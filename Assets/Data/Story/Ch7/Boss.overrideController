@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Boss
+  m_Controller: {fileID: 9100000, guid: 42819818efba57e4faafb2d0afe7f809, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 9125652992383952890, guid: cb352619b29220d418310322c4741a6a, type: 3}
+    m_OverrideClip: {fileID: -8945691123924629249, guid: ade626bd7702acc4890ffa314c0c1092, type: 3}
+  - m_OriginalClip: {fileID: -982115091633673366, guid: cb352619b29220d418310322c4741a6a, type: 3}
+    m_OverrideClip: {fileID: -8945691123924629249, guid: ade626bd7702acc4890ffa314c0c1092, type: 3}
+  - m_OriginalClip: {fileID: -682236144924341708, guid: cb352619b29220d418310322c4741a6a, type: 3}
+    m_OverrideClip: {fileID: -8945691123924629249, guid: ade626bd7702acc4890ffa314c0c1092, type: 3}
+  - m_OriginalClip: {fileID: -5578746458225771231, guid: cb352619b29220d418310322c4741a6a, type: 3}
+    m_OverrideClip: {fileID: -5578746458225771231, guid: ade626bd7702acc4890ffa314c0c1092, type: 3}
+  - m_OriginalClip: {fileID: 3396764513310702540, guid: cb352619b29220d418310322c4741a6a, type: 3}
+    m_OverrideClip: {fileID: -8945691123924629249, guid: ade626bd7702acc4890ffa314c0c1092, type: 3}
+  - m_OriginalClip: {fileID: 6690909081564076358, guid: cb352619b29220d418310322c4741a6a, type: 3}
+    m_OverrideClip: {fileID: -8945691123924629249, guid: ade626bd7702acc4890ffa314c0c1092, type: 3}
+  - m_OriginalClip: {fileID: 8349542763059015795, guid: cb352619b29220d418310322c4741a6a, type: 3}
+    m_OverrideClip: {fileID: 8349542763059015795, guid: ade626bd7702acc4890ffa314c0c1092, type: 3}

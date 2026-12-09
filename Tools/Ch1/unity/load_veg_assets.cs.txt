@@ -1,0 +1,22 @@
+var kitPaths=new string[]{"Assets/Prefabs/Art/ForestKit/","Assets/Prefabs/Art/CraterKit/"};
+var names=System.IO.File.ReadAllLines(@"D:\game\tools\ch1\out\veg_pieces.txt");
+string setPath="Assets/Data/Story/Ch1_Vegetation.asset";
+var settings=AssetDatabase.LoadAssetAtPath<ALS.Atmosphere.VegetationSettings>(setPath);
+if(settings==null){ settings=ScriptableObject.CreateInstance<ALS.Atmosphere.VegetationSettings>(); AssetDatabase.CreateAsset(settings,setPath); }
+var so=new SerializedObject(settings);
+var areas=so.FindProperty("_areaData"); areas.arraySize=7; for(int i=0;i<7;i++) areas.GetArrayElementAtIndex(i).objectReferenceValue=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Data/Story/Ch1_Veg_A"+(i+1)+".bytes");
+var pieces=so.FindProperty("_pieces"); pieces.arraySize=names.Length;
+string log="";
+for(int i=0;i<names.Length;i++){ string nm=names[i]; GameObject p=null; foreach(var kp in kitPaths){ p=AssetDatabase.LoadAssetAtPath<GameObject>(kp+nm+".prefab"); if(p!=null) break; }
+ if(p==null){ log+="MISSING "+nm+"; "; continue; }
+ var mf=p.GetComponentInChildren<MeshFilter>(); var rel=p.transform.worldToLocalMatrix*mf.transform.localToWorldMatrix; var mats=mf.GetComponent<Renderer>().sharedMaterials;
+ var el=pieces.GetArrayElementAtIndex(i); el.FindPropertyRelative("_mesh").objectReferenceValue=mf.sharedMesh;
+ var mp=el.FindPropertyRelative("_materials"); mp.arraySize=mf.sharedMesh.subMeshCount; for(int m=0;m<mp.arraySize;m++){ var mt=mats[Mathf.Min(m,mats.Length-1)]; mp.GetArrayElementAtIndex(m).objectReferenceValue=mt; if(!mt.enableInstancing) mt.enableInstancing=true; mt.SetFloat("_TintVariation",0.28f); EditorUtility.SetDirty(mt); }
+ var mo=el.FindPropertyRelative("_meshOffset"); for(int r=0;r<4;r++) for(int c=0;c<4;c++) mo.FindPropertyRelative("e"+r+c).floatValue=rel[r,c];
+ bool tall=nm.Contains("Tall")||nm.Contains("Fern")||nm.Contains("Bush")||nm.Contains("Shrub")||nm.Contains("Vines")||nm.Contains("Mushrooms")||nm.Contains("Flower");
+ el.FindPropertyRelative("_drawRadius").floatValue=tall?38f:32f; }
+so.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(settings);
+string fadePath="Assets/Data/Story/Ch1_FoliageFade.asset"; if(AssetDatabase.LoadAssetAtPath<ALS.Atmosphere.FoliageFadeSettings>(fadePath)==null) AssetDatabase.CreateAsset(ScriptableObject.CreateInstance<ALS.Atmosphere.FoliageFadeSettings>(),fadePath);
+foreach(var g in AssetDatabase.FindAssets("t:Material",new string[]{"Assets/Materials/Palette/Veg"})){ var mt=AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(g)); if(mt.name.EndsWith("_SwayTree")){ mt.SetFloat("_FoliageFade",mt.name.StartsWith("Mud_Dark")?0f:1f); mt.enableInstancing=true; EditorUtility.SetDirty(mt); } }
+AssetDatabase.SaveAssets();
+return log+"pieces "+names.Length;

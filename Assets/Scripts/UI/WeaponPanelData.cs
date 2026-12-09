@@ -2,6 +2,8 @@ namespace ALS.UI
 {
     public class WeaponPanelData
     {
+        public string Category { get; set; }
+
         public string Info { get; set; }
 
         public string ActionLabel { get; set; }

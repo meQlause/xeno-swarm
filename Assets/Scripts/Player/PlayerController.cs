@@ -56,6 +56,7 @@ namespace ALS.Player
         public Vector3 Velocity => _velocity;
 
         public Vector3 WorldStick => _worldStick;
+        public float EnvironmentSpeed { get; set; } = 1f;
 
         public void Leap(Vector3 velocity)
         {
@@ -138,7 +139,7 @@ namespace ALS.Player
         {
             _worldStick = MoveRules.ToWorld(_moveInput.ReadValue<Vector2>(), _data.ViewYaw);
             var scale = MoveRules.SpeedScale(_stats.MoveSpeedBonus, IsAiming, _feel.FiringSpeedScale);
-            scale *= _stats.Stance.MoveScale;
+            scale *= _stats.Stance.MoveScale * EnvironmentSpeed;
             _velocity = _isLeaping ? _leapVelocity : _moveRules.Step(_velocity, _worldStick, deltaTime, scale);
             var start = transform.position;
             var end = MoveRules.ClampToArena(start + (_velocity * deltaTime), _data.ArenaCenter, _data.ArenaRadius);

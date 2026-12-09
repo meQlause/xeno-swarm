@@ -1,0 +1,6 @@
+bool f=RenderSettings.fog; RenderSettings.fog=false;
+var go=new GameObject("TmpCam"); var cam=go.AddComponent<Camera>(); cam.orthographic=true; cam.orthographicSize=SIZE; cam.nearClipPlane=1; cam.farClipPlane=1000;
+cam.transform.position=new Vector3(CX,400,CZ); cam.transform.rotation=Quaternion.Euler(90,0,0); cam.clearFlags=CameraClearFlags.SolidColor; cam.backgroundColor=Color.magenta;
+var rt=new RenderTexture(RES,RES,24); cam.targetTexture=rt; cam.Render(); RenderTexture.active=rt;
+var tex=new Texture2D(RES,RES,TextureFormat.RGB24,false); tex.ReadPixels(new Rect(0,0,RES,RES),0,0); tex.Apply();
+System.IO.File.WriteAllBytes(@"OUTFILE",tex.EncodeToPNG()); RenderTexture.active=null; UnityEngine.Object.DestroyImmediate(rt); UnityEngine.Object.DestroyImmediate(go); RenderSettings.fog=f; return "ok";

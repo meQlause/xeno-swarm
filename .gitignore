@@ -24,3 +24,7 @@ el.key
 .env
 **/.claude/worktrees/
 Assets/Resources/GDKEditionAutoGen*
+
+# Local Blender kits, cutscenes, VDBs, and renders (~3 GB)
+Tools/Blender/
+.utmp/

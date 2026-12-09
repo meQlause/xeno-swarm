@@ -112,7 +112,7 @@ namespace ALS.Weapons
         private void Strike(BoltHit hit)
         {
             var point = ImpactPoint(hit);
-            var isDamageable = hit.Collider.TryGetComponent<IDamageable>(out var target);
+            var isDamageable = BoltBlast.TryDamageable(hit.Collider, out var target);
             if (isDamageable)
             {
                 DeliverStrike(hit, target, point);

@@ -38,20 +38,22 @@ namespace ALS.Weapons
         private bool _hasChargedShot;
 
         public event Action Fired;
-
         public event Action ReloadStarted;
-
+        public event Action<float> ReloadStartedWithDuration;
+        public event Action ReloadCompleted;
         public event Action<Vector3, float, DamageKind> Blasted;
 
         public HeatGauge Heat => _heat;
-
         public Transform Muzzle => _muzzle;
-
         public bool IsSuppressed { get; set; }
-
-        public bool IsReloadingNow => _reloadLeft > 0f;
-
-        public bool IsOutOfAmmo => _loadout != null && _loadout.Pistol.IsEmpty;
+        public bool IsReloading => _reloadLeft > 0f;
+        public bool IsReloadingNow => IsReloading;
+        public float ReloadDuration => _reloadSeconds;
+        public float ReloadProgress =>
+            _reloadLeft > 0f && _reloadSeconds > 0f ? 1f - (_reloadLeft / _reloadSeconds) : 0f;
+        public bool IsEmpty => _loadout != null && _loadout.Pistol.IsEmpty;
+        public bool IsOutOfAmmo => IsEmpty;
+        private bool HasChargedMod => _services.Stats.HasSignature((int)SignatureMod.ChargedShot);
 
         public void BindAmmo(WeaponLoadout loadout, float reloadSeconds)
         {
@@ -59,10 +61,39 @@ namespace ALS.Weapons
             _reloadSeconds = reloadSeconds;
         }
 
+        public bool RequestReload()
+        {
+            if (IsReloading || IsSuppressed || _loadout == null || !_loadout.Pistol.NeedsReload)
+            {
+                return false;
+            }
+
+            BeginReload();
+            return true;
+        }
+
+        public bool AdvanceReload(float deltaTime)
+        {
+            if (_reloadLeft <= 0f)
+            {
+                return false;
+            }
+
+            _reloadLeft -= deltaTime;
+            if (_reloadLeft <= 0f)
+            {
+                _reloadLeft = 0f;
+                _loadout.ReloadPistol();
+                ReloadCompleted?.Invoke();
+            }
+
+            return true;
+        }
+
         public void Bind(IAimSource aim, WeaponServices services, ISpawner spawner)
         {
             _aim = aim;
-            _services = services.WithBlast(RaiseBlasted);
+            _services = services.WithBlast((point, radius, kind) => Blasted?.Invoke(point, radius, kind));
             _timer = new FireTimer(_data.FireRate);
             _heat = new HeatGauge(_data.HeatPerShot, _data.CoolDelay, _data.CoolRate, _data.OverheatLockSeconds);
             _muzzleEffects = new EffectPool(_muzzleEffectPrefab, _data.PoolSize, spawner);
@@ -85,10 +116,7 @@ namespace ALS.Weapons
             _muzzleEffects.Recycle();
             _hitEffects.Recycle();
             var canShoot = CanShoot(deltaTime);
-            if (
-                _services.Stats.HasSignature((int)SignatureMod.ChargedShot)
-                && _charge.Tick(deltaTime, canShoot, PistolChargeSeconds)
-            )
+            if (HasChargedMod && _charge.Tick(deltaTime, canShoot, PistolChargeSeconds))
             {
                 _hasChargedShot = true;
             }
@@ -114,42 +142,28 @@ namespace ALS.Weapons
                 return false;
             }
 
-            return !IsReloading(deltaTime) && _aim.IsAiming && _loadout.Pistol.Magazine > 0;
+            return !IsReloadingActive(deltaTime) && _aim.IsAiming && _loadout.Pistol.Magazine > 0;
         }
 
-        private bool IsReloading(float deltaTime)
+        private bool IsReloadingActive(float deltaTime) =>
+            AdvanceReload(deltaTime) || (_loadout.Pistol.Magazine <= 0 && _loadout.Pistol.NeedsReload && BeginReload());
+
+        private bool BeginReload()
         {
-            if (_reloadLeft > 0f)
-            {
-                _reloadLeft -= deltaTime;
-                if (_reloadLeft <= 0f)
-                {
-                    _loadout.ReloadPistol();
-                }
-
-                return true;
-            }
-
-            if (_loadout.Pistol.Magazine > 0 || !_loadout.Pistol.NeedsReload)
-            {
-                return false;
-            }
-
             if (_reloadSeconds <= 0f)
             {
                 _loadout.ReloadPistol();
+                ReloadCompleted?.Invoke();
                 return false;
             }
 
             _reloadLeft = _reloadSeconds;
             ReloadStarted?.Invoke();
+            ReloadStartedWithDuration?.Invoke(_reloadSeconds);
             return true;
         }
 
-        private bool ConsumeAmmo()
-        {
-            return _loadout == null || _loadout.TryConsumePistol(1);
-        }
+        private bool ConsumeAmmo() => _loadout == null || _loadout.TryConsumePistol(1);
 
         private PlasmaBolt CreateBolt(ISpawner spawner)
         {
@@ -158,8 +172,6 @@ namespace ALS.Weapons
             return bolt;
         }
 
-        private void RaiseBlasted(Vector3 point, float radius, DamageKind kind) => Blasted?.Invoke(point, radius, kind);
-
         private void Fire()
         {
             var aimed = SpreadRules.Apply(_aim.AimDirection, _data.SpreadDegrees, _services.Random);
@@ -167,10 +179,7 @@ namespace ALS.Weapons
             var count = 1 + _services.Stats.ExtraBolts;
             var isCharged = _hasChargedShot;
             _hasChargedShot = false;
-            var mod =
-                _services.Stats.HasSignature((int)SignatureMod.ChargedShot) && isCharged
-                    ? SignatureMod.ChargedShot
-                    : SignatureMod.None;
+            var mod = isCharged && HasChargedMod ? SignatureMod.ChargedShot : SignatureMod.None;
             for (var index = 0; index < count; index++)
             {
                 var direction = SpreadRules.Fan(aimed, index, count, _data.MultiBoltSpreadDegrees);

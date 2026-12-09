@@ -42,6 +42,12 @@ namespace ALS.UI
         private TMP_Text _medkitCount;
 
         [SerializeField]
+        private Button _melee;
+
+        [SerializeField]
+        private ActionButton _meleeRing;
+
+        [SerializeField]
         private HeavyHudView _heavy;
 
         public event Action InteractPressed;
@@ -49,6 +55,8 @@ namespace ALS.UI
         public event Action ActivePressed;
 
         public event Action MedkitPressed;
+
+        public event Action MeleePressed;
 
         public HeavyHudView Heavy => _heavy;
 
@@ -88,6 +96,14 @@ namespace ALS.UI
             _medkitRing.SetFill(fill);
         }
 
+        public void SetMeleeFill(float fill)
+        {
+            if (_meleeRing != null)
+            {
+                _meleeRing.SetFill(fill);
+            }
+        }
+
         public void ShowInteract(bool isVisible)
         {
             _interact.gameObject.SetActive(isVisible);
@@ -98,6 +114,10 @@ namespace ALS.UI
             _interact.onClick.AddListener(() => InteractPressed?.Invoke());
             _active.onClick.AddListener(() => ActivePressed?.Invoke());
             _medkit.onClick.AddListener(() => MedkitPressed?.Invoke());
+            if (_melee != null)
+            {
+                _melee.onClick.AddListener(() => MeleePressed?.Invoke());
+            }
         }
     }
 }

@@ -55,16 +55,21 @@ namespace ALS.Enemies
         private bool _isDead;
 
         public event Action<DamageInfo> Damaged;
-
         public event Action<Vector3> Summoned;
-
         public event Action Stomped;
-
         public event Action<Vector3> Spat;
-
         public event Action<Vector3> Died;
 
         public Health Health => _healthComponent.Health;
+        public bool IsAlive => gameObject.activeInHierarchy && !_isDead;
+        internal AcidGlob Projectile => _globPrefab;
+
+        public void SetStoryAppearance(GameObject model, RuntimeAnimatorController controller)
+        {
+            var appearance = BossAppearance.Use(_armature, model, _renderer, controller);
+            _renderer = appearance.Body;
+            _animator = appearance.Animator ?? _animator;
+        }
 
         public void Initialize(BossData data, BossContext context, FlowLayer flow, ISpawner spawner)
         {
@@ -142,10 +147,7 @@ namespace ALS.Enemies
             }
         }
 
-        private void ShowWarning()
-        {
-            _warningRing.gameObject.SetActive(true);
-        }
+        private void ShowWarning() => _warningRing.gameObject.SetActive(true);
 
         private void Stomp()
         {
@@ -153,12 +155,7 @@ namespace ALS.Enemies
             _warningRing.gameObject.SetActive(false);
             _context.Effects.Stomp.Play(transform.position, Quaternion.identity);
             Stomped?.Invoke();
-            var offset = Vector3.ProjectOnPlane(_context.Target.position - transform.position, Vector3.up);
-            if (offset.magnitude <= _data.Stomp.Radius)
-            {
-                var point = _context.Target.position;
-                _context.Victim.ReceiveDamage(new DamageInfo(_data.Stomp.Damage, false, point, offset.normalized));
-            }
+            _context.StompAt(transform.position, _data.Stomp);
         }
 
         private void Spit()

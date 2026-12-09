@@ -1,0 +1,36 @@
+var KIT="Assets/Prefabs/Art/CraterKit/"; var root=GameObject.Find("Ch1_Map").transform; var terrain=Terrain.activeTerrain;
+var old=new System.Collections.Generic.List<GameObject>(); foreach(Transform c in root) if(c.name.StartsWith("Dress_")||c.name=="Veg_Chunks"||c.name=="Tree_Colliders"||System.Text.RegularExpressions.Regex.IsMatch(c.name,"^A[1-7]$")) old.Add(c.gameObject); foreach(var o in old) UnityEngine.Object.DestroyImmediate(o);
+var strayFern=GameObject.Find("Alien_Fern_A"); if(strayFern!=null&&strayFern.transform.parent==null) UnityEngine.Object.DestroyImmediate(strayFern);
+var areaRoots=new System.Collections.Generic.Dictionary<string,Transform>(); var groups=new System.Collections.Generic.Dictionary<string,Transform>(); var cache=new System.Collections.Generic.Dictionary<string,GameObject>();
+var smokePrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/VFX/Prefabs/VFX_SmokeColumn.prefab"); var sparkPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/VFX/Prefabs/VFX_ElectricSparks.prefab"); var lampPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/FX/FX_Lamp.prefab");
+var staticOk=new System.Collections.Generic.Dictionary<string,bool>();
+System.Func<string,GameObject> Load=nm=>{ GameObject lp; if(cache.TryGetValue(nm,out lp)) return lp; lp=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Art/ForestKit/"+nm+".prefab"); if(lp==null) lp=AssetDatabase.LoadAssetAtPath<GameObject>(KIT+nm+".prefab"); cache[nm]=lp; return lp; };
+UnityEngine.Random.InitState(1234); int n=0; var inv=System.Globalization.CultureInfo.InvariantCulture;
+foreach(var line in System.IO.File.ReadAllLines(@"D:\game\tools\ch1\out\dress.tsv")){ var f=line.Split('\t'); string name=f[0], grp=f[1];
+ string area=grp.Split('_')[1]; Transform areaRoot; if(!areaRoots.TryGetValue(area,out areaRoot)){ var ar=new GameObject(area); ar.transform.SetParent(root,false); areaRoot=ar.transform; areaRoots[area]=areaRoot; }
+ Transform parent; if(!groups.TryGetValue(grp,out parent)){ var g=new GameObject(grp); g.transform.SetParent(areaRoot,false); parent=g.transform; groups[grp]=parent; }
+ System.Func<int,float> F=i=>float.Parse(f[i],inv);
+ GameObject prefab; if(name=="@Smoke") prefab=smokePrefab; else if(name=="@Spark") prefab=sparkPrefab; else if(name=="@Light") prefab=lampPrefab; else prefab=Load(name);
+ if(prefab==null){ Debug.LogError("missing "+name); continue; }
+ var go=(GameObject)PrefabUtility.InstantiatePrefab(prefab,parent); var t=go.transform; var pos=new Vector3(F(2),F(3),F(4)); t.position=pos;
+ string ex=f.Length>=12?f[11]:"-"; var rot=Quaternion.Euler(F(5),F(6),F(7));
+ if(ex.Contains("align")){ var nrm=terrain.terrainData.GetInterpolatedNormal((pos.x-terrain.transform.position.x)/terrain.terrainData.size.x,(pos.z-terrain.transform.position.z)/terrain.terrainData.size.z); rot=Quaternion.FromToRotation(Vector3.up,nrm)*Quaternion.Euler(0,F(6),0); }
+ t.rotation=rot; t.localScale=new Vector3(F(8),F(9),F(10));
+ string kind=grp.Substring(grp.LastIndexOf('_')+1); bool big=kind=="Wreck"||kind=="Hive";
+ if(kind=="Rocks"||kind=="Ground"||kind=="Wreck"||kind=="Hive"||kind=="Mess"||kind=="Trees"||kind=="Veg"){
+  if(kind!="Trees"){ var nrm2=terrain.terrainData.GetInterpolatedNormal((pos.x-terrain.transform.position.x)/terrain.terrainData.size.x,(pos.z-terrain.transform.position.z)/terrain.terrainData.size.z); var nb=Vector3.Slerp(Vector3.up,nrm2,big?0.5f:0.75f); float maxDeg=big?12f:25f; float ang=Vector3.Angle(Vector3.up,nb); if(ang>maxDeg) nb=Vector3.Slerp(Vector3.up,nb,maxDeg/ang); t.rotation=Quaternion.FromToRotation(Vector3.up,nb)*Quaternion.Euler(F(5),F(6),F(7)); }
+  if(ex=="col"){ var cc0=go.GetComponent<CapsuleCollider>(); if(cc0!=null){ cc0.radius=Mathf.Min(cc0.radius,0.9f)*0.8f; cc0.height=4f; cc0.center=new Vector3(0,2f,0); } }
+  var bnd=new Bounds(t.position,Vector3.zero); bool hasB=false; foreach(var mr in go.GetComponentsInChildren<MeshRenderer>()){ if(!hasB){ bnd=mr.bounds; hasB=true; } else bnd.Encapsulate(mr.bounds); }
+  if(hasB){ float lowest=1e9f; float fr=Mathf.Max(bnd.extents.x,bnd.extents.z)<2.5f?1f:0.8f; float hx=kind=="Trees"?0.8f*Mathf.Max(t.localScale.x,t.localScale.z):bnd.extents.x*fr; float hz=kind=="Trees"?hx:bnd.extents.z*fr; var cen=kind=="Trees"?t.position:bnd.center;
+   for(int gx=-1;gx<=1;gx++) for(int gz=-1;gz<=1;gz++){ var sp=new Vector3(cen.x+gx*hx,0,cen.z+gz*hz); lowest=Mathf.Min(lowest,terrain.SampleHeight(sp)+terrain.transform.position.y); }
+   float sink=kind=="Trees"?UnityEngine.Random.Range(0.2f,0.4f):bnd.size.y*(big?UnityEngine.Random.Range(0.05f,0.1f):UnityEngine.Random.Range(0.1f,0.25f));
+   t.position+=new Vector3(0,lowest-sink-bnd.min.y,0); } }
+ foreach(var tok in ex.Split(';')){ if(tok=="smoke"){ var s=(GameObject)PrefabUtility.InstantiatePrefab(smokePrefab,t); s.transform.localPosition=new Vector3(0,0.4f,0); s.transform.localScale=Vector3.one/Mathf.Max(0.5f,t.localScale.x*0.8f); }
+  else if(tok.StartsWith("light:")){ var p=tok.Substring(6).Split(','); var lt=go.GetComponent<Light>(); lt.color=new Color(float.Parse(p[0],inv),float.Parse(p[1],inv),float.Parse(p[2],inv)); lt.range=float.Parse(p[3],inv); lt.intensity=float.Parse(p[4],inv); if(p[5]=="0") go.GetComponent<ALS.Atmosphere.FlickerLight>().enabled=false; } }
+ bool st; if(!staticOk.TryGetValue(name,out st)){ st=prefab.GetComponentInChildren<SkinnedMeshRenderer>()==null&&prefab.GetComponentInChildren<ParticleSystem>()==null&&prefab.GetComponentInChildren<Light>()==null; staticOk[name]=st; }
+ if(st&&!grp.EndsWith("_Trees")&&!grp.EndsWith("_Mess")) foreach(var tr in go.GetComponentsInChildren<Transform>()) GameObjectUtility.SetStaticEditorFlags(tr.gameObject,StaticEditorFlags.BatchingStatic);
+ if(name.StartsWith("Critter_")){ foreach(var an in go.GetComponentsInChildren<Animator>()) an.cullingMode=AnimatorCullingMode.CullCompletely; }
+ n++; }
+var gc=GameObject.Find("Ground_Crater"); if(gc!=null) gc.SetActive(false);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+return "placed "+n;

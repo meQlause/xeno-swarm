@@ -15,6 +15,7 @@ MonoBehaviour:
   _id: cryo
   _title: Cryo Blaster
   _style: 2
+  _category: 2
   _bolt: {fileID: 11400000, guid: 0649a8d2adb97734b9533c36020abd7c, type: 2}
   _fireRate: 10
   _magazineSize: 80

@@ -9,6 +9,9 @@ namespace ALS.Weapons
         private string _pistolTitle = "Plasma Pistol";
 
         [SerializeField]
+        private WeaponCategory _pistolCategory = WeaponCategory.Sidearm;
+
+        [SerializeField]
         private SignatureInfo _pistolSignature;
 
         [SerializeField]
@@ -27,6 +30,8 @@ namespace ALS.Weapons
         private HeavyWeaponData[] _heavies;
 
         public string PistolTitle => _pistolTitle;
+
+        public WeaponCategory PistolCategory => _pistolCategory;
 
         public SignatureInfo PistolSignature => _pistolSignature;
 

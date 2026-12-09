@@ -109,7 +109,7 @@ namespace ALS.Tests.EditMode
             ledgers.Loadout.SetPistolCapacity(defs.Catalog.PistolMagazineSize, defs.Catalog.PistolMaxReserve);
             Assert.AreEqual(0, ledgers.Shop.RefillCost(WeaponIds.Pistol));
             Assert.IsFalse(ledgers.Shop.TryRefill(WeaponIds.Pistol));
-            ledgers.Loadout.TryConsumePistol(15);
+            ledgers.Loadout.TryConsumePistol(defs.Catalog.PistolMagazineSize);
             var cost = ledgers.Shop.RefillCost(WeaponIds.Pistol);
             Assert.Greater(cost, 0);
             Assert.Less(cost, defs.Catalog.PistolRefillPrice);

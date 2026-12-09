@@ -122,6 +122,7 @@ namespace ALS.Game
             panel.IsActionVisible = isHeld || data != null;
             panel.IsActionEnabled = panel.IsActionVisible && cost > 0 && scrap >= cost;
             panel.ActionLabel = (isHeld ? "REFILL " : "BUY ") + cost;
+            panel.Category = WeaponCategoryLabel.Format(data != null ? data.Category : _defs.Catalog.PistolCategory);
             panel.Info = WeaponInfo.Describe(_defs, _ledgers, _selectedId);
         }
     }

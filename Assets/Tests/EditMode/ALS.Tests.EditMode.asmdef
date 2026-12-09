@@ -16,6 +16,9 @@
         "ALS.Editor",
         "ALS.Critters",
         "ALS.Game",
+        "ALS.UI",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

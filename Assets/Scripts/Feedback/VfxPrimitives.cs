@@ -15,7 +15,7 @@ namespace ALS.Feedback
         public static GameObject CreatePart(Transform parent, PrimitiveType type, Material material)
         {
             var part = GameObject.CreatePrimitive(type);
-            Object.Destroy(part.GetComponent<Collider>());
+            SafeDestroy(part.GetComponent<Collider>());
             part.transform.SetParent(parent, false);
             part.GetComponent<Renderer>().sharedMaterial = material;
             return part;
@@ -31,6 +31,22 @@ namespace ALS.Feedback
             block.SetColor(_colorId, color);
             block.SetColor(_baseColorId, color);
             renderer.SetPropertyBlock(block);
+        }
+
+        public static void SafeDestroy(Object target)
+        {
+            if (target == null)
+            {
+                return;
+            }
+
+            if (Application.isPlaying)
+            {
+                Object.Destroy(target);
+                return;
+            }
+
+            Object.DestroyImmediate(target);
         }
     }
 }

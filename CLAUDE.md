@@ -30,6 +30,13 @@ Full rules: `CODING_STANDARDS.md`. Gameplay spec and task list: `MECHANICS.md`. 
 - Virtual gamepad for play tests: `InputSystem.AddDevice<Gamepad>()` + `InputSystem.QueueStateEvent`; set `InputSystem.settings.backgroundBehavior = IgnoreFocus` while testing and restore `ResetAndDisableNonBackgroundDevices` after.
 - Renamed serialized fields: add `[FormerlySerializedAs]`, reserialize the assets, then remove the attribute.
 
+## Agents and token budget
+- Close agents that are finished or idle; hand their remaining work to an agent already on that area.
+- Keep parallel agents few: one agent per work stream (e.g. all Blender kits in one agent, in order), not one per item.
+- New task = fresh agent with a short summary brief; retire agents whose history has grown long instead of reusing them.
+- Wait for renders/builds in a background shell (`sleep` then check) and get notified on exit; never poll every minute
+  through agent tool calls.
+
 ## Git
 - Commit as `meQlause <ardialbrian@gmail.com>`. Never add a Co-Authored-By trailer or any Claude attribution.
 - The repo is public: never commit keys, `.env`, or the ElevenLabs test SFX folder.

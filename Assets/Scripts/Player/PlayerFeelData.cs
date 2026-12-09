@@ -81,6 +81,15 @@ namespace ALS.Player
         private float _rackKickDegrees = 25f;
 
         [SerializeField]
+        private float _reloadPitch = 32f;
+
+        [SerializeField]
+        private float _reloadRoll = -38f;
+
+        [SerializeField]
+        private float _reloadBumpDegrees = -12f;
+
+        [SerializeField]
         private float _scaleFrequency = 5f;
 
         [SerializeField]
@@ -144,6 +153,12 @@ namespace ALS.Player
         public float VentShakeFrequency => _ventShakeFrequency;
 
         public float RackKickDegrees => _rackKickDegrees;
+
+        public float ReloadPitch => _reloadPitch;
+
+        public float ReloadRoll => _reloadRoll;
+
+        public float ReloadBumpDegrees => _reloadBumpDegrees;
 
         public float ScaleFrequency => _scaleFrequency;
 

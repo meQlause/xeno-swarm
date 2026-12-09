@@ -10,37 +10,46 @@ namespace ALS.Enemies
         private static readonly int _deathId = Animator.StringToHash("Death");
         private static readonly int _walkId = Animator.StringToHash("Walk");
 
-        private readonly Animator _animator;
         private readonly CrawlerFeelData _feel;
         private readonly CrawlerPose _pose;
         private readonly HitFlash _flash;
         private readonly ArmatureRig _rig;
+        private readonly CrawlerSkins _skins;
+        private Animator _activeAnimator;
         private float _bodyScale;
 
         public CrawlerVisuals(Animator animator, Renderer renderer, Transform armature, EnemyData data)
         {
-            _animator = animator;
+            _activeAnimator = animator;
             _feel = data.Feel;
             _pose = new CrawlerPose(data.Feel, data.WindUpSeconds);
             _flash = new HitFlash(renderer, data.FlashColor, data.HitFlashSeconds);
             _rig = new ArmatureRig(armature);
+            _skins = new CrawlerSkins(armature, animator, renderer);
         }
 
         public CrawlerPose Pose => _pose;
+
+        public void ShowModel(StoryEnemyKind kind, GameObject model, ISpawner spawner)
+        {
+            var active = _skins.Show(kind, model, spawner);
+            _activeAnimator = active.Animator;
+            _flash.SetRenderers(active.Renderers);
+        }
 
         public void Begin(float speed, CrawlerVariation variation)
         {
             _bodyScale = variation.Scale;
             _flash.Clear();
             _pose.Begin();
-            _animator.speed = speed / _feel.ClipSpeed;
-            _animator.Play(_walkId, 0, variation.CycleOffset);
+            SetSpeed(speed / _feel.ClipSpeed);
+            PlayState(_walkId, variation.CycleOffset);
         }
 
         public void Tick(float deltaTime, float effectiveSpeed, bool isStopped)
         {
             _flash.Tick(deltaTime);
-            _animator.speed = isStopped ? 0f : effectiveSpeed / _feel.ClipSpeed;
+            SetSpeed(isStopped ? 0f : effectiveSpeed / _feel.ClipSpeed);
         }
 
         public void StepPose(float deltaTime, float yawRate, AttackPhase phase)
@@ -53,23 +62,36 @@ namespace ALS.Enemies
             }
         }
 
-        public void PlayAttack()
-        {
-            _animator.Play(_attackId, 0, 0f);
-        }
+        public void PlayAttack() => PlayState(_attackId, 0f);
 
         public void PlayHit(bool isCrit)
         {
             _flash.Start();
-            _animator.Play(_hitId, 0, 0f);
+            PlayState(_hitId, 0f);
             _pose.Punch(isCrit);
         }
 
         public void PlayDeath(Vector3 localKick)
         {
             _flash.Clear();
-            _animator.Play(_deathId, 0, 0f);
+            PlayState(_deathId, 0f);
             _pose.Launch(localKick);
+        }
+
+        private void SetSpeed(float speed)
+        {
+            if (_activeAnimator != null)
+            {
+                _activeAnimator.speed = speed;
+            }
+        }
+
+        private void PlayState(int stateId, float normalizedTime)
+        {
+            if (_activeAnimator != null)
+            {
+                _activeAnimator.Play(stateId, 0, normalizedTime);
+            }
         }
     }
 }

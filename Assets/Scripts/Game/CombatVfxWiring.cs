@@ -19,8 +19,10 @@ namespace ALS.Game
         {
             var host = new GameObject("CombatVfx");
             var decals = host.AddComponent<SurfaceDecalPool>();
+            decals.Bind(data);
             _explosions = host.AddComponent<ElementalExplosionPool>();
             _deaths = host.AddComponent<DeathVariantPool>();
+            _deaths.Bind(data);
             _explosions.Bind(decals, shaker, data.ExplosionImpulse);
         }
 

@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79cad55e3653d0442aaaa5021dd35e63, type: 3}
+  m_Name: Layout
+  m_EditorClassIdentifier: ALS.Streaming::ALS.Streaming.ChapterLayout
+  _areas:
+  - _id: A1
+    _sceneName: Ch3_SporeMarsh_A1
+    _bounds:
+      serializedVersion: 2
+      x: -23.8
+      y: -7.8
+      width: 145.1
+      height: 120
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP0
+  - _id: A2
+    _sceneName: Ch3_SporeMarsh_A2
+    _bounds:
+      serializedVersion: 2
+      x: 149.9
+      y: 128.9
+      width: 150.1
+      height: 132.3
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A3
+    _sceneName: Ch3_SporeMarsh_A3
+    _bounds:
+      serializedVersion: 2
+      x: 210.8
+      y: 397.7
+      width: 151.9
+      height: 122.2
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A4
+    _sceneName: Ch3_SporeMarsh_A4
+    _bounds:
+      serializedVersion: 2
+      x: 223.5
+      y: 658.6
+      width: 150.5
+      height: 138.7
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP1
+  - _id: A5
+    _sceneName: Ch3_SporeMarsh_A5
+    _bounds:
+      serializedVersion: 2
+      x: 107.1
+      y: 907.7
+      width: 152.9
+      height: 123.1
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP2
+  - _id: A6
+    _sceneName: Ch3_SporeMarsh_A6
+    _bounds:
+      serializedVersion: 2
+      x: -120.9
+      y: 983.5
+      width: 162.4
+      height: 122.8
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A7
+    _sceneName: Ch3_SporeMarsh_A7
+    _bounds:
+      serializedVersion: 2
+      x: -323.3
+      y: 786.5
+      width: 148.4
+      height: 139.2
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP3
+  - _id: A8
+    _sceneName: Ch3_SporeMarsh_A8
+    _bounds:
+      serializedVersion: 2
+      x: -79
+      y: 733.2
+      width: 151.9
+      height: 133.3
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  _behind: 1
+  _ahead: 1
+  _fadeSeconds: 0.4
+  _holdSeconds: 0.3
+  _retryDelaySeconds: 2
+  _maxLoadTries: 3

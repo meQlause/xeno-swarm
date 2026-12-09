@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.EnemyData
   _attackRange: 1.2
   _windUpSeconds: 0.4
-  _damage: 10
+  _damage: 15
   _cooldownSeconds: 1
   _separationRadius: 0.8
   _separationWeight: 4

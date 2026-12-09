@@ -44,6 +44,21 @@ namespace ALS.Feedback
         [SerializeField]
         private int _dustPoolSize = 4;
 
+        [SerializeField]
+        private GameObject _scorchDecalPrefab;
+
+        [SerializeField]
+        private GameObject _frostDecalPrefab;
+
+        [SerializeField]
+        private GameObject _acidPuddlePrefab;
+
+        [SerializeField]
+        private GameObject _ashHuskPrefab;
+
+        [SerializeField]
+        private GameObject _iceShardsPrefab;
+
         public float HitstopScale => _hitstopScale;
 
         public float PlayerHurtHitstop => _playerHurtHitstop;
@@ -69,5 +84,15 @@ namespace ALS.Feedback
         public float BossStepImpulse => _bossStepImpulse;
 
         public int DustPoolSize => _dustPoolSize;
+
+        public GameObject ScorchDecalPrefab => _scorchDecalPrefab;
+
+        public GameObject FrostDecalPrefab => _frostDecalPrefab;
+
+        public GameObject AcidPuddlePrefab => _acidPuddlePrefab;
+
+        public GameObject AshHuskPrefab => _ashHuskPrefab;
+
+        public GameObject IceShardsPrefab => _iceShardsPrefab;
     }
 }

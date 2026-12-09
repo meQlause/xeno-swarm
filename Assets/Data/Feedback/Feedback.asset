@@ -25,3 +25,8 @@ MonoBehaviour:
   _landImpulse: 0.25
   _bossStepImpulse: 0.12
   _dustPoolSize: 4
+  _scorchDecalPrefab: {fileID: 3635958538801183962, guid: d71233dd8d4c5ea4db99aef7d95d67cf, type: 3}
+  _frostDecalPrefab: {fileID: 5405279201334865989, guid: b78273f511d60384b87933757b3c7590, type: 3}
+  _acidPuddlePrefab: {fileID: 2023380111200940136, guid: 3e7955f744a7fc14fa9d4ca4b89e68c9, type: 3}
+  _ashHuskPrefab: {fileID: 4044671907095122066, guid: f0014c40f36a0f14eb4d636b0457ecef, type: 3}
+  _iceShardsPrefab: {fileID: 9039544739561443020, guid: 31dc8b271661ac1448e327ad056c174d, type: 3}

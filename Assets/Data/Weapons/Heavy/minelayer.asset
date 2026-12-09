@@ -15,6 +15,7 @@ MonoBehaviour:
   _id: minelayer
   _title: Mine Layer
   _style: 5
+  _category: 4
   _bolt: {fileID: 11400000, guid: 970e14c292481334492d9256bd828e16, type: 2}
   _fireRate: 1.5
   _magazineSize: 5

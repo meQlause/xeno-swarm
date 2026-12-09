@@ -12,6 +12,8 @@ namespace ALS.Game
 
         public ChapterZone Zone { get; }
 
+        public int Alive { get; set; }
+
         public EncounterRun Run { get; }
     }
 }

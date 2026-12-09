@@ -1,4 +1,5 @@
 using System;
+using ALS.Core;
 using ALS.Enemies;
 using ALS.Map;
 using UnityEngine;
@@ -18,6 +19,9 @@ namespace ALS.Game
         private Transform[] _spawnPoints;
 
         [SerializeField]
+        private StoryEnemyKind[] _enemyKinds;
+
+        [SerializeField]
         private Breakable[] _nests;
 
         [SerializeField]
@@ -25,6 +29,24 @@ namespace ALS.Game
 
         [SerializeField]
         private bool _recentresFlow;
+
+        [SerializeField]
+        private string _title;
+
+        [SerializeField]
+        private string _storyMessage;
+
+        [SerializeField]
+        private string[] _prerequisites = Array.Empty<string>();
+
+        [SerializeField]
+        private string _exitRequirement;
+
+        [SerializeField]
+        private string _exitCheckpoint;
+
+        [SerializeField]
+        private int _bossHealth;
 
         private BoxCollider _area;
         private bool[] _isSealed;
@@ -35,9 +57,17 @@ namespace ALS.Game
 
         public string ZoneId => _id;
 
+        public bool HasEncounter => _encounter != null;
+
         public bool IsExit => _isExit;
 
         public bool RecentresFlow => _recentresFlow;
+        public string Title => _title;
+        public string StoryMessage => _storyMessage;
+        public string ExitRequirement => _exitRequirement;
+        public string ExitCheckpoint => _exitCheckpoint;
+        public int BossHealth => _bossHealth;
+        public Vector3 BossSpawnPosition => _spawnPoints.Length > 0 ? _spawnPoints[0].position : transform.position;
 
         public void Restore(bool isCompleted)
         {
@@ -56,7 +86,7 @@ namespace ALS.Game
             return _encounter;
         }
 
-        public bool TrySpawnPoint(int index, out Vector3 position)
+        public bool TrySpawnPoint(int index, out Vector3 position, out StoryEnemyKind enemy)
         {
             for (var slot = 0; slot < _isSealed.Length; slot++)
             {
@@ -65,14 +95,28 @@ namespace ALS.Game
 
             var open = SpawnSlots.Pick(index, _isSealed);
             position = open < 0 ? default : _spawnPoints[open].position;
+            enemy = _enemyKinds is { Length: > 0 } ? _enemyKinds[index % _enemyKinds.Length] : StoryEnemyKind.Crawler;
             return open >= 0;
         }
 
-        public void Tick(Vector3 playerPosition)
+        public bool CanEnter(StoryProgress progress)
+        {
+            foreach (var prerequisite in _prerequisites)
+            {
+                if (!progress.IsCompleted(prerequisite))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        public void Tick(Vector3 playerPosition, bool available = true)
         {
             var local = transform.InverseTransformPoint(playerPosition) - _area.center;
             var half = _area.size * 0.5f;
-            var isInside = Mathf.Abs(local.x) <= half.x && Mathf.Abs(local.z) <= half.z;
+            var isInside = available && Mathf.Abs(local.x) <= half.x && Mathf.Abs(local.z) <= half.z;
             if (isInside && !_isInside)
             {
                 Entered?.Invoke(this);

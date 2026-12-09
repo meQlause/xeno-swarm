@@ -31,6 +31,7 @@ namespace ALS.Game
             _pistol = pistol;
             _heavy = heavy;
             _view.SwapPressed += OnSwapPressed;
+            _view.ReloadPressed += OnReloadPressed;
             _loadout.ActiveChanged += Refresh;
             _loadout.AmmoChanged += Refresh;
             Refresh();
@@ -39,6 +40,7 @@ namespace ALS.Game
         public void Release()
         {
             _view.SwapPressed -= OnSwapPressed;
+            _view.ReloadPressed -= OnReloadPressed;
             _loadout.ActiveChanged -= Refresh;
             _loadout.AmmoChanged -= Refresh;
         }
@@ -47,6 +49,7 @@ namespace ALS.Game
         {
             UpdateStatus();
             UpdateCharge();
+            UpdateReload();
         }
 
         private void OnSwapPressed()
@@ -54,10 +57,20 @@ namespace ALS.Game
             _loadout.Toggle();
         }
 
+        private void OnReloadPressed()
+        {
+            if (!_loadout.IsHeavyActive)
+            {
+                _pistol.RequestReload();
+            }
+        }
+
         private void Refresh()
         {
             var data = _loadout.IsHeavyActive ? _catalog.Find(_loadout.HeavyId) : null;
             var title = data != null ? data.Title : _catalog.PistolTitle;
+            var category = data != null ? data.Category : _catalog.PistolCategory;
+            _view.SetCategory(WeaponCategoryLabel.Format(category));
             _view.SetWeapon(title, _loadout.HasHeavy);
             _view.SetAmmo(_loadout.ActiveMagazine, _loadout.ActiveReserve, _loadout.ActiveMagazineSize);
             UpdateStatus();
@@ -106,6 +119,12 @@ namespace ALS.Game
             {
                 _view.SetCharge(_heavy.IsChargeShown ? _heavy.ChargeFraction : _heavy.SpinProgress);
             }
+        }
+
+        private void UpdateReload()
+        {
+            var progress = !_loadout.IsHeavyActive && _pistol.IsReloadingNow ? _pistol.ReloadProgress : 0f;
+            _view.SetReloadProgress(progress);
         }
     }
 }

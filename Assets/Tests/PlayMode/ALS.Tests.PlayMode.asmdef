@@ -1,0 +1,12 @@
+{
+    "name": "ALS.Tests.PlayMode",
+    "references": [
+        "ALS.Core",
+        "ALS.Game",
+        "ALS.Player",
+        "ALS.Streaming"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

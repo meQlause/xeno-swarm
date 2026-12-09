@@ -12,9 +12,15 @@ namespace ALS.Enemies
         [Min(0.05f)]
         private float _intervalSeconds = 0.5f;
 
+        [SerializeField]
+        private float[] _schedule;
+
+        [SerializeField]
+        private float _duration;
+
         public EncounterRun CreateRun()
         {
-            return new EncounterRun(_count, _intervalSeconds);
+            return new EncounterRun(_count, _intervalSeconds, _schedule, _duration);
         }
     }
 }

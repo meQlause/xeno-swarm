@@ -20,7 +20,7 @@ namespace ALS.Core
             try
             {
                 var save = JsonUtility.FromJson<StorySave>(json);
-                return save != null && save.ChapterId == chapterId ? save : null;
+                return save != null && (chapterId == null || save.ChapterId == chapterId) ? save : null;
             }
             catch (ArgumentException)
             {

@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79cad55e3653d0442aaaa5021dd35e63, type: 3}
+  m_Name: Layout
+  m_EditorClassIdentifier: ALS.Streaming::ALS.Streaming.ChapterLayout
+  _areas:
+  - _id: A1
+    _sceneName: Ch5_HiveTunnels_A1
+    _bounds:
+      serializedVersion: 2
+      x: -29.9
+      y: -98.5
+      width: 144.8
+      height: 117.2
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP0
+  - _id: A2
+    _sceneName: Ch5_HiveTunnels_A2
+    _bounds:
+      serializedVersion: 2
+      x: 184.4
+      y: -178.9
+      width: 151.4
+      height: 123.7
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A3
+    _sceneName: Ch5_HiveTunnels_A3
+    _bounds:
+      serializedVersion: 2
+      x: 347.9
+      y: -388.7
+      width: 121.1
+      height: 158.2
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP1
+  - _id: A4
+    _sceneName: Ch5_HiveTunnels_A4
+    _bounds:
+      serializedVersion: 2
+      x: 193.8
+      y: -488.5
+      width: 136
+      height: 114.7
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A5
+    _sceneName: Ch5_HiveTunnels_A5
+    _bounds:
+      serializedVersion: 2
+      x: 17.9
+      y: -538.9
+      width: 132.3
+      height: 107.9
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A6
+    _sceneName: Ch5_HiveTunnels_A6
+    _bounds:
+      serializedVersion: 2
+      x: -177.3
+      y: -700.6
+      width: 147.7
+      height: 150.6
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP2
+  - _id: A7
+    _sceneName: Ch5_HiveTunnels_A7
+    _bounds:
+      serializedVersion: 2
+      x: -32.7
+      y: -814.1
+      width: 129.9
+      height: 107.3
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A8
+    _sceneName: Ch5_HiveTunnels_A8
+    _bounds:
+      serializedVersion: 2
+      x: 175.9
+      y: -910.9
+      width: 136.8
+      height: 116.8
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A9
+    _sceneName: Ch5_HiveTunnels_A9
+    _bounds:
+      serializedVersion: 2
+      x: 365.4
+      y: -979.1
+      width: 112.3
+      height: 100.1
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP3
+  - _id: A10
+    _sceneName: Ch5_HiveTunnels_A10
+    _bounds:
+      serializedVersion: 2
+      x: 506.5
+      y: -1049.5
+      width: 116.9
+      height: 99.3
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A11
+    _sceneName: Ch5_HiveTunnels_A11
+    _bounds:
+      serializedVersion: 2
+      x: 650.8
+      y: -1093.5
+      width: 181
+      height: 78.4
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  _behind: 1
+  _ahead: 1
+  _fadeSeconds: 0.4
+  _holdSeconds: 0.3
+  _retryDelaySeconds: 2
+  _maxLoadTries: 3

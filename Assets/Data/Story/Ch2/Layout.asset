@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79cad55e3653d0442aaaa5021dd35e63, type: 3}
+  m_Name: Layout
+  m_EditorClassIdentifier: ALS.Streaming::ALS.Streaming.ChapterLayout
+  _areas:
+  - _id: A1
+    _sceneName: Ch2_WhisperingCanyon_A1
+    _bounds:
+      serializedVersion: 2
+      x: -89.8
+      y: -9.4
+      width: 155.4
+      height: 129.9
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP0
+  - _id: A2
+    _sceneName: Ch2_WhisperingCanyon_A2
+    _bounds:
+      serializedVersion: 2
+      x: -235.4
+      y: 92
+      width: 147.3
+      height: 130.8
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A3
+    _sceneName: Ch2_WhisperingCanyon_A3
+    _bounds:
+      serializedVersion: 2
+      x: -248.4
+      y: 324.3
+      width: 147.4
+      height: 125.9
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP1
+  - _id: A4
+    _sceneName: Ch2_WhisperingCanyon_A4
+    _bounds:
+      serializedVersion: 2
+      x: 59.5
+      y: 384.7
+      width: 140.5
+      height: 128.8
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A5
+    _sceneName: Ch2_WhisperingCanyon_A5
+    _bounds:
+      serializedVersion: 2
+      x: 38.2
+      y: 652.5
+      width: 163.1
+      height: 102.5
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP2
+  - _id: A6
+    _sceneName: Ch2_WhisperingCanyon_A6
+    _bounds:
+      serializedVersion: 2
+      x: -70.5
+      y: 777.3
+      width: 172.6
+      height: 122.8
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A7
+    _sceneName: Ch2_WhisperingCanyon_A7
+    _bounds:
+      serializedVersion: 2
+      x: 58.3
+      y: 1105.9
+      width: 143.1
+      height: 130.6
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A8
+    _sceneName: Ch2_WhisperingCanyon_A8
+    _bounds:
+      serializedVersion: 2
+      x: 65.8
+      y: 1266.4
+      width: 131.6
+      height: 123.1
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP3
+  _behind: 1
+  _ahead: 1
+  _fadeSeconds: 0.4
+  _holdSeconds: 0.3
+  _retryDelaySeconds: 2
+  _maxLoadTries: 3

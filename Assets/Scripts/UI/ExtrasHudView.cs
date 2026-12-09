@@ -8,6 +8,21 @@ namespace ALS.UI
 {
     public class ExtrasHudView : MonoBehaviour
     {
+        private const float BuffLeft = 24f;
+        private const float BuffStartY = -132f;
+        private const float BuffStepY = 32f;
+        private const float BuffWidth = 280f;
+        private const float BuffHeight = 30f;
+        private const float BuffFontSize = 24f;
+        private const float GrenadeSize = 92f;
+        private const float GrenadePosX = -92f;
+        private const float GrenadePosY = 530f;
+        private const float GrenadeLabelSize = 18f;
+        private const float GrenadeCountSize = 28f;
+
+        private static readonly Color _circleColor = new Color(0.05f, 0.08f, 0.11f, 0.92f);
+        private static readonly Color _ringColor = new Color(1f, 0.48f, 0.10f, 1f);
+
         private static readonly Color[] _buffColors =
         {
             new Color(1f, 0.55f, 0.15f, 1f),
@@ -19,6 +34,7 @@ namespace ALS.UI
 
         private readonly TMP_Text[] _buffTexts = new TMP_Text[_buffNames.Length];
         private readonly int[] _shownSeconds = new int[_buffNames.Length];
+        private RadarSprites _sprites;
         private Button _grenade;
         private TMP_Text _grenadeCount;
 
@@ -26,9 +42,8 @@ namespace ALS.UI
 
         public static ExtrasHudView Create(Transform parent)
         {
-            var root = new GameObject("ExtrasHud", typeof(RectTransform));
-            root.transform.SetParent(parent, false);
-            var view = root.AddComponent<ExtrasHudView>();
+            var root = RuntimeUi.Rect("ExtrasHud", parent);
+            var view = root.gameObject.AddComponent<ExtrasHudView>();
             view.Build();
             return view;
         }
@@ -55,20 +70,18 @@ namespace ALS.UI
 
         private void Build()
         {
-            var rect = (RectTransform)transform;
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = Vector2.zero;
-            rect.offsetMax = Vector2.zero;
+            _sprites = RadarSprites.Create();
+            RuntimeUi.Stretch((RectTransform)transform);
             for (var index = 0; index < _buffTexts.Length; index++)
             {
-                _buffTexts[index] = MakeText(
-                    "Buff" + index,
-                    new Vector2(0f, 1f),
-                    new Vector2(160f, -150f - (index * 36f))
-                );
-                _buffTexts[index].color = _buffColors[index];
-                _buffTexts[index].gameObject.SetActive(false);
+                var pos = new Vector2(BuffLeft, BuffStartY - (index * BuffStepY));
+                var text = MakeText("Buff" + index, new Vector2(0f, 1f), pos, new Vector2(BuffWidth, BuffHeight));
+                text.fontSize = BuffFontSize;
+                text.fontStyle = FontStyles.Bold;
+                text.alignment = TextAlignmentOptions.MidlineLeft;
+                text.color = _buffColors[index];
+                text.gameObject.SetActive(false);
+                _buffTexts[index] = text;
             }
 
             BuildGrenadeButton();
@@ -76,36 +89,44 @@ namespace ALS.UI
 
         private void BuildGrenadeButton()
         {
-            var button = new GameObject("GrenadeButton", typeof(RectTransform), typeof(Image), typeof(Button));
-            button.transform.SetParent(transform, false);
+            var button = RuntimeUi.Button("GrenadeButton", transform, _circleColor, "GREN");
             var rect = (RectTransform)button.transform;
-            rect.anchorMin = new Vector2(1f, 0.5f);
-            rect.anchorMax = new Vector2(1f, 0.5f);
-            rect.sizeDelta = new Vector2(110f, 110f);
-            rect.anchoredPosition = new Vector2(-90f, 120f);
-            button.GetComponent<Image>().color = new Color(1f, 0.45f, 0.1f, 0.75f);
-            _grenade = button.GetComponent<Button>();
+            RuntimeUi.Place(rect, new Vector2(1f, 0f), new Vector2(GrenadeSize, GrenadeSize), Vector2.zero);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = new Vector2(GrenadePosX, GrenadePosY);
+            button.GetComponent<Image>().sprite = _sprites.Circle;
+            var title = button.GetComponentInChildren<TMP_Text>();
+            title.fontSize = GrenadeLabelSize;
+            title.color = UiPalette.Normal;
+            var ring = RuntimeUi.Panel("Ring", button.transform, _ringColor);
+            ring.sprite = _sprites.OuterRing;
+            RuntimeUi.Stretch(ring.rectTransform);
+            _grenade = button;
             _grenade.onClick.AddListener(() => GrenadePressed?.Invoke());
-            _grenadeCount = MakeText("Count", new Vector2(0.5f, 0.5f), Vector2.zero);
-            _grenadeCount.transform.SetParent(button.transform, false);
-            _grenadeCount.alignment = TextAlignmentOptions.Center;
-            _grenadeCount.fontSize = 48f;
-            button.SetActive(false);
+            BuildGrenadeCount(button.transform);
+            button.gameObject.SetActive(false);
         }
 
-        private TMP_Text MakeText(string label, Vector2 anchor, Vector2 position)
+        private void BuildGrenadeCount(Transform parent)
         {
-            var holder = new GameObject(label, typeof(RectTransform));
-            holder.transform.SetParent(transform, false);
-            var rect = (RectTransform)holder.transform;
-            rect.anchorMin = anchor;
-            rect.anchorMax = anchor;
-            rect.anchoredPosition = position;
-            rect.sizeDelta = new Vector2(300f, 40f);
-            var text = holder.AddComponent<TextMeshProUGUI>();
-            text.fontSize = 28f;
-            text.raycastTarget = false;
+            _grenadeCount = MakeText("Count", new Vector2(1f, 0f), new Vector2(6f, -6f), new Vector2(44f, 36f));
+            _grenadeCount.transform.SetParent(parent, false);
+            _grenadeCount.alignment = TextAlignmentOptions.MidlineRight;
+            _grenadeCount.fontStyle = FontStyles.Bold;
+            _grenadeCount.fontSize = GrenadeCountSize;
+            _grenadeCount.color = UiPalette.Crit;
+        }
+
+        private TMP_Text MakeText(string label, Vector2 anchor, Vector2 position, Vector2 size)
+        {
+            var text = RuntimeUi.Label(label, transform, string.Empty, BuffFontSize);
+            RuntimeUi.Place(text.rectTransform, anchor, size, position);
             return text;
+        }
+
+        private void OnDestroy()
+        {
+            _sprites?.Dispose();
         }
     }
 }

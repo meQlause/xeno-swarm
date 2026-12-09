@@ -17,7 +17,7 @@ namespace ALS.Game
             var view = MainMenuView.Create(transform);
             var key = _data != null ? _data.BestWaveKey : DefaultBestWaveKey;
             view.SetBestWave(GameModeRules.BestWaveLabel(PlayerPrefs.GetInt(key, 0)));
-            view.SinglePlayerPressed += () => SceneManager.LoadScene(GameModeRules.SceneFor(GameModeKind.SinglePlayer));
+            view.SinglePlayerPressed += StoryCampaign.Continue;
             view.WavePressed += () => SceneManager.LoadScene(GameModeRules.SceneFor(GameModeKind.Wave));
             view.QuitPressed += Application.Quit;
         }

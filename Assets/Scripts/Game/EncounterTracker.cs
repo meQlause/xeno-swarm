@@ -7,6 +7,8 @@ namespace ALS.Game
     public sealed class EncounterTracker
     {
         private readonly List<ActiveEncounter> _active = new List<ActiveEncounter>();
+        private readonly Dictionary<CrawlerController, ActiveEncounter> _owners =
+            new Dictionary<CrawlerController, ActiveEncounter>();
         private readonly BurrowSpawner _spawner;
         private readonly Action<ChapterZone> _completed;
 
@@ -14,6 +16,7 @@ namespace ALS.Game
         {
             _spawner = spawner;
             _completed = completed;
+            _spawner.CrawlerDefeated += OnDefeated;
         }
 
         public void Begin(ChapterZone zone)
@@ -28,6 +31,7 @@ namespace ALS.Game
         public void Clear()
         {
             _active.Clear();
+            _owners.Clear();
         }
 
         public void Tick(float deltaTime)
@@ -35,8 +39,8 @@ namespace ALS.Game
             for (var index = _active.Count - 1; index >= 0; index--)
             {
                 var encounter = _active[index];
-                SpawnDue(encounter, encounter.Run.Advance(deltaTime));
-                if (encounter.Run.IsCleared(_spawner.AliveCount))
+                SpawnDue(encounter, encounter.Run.Advance(deltaTime, _spawner.SpawnCapacity));
+                if (encounter.Run.IsCleared(encounter.Alive))
                 {
                     _completed(encounter.Zone);
                     _active.RemoveAt(index);
@@ -49,10 +53,20 @@ namespace ALS.Game
             var first = encounter.Run.Spawned - due;
             for (var offset = 0; offset < due; offset++)
             {
-                if (encounter.Zone.TrySpawnPoint(first + offset, out var point))
+                if (encounter.Zone.TrySpawnPoint(first + offset, out var point, out var kind))
                 {
-                    _spawner.SpawnAt(point);
+                    var crawler = _spawner.SpawnTrackedAt(point, kind);
+                    _owners.Add(crawler, encounter);
+                    encounter.Alive++;
                 }
+            }
+        }
+
+        private void OnDefeated(CrawlerController crawler)
+        {
+            if (_owners.Remove(crawler, out var encounter))
+            {
+                encounter.Alive--;
             }
         }
     }

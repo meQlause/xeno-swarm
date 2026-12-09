@@ -29,11 +29,7 @@ namespace ALS.Editor
         {
             HeavyArtBuilder.BuildAll();
             var drop = BuildPickup("HeavyPickup", string.Empty);
-            foreach (var spec in HeavySpecsExtra.Combined())
-            {
-                BuildPickup("Pickup_" + spec.WeaponId, spec.WeaponId);
-            }
-
+            BuildPickup("Pickup_rifle", "rifle");
             return drop;
         }
 

@@ -29,13 +29,21 @@ namespace ALS.Enemies
         [SerializeField]
         private ParticleSystem _acidHitPrefab;
 
+        [SerializeField]
+        private GameObject _storyModel;
+
+        [SerializeField]
+        private RuntimeAnimatorController _storyAnimator;
+
         private WaveContext _waves;
         private BurrowSpawner _burrows;
         private BossContext _context;
         private ISpawner _spawner;
         private BossController _boss;
         private BossEffects _effects;
+        private AcidSpitter _chapterAcid;
         private Vector3[] _ring;
+        private bool _isStoryBoss;
 
         public event Action<string> Spawned;
 
@@ -65,6 +73,38 @@ namespace ALS.Enemies
             burrows.BossEmerged += Emerge;
         }
 
+        public void StartStoryBoss(Vector3 position, string title, int health)
+        {
+            _isStoryBoss = true;
+            Activate(position, title, health);
+        }
+
+        public void FireChapterAcid(Vector3 origin, Vector3 heading)
+        {
+            _chapterAcid ??= new AcidSpitter(BossSpitData.ForSpitter(), _context, _bossPrefab.Projectile, _spawner);
+            _chapterAcid.Fire(origin, heading);
+        }
+
+        public void ResetStoryBoss()
+        {
+            if (_isStoryBoss && _boss != null)
+            {
+                _boss.gameObject.SetActive(false);
+            }
+        }
+
+        public bool TryGetActivePosition(out Vector3 position)
+        {
+            if (_boss != null && _boss.IsAlive)
+            {
+                position = _boss.transform.position;
+                return true;
+            }
+
+            position = default;
+            return false;
+        }
+
         private void Update()
         {
             _effects.Recycle();
@@ -77,18 +117,29 @@ namespace ALS.Enemies
 
         private void Emerge(Vector3 position)
         {
+            _isStoryBoss = false;
+            Activate(position, _data.DisplayName, Mathf.RoundToInt(_waves.Rules.BossHp(_waves.Director.Wave)));
+        }
+
+        private void Activate(Vector3 position, string title, int health)
+        {
             if (_boss == null)
             {
                 _boss = CreateBoss();
             }
 
-            _boss.Activate(position, Mathf.RoundToInt(_waves.Rules.BossHp(_waves.Director.Wave)));
-            Spawned?.Invoke(_data.DisplayName);
+            _boss.Activate(position, health);
+            Spawned?.Invoke(title);
         }
 
         private BossController CreateBoss()
         {
             var boss = _spawner.Spawn(_bossPrefab);
+            if (_isStoryBoss && _storyModel != null)
+            {
+                boss.SetStoryAppearance(_spawner.Spawn(_storyModel), _storyAnimator);
+            }
+
             boss.Initialize(_data, _context, _flow.BossLayer, _spawner);
             boss.Summoned += SummonCrawlers;
             boss.Damaged += RaiseDamaged;
@@ -101,7 +152,11 @@ namespace ALS.Enemies
 
         private void SummonCrawlers(Vector3 center)
         {
-            _waves.Director.AddEnemies(_ring.Length);
+            if (!_isStoryBoss)
+            {
+                _waves.Director.AddEnemies(_ring.Length);
+            }
+
             SpawnRing.Fill(_ring, center, _data.SummonRadius);
             for (var index = 0; index < _ring.Length; index++)
             {
@@ -126,7 +181,11 @@ namespace ALS.Enemies
 
         private void OnDied(Vector3 position)
         {
-            _waves.Director.NotifyKilled();
+            if (!_isStoryBoss)
+            {
+                _waves.Director.NotifyKilled();
+            }
+
             Died?.Invoke(position, _data.OrbCount);
         }
     }

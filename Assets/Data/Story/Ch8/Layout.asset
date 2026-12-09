@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79cad55e3653d0442aaaa5021dd35e63, type: 3}
+  m_Name: Layout
+  m_EditorClassIdentifier: ALS.Streaming::ALS.Streaming.ChapterLayout
+  _areas:
+  - _id: A7
+    _sceneName: Ch8_LastLight_A7
+    _bounds:
+      serializedVersion: 2
+      x: -263.5
+      y: -132
+      width: 125.6
+      height: 151.9
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP1
+  - _id: A6
+    _sceneName: Ch8_LastLight_A6
+    _bounds:
+      serializedVersion: 2
+      x: -312.4
+      y: -443.9
+      width: 144.7
+      height: 125.4
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP2
+  - _id: M1
+    _sceneName: Ch8_LastLight_M1
+    _bounds:
+      serializedVersion: 2
+      x: -98.6
+      y: -426.9
+      width: 165.1
+      height: 163.6
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A2
+    _sceneName: Ch8_LastLight_A2
+    _bounds:
+      serializedVersion: 2
+      x: 133
+      y: -109.5
+      width: 148.3
+      height: 99.8
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  - _id: A1
+    _sceneName: Ch8_LastLight_A1
+    _bounds:
+      serializedVersion: 2
+      x: -87.6
+      y: -79.4
+      width: 172.9
+      height: 155.1
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP3
+  - _id: C1
+    _sceneName: Ch8_LastLight_C1
+    _bounds:
+      serializedVersion: 2
+      x: 403.3
+      y: -65.2
+      width: 133.6
+      height: 131.7
+    _vegetation: {fileID: 0}
+    _checkpointIds:
+    - CP4
+  - _id: C2
+    _sceneName: Ch8_LastLight_C2
+    _bounds:
+      serializedVersion: 2
+      x: 427.2
+      y: -38.9
+      width: 84.1
+      height: 77.5
+    _vegetation: {fileID: 0}
+    _checkpointIds: []
+  _behind: 1
+  _ahead: 1
+  _fadeSeconds: 0.4
+  _holdSeconds: 0.3
+  _retryDelaySeconds: 2
+  _maxLoadTries: 3
