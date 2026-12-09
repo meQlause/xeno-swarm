@@ -2,6 +2,7 @@ using System.IO;
 using ALS.Feedback;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace ALS.Editor
 {
@@ -10,6 +11,7 @@ namespace ALS.Editor
         private const string SourceFolder = "Assets/Models/Weapons_v2/DeathVariants/";
         private const string OutputFolder = "Assets/Prefabs/VFX/DeathVariants/";
         private const string FeedbackAssetPath = "Assets/Data/Feedback/Feedback.asset";
+        private const string DecalShaderName = "Universal Render Pipeline/Unlit";
 
         private static readonly string[] _variantNames =
         {
@@ -67,8 +69,93 @@ namespace ALS.Editor
 
             var instance = Object.Instantiate(source);
             instance.name = variantName;
+            StripComponents<Collider>(instance);
+            StripComponents<Camera>(instance);
+            StripComponents<Light>(instance);
+            ApplyDecalMaterial(instance, variantName);
             PrefabUtility.SaveAsPrefabAsset(instance, OutputFolder + variantName + ".prefab");
             Object.DestroyImmediate(instance);
+        }
+
+        private static void StripComponents<TComponent>(GameObject root)
+            where TComponent : Component
+        {
+            var components = root.GetComponentsInChildren<TComponent>(true);
+            for (var index = 0; index < components.Length; index++)
+            {
+                Object.DestroyImmediate(components[index]);
+            }
+        }
+
+        private static void ApplyDecalMaterial(GameObject root, string variantName)
+        {
+            var textureName = DecalTextureName(variantName);
+            if (textureName == null)
+            {
+                return;
+            }
+
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(SourceFolder + textureName);
+            if (texture == null)
+            {
+                return;
+            }
+
+            var material = EnsureDecalMaterial(variantName, texture);
+            var renderers = root.GetComponentsInChildren<MeshRenderer>(true);
+            for (var index = 0; index < renderers.Length; index++)
+            {
+                renderers[index].sharedMaterial = material;
+                renderers[index].shadowCastingMode = ShadowCastingMode.Off;
+            }
+        }
+
+        private static string DecalTextureName(string variantName)
+        {
+            return variantName switch
+            {
+                "ScorchDecal" => "Scorch.png",
+                "FrostDecal" => "Frost.png",
+                _ => null,
+            };
+        }
+
+        private static Material EnsureDecalMaterial(string variantName, Texture2D texture)
+        {
+            var path = OutputFolder + variantName + ".mat";
+            var shader = Shader.Find(DecalShaderName);
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(shader);
+                AssetDatabase.CreateAsset(material, path);
+            }
+            else if (material.shader != shader)
+            {
+                material.shader = shader;
+            }
+
+            ConfigureTransparentMaterial(material, texture);
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        private static void ConfigureTransparentMaterial(Material material, Texture2D texture)
+        {
+            material.SetTexture("_BaseMap", texture);
+            material.SetColor("_BaseColor", Color.white);
+            material.SetFloat("_Surface", 1f);
+            material.SetFloat("_Blend", 0f);
+            material.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+            material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+            material.SetFloat("_SrcBlendAlpha", (float)BlendMode.One);
+            material.SetFloat("_DstBlendAlpha", (float)BlendMode.OneMinusSrcAlpha);
+            material.SetFloat("_ZWrite", 0f);
+            material.SetFloat("_Cull", (float)CullMode.Off);
+            material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            material.SetOverrideTag("RenderType", "Transparent");
+            material.SetShaderPassEnabled("ShadowCaster", false);
+            material.renderQueue = (int)RenderQueue.Transparent;
         }
     }
 }

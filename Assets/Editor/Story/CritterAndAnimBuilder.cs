@@ -73,6 +73,7 @@ namespace ALS.Editor
                 ControllerFolder + "Critter_Scavenger.controller"
             );
             var root = model != null ? Object.Instantiate(model) : new GameObject("ScavengerCritter");
+            StripCamerasAndLights(root);
             root.name = "ScavengerCritter";
             root.layer = LayerMask.NameToLayer("Enemy");
             var collider = root.AddComponent<SphereCollider>();
@@ -93,6 +94,7 @@ namespace ALS.Editor
                 ControllerFolder + "Critter_FlockFlyer.controller"
             );
             var member = model != null ? Object.Instantiate(model) : new GameObject("FlockFlyerMember");
+            StripCamerasAndLights(member);
             member.name = "FlockFlyerMember";
             AttachAnimator(member, controller);
             var memberPrefab = PrefabUtility.SaveAsPrefabAsset(member, PrefabFolder + "FlockFlyerMember.prefab");
@@ -103,6 +105,19 @@ namespace ALS.Editor
             WireObject(group, "_memberPrefab", memberPrefab);
             PrefabUtility.SaveAsPrefabAsset(groupRoot, PrefabFolder + "FlockFlyer.prefab");
             Object.DestroyImmediate(groupRoot);
+        }
+
+        private static void StripCamerasAndLights(GameObject root)
+        {
+            foreach (var camera in root.GetComponentsInChildren<Camera>(true))
+            {
+                Object.DestroyImmediate(camera.gameObject);
+            }
+
+            foreach (var light in root.GetComponentsInChildren<Light>(true))
+            {
+                Object.DestroyImmediate(light.gameObject);
+            }
         }
 
         private static CritterAnimDriver AttachAnimator(GameObject root, AnimatorController controller)

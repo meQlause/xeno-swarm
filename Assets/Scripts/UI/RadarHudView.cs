@@ -7,7 +7,7 @@ namespace ALS.UI
     public class RadarHudView : MonoBehaviour
     {
         private const float Diameter = 112f;
-        private const float CenterX = -78f;
+        private const float CenterX = -102f;
         private const float CenterY = -182f;
         private const float PlayerSize = 20f;
         private const float DotSize = 14f;

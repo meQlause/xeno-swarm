@@ -21,6 +21,14 @@ namespace ALS.Tests.EditMode
             Assert.AreEqual("AcidPuddle", data.AcidPuddlePrefab.name);
             Assert.AreEqual("AshHusk", data.AshHuskPrefab.name);
             Assert.AreEqual("IceShards", data.IceShardsPrefab.name);
+            Assert.GreaterOrEqual(
+                data.ScorchDecalPrefab.GetComponentInChildren<Renderer>().sharedMaterial.renderQueue,
+                3000
+            );
+            Assert.GreaterOrEqual(
+                data.FrostDecalPrefab.GetComponentInChildren<Renderer>().sharedMaterial.renderQueue,
+                3000
+            );
         }
 
         [Test]
@@ -110,6 +118,24 @@ namespace ALS.Tests.EditMode
             {
                 Object.DestroyImmediate(vfxHost);
                 Object.DestroyImmediate(shakerHost);
+            }
+        }
+
+        [Test]
+        public void SurfaceDecalPoolClampsLargeRadiusScale()
+        {
+            var host = new GameObject("SurfaceDecalClampHost");
+            try
+            {
+                var pool = host.AddComponent<SurfaceDecalPool>();
+                pool.Spawn(DamageKind.Fire, Vector3.zero, 10f);
+                var decal = host.transform.GetChild(0);
+                Assert.LessOrEqual(decal.localScale.x, 3.2f);
+                Assert.LessOrEqual(decal.localScale.z, 3.2f);
+            }
+            finally
+            {
+                Object.DestroyImmediate(host);
             }
         }
     }

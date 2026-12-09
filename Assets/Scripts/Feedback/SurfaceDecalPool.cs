@@ -8,14 +8,15 @@ namespace ALS.Feedback
     public class SurfaceDecalPool : MonoBehaviour
     {
         private const int MaxActive = 24;
-        private const float FadeSeconds = 20f;
-        private const float FadeStartRatio = 0.8f;
+        private const float FadeSeconds = 6f;
+        private const float FadeStartRatio = 0.5f;
         private const float GroundOffset = 0.03f;
         private const float InitialAlpha = 0.85f;
         private const float FullAngle = 360f;
         private const float FlatRotation = 90f;
         private const float MinScale = 0.5f;
-        private const float DiameterMultiplier = 2f;
+        private const float MaxScale = 3.2f;
+        private const float RadiusToScale = 1.2f;
 
         private readonly List<DecalSlot> _active = new List<DecalSlot>(MaxActive);
 
@@ -68,7 +69,7 @@ namespace ALS.Feedback
 
         private static void ConfigureSlot(DecalSlot slot, DamageKind kind, Vector3 position, float radius)
         {
-            var scale = Mathf.Max(MinScale, radius * DiameterMultiplier);
+            var scale = Mathf.Clamp(radius * RadiusToScale, MinScale, MaxScale);
             slot.BaseScale = new Vector3(scale, 1f, scale);
             slot.Root.transform.SetPositionAndRotation(
                 new Vector3(position.x, position.y + GroundOffset, position.z),

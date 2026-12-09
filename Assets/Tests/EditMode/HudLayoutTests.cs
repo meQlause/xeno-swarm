@@ -21,14 +21,7 @@ namespace ALS.Tests.EditMode
         [TearDown]
         public void TearDown()
         {
-            foreach (var item in _created)
-            {
-                if (item != null)
-                {
-                    Object.DestroyImmediate(item);
-                }
-            }
-
+            _created.ForEach(Object.DestroyImmediate);
             _created.Clear();
         }
 
@@ -43,13 +36,14 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
-        public void JoysticksUseCornerAnchors()
+        public void JoysticksUseCenterAnchors()
         {
             var root = Load(JoysticksPrefabPath).transform;
-            Assert.AreEqual(Vector2.zero, ((RectTransform)root.Find("MoveBase")).anchorMin);
-            Assert.AreEqual(Vector2.zero, ((RectTransform)root.Find("MoveKnob")).anchorMin);
-            Assert.AreEqual(new Vector2(1f, 0f), ((RectTransform)root.Find("AimBase")).anchorMin);
-            Assert.AreEqual(new Vector2(1f, 0f), ((RectTransform)root.Find("AimKnob")).anchorMin);
+            var center = new Vector2(0.5f, 0.5f);
+            Assert.AreEqual(center, ((RectTransform)root.Find("MoveBase")).anchorMin);
+            Assert.AreEqual(center, ((RectTransform)root.Find("MoveKnob")).anchorMin);
+            Assert.AreEqual(center, ((RectTransform)root.Find("AimBase")).anchorMin);
+            Assert.AreEqual(center, ((RectTransform)root.Find("AimKnob")).anchorMin);
         }
 
         [Test]
@@ -61,19 +55,19 @@ namespace ALS.Tests.EditMode
             var root = CreateRoot();
             var weapon = StoryWeaponHudView.Create(root);
             var extras = ExtrasHudView.Create(root);
-            var safeArea = new Rect(120f, 40f, 2160f, 1020f);
-            var rects = new[]
+            var targets = new[]
             {
-                RectInRoot((RectTransform)joy.Find("AimBase"), safeArea),
-                RectInRoot((RectTransform)hud.Find("SafeArea/DodgeButton"), safeArea),
-                RectInRoot((RectTransform)hud.Find("SafeArea/JumpButton"), safeArea),
-                RectInRoot((RectTransform)story.Find("Hud/Active"), safeArea),
-                RectInRoot((RectTransform)story.Find("Hud/Medkit"), safeArea),
-                RectInRoot((RectTransform)story.Find("Hud/MeleeButton"), safeArea),
-                RectInRoot((RectTransform)extras.transform.Find("GrenadeButton"), safeArea),
-                RectInRoot((RectTransform)weapon.transform, safeArea),
+                (RectTransform)joy.Find("AimBase"),
+                (RectTransform)hud.Find("SafeArea/DodgeButton"),
+                (RectTransform)hud.Find("SafeArea/JumpButton"),
+                (RectTransform)story.Find("Hud/Active"),
+                (RectTransform)story.Find("Hud/Medkit"),
+                (RectTransform)story.Find("Hud/MeleeButton"),
+                (RectTransform)extras.transform.Find("GrenadeButton"),
+                (RectTransform)weapon.transform,
             };
-            AssertAllDisjoint(rects, safeArea);
+            AssertBottomRightClear(new Rect(0f, 0f, 1920f, 1080f), targets);
+            AssertBottomRightClear(new Rect(120f, 40f, 2160f, 1020f), targets);
         }
 
         [Test]
@@ -99,8 +93,7 @@ namespace ALS.Tests.EditMode
         [Test]
         public void StoryWeaponHudViewUpdatesCategoryReloadProgressAndEvents()
         {
-            var root = CreateRoot();
-            var view = StoryWeaponHudView.Create(root);
+            var view = StoryWeaponHudView.Create(CreateRoot());
             var category = view.transform.Find("Border/Card/Category").GetComponent<TMP_Text>();
             var reloadRoot = view.transform.Find("Border/Card/Reload").gameObject;
             var reloadFill = reloadRoot.transform.Find("Fill").GetComponent<Image>();
@@ -130,8 +123,7 @@ namespace ALS.Tests.EditMode
         [Test]
         public void StoryHudViewMeleeButtonTriggersEventAndUpdatesRing()
         {
-            var storyPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(StoryUiPrefabPath);
-            var instance = Object.Instantiate(storyPrefab);
+            var instance = Object.Instantiate(Load(StoryUiPrefabPath));
             _created.Add(instance);
             var hud = instance.GetComponentInChildren<StoryHudView>(true);
             typeof(StoryHudView).GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(hud, null);
@@ -148,19 +140,30 @@ namespace ALS.Tests.EditMode
 
         private static GameObject Load(string path) => AssetDatabase.LoadAssetAtPath<GameObject>(path);
 
+        private static void AssertBottomRightClear(Rect safeArea, RectTransform[] targets)
+        {
+            var rects = new Rect[targets.Length];
+            for (var index = 0; index < targets.Length; index++)
+            {
+                rects[index] = RectInRoot(targets[index], safeArea);
+            }
+
+            AssertAllDisjoint(rects, safeArea);
+        }
+
         private static void AssertTopRightClear(
             Rect safeArea,
-            RectTransform pauseRect,
-            RectTransform countersRect,
+            RectTransform pause,
+            RectTransform counters,
             RadarHudView radar
         )
         {
-            var pause = RectInRoot(pauseRect, safeArea);
-            var counters = RectInRoot(countersRect, safeArea);
+            var pauseRect = RectInRoot(pause, safeArea);
+            var countersRect = RectInRoot(counters, safeArea);
             var radarBounds = RectInRoot((RectTransform)radar.transform, safeArea);
             var distance = RectInRoot((RectTransform)radar.transform.Find("Distance"), radarBounds);
-            AssertAllDisjoint(new[] { pause, counters, radarBounds }, safeArea);
-            AssertAllDisjoint(new[] { pause, counters, distance }, safeArea);
+            AssertAllDisjoint(new[] { pauseRect, countersRect, radarBounds }, safeArea);
+            AssertAllDisjoint(new[] { pauseRect, countersRect, distance }, safeArea);
         }
 
         private static void AssertAllDisjoint(Rect[] rects, Rect bounds)

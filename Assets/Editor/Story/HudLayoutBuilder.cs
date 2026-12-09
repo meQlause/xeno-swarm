@@ -14,17 +14,19 @@ namespace ALS.Editor
         private const string JoysticksPrefabPath = "Assets/UI/Prefabs/Joysticks.prefab";
         private const string StoryUiPrefabPath = StoryUiBuilder.Folder + "/StoryUi.prefab";
         private static readonly Color _ringColor = new Color(1f, 0.478f, 0.102f, 1f);
-        private static readonly Vector2 _moveStickPos = new Vector2(220f, 210f);
-        private static readonly Vector2 _aimStickPos = new Vector2(-220f, 210f);
-        private static readonly Vector2 _dodgePos = new Vector2(-110f, 415f);
+        private static readonly Vector2 _pausePos = new Vector2(-100f, -65f);
+        private static readonly Vector2 _countersPos = new Vector2(-160f, -37f);
+        private static readonly Vector2 _moveStickPos = new Vector2(-740f, -328f);
+        private static readonly Vector2 _aimStickPos = new Vector2(745f, -328f);
+        private static readonly Vector2 _dodgePos = new Vector2(-130f, 415f);
         private static readonly Vector2 _dodgeSize = new Vector2(104f, 104f);
-        private static readonly Vector2 _meleePos = new Vector2(-245f, 425f);
+        private static readonly Vector2 _meleePos = new Vector2(-260f, 425f);
         private static readonly Vector2 _meleeSize = new Vector2(104f, 104f);
         private static readonly Vector2 _jumpPos = new Vector2(-395f, 385f);
         private static readonly Vector2 _jumpSize = new Vector2(100f, 100f);
-        private static readonly Vector2 _activePos = new Vector2(-435f, 240f);
+        private static readonly Vector2 _activePos = new Vector2(-505f, 270f);
         private static readonly Vector2 _activeSize = new Vector2(96f, 96f);
-        private static readonly Vector2 _medkitPos = new Vector2(-495f, 130f);
+        private static readonly Vector2 _medkitPos = new Vector2(-510f, 165f);
         private static readonly Vector2 _medkitSize = new Vector2(92f, 92f);
 
         [MenuItem("ALS/UI/Apply Clean HUD Layout")]
@@ -73,7 +75,7 @@ namespace ALS.Editor
 
         public static void ApplyCounters(RectTransform counters)
         {
-            UiFactory.Place(counters, Vector2.one, new Vector2(280f, 56f), new Vector2(-126f, -37f));
+            UiFactory.Place(counters, Vector2.one, new Vector2(280f, 56f), _countersPos);
             UpdateCounter(counters.Find("Scrap"), -68f);
             UpdateCounter(counters.Find("Ember"), 68f);
         }
@@ -81,16 +83,18 @@ namespace ALS.Editor
         private static void ApplyJoysticks()
         {
             var root = PrefabUtility.LoadPrefabContents(JoysticksPrefabPath);
-            PlaceCorner((RectTransform)root.transform.Find("MoveBase"), Vector2.zero, _moveStickPos);
-            PlaceCorner((RectTransform)root.transform.Find("MoveKnob"), Vector2.zero, _moveStickPos);
-            PlaceCorner((RectTransform)root.transform.Find("AimBase"), new Vector2(1f, 0f), _aimStickPos);
-            PlaceCorner((RectTransform)root.transform.Find("AimKnob"), new Vector2(1f, 0f), _aimStickPos);
+            var center = new Vector2(0.5f, 0.5f);
+            PlaceCorner((RectTransform)root.transform.Find("MoveBase"), center, _moveStickPos);
+            PlaceCorner((RectTransform)root.transform.Find("MoveKnob"), center, _moveStickPos);
+            PlaceCorner((RectTransform)root.transform.Find("AimBase"), center, _aimStickPos);
+            PlaceCorner((RectTransform)root.transform.Find("AimKnob"), center, _aimStickPos);
             SavePrefab(root, JoysticksPrefabPath);
         }
 
         private static void ApplyMainHud()
         {
             var root = PrefabUtility.LoadPrefabContents(HudPrefabPath);
+            PlaceCorner((RectTransform)root.transform.Find("SafeArea/PauseButton"), Vector2.one, _pausePos);
             ResizeActionButton(root.transform.Find("SafeArea/DodgeButton"), _dodgePos, _dodgeSize, 56f);
             ResizeActionButton(root.transform.Find("SafeArea/JumpButton"), _jumpPos, _jumpSize, 54f);
             SavePrefab(root, HudPrefabPath);
@@ -167,12 +171,8 @@ namespace ALS.Editor
 
             var label = target.GetComponent<TMP_Text>();
             label.fontSize = 30f;
-            UiFactory.Place(
-                label.rectTransform,
-                new Vector2(0.5f, 0.5f),
-                new Vector2(128f, 48f),
-                new Vector2(offset, 0f)
-            );
+            var center = new Vector2(0.5f, 0.5f);
+            UiFactory.Place(label.rectTransform, center, new Vector2(128f, 48f), new Vector2(offset, 0f));
         }
 
         private static void PlaceCorner(RectTransform rect, Vector2 anchor, Vector2 position)

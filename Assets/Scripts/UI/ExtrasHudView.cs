@@ -15,7 +15,7 @@ namespace ALS.UI
         private const float BuffHeight = 30f;
         private const float BuffFontSize = 24f;
         private const float GrenadeSize = 92f;
-        private const float GrenadePosX = -92f;
+        private const float GrenadePosX = -116f;
         private const float GrenadePosY = 530f;
         private const float GrenadeLabelSize = 18f;
         private const float GrenadeCountSize = 28f;

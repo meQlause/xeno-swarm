@@ -9,7 +9,7 @@ namespace ALS.Editor
     {
         private const string IconFolder = "Assets/UI/Sprites/HUD/";
         private static readonly Vector2 _size = new Vector2(96f, 96f);
-        private static readonly Vector2 _position = new Vector2(-435f, 240f);
+        private static readonly Vector2 _position = new Vector2(-505f, 270f);
 
         public static void Add(StoryHudView hud)
         {

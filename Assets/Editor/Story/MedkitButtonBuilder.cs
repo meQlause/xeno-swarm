@@ -10,7 +10,7 @@ namespace ALS.Editor
     {
         private const string IconPath = "Assets/UI/Sprites/HUD/UI_Icon_Heart.png";
         private static readonly Vector2 _size = new Vector2(92f, 92f);
-        private static readonly Vector2 _position = new Vector2(-495f, 130f);
+        private static readonly Vector2 _position = new Vector2(-510f, 165f);
 
         public static void Add(StoryHudView hud)
         {

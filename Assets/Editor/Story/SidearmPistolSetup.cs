@@ -11,20 +11,21 @@ namespace ALS.Editor
     public static class SidearmPistolSetup
     {
         private const string WeaponsFolder = "Assets/Data/Weapons";
+        private const string SceneFolder = "Assets/Scenes/Story/";
         private const string BlasterPath = WeaponsFolder + "/PlasmaBlaster.asset";
         private const string SidearmPath = WeaponsFolder + "/SidearmPistol.asset";
         private const string VisualName = "SidearmPistol";
 
         private static readonly string[] _storyScenes =
         {
-            "Assets/Scenes/Story/Ch1_Wreck.unity",
-            "Assets/Scenes/Story/Ch2_WhisperingCanyon.unity",
-            "Assets/Scenes/Story/Ch3_SporeMarsh.unity",
-            "Assets/Scenes/Story/Ch4_GlassDesert.unity",
-            "Assets/Scenes/Story/Ch5_HiveTunnels.unity",
-            "Assets/Scenes/Story/Ch6_IceOutpost.unity",
-            "Assets/Scenes/Story/Ch7_SunkenLab.unity",
-            "Assets/Scenes/Story/Ch8_LastLight.unity",
+            "Ch1_Wreck",
+            "Ch2_WhisperingCanyon",
+            "Ch3_SporeMarsh",
+            "Ch4_GlassDesert",
+            "Ch5_HiveTunnels",
+            "Ch6_IceOutpost",
+            "Ch7_SunkenLab",
+            "Ch8_LastLight",
         };
 
         [MenuItem("ALS/Story/Setup Sidearm Pistol & Categories")]
@@ -34,9 +35,9 @@ namespace ALS.Editor
             BuildSidearmData();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            foreach (var scenePath in _storyScenes)
+            foreach (var sceneName in _storyScenes)
             {
-                UpdateScene(scenePath);
+                UpdateScene(SceneFolder + sceneName + ".unity");
             }
 
             AssetDatabase.SaveAssets();
@@ -63,7 +64,7 @@ namespace ALS.Editor
             EditorUtility.SetDirty(catalog);
         }
 
-        private static WeaponData BuildSidearmData()
+        private static void BuildSidearmData()
         {
             var blaster =
                 AssetDatabase.LoadAssetAtPath<WeaponData>(BlasterPath)
@@ -82,7 +83,6 @@ namespace ALS.Editor
             sidearm.name = VisualName;
             WeaponDataBuilder.Apply(sidearm, SidearmValues());
             EditorUtility.SetDirty(sidearm);
-            return sidearm;
         }
 
         private static (string, float)[] SidearmValues() =>
@@ -109,14 +109,14 @@ namespace ALS.Editor
             mountSerialized.FindProperty("_data").objectReferenceValue = sidearm;
             mountSerialized.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(mount);
-            ReplacePistolVisual(models, pistol);
+            ReplacePistolVisual(models, pistol, mount.transform);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, scenePath);
         }
 
-        private static void ReplacePistolVisual(HeavyModels models, GameObject pistolPrefab)
+        private static void ReplacePistolVisual(HeavyModels models, GameObject pistolPrefab, Transform mountTransform)
         {
-            var visual = EnsurePistolVisual(models.transform, pistolPrefab);
+            var visual = EnsurePistolVisual(models.transform, pistolPrefab, mountTransform);
             var serialized = new SerializedObject(models);
             var parts = serialized.FindProperty("_pistolParts");
             DeactivateOldParts(parts, visual);
@@ -127,7 +127,11 @@ namespace ALS.Editor
             EditorUtility.SetDirty(models);
         }
 
-        private static GameObject EnsurePistolVisual(Transform parent, GameObject pistolPrefab)
+        private static GameObject EnsurePistolVisual(
+            Transform parent,
+            GameObject pistolPrefab,
+            Transform mountTransform
+        )
         {
             for (var index = parent.childCount - 1; index >= 0; index--)
             {
@@ -140,25 +144,11 @@ namespace ALS.Editor
 
             var visual = (GameObject)PrefabUtility.InstantiatePrefab(pistolPrefab, parent);
             visual.name = VisualName;
-            ResetTransform(visual.transform);
+            visual.transform.SetPositionAndRotation(mountTransform.position, mountTransform.rotation);
+            visual.transform.localScale = Vector3.one;
             visual.SetActive(true);
+            SidearmScaleGuard.NormalizeAndValidate(visual);
             return visual;
-        }
-
-        private static void ResetTransform(Transform target)
-        {
-            var reference = target.parent != null ? target.parent.Find("rifle") : null;
-            if (reference != null)
-            {
-                target.localPosition = reference.localPosition;
-                target.localRotation = reference.localRotation;
-                target.localScale = reference.localScale;
-                return;
-            }
-
-            target.localPosition = new Vector3(0f, -0.2725f, -0.0088f);
-            target.localRotation = Quaternion.Euler(90f, 0f, 0f);
-            target.localScale = Vector3.one * 0.8f;
         }
 
         private static void DeactivateOldParts(SerializedProperty parts, GameObject keep)

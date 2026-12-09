@@ -8661,7 +8661,7 @@ Transform:
   - {fileID: 701757372}
   - {fileID: 534213476}
   - {fileID: 2080844744}
-  - {fileID: 1526091886}
+  - {fileID: 1477531386}
   m_Father: {fileID: 2087299641}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1271270519
@@ -8688,7 +8688,7 @@ MonoBehaviour:
   - _weaponId: flamer
     _model: {fileID: 2080844743}
   _pistolParts:
-  - {fileID: 1526091887}
+  - {fileID: 1477531387}
   _pistolAnimator: {fileID: 0}
   _recoil: {fileID: 0}
 --- !u!1001 &1271985743
@@ -10473,6 +10473,85 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1794622023}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1477531385
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1271270518}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.69450396
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.69450396
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.69450396
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.00000003610032
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.000000006740496
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.00000043914352
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.00000006705524
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.000000047413344
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.000000046022038
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+      propertyPath: m_Name
+      value: SidearmPistol
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+--- !u!4 &1477531386 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+  m_PrefabInstance: {fileID: 1477531385}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1477531387 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
+  m_PrefabInstance: {fileID: 1477531385}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1487645972
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10648,85 +10727,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 24, y: 4, z: 24}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1001 &1526091885
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1271270518}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.00000005558038
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.27249992
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.008779298
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-      propertyPath: m_Name
-      value: SidearmPistol
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
---- !u!4 &1526091886 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-  m_PrefabInstance: {fileID: 1526091885}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1526091887 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f0cdd81be4f29e743a57f39ca3391957, type: 3}
-  m_PrefabInstance: {fileID: 1526091885}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1528531513
 GameObject:
   m_ObjectHideFlags: 0
