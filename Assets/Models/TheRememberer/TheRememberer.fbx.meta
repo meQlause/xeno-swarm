@@ -29,6 +29,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Glow_White
     second: {fileID: 2100000, guid: 042d0a8ef85a7b3418d05385b8df20af, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TheRememberer_Body
+    second: {fileID: 2100000, guid: 647684d99ba6aba43b7a0b3e39854876, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

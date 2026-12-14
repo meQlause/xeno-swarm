@@ -1,4 +1,3 @@
-using ALS.Player;
 using UnityEngine;
 
 namespace ALS.Critters
@@ -27,12 +26,6 @@ namespace ALS.Critters
 
         private void Start()
         {
-            if (_player == null)
-            {
-                var controller = FindAnyObjectByType<PlayerController>();
-                _player = controller != null ? controller.transform : null;
-            }
-
             var cull = _data != null ? _data.CullDistance : DefaultCullDistance;
             _cullSquared = cull * cull;
             Begin();
@@ -40,7 +33,7 @@ namespace ALS.Critters
 
         private void Update()
         {
-            if (_player != null && (_player.position - transform.position).sqrMagnitude > _cullSquared)
+            if (_player == null || (_player.position - transform.position).sqrMagnitude > _cullSquared)
             {
                 return;
             }

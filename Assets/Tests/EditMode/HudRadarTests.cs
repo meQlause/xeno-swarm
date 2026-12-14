@@ -1,5 +1,6 @@
 using ALS.Core;
 using ALS.Game;
+using ALS.Navigation;
 using ALS.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -101,6 +102,48 @@ namespace ALS.Tests.EditMode
             track.TryReach("cp1");
             Assert.IsTrue(track.IsReached("cp1"));
             Assert.IsFalse(track.IsReached("cp2"));
+        }
+
+        [Test]
+        public void TerrainMapMarksWalkableBoundaryBlockedAndOutsidePixels()
+        {
+            var map = new RadarTerrainMap();
+            map.Bake(Vector3.zero, 0f, 36f, world => world.x < 4f);
+            var pixels = map.Pixels;
+            var corner = pixels[0];
+            var walkable = pixels[(32 * RadarTerrainMap.Resolution) + 28];
+            var blocked = pixels[(32 * RadarTerrainMap.Resolution) + 40];
+            var hasBoundary = false;
+            for (var col = 30; col < 38; col++)
+            {
+                var sample = pixels[(32 * RadarTerrainMap.Resolution) + col];
+                if (sample.r == 110 && sample.g == 220 && sample.b == 235)
+                {
+                    hasBoundary = true;
+                }
+            }
+
+            Assert.AreEqual(0, corner.a);
+            Assert.AreEqual(new Color32(22, 58, 66, 155), walkable);
+            Assert.AreEqual(new Color32(6, 14, 18, 175), blocked);
+            Assert.IsTrue(hasBoundary);
+        }
+
+        [Test]
+        public void TerrainMapRotatesSamplesWithCameraYawAndNavGridBounds()
+        {
+            var grid = new NavGrid(new Vector3(-10f, 0f, -10f), 2f, 10, 10);
+            grid.SetBlocked(grid.ToCell(new Vector3(5f, 0f, 0f)), true);
+            Assert.IsTrue(grid.IsWalkableAt(new Vector3(-2f, 0f, 0f)));
+            Assert.IsFalse(grid.IsWalkableAt(new Vector3(5f, 0f, 0f)));
+            Assert.IsFalse(grid.IsWalkableAt(new Vector3(40f, 0f, 0f)));
+
+            var map = new RadarTerrainMap();
+            map.Bake(Vector3.zero, 90f, 36f, world => world.x < 4f);
+            var upPixel = map.Pixels[(44 * RadarTerrainMap.Resolution) + 32];
+            var downPixel = map.Pixels[(20 * RadarTerrainMap.Resolution) + 32];
+            Assert.AreEqual(new Color32(6, 14, 18, 175), upPixel);
+            Assert.AreEqual(new Color32(22, 58, 66, 155), downPixel);
         }
     }
 }

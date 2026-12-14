@@ -39,7 +39,11 @@ namespace ALS.Weapons
                 FireStyle.Mine => Register(new MineFire(data, context)),
                 FireStyle.Vortex => Register(new VortexFire(data, context)),
                 FireStyle.Drone => Register(new DroneFire(data, prefabs.Bolt, context)),
-                _ => new VolleyFire(data, new BoltPool(prefabs.Bolt, data.Bolt, context), context.Services),
+                _ => new VolleyFire(
+                    data,
+                    new BoltPool(prefabs.Bolt, data.Bolt, context, data.WeaponId),
+                    context.Services
+                ),
             };
         }
 

@@ -1,0 +1,42 @@
+{
+  "_steps": [
+    {
+      "_key": "SB5",
+      "_text": "Ikuti arah ke rawa",
+      "_worldX": 279,
+      "_worldZ": 442,
+      "_optional": true
+    },
+    {
+      "_key": "SB9",
+      "_text": "Ikuti jejak",
+      "_worldX": 185,
+      "_worldZ": 935,
+      "_optional": true
+    },
+    {
+      "_key": "RB1",
+      "_text": "Cari alat di rawa",
+      "_worldX": 177,
+      "_worldZ": 1088
+    },
+    {
+      "_key": "BW4",
+      "_text": "Buka jalan yang tertutup",
+      "_worldX": 129,
+      "_worldZ": 1008
+    },
+    {
+      "_key": "BOSS",
+      "_text": "Datangi sarang induk jamur",
+      "_worldX": 5,
+      "_worldZ": 801
+    },
+    {
+      "_key": "exit",
+      "_text": "Cari jalan keluar",
+      "_worldX": 70,
+      "_worldZ": 820
+    }
+  ]
+}

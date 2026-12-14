@@ -1,0 +1,150 @@
+{
+  "_beats": [
+    {
+      "_zone": "SB1",
+      "_look": true,
+      "_worldX": 20,
+      "_worldZ": 20,
+      "_lines": [
+        "Sublevel 4, paviliun xenobiologi... protokol banjirnya masih aktif.",
+        "Jejak Lyra mengarah ke bawah sini."
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "SB2",
+      "_look": true,
+      "_worldX": 90,
+      "_worldZ": 55,
+      "_lines": [
+        "Tergenang. Setiap langkahku akan memercik."
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "SB3",
+      "_look": true,
+      "_worldX": 215,
+      "_worldZ": 100,
+      "_lines": [
+        "Apa-apaan itu? Tidak punya mata... dia berburu lewat suara. Aku harus jalan pelan."
+      ],
+      "_effect": 3
+    },
+    {
+      "_zone": "SB4",
+      "_look": true,
+      "_worldX": 326,
+      "_worldZ": 180,
+      "_lines": [
+        "Log pompa: ratunya memakai apa yang diingatnya... maksudnya apa?"
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB5",
+      "_look": true,
+      "_worldX": 370,
+      "_worldZ": 290,
+      "_lines": [
+        "Kalau katupnya kuputar, mereka akan mendatangi bunyinya."
+      ],
+      "_effect": 3
+    },
+    {
+      "_zone": "SB6",
+      "_look": true,
+      "_worldX": 362,
+      "_worldZ": 490,
+      "_lines": [
+        "Apa yang mereka tumbuhkan di bawah sini?"
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB7",
+      "_look": true,
+      "_worldX": 370,
+      "_worldZ": 620,
+      "_lines": [
+        "Tabung-tabung kosong. Semuanya."
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "SB8",
+      "_look": true,
+      "_worldX": 196,
+      "_worldZ": 675,
+      "_lines": [
+        "Tim penyelamat di bangkai kapal... mengangkat kantong jenazah...",
+        "Apa itu salah satu timnya? Tolong, jangan dia."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB9",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Tawanya. Aku kenal di mana pun."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB10",
+      "_look": true,
+      "_worldX": 76,
+      "_worldZ": 800,
+      "_lines": [
+        "Siapa yang memanggilku?"
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB11",
+      "_look": true,
+      "_worldX": 239,
+      "_worldZ": 950,
+      "_lines": [
+        "Pengeras suara itu memakai suaranya, menyuruhku ke aula tangki.",
+        "Jangan lagi."
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "SB12",
+      "_look": true,
+      "_worldX": 430,
+      "_worldZ": 975,
+      "_lines": [
+        "Ada yang berdiri di dalam tangki..."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB13",
+      "_look": true,
+      "_worldX": 520,
+      "_worldZ": 1045,
+      "_lines": [
+        "Wajah itu... jangan pakai wajahnya."
+      ],
+      "_effect": 7
+    },
+    {
+      "_zone": "after:E12",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_wait": true,
+      "_lines": [
+        "Dengan napas terakhirnya dia bilang Lyra tidak akan kembali untukku.",
+        "Tapi ini... rasanya seperti sepotong diri Lyra.",
+        "Aku jalan terus. Ke kawah."
+      ],
+      "_effect": 5
+    }
+  ]
+}

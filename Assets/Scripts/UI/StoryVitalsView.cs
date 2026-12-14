@@ -6,28 +6,28 @@ namespace ALS.UI
 {
     public class StoryVitalsView : MonoBehaviour
     {
-        private const float LowRatio = 0.3f;
-        private const float HighRatio = 0.75f;
+        private const float CriticalRatio = 0.25f;
+        private const float MidRatio = 0.5f;
         private const float FlashPeakAlpha = 0.5f;
         private const float FlashFadeSpeed = 2.4f;
-        private const float CardWidth = 340f;
-        private const float CardHeight = 98f;
+        private const float CardWidth = 320f;
+        private const float CardHeight = 88f;
         private const float Margin = 24f;
-        private const float BorderPad = 2f;
-        private const float StripeWidth = 4f;
+        private const float BorderPad = 1f;
+        private const float TrimThickness = 2f;
+        private const int HpSegments = 10;
 
-        private static readonly Color _borderNormal = new Color(0.16f, 0.3f, 0.36f, 0.95f);
-        private static readonly Color _borderLow = new Color(0.95f, 0.25f, 0.2f, 0.95f);
-        private static readonly Color _cardColor = new Color(0.05f, 0.08f, 0.11f, 0.9f);
-        private static readonly Color _accentColor = new Color(0.24f, 0.96f, 1f, 0.95f);
-        private static readonly Color _trackColor = new Color(0.11f, 0.16f, 0.21f, 1f);
-        private static readonly Color _fullHpColor = new Color(0.18f, 0.92f, 0.62f, 1f);
-        private static readonly Color _midHpColor = new Color(1f, 0.7f, 0.1f, 1f);
-        private static readonly Color _lowHpColor = new Color(1f, 0.23f, 0.18f, 1f);
-        private static readonly Color _shieldColor = new Color(0.25f, 0.66f, 1f, 1f);
-        private static readonly Color _labelMuted = new Color(0.62f, 0.76f, 0.82f, 1f);
+        private static readonly Vector2 _topLeft = new Vector2(0f, 1f);
+        private static readonly Color _borderLow = new Color32(242, 64, 51, 240);
+        private static readonly Color _emeraldHpColor = new Color32(38, 232, 152, 255);
+        private static readonly Color _amberHpColor = new Color32(255, 178, 26, 255);
+        private static readonly Color _crimsonHpColor = new Color32(255, 59, 47, 255);
+        private static readonly Color _shieldColor = new Color32(62, 215, 255, 255);
+        private static readonly Color _labelMuted = new Color32(140, 194, 210, 240);
 
         private Image _border;
+        private Image _topTrim;
+        private Image _leftTrim;
         private Image _hpFill;
         private Image _shieldFill;
         private Image _flash;
@@ -43,12 +43,7 @@ namespace ALS.UI
         public static StoryVitalsView Create(Transform parent)
         {
             var root = RuntimeUi.Rect("StoryVitals", parent);
-            RuntimeUi.Place(
-                root,
-                new Vector2(0f, 1f),
-                new Vector2(CardWidth, CardHeight),
-                new Vector2(Margin, -Margin)
-            );
+            RuntimeUi.Place(root, _topLeft, new Vector2(CardWidth, CardHeight), new Vector2(Margin, -Margin));
             var view = root.gameObject.AddComponent<StoryVitalsView>();
             view.Build();
             return view;
@@ -58,7 +53,8 @@ namespace ALS.UI
         {
             if (current < _lastCurrent && _lastCurrent >= 0)
             {
-                TriggerFlash();
+                _flashAlpha = FlashPeakAlpha;
+                SetFlashColor(_flashAlpha);
             }
 
             if (current != _lastCurrent || max != _lastMax)
@@ -77,16 +73,31 @@ namespace ALS.UI
 
         private static Image BuildBar(string name, Transform parent, float posY, float height)
         {
-            var track = RuntimeUi.Panel(name, parent, _trackColor);
+            var track = RuntimeUi.Panel(name, parent, UiPalette.GlassTrack);
             RuntimeUi.Place(
                 track.rectTransform,
-                new Vector2(0f, 1f),
-                new Vector2(CardWidth - 34f, height),
-                new Vector2(16f, posY)
+                _topLeft,
+                new Vector2(CardWidth - 28f, height),
+                new Vector2(14f, posY)
             );
             var fill = RuntimeUi.Panel("Fill", track.transform, Color.white);
             RuntimeUi.Stretch(fill.rectTransform);
             return fill;
+        }
+
+        private static Color ResolveHealthColor(float ratio)
+        {
+            if (ratio >= MidRatio)
+            {
+                return Color.Lerp(_amberHpColor, _emeraldHpColor, Mathf.InverseLerp(MidRatio, 1f, ratio));
+            }
+
+            if (ratio > CriticalRatio)
+            {
+                return Color.Lerp(_crimsonHpColor, _amberHpColor, Mathf.InverseLerp(CriticalRatio, MidRatio, ratio));
+            }
+
+            return _crimsonHpColor;
         }
 
         private void Update()
@@ -100,29 +111,23 @@ namespace ALS.UI
             SetFlashColor(_flashAlpha);
         }
 
-        private void TriggerFlash()
-        {
-            _flashAlpha = FlashPeakAlpha;
-            SetFlashColor(_flashAlpha);
-        }
-
         private void SetFlashColor(float alpha)
         {
-            _flash.color = new Color(_lowHpColor.r, _lowHpColor.g, _lowHpColor.b, alpha);
+            _flash.color = new Color(_crimsonHpColor.r, _crimsonHpColor.g, _crimsonHpColor.b, alpha);
         }
 
         private void ApplyHealth(int current, int max)
         {
             var ratio = max > 0 ? Mathf.Clamp01((float)current / max) : 0f;
-            var isLow = ratio > 0f && ratio < LowRatio;
+            var isCritical = ratio > 0f && ratio < CriticalRatio;
             _hpValue.text = current + " / " + max;
-            _hpValue.color = isLow ? _lowHpColor : UiPalette.Normal;
-            _hpTag.color = isLow ? _lowHpColor : _labelMuted;
-            _border.color = isLow ? _borderLow : _borderNormal;
-            _hpFill.color =
-                ratio <= LowRatio
-                    ? _lowHpColor
-                    : Color.Lerp(_midHpColor, _fullHpColor, Mathf.InverseLerp(LowRatio, HighRatio, ratio));
+            _hpValue.color = isCritical ? _crimsonHpColor : UiPalette.Normal;
+            _hpTag.color = isCritical ? _crimsonHpColor : _labelMuted;
+            _border.color = isCritical ? _borderLow : UiPalette.GlassBorder;
+            var trimColor = isCritical ? _crimsonHpColor : UiPalette.GlassTrim;
+            _topTrim.color = trimColor;
+            _leftTrim.color = trimColor;
+            _hpFill.color = ResolveHealthColor(ratio);
             UiFill.Set(_hpFill, ratio);
         }
 
@@ -142,35 +147,31 @@ namespace ALS.UI
 
         private void Build()
         {
-            _border = RuntimeUi.Panel("Border", transform, _borderNormal);
+            _border = RuntimeUi.Panel("Border", transform, UiPalette.GlassBorder);
             RuntimeUi.Stretch(_border.rectTransform);
-            var card = RuntimeUi.Panel("Card", _border.transform, _cardColor);
+            var card = RuntimeUi.Panel("Card", _border.transform, UiPalette.GlassCard);
             RuntimeUi.Stretch(card.rectTransform, BorderPad, BorderPad);
-            var stripe = RuntimeUi.Panel("Stripe", card.transform, _accentColor);
-            RuntimeUi.Place(stripe.rectTransform, Vector2.zero, new Vector2(StripeWidth, 0f), Vector2.zero);
-            stripe.rectTransform.anchorMax = new Vector2(0f, 1f);
+            _topTrim = RuntimeUi.AddTopTrim(card.transform, TrimThickness, UiPalette.GlassTrim);
+            _leftTrim = RuntimeUi.AddSideTrim(card.transform, false, TrimThickness, UiPalette.GlassTrim);
             BuildHealthRow(card.transform);
             BuildShieldRow(card.transform);
-            _flash = RuntimeUi.Panel(
-                "Flash",
-                card.transform,
-                new Color(_lowHpColor.r, _lowHpColor.g, _lowHpColor.b, 0f)
-            );
+            _flash = RuntimeUi.Panel("Flash", card.transform, Color.clear);
             RuntimeUi.Stretch(_flash.rectTransform);
         }
 
         private void BuildHealthRow(Transform parent)
         {
-            _hpTag = RuntimeUi.Label("HpTag", parent, "HP", 18f);
+            _hpTag = RuntimeUi.Label("HpTag", parent, "HP", 15f);
             _hpTag.fontStyle = FontStyles.Bold;
             _hpTag.color = _labelMuted;
-            RuntimeUi.Place(_hpTag.rectTransform, new Vector2(0f, 1f), new Vector2(60f, 24f), new Vector2(16f, -10f));
-            _hpValue = RuntimeUi.Label("HpValue", parent, string.Empty, 24f);
+            RuntimeUi.Place(_hpTag.rectTransform, _topLeft, new Vector2(56f, 22f), new Vector2(14f, -6f));
+            _hpValue = RuntimeUi.Label("HpValue", parent, string.Empty, 22f);
             _hpValue.fontStyle = FontStyles.Bold;
             _hpValue.alignment = TextAlignmentOptions.MidlineRight;
-            RuntimeUi.Place(_hpValue.rectTransform, Vector2.one, new Vector2(200f, 28f), new Vector2(-14f, -8f));
-            _hpFill = BuildBar("HpBar", parent, -38f, 14f);
-            _hpFill.color = _fullHpColor;
+            RuntimeUi.Place(_hpValue.rectTransform, Vector2.one, new Vector2(180f, 24f), new Vector2(-12f, -5f));
+            _hpFill = BuildBar("HpBar", parent, -31f, 14f);
+            _hpFill.color = _emeraldHpColor;
+            RuntimeUi.AddSegments(_hpFill.transform.parent, HpSegments, UiPalette.GlassDivider);
         }
 
         private void BuildShieldRow(Transform parent)
@@ -178,16 +179,11 @@ namespace ALS.UI
             var row = RuntimeUi.Rect("ShieldRow", parent);
             RuntimeUi.Stretch(row);
             _shieldRow = row.gameObject;
-            _shieldLabel = RuntimeUi.Label("ShieldLabel", row, string.Empty, 16f);
+            _shieldLabel = RuntimeUi.Label("ShieldLabel", row, string.Empty, 13f);
             _shieldLabel.fontStyle = FontStyles.Bold;
             _shieldLabel.color = _shieldColor;
-            RuntimeUi.Place(
-                _shieldLabel.rectTransform,
-                new Vector2(0f, 1f),
-                new Vector2(160f, 20f),
-                new Vector2(16f, -58f)
-            );
-            _shieldFill = BuildBar("ShieldBar", row, -78f, 8f);
+            RuntimeUi.Place(_shieldLabel.rectTransform, _topLeft, new Vector2(160f, 18f), new Vector2(14f, -50f));
+            _shieldFill = BuildBar("ShieldBar", row, -69f, 7f);
             _shieldFill.color = _shieldColor;
             _shieldRow.SetActive(false);
         }

@@ -1,0 +1,42 @@
+{
+  "_steps": [
+    {
+      "_key": "SB3",
+      "_text": "Ikuti arah ke padang kaca",
+      "_worldX": 205,
+      "_worldZ": -46,
+      "_optional": true
+    },
+    {
+      "_key": "lyra:ch4",
+      "_text": "Periksa sosok di pasir",
+      "_worldX": 222,
+      "_worldZ": -68,
+      "_ghost": true
+    },
+    {
+      "_key": "ChaseStart",
+      "_text": "Cari titik awal jalur",
+      "_worldX": 130,
+      "_worldZ": -560
+    },
+    {
+      "_key": "ChaseFinish",
+      "_text": "Lari sampai ujung jalur",
+      "_worldX": -315,
+      "_worldZ": -650
+    },
+    {
+      "_key": "E14",
+      "_text": "Hadapi penjaga gurun",
+      "_worldX": -259,
+      "_worldZ": -300
+    },
+    {
+      "_key": "exit",
+      "_text": "Cari jalan keluar",
+      "_worldX": -215,
+      "_worldZ": -255
+    }
+  ]
+}

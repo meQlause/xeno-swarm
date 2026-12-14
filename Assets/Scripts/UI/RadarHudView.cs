@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,24 +10,32 @@ namespace ALS.UI
         private const float Diameter = 112f;
         private const float CenterX = -102f;
         private const float CenterY = -182f;
+        private const float TerrainInset = 2f;
+        private const float CrosshairSpan = Diameter - 20f;
+        private const float PlayerGlowSize = 26f;
         private const float PlayerSize = 20f;
         private const float DotSize = 14f;
         private const float RimArrowSize = 18f;
         private const float InnerRadius = 42f;
         private const float RimRadius = 52f;
         private const float LabelOffsetY = -72f;
-        private const float LabelWidth = 110f;
-        private const float LabelHeight = 26f;
-        private const float LabelFontSize = 20f;
 
-        private static readonly Color _backdropColor = new Color(0.05f, 0.08f, 0.11f, 0.86f);
-        private static readonly Color _ringColor = new Color(0.24f, 0.66f, 0.78f, 0.9f);
+        private static readonly Vector2 _center = new Vector2(0.5f, 0.5f);
+        private static readonly Color _ringColor = new Color32(68, 198, 222, 220);
+        private static readonly Color _crosshairColor = new Color32(110, 220, 235, 36);
+        private static readonly Color _playerGlowColor = new Color32(62, 246, 255, 64);
         private static readonly Color _objectiveColor = new Color(1f, 0.78f, 0.16f, 1f);
+        private static readonly Color _badgeColor = new Color32(8, 16, 22, 200);
 
         private RadarSprites _sprites;
+        private RadarTerrainMap _terrainMap;
+        private Texture2D _terrainTexture;
+        private RawImage _terrainImage;
         private RectTransform _playerArrow;
+        private RectTransform _playerGlow;
         private RectTransform _targetDot;
         private RectTransform _rimArrow;
+        private GameObject _distanceBadge;
         private TMP_Text _distanceLabel;
         private int _lastMeters = -1;
         private bool _hasShownTarget;
@@ -36,7 +45,7 @@ namespace ALS.UI
             var root = RuntimeUi.Rect("RadarMinimap", parent);
             root.anchorMin = Vector2.one;
             root.anchorMax = Vector2.one;
-            root.pivot = new Vector2(0.5f, 0.5f);
+            root.pivot = _center;
             root.sizeDelta = new Vector2(Diameter, Diameter);
             root.anchoredPosition = new Vector2(CenterX, CenterY);
             var view = root.gameObject.AddComponent<RadarHudView>();
@@ -44,9 +53,25 @@ namespace ALS.UI
             return view;
         }
 
+        public void SetTerrainSource(Func<Vector3, bool> isWalkable)
+        {
+            _terrainMap.SetSource(isWalkable);
+            if (_terrainImage != null)
+            {
+                _terrainImage.gameObject.SetActive(_terrainMap.HasSource);
+            }
+        }
+
+        public void UpdateTerrain(Vector3 playerPosition, float cameraYaw, float range)
+        {
+            _terrainMap.TryBakeTo(_terrainTexture, playerPosition, cameraYaw, range);
+        }
+
         public void SetState(float playerArrowAngle, RadarSample sample)
         {
-            _playerArrow.localRotation = Quaternion.Euler(0f, 0f, playerArrowAngle);
+            var rotation = Quaternion.Euler(0f, 0f, playerArrowAngle);
+            _playerArrow.localRotation = rotation;
+            _playerGlow.localRotation = rotation;
             if (!sample.HasTarget)
             {
                 HideTarget();
@@ -57,47 +82,65 @@ namespace ALS.UI
             UpdateDistance(RadarMath.DisplayMeters(sample.DistanceMeters));
         }
 
-        private Image MakeIcon(string name, Sprite sprite, Color color, float size)
+        private static void CenterRect(RectTransform rect, Vector2 size, Vector2 position)
+        {
+            rect.anchorMin = _center;
+            rect.anchorMax = _center;
+            rect.pivot = _center;
+            rect.sizeDelta = size;
+            rect.anchoredPosition = position;
+        }
+
+        private RectTransform MakeElement(string name, Sprite sprite, Color color, Vector2 size)
         {
             var image = RuntimeUi.Panel(name, transform, color);
-            image.sprite = sprite;
-            var rect = image.rectTransform;
-            rect.anchorMin = new Vector2(0.5f, 0.5f);
-            rect.anchorMax = new Vector2(0.5f, 0.5f);
-            rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(size, size);
-            rect.anchoredPosition = Vector2.zero;
-            return image;
+            if (sprite != null)
+            {
+                image.sprite = sprite;
+            }
+
+            CenterRect(image.rectTransform, size, Vector2.zero);
+            return image.rectTransform;
         }
 
         private void Build()
         {
             _sprites = RadarSprites.Create();
-            var backdrop = RuntimeUi.Panel("Backdrop", transform, _backdropColor);
+            _terrainMap = new RadarTerrainMap();
+            _terrainTexture = RadarTerrainMap.CreateTexture();
+            var backdrop = RuntimeUi.Panel("Backdrop", transform, UiPalette.GlassCard);
             backdrop.sprite = _sprites.Circle;
             RuntimeUi.Stretch(backdrop.rectTransform);
+            var terrainRect = RuntimeUi.Rect("Terrain", transform);
+            RuntimeUi.Stretch(terrainRect, TerrainInset, TerrainInset);
+            _terrainImage = terrainRect.gameObject.AddComponent<RawImage>();
+            _terrainImage.texture = _terrainTexture;
+            _terrainImage.raycastTarget = false;
+            _terrainImage.gameObject.SetActive(false);
+            MakeElement("CrosshairH", null, _crosshairColor, new Vector2(CrosshairSpan, 1f));
+            MakeElement("CrosshairV", null, _crosshairColor, new Vector2(1f, CrosshairSpan));
             var ring = RuntimeUi.Panel("Ring", transform, _ringColor);
             ring.sprite = _sprites.Ring;
             RuntimeUi.Stretch(ring.rectTransform);
-            _playerArrow = MakeIcon("PlayerArrow", _sprites.Arrow, UiPalette.Cooling, PlayerSize).rectTransform;
-            _targetDot = MakeIcon("TargetDot", _sprites.Circle, _objectiveColor, DotSize).rectTransform;
-            _rimArrow = MakeIcon("RimArrow", _sprites.Arrow, _objectiveColor, RimArrowSize).rectTransform;
+            _playerGlow = MakeElement("PlayerGlow", _sprites.Circle, _playerGlowColor, Vector2.one * PlayerGlowSize);
+            _playerArrow = MakeElement("PlayerArrow", _sprites.Arrow, UiPalette.Cooling, Vector2.one * PlayerSize);
+            _targetDot = MakeElement("TargetDot", _sprites.Circle, _objectiveColor, Vector2.one * DotSize);
+            _rimArrow = MakeElement("RimArrow", _sprites.Arrow, _objectiveColor, Vector2.one * RimArrowSize);
             BuildLabel();
             HideTarget();
         }
 
         private void BuildLabel()
         {
-            _distanceLabel = RuntimeUi.Label("Distance", transform, string.Empty, LabelFontSize);
+            var pos = new Vector2(0f, LabelOffsetY);
+            var badge = RuntimeUi.Panel("DistanceBadge", transform, _badgeColor);
+            CenterRect(badge.rectTransform, new Vector2(74f, 22f), pos);
+            _distanceBadge = badge.gameObject;
+            _distanceLabel = RuntimeUi.Label("Distance", transform, string.Empty, 17f);
             _distanceLabel.fontStyle = FontStyles.Bold;
             _distanceLabel.alignment = TextAlignmentOptions.Center;
             _distanceLabel.color = UiPalette.Normal;
-            var rect = _distanceLabel.rectTransform;
-            rect.anchorMin = new Vector2(0.5f, 0.5f);
-            rect.anchorMax = new Vector2(0.5f, 0.5f);
-            rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(LabelWidth, LabelHeight);
-            rect.anchoredPosition = new Vector2(0f, LabelOffsetY);
+            CenterRect(_distanceLabel.rectTransform, new Vector2(110f, 26f), pos);
         }
 
         private void UpdateMarkers(RadarSample sample)
@@ -117,11 +160,8 @@ namespace ALS.UI
 
         private void UpdateDistance(int meters)
         {
-            if (!_distanceLabel.gameObject.activeSelf)
-            {
-                _distanceLabel.gameObject.SetActive(true);
-            }
-
+            _distanceBadge.SetActive(true);
+            _distanceLabel.gameObject.SetActive(true);
             if (meters == _lastMeters)
             {
                 return;
@@ -142,12 +182,14 @@ namespace ALS.UI
             _lastMeters = -1;
             _targetDot.gameObject.SetActive(false);
             _rimArrow.gameObject.SetActive(false);
+            _distanceBadge.SetActive(false);
             _distanceLabel.gameObject.SetActive(false);
         }
 
         private void OnDestroy()
         {
             _sprites?.Dispose();
+            RadarSprites.DestroyAsset(_terrainTexture);
         }
     }
 }

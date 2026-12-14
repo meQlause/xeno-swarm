@@ -16,6 +16,7 @@ CBUFFER_START(UnityPerMaterial)
     half _RootHeight;
     half _RootStrength;
     half _Cutoff;
+    half _BumpScale;
     half _Smoothness;
     half _Metallic;
     half _Parallax;

@@ -45,20 +45,7 @@ namespace ALS.UI
             return new RadarSprites(textures, sprites);
         }
 
-        public void Dispose()
-        {
-            foreach (var sprite in _sprites)
-            {
-                DestroyAsset(sprite);
-            }
-
-            foreach (var texture in _textures)
-            {
-                DestroyAsset(texture);
-            }
-        }
-
-        private static void DestroyAsset(Object asset)
+        public static void DestroyAsset(Object asset)
         {
             if (asset == null)
             {
@@ -72,6 +59,19 @@ namespace ALS.UI
             }
 
             Object.DestroyImmediate(asset);
+        }
+
+        public void Dispose()
+        {
+            foreach (var sprite in _sprites)
+            {
+                DestroyAsset(sprite);
+            }
+
+            foreach (var texture in _textures)
+            {
+                DestroyAsset(texture);
+            }
         }
 
         private static Sprite ToSprite(Texture2D texture)

@@ -53,22 +53,29 @@ namespace ALS.Game
         public event Action CheckpointReached;
 
         public StoryProgress Progress => _progress;
+
+        public StoryRoute Route => _campaign?.Route;
         public CheckpointTrack Track => _track;
         public ChapterZone[] Zones => _zones;
+        public string ChapterId => _chapterId;
         public Checkpoint[] Checkpoints => _checkpoints;
+        private Vector3 RespawnPoint => ChapterCampaignFlow.RespawnPoint(_checkpoints, _track.Current, _startPosition);
 
         public void Bind(SkillWorld world, FlowFieldService flow, BannerView banner, string bannerText)
         {
             _flow = flow;
             _spawner = world.Burrows;
             _encounters = new EncounterTracker(_spawner, zone => _progress.Complete(zone.ZoneId));
-            _campaign = new ChapterCampaignFlow(_chapterId, banner, world.Bosses);
+            _campaign = new ChapterCampaignFlow(_chapterId, banner, world, _player.gameObject);
             _banner = banner;
             _bannerText = bannerText;
             _startPosition = _player.transform.position;
             BindStreaming();
             LoadProgress();
-            _campaign.Bind(_progress);
+            Respawned += () => _campaign.Arrive(true);
+            _encounters.Spawned += _campaign.Spotted;
+            _campaign.Bind(_progress, _zones, _file.Load(_chapterId) == null);
+            _campaign.Arrive(_arrival == null);
             _environment = new ChapterEnvironment(transform.parent, _player.GetComponent<PlayerController>());
             _environment.Bind(_progress, banner);
 
@@ -112,7 +119,7 @@ namespace ALS.Game
                 return;
             }
 
-            StartCoroutine(_arrival.Run(_track.Current, RespawnPoint(), PlacePlayer));
+            StartCoroutine(_arrival.Run(_track.Current, RespawnPoint, PlacePlayer));
         }
 
         [ContextMenu("Clear story save")]
@@ -138,7 +145,7 @@ namespace ALS.Game
 
         private void PlacePlayer()
         {
-            var point = RespawnPoint();
+            var point = RespawnPoint;
             _flow.Recentre(point);
             _player.Respawn(point);
             if (_track.Current == null && !string.IsNullOrEmpty(_chapterTitle))
@@ -147,12 +154,6 @@ namespace ALS.Game
             }
 
             Respawned?.Invoke();
-        }
-
-        private Vector3 RespawnPoint()
-        {
-            var found = Array.Find(_checkpoints, checkpoint => checkpoint.CheckpointId == _track.Current);
-            return found != null ? found.RespawnPosition : _startPosition;
         }
 
         private void Update()

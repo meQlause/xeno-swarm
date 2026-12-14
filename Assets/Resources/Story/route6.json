@@ -1,0 +1,52 @@
+{
+  "_steps": [
+    {
+      "_key": "BLUE",
+      "_text": "Cari kartu biru",
+      "_worldX": 525,
+      "_worldZ": 385
+    },
+    {
+      "_key": "D3",
+      "_text": "Buka pintu biru",
+      "_worldX": 532,
+      "_worldZ": 452
+    },
+    {
+      "_key": "RED",
+      "_text": "Cari kartu merah",
+      "_worldX": 562,
+      "_worldZ": 516
+    },
+    {
+      "_key": "D13",
+      "_text": "Buka pintu merah",
+      "_worldX": 390,
+      "_worldZ": 770
+    },
+    {
+      "_key": "D16",
+      "_text": "Buka pintu merah berikutnya",
+      "_worldX": 302,
+      "_worldZ": 792
+    },
+    {
+      "_key": "GREEN",
+      "_text": "Cari kartu hijau",
+      "_worldX": 286,
+      "_worldZ": 792
+    },
+    {
+      "_key": "D18",
+      "_text": "Buka pintu hijau",
+      "_worldX": 172,
+      "_worldZ": 676
+    },
+    {
+      "_key": "exit",
+      "_text": "Cari jalan keluar",
+      "_worldX": 60,
+      "_worldZ": 555
+    }
+  ]
+}

@@ -11,6 +11,7 @@ struct Attributes
 {
     float4 positionOS : POSITION;
     float3 normalOS : NORMAL;
+    float4 tangentOS : TANGENT;
     float2 texcoord : TEXCOORD0;
     half4 color : COLOR;
     UNITY_VERTEX_INPUT_INSTANCE_ID
@@ -22,6 +23,7 @@ struct Varyings
     float3 positionWS : TEXCOORD1;
     half3 normalWS : TEXCOORD2;
     half4 colorHeight : TEXCOORD3;
+    half4 tangentWS : TEXCOORD4;
     half4 fogAndVertexLight : TEXCOORD5;
     half3 vertexSH : TEXCOORD6;
     float4 positionCS : SV_POSITION;
@@ -48,10 +50,11 @@ Varyings EnvironmentVertex(Attributes input)
     input.positionOS.xyz = ApplySway(input.positionOS.xyz);
 #endif
     VertexPositionInputs vertexInput = GetVertexPositionInputs(input.positionOS.xyz);
-    VertexNormalInputs normalInput = GetVertexNormalInputs(input.normalOS);
+    VertexNormalInputs normalInput = GetVertexNormalInputs(input.normalOS, input.tangentOS);
     output.uv = TRANSFORM_TEX(input.texcoord, _BaseMap);
     output.positionWS = vertexInput.positionWS;
     output.normalWS = normalInput.normalWS;
+    output.tangentWS = half4(normalInput.tangentWS, input.tangentOS.w * GetOddNegativeScale());
     output.positionCS = vertexInput.positionCS;
     output.colorHeight = half4(input.color.rgb, vertexInput.positionWS.y - UNITY_MATRIX_M._m13);
 #ifdef ALS_SWAY
@@ -76,6 +79,15 @@ half4 EnvironmentFragment(Varyings input) : SV_Target
     }
 #endif
     half3 normalWS = normalize(input.normalWS);
+#ifdef _NORMALMAP
+    half3 normalTS = SampleNormal(input.uv, TEXTURE2D_ARGS(_BumpMap, sampler_BumpMap), _BumpScale);
+    half3 tangentWS = normalize(input.tangentWS.xyz);
+    half3 bitangentWS = cross(normalWS, tangentWS) * input.tangentWS.w;
+    normalWS = normalize(TransformTangentToWorld(normalTS, half3x3(tangentWS, bitangentWS, normalWS)));
+#endif
+#ifdef ALS_SWAY
+    normalWS = normalize(lerp(normalWS, half3(0, 1, 0), 0.35));
+#endif
     half noise = GrungeNoise(input.positionWS, normalWS);
     half3 albedo = SampleAlbedoAlpha(input.uv, TEXTURE2D_ARGS(_BaseMap, sampler_BaseMap)).rgb;
     albedo *= _BaseColor.rgb * input.colorHeight.rgb;
@@ -84,7 +96,9 @@ half4 EnvironmentFragment(Varyings input) : SV_Target
     half dust = smoothstep(0.5, 0.9, normalWS.y) * saturate(_DustAmount * (0.5 + noise));
     albedo = lerp(albedo, _DustColor.rgb, dust);
 #ifdef ALS_SWAY
-    albedo = lerp(albedo, _RootColor.rgb, _RootStrength * saturate(1 - input.colorHeight.a / _RootHeight));
+    half swayHeight = saturate(input.colorHeight.a / max(_RootHeight, 0.25));
+    albedo = lerp(albedo, _RootColor.rgb, _RootStrength * (1 - swayHeight));
+    albedo *= lerp(0.86, 1.06, swayHeight);
 #endif
 
     InputData inputData = (InputData)0;
@@ -101,10 +115,18 @@ half4 EnvironmentFragment(Varyings input) : SV_Target
     SurfaceData surfaceData = (SurfaceData)0;
     surfaceData.albedo = albedo;
     surfaceData.metallic = _Metallic;
-    surfaceData.smoothness = _Smoothness;
+    surfaceData.smoothness = saturate(_Smoothness * (0.7 + noise * 0.6));
     surfaceData.normalTS = half3(0, 0, 1);
     surfaceData.emission = _EmissionColor.rgb;
     surfaceData.occlusion = 1;
+#ifdef ALS_SWAY
+    Light mainLight = GetMainLight();
+    half backDot = pow(saturate(dot(-mainLight.direction, inputData.viewDirectionWS)), 3.0);
+    half wrapLight = saturate(dot(normalWS, mainLight.direction) * 0.5 + 0.5);
+    half translucency = (backDot * 0.20 + wrapLight * 0.08) * swayHeight;
+    surfaceData.emission += albedo * mainLight.color * translucency;
+    surfaceData.occlusion = lerp(0.42, 1.0, swayHeight) * lerp(0.78, 1.0, noise);
+#endif
     surfaceData.alpha = 1;
     half4 color = UniversalFragmentPBR(inputData, surfaceData);
     color.rgb = MixFog(color.rgb, inputData.fogCoord);

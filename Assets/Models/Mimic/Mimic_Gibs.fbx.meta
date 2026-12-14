@@ -34,6 +34,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Glow_Magenta
     second: {fileID: 2100000, guid: 0cb10af4d7e28ab49a06209560d97baa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mimic_Body
+    second: {fileID: 2100000, guid: 530af858d4c8fb945a678a98b34094dd, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

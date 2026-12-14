@@ -1,0 +1,160 @@
+{
+  "_beats": [
+    {
+      "_zone": "SB1",
+      "_look": true,
+      "_worldX": 6,
+      "_worldZ": 30,
+      "_lines": [
+        "Masih statis. Tapi suarnya lebih keras di sini.",
+        "Lumpurnya berubah jadi kaca."
+      ],
+      "_effect": 7
+    },
+    {
+      "_zone": "SB2",
+      "_look": true,
+      "_worldX": 54,
+      "_worldZ": 50,
+      "_lines": [
+        "Ada yang berkilau di bawah kakiku."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB3",
+      "_look": true,
+      "_worldX": 204,
+      "_worldZ": -60,
+      "_lines": [
+        "Log survei ini bilang sesuatu menggali di sini berabad-abad. Panasnya melelehkan pasir."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB4",
+      "_look": true,
+      "_worldX": 290,
+      "_worldZ": -140,
+      "_lines": [
+        "Rasanya semua yang ada di planet ini dibuat untuk menatapku."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB5",
+      "_look": true,
+      "_worldX": 260,
+      "_worldZ": -350,
+      "_lines": [
+        "Ada yang membongkar tanah ini."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "SB6",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Meja kerja. Lumayan, aku butuh ini."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB7",
+      "_look": true,
+      "_worldX": 216,
+      "_worldZ": -555,
+      "_lines": [
+        "Anginnya berhenti. Semuanya lari ke arah sebaliknya."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "SB8",
+      "_look": true,
+      "_worldX": 175,
+      "_worldZ": -510,
+      "_lines": [
+        "Dia naik dari bawahku. Aku harus LARI!"
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "SB9",
+      "_look": true,
+      "_worldX": -315,
+      "_worldZ": -620,
+      "_lines": [
+        "Dia tidak bisa menembus ini. Aku tetap di atas logam."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB10",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Udara bersih pertama setelah berjam-jam."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "SB11",
+      "_look": true,
+      "_worldX": -376,
+      "_worldZ": -385,
+      "_lines": [
+        "Pilotnya masih terikat di kursi.",
+        "Kasihan kamu. Tidak pernah sempat keluar."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB12",
+      "_look": true,
+      "_worldX": -300,
+      "_worldZ": -310,
+      "_lines": [
+        "Pelat-pelatnya berdengung. Dia datang."
+      ],
+      "_effect": 7
+    },
+    {
+      "_zone": "after:E14",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_wait": true,
+      "_lines": [
+        "Liangnya turun... ke dalam cahaya hijau."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "seen:Stalker",
+      "_lines": [
+        "Ada yang mengintai, diam-diam.",
+        "Cek belakangmu."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "lyra:ch4",
+      "_lines": [
+        "Pantulan lagi. Gurun ini mempermainkan mataku."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "see:lyra:ch4",
+      "_lines": [
+        "Tunggu... ada orang di sana.",
+        "Lyra?"
+      ],
+      "_effect": 1
+    }
+  ]
+}

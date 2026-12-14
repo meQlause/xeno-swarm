@@ -17,6 +17,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Critter_Flyer_Body
+    second: {fileID: 2100000, guid: 3862a707496bab24bbfc9369258697d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Glow_Cyan
     second: {fileID: 2100000, guid: c07aa5b3c1ed0824c81af9710f9c4e86, type: 2}
   materials:

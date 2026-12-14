@@ -50,5 +50,18 @@ namespace ALS.Audio
         CrateBreak,
         BarrelHit,
         BarrelBreak,
+        PistolShot,
+        MinigunShot,
+        ArcGunShot,
+        CryoShot,
+        SawLauncherShot,
+        MineLayerShot,
+        DroneShot,
+        BlackHoleShot,
+        ReloadMag,
+        ReloadShell,
+        ReloadCanister,
+        ReloadHeavy,
+        ReloadTech,
     }
 }

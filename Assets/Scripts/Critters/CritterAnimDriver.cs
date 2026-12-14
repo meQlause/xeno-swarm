@@ -58,10 +58,9 @@ namespace ALS.Critters
                 return;
             }
 
-            var parameters = _animator.parameters;
-            for (var index = 0; index < parameters.Length; index++)
+            for (var index = 0; index < _animator.parameterCount; index++)
             {
-                var nameHash = parameters[index].nameHash;
+                var nameHash = _animator.GetParameter(index).nameHash;
                 _hasSpeed |= nameHash == _speedId;
                 _hasFlee |= nameHash == _fleeId;
                 _hasAirborne |= nameHash == _airborneId;

@@ -59,5 +59,45 @@ namespace ALS.UI
             Stretch(label.rectTransform);
             return button;
         }
+
+        public static void AddSegments(Transform parent, int count, Color color)
+        {
+            for (var index = 1; index < count; index++)
+            {
+                var fraction = (float)index / count;
+                var divider = Panel("Segment", parent, color);
+                var rect = divider.rectTransform;
+                rect.anchorMin = new Vector2(fraction, 0f);
+                rect.anchorMax = new Vector2(fraction, 1f);
+                rect.pivot = new Vector2(0.5f, 0.5f);
+                rect.sizeDelta = new Vector2(2f, 0f);
+                rect.anchoredPosition = Vector2.zero;
+            }
+        }
+
+        public static Image AddTopTrim(Transform parent, float thickness, Color color)
+        {
+            var trim = Panel("TopTrim", parent, color);
+            var rect = trim.rectTransform;
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = new Vector2(1f, 1f);
+            rect.pivot = new Vector2(0.5f, 1f);
+            rect.sizeDelta = new Vector2(0f, thickness);
+            rect.anchoredPosition = Vector2.zero;
+            return trim;
+        }
+
+        public static Image AddSideTrim(Transform parent, bool isRight, float thickness, Color color)
+        {
+            var edgeX = isRight ? 1f : 0f;
+            var trim = Panel(isRight ? "RightTrim" : "LeftTrim", parent, color);
+            var rect = trim.rectTransform;
+            rect.anchorMin = new Vector2(edgeX, 0f);
+            rect.anchorMax = new Vector2(edgeX, 1f);
+            rect.pivot = new Vector2(edgeX, 0.5f);
+            rect.sizeDelta = new Vector2(thickness, 0f);
+            rect.anchoredPosition = Vector2.zero;
+            return trim;
+        }
     }
 }

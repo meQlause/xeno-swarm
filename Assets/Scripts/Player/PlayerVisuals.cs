@@ -1,3 +1,4 @@
+using ALS.Core;
 using UnityEngine;
 
 namespace ALS.Player
@@ -26,8 +27,10 @@ namespace ALS.Player
         private Transform _gunArm;
 
         private SkinnedMeshRenderer[] _bodies;
+        private Transform _offArm;
         private BodyPose _pose;
         private VentPose _vent;
+        private WeaponHoldPose _hold;
         private ReloadPose _reload;
         private MeleePose _melee;
         private Vector3 _previousVelocity;
@@ -38,57 +41,70 @@ namespace ALS.Player
 
         public SkinnedMeshRenderer[] Bodies => _bodies;
 
-        public void Recoil()
+        public Transform Armature => _armature;
+
+        public void Recoil() => _pose.Recoil();
+
+        public void Flinch(Vector3 worldDirection) => _pose.Flinch(transform.InverseTransformDirection(worldDirection));
+
+        public void BeginVent() => _vent.Begin();
+
+        public void EndVent() => _vent.End();
+
+        public void SetHoldStyle(WeaponHoldStyle style) => _hold?.SetStyle(style);
+
+        public void BeginReload(float durationSeconds) => _reload.Begin(durationSeconds);
+
+        public void BeginReload(float durationSeconds, WeaponReloadStyle style) =>
+            _reload.Begin(durationSeconds, style);
+
+        public void CancelReload() => _reload.Cancel();
+
+        public void PlayMelee() => _melee.Play();
+
+        public void OnPlant(bool isPlanted) => _pose.OnPlant(isPlanted);
+
+        public void OnPhase(DodgePhase phase) => _pose.OnPhase(phase);
+
+        private static Transform FindOffArm(Transform gunArm, Transform root)
         {
-            _pose.Recoil();
+            if (gunArm == null || root == null)
+            {
+                return null;
+            }
+
+            var mirror = gunArm.name.Replace("_R", "_L").Replace(".R", ".L").Replace("Right", "Left");
+            return mirror == gunArm.name ? null : FindChildByName(root, mirror);
         }
 
-        public void Flinch(Vector3 worldDirection)
+        private static Transform FindChildByName(Transform parent, string targetName)
         {
-            _pose.Flinch(transform.InverseTransformDirection(worldDirection));
-        }
+            for (var index = 0; index < parent.childCount; index++)
+            {
+                var child = parent.GetChild(index);
+                if (child.name == targetName)
+                {
+                    return child;
+                }
 
-        public void BeginVent()
-        {
-            _vent.Begin();
-        }
+                var nested = FindChildByName(child, targetName);
+                if (nested != null)
+                {
+                    return nested;
+                }
+            }
 
-        public void EndVent()
-        {
-            _vent.End();
-        }
-
-        public void BeginReload(float durationSeconds)
-        {
-            _reload.Begin(durationSeconds);
-        }
-
-        public void CancelReload()
-        {
-            _reload.Cancel();
-        }
-
-        public void PlayMelee()
-        {
-            _melee.Play();
-        }
-
-        public void OnPlant(bool isPlanted)
-        {
-            _pose.OnPlant(isPlanted);
-        }
-
-        public void OnPhase(DodgePhase phase)
-        {
-            _pose.OnPhase(phase);
+            return null;
         }
 
         private void Awake()
         {
             var bodyRoot = _controller != null ? _controller.transform : transform;
             _bodies = bodyRoot.GetComponentsInChildren<SkinnedMeshRenderer>();
+            _offArm = FindOffArm(_gunArm, _armature);
             _pose = new BodyPose(_data);
             _vent = new VentPose(_data);
+            _hold = new WeaponHoldPose();
             _reload = new ReloadPose(_data);
             _melee = new MeleePose();
             _pose.SnapYaw(transform.eulerAngles.y);
@@ -112,11 +128,12 @@ namespace ALS.Player
             var input = new PoseInput(transform.InverseTransformDirection(acceleration), transform.eulerAngles.y);
             _pose.Step(deltaTime, input);
             _vent.Step(deltaTime);
+            _hold.Step(deltaTime);
             _reload.Step(deltaTime);
             _melee.Step(deltaTime);
             ApplyArmature();
             ApplySpine();
-            ApplyGunArm();
+            ApplyArms();
         }
 
         private void ApplyArmature()
@@ -152,16 +169,25 @@ namespace ALS.Player
             _spine.localPosition = _spinePosition + offset;
             var bend =
                 transform.rotation
-                * Quaternion.Euler(_pose.SpineEuler + _melee.SpineEuler)
+                * Quaternion.Euler(_pose.SpineEuler + _hold.SpineEuler + _reload.SpineEuler + _melee.SpineEuler)
                 * Quaternion.Inverse(transform.rotation);
             _spine.rotation = bend * _spine.rotation;
         }
 
-        private void ApplyGunArm()
+        private void ApplyArms()
         {
-            var euler = _vent.ArmEuler + _reload.ArmEuler + _melee.ArmEuler;
+            var gunEuler = _hold.GunArmEuler + _vent.ArmEuler + _reload.ArmEuler + _melee.ArmEuler;
+            ApplyBoneBend(_gunArm, gunEuler);
+            if (_offArm != null)
+            {
+                ApplyBoneBend(_offArm, _hold.OffArmEuler + _reload.OffArmEuler);
+            }
+        }
+
+        private void ApplyBoneBend(Transform bone, Vector3 euler)
+        {
             var bend = transform.rotation * Quaternion.Euler(euler) * Quaternion.Inverse(transform.rotation);
-            _gunArm.rotation = bend * _gunArm.rotation;
+            bone.rotation = bend * bone.rotation;
         }
     }
 }

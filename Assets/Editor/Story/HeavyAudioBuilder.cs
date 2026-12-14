@@ -1,5 +1,4 @@
 using ALS.Audio;
-using ALS.Core;
 using ALS.Game;
 using UnityEditor;
 using UnityEngine;
@@ -13,74 +12,14 @@ namespace ALS.Editor
         private const float PitchJitter = 0.05f;
         private const int Priority = 150;
 
-        private static readonly HeavySound[] _extraFeel =
+        [MenuItem("ALS/Story/Build Audio Assets")]
+        public static void BuildAll()
         {
-            new HeavySound
-            {
-                WeaponId = WeaponIds.Pistol,
-                Sound = SoundId.Shot,
-                Shake = 0.04f,
-                RecoilKick = 0.05f,
-                MuzzleColor = new Color(0.2f, 0.9f, 1f, 1f),
-            },
-            new HeavySound
-            {
-                WeaponId = "arcgun",
-                Sound = SoundId.RailgunShot,
-                Shake = 0.12f,
-                RecoilKick = 0.08f,
-                MuzzleColor = new Color(0.35f, 0.85f, 1f, 1f),
-            },
-            new HeavySound
-            {
-                WeaponId = "cryo",
-                Sound = SoundId.FlamerShot,
-                Shake = 0.03f,
-                RecoilKick = 0.04f,
-                MuzzleColor = new Color(0.6f, 0.95f, 1f, 1f),
-            },
-            new HeavySound
-            {
-                WeaponId = "sawlauncher",
-                Sound = SoundId.LauncherShot,
-                Shake = 0.16f,
-                RecoilKick = 0.11f,
-                MuzzleColor = new Color(1f, 0.65f, 0.2f, 1f),
-            },
-            new HeavySound
-            {
-                WeaponId = "minigun",
-                Sound = SoundId.RifleShot,
-                Shake = 0.07f,
-                RecoilKick = 0.07f,
-                MuzzleColor = new Color(1f, 0.85f, 0.35f, 1f),
-                EjectsShell = true,
-            },
-            new HeavySound
-            {
-                WeaponId = "minelayer",
-                Sound = SoundId.EchoDeploy,
-                Shake = 0.08f,
-                RecoilKick = 0.06f,
-                MuzzleColor = new Color(1f, 0.3f, 0.2f, 1f),
-            },
-            new HeavySound
-            {
-                WeaponId = "blackhole",
-                Sound = SoundId.EchoBlast,
-                Shake = 0.25f,
-                RecoilKick = 0.13f,
-                MuzzleColor = new Color(0.55f, 0.25f, 1f, 1f),
-            },
-            new HeavySound
-            {
-                WeaponId = "drone",
-                Sound = SoundId.EchoDeploy,
-                Shake = 0.06f,
-                RecoilKick = 0.05f,
-                MuzzleColor = new Color(0.25f, 0.95f, 1f, 1f),
-            },
-        };
+            Build();
+            BuildWorld();
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+        }
 
         public static HeavyFeel Build()
         {
@@ -93,22 +32,17 @@ namespace ALS.Editor
             );
             var feelObject = new SerializedObject(feel);
             var entries = feelObject.FindProperty("_entries");
-            entries.arraySize = HeavySounds.All.Length + _extraFeel.Length;
-            for (var index = 0; index < HeavySounds.All.Length; index++)
+            entries.arraySize = HeavySounds.All.Length + HeavySoundsExtra.All.Length;
+            AddWeaponGroup(list, entries, 0, HeavySounds.All);
+            AddWeaponGroup(list, entries, HeavySounds.All.Length, HeavySoundsExtra.All);
+            foreach (var reload in HeavySounds.Reloads)
             {
-                var sound = HeavySounds.All[index];
-                list.arraySize = Mathf.Max(list.arraySize, (int)sound.Sound + 1);
-                list.GetArrayElementAtIndex((int)sound.Sound).objectReferenceValue = BuildSound(sound);
-                FillEntry(entries.GetArrayElementAtIndex(index), sound);
-            }
-
-            for (var index = 0; index < _extraFeel.Length; index++)
-            {
-                FillEntry(entries.GetArrayElementAtIndex(HeavySounds.All.Length + index), _extraFeel[index]);
+                AddBankSound(list, reload);
             }
 
             serialized.ApplyModifiedPropertiesWithoutUndo();
             feelObject.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(bank);
             EditorUtility.SetDirty(feel);
             return feel;
         }
@@ -120,18 +54,38 @@ namespace ALS.Editor
             var list = serialized.FindProperty("_sounds");
             foreach (var sound in WorldSounds.All)
             {
-                list.arraySize = Mathf.Max(list.arraySize, (int)sound.Sound + 1);
-                list.GetArrayElementAtIndex((int)sound.Sound).objectReferenceValue = BuildSound(sound);
+                AddBankSound(list, sound);
             }
 
             serialized.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(bank);
         }
 
+        private static void AddWeaponGroup(
+            SerializedProperty bankList,
+            SerializedProperty entries,
+            int offset,
+            HeavySound[] sounds
+        )
+        {
+            for (var index = 0; index < sounds.Length; index++)
+            {
+                AddBankSound(bankList, sounds[index]);
+                FillEntry(entries.GetArrayElementAtIndex(offset + index), sounds[index]);
+            }
+        }
+
+        private static void AddBankSound(SerializedProperty list, HeavySound sound)
+        {
+            list.arraySize = Mathf.Max(list.arraySize, (int)sound.Sound + 1);
+            list.GetArrayElementAtIndex((int)sound.Sound).objectReferenceValue = BuildSound(sound);
+        }
+
         private static void FillEntry(SerializedProperty entry, HeavySound sound)
         {
             entry.FindPropertyRelative("_weaponId").stringValue = sound.WeaponId;
             entry.FindPropertyRelative("_sound").enumValueIndex = (int)sound.Sound;
+            entry.FindPropertyRelative("_reloadSound").enumValueIndex = (int)sound.ReloadSound;
             entry.FindPropertyRelative("_shake").floatValue = sound.Shake;
             entry.FindPropertyRelative("_recoilKick").floatValue = sound.RecoilKick;
             entry.FindPropertyRelative("_muzzleColor").colorValue = sound.MuzzleColor;
@@ -158,6 +112,7 @@ namespace ALS.Editor
             serialized.FindProperty("_maxVoices").intValue = sound.Voices;
             serialized.FindProperty("_priority").intValue = Priority;
             serialized.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(data);
             return data;
         }
     }

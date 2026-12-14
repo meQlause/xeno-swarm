@@ -24,6 +24,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Ground_Sand
     second: {fileID: 2100000, guid: 6d365d495bb59ed4f9dd91cdf1d803de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Spitter_Body
+    second: {fileID: 2100000, guid: 78a817faae83c634d887dfe554b13a3a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

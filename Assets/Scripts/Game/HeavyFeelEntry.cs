@@ -14,6 +14,9 @@ namespace ALS.Game
         private SoundId _sound;
 
         [SerializeField]
+        private SoundId _reloadSound;
+
+        [SerializeField]
         private float _shake;
 
         [SerializeField]
@@ -28,6 +31,8 @@ namespace ALS.Game
         public string WeaponId => _weaponId;
 
         public SoundId Sound => _sound;
+
+        public SoundId ReloadSound => _reloadSound;
 
         public float Shake => _shake;
 

@@ -34,9 +34,6 @@ namespace ALS.Game
         private string _title;
 
         [SerializeField]
-        private string _storyMessage;
-
-        [SerializeField]
         private string[] _prerequisites = Array.Empty<string>();
 
         [SerializeField]
@@ -63,11 +60,13 @@ namespace ALS.Game
 
         public bool RecentresFlow => _recentresFlow;
         public string Title => _title;
-        public string StoryMessage => _storyMessage;
+        public bool IsStory { get; private set; }
         public string ExitRequirement => _exitRequirement;
         public string ExitCheckpoint => _exitCheckpoint;
         public int BossHealth => _bossHealth;
         public Vector3 BossSpawnPosition => _spawnPoints.Length > 0 ? _spawnPoints[0].position : transform.position;
+
+        public void MarkStory(bool isStory) => IsStory = isStory;
 
         public void Restore(bool isCompleted)
         {

@@ -15,6 +15,8 @@ namespace ALS.Game
 {
     public class GameBootstrap : MonoBehaviour
     {
+        private readonly TimeScaleController _scale = new TimeScaleController();
+
         [SerializeField]
         private PlayerController _player;
 
@@ -92,29 +94,27 @@ namespace ALS.Game
 
         private RunFlow _flow;
         private Hitstop _hitstop;
-        private TimeScaleController _scale;
         private LivingWorldWiring _livingWorld;
+        private WaveDirector _director;
 
         private void Start()
         {
-            var random = new UnityRandomSource();
-            var spawner = new PrefabSpawner();
-            var stats = new StatModifiers();
-            _player.Bind(stats);
-            _regen.Bind(stats);
-            _dodge.Bind(stats);
-            var services = new WeaponServices(new DamageRules(random), random, stats, Camera.main.transform);
-            _weapon.Bind(_player, services, spawner);
+            var services = new SessionServices(new StatModifiers(), new UnityRandomSource(), new PrefabSpawner());
+            _player.Bind(services.Stats);
+            _regen.Bind(services.Stats);
+            _dodge.Bind(services.Stats);
+            var damage = new DamageRules(services.Random);
+            var weaponServices = new WeaponServices(damage, services.Random, services.Stats, Camera.main.transform);
+            _weapon.Bind(_player, weaponServices, services.Spawner);
             var settings = _waves.ToSettings();
             var rules = new WaveRules(settings);
-            var director = new WaveDirector(rules, settings);
-            _navigation.Bind(_player.transform);
-            new NavigationWiring(_navigation).Bind(_props);
-            var waveContext = new WaveContext(director, rules);
-            _burrows.Bind(waveContext, _player.transform, spawner, _bosses.FireChapterAcid);
-            _bosses.Bind(waveContext, _burrows, _player.transform, spawner);
-            _props.Bind(_player.transform, _playerHealth, spawner);
-            BindSession(director, new SessionServices(stats, random, spawner));
+            _director = new WaveDirector(rules, settings);
+            new NavigationWiring(_navigation).Bind(_props, _player.transform);
+            var waveContext = new WaveContext(_director, rules);
+            _burrows.Bind(waveContext, _player.transform, services.Spawner, _bosses.FireChapterAcid);
+            _bosses.Bind(waveContext, _burrows, _player.transform, services.Spawner);
+            _props.Bind(_player.transform, _playerHealth, services.Spawner);
+            BindSession(services);
         }
 
         private void Update()
@@ -123,15 +123,15 @@ namespace ALS.Game
             _hitstop.Tick(Time.unscaledDeltaTime);
         }
 
-        private void BindSession(WaveDirector director, SessionServices services)
+        private void BindSession(SessionServices services)
         {
             var states = new GameStateMachine();
-            _scale = new TimeScaleController();
             TimeScaleDriver.Bind(states, _scale);
             _hitstop = new Hitstop(_scale, _feedback.HitstopScale);
             var feedback = new FeedbackWiring(_hitstop, _shaker, _feedback);
             feedback.Bind(_weapon, _playerHealth.Health, _props, _bosses);
-            feedback.BindUnits(_burrows, _storyKit != null ? _storyKit.Heavy : null);
+            var waveHeavy = TryGetComponent<WaveArsenal>(out var arsenal) ? arsenal.HeavyMount : null;
+            feedback.BindUnits(_burrows, _storyKit != null ? _storyKit.Heavy : waveHeavy);
             feedback.BindDodge(_dodge, _landingDust, _jetFx.Roll);
             feedback.BindJump(_jump, _landingDust, _jetFx);
             _jetFx.Bind(services.Spawner, _feedback.DustPoolSize);
@@ -139,11 +139,11 @@ namespace ALS.Game
             _heatFx.Bind(services.Spawner);
             HeatWiring.Bind(_weapon.Heat, _heatFx, _visuals, _hud);
             new PlayerWiring(_hud).Bind(_weapon, _visuals, _dodge, _jump);
-            BindAudio(states, director, services.Random);
+            BindAudio(states, services.Random);
             _flow = new RunFlow(states, new SessionStats(), _hud, _data);
-            _flow.Bind(_playerHealth.Health, director, _burrows, _bosses);
+            _flow.Bind(_playerHealth.Health, _director, _burrows, _bosses);
             var presenter = new HudPresenter(_hud, _data);
-            presenter.Bind(_playerHealth.Health, director, _burrows, _bosses);
+            presenter.Bind(_playerHealth.Health, _director, _burrows, _bosses);
             presenter.BindHeat(_weapon.Heat);
             BindProgression(states, presenter, services);
             BindStory(presenter, services, states);
@@ -153,28 +153,26 @@ namespace ALS.Game
 
         private void BindStory(HudPresenter presenter, SessionServices services, GameStateMachine states)
         {
-            if (_chapter == null)
+            if (_chapter != null)
             {
-                return;
+                presenter.HideSurvival();
+                var scene = new SkillScene(_player, _dodge, _playerHealth, _weapon);
+                var world = new SkillWorld(_burrows, _bosses, _chapter, _scale);
+                _chapter.Bind(world, _navigation, _hud.Banner, _data.CheckpointBanner);
+                var outputs = new SkillOutputs(_sfx, _shaker, _hud.Banner, _visuals.Bodies);
+                new StoryWiring(_storyKit, _flow, services, states).Bind(scene, world, outputs);
+                StoryRadar.Attach(_hud.PauseButton.transform.parent, world, _player.transform, _navigation);
             }
-
-            presenter.HideSurvival();
-            var scene = new SkillScene(_player, _dodge, _playerHealth, _weapon);
-            var world = new SkillWorld(_burrows, _bosses, _chapter, _scale);
-            _chapter.Bind(world, _navigation, _hud.Banner, _data.CheckpointBanner);
-            var outputs = new SkillOutputs(_sfx, _shaker, _hud.Banner, _visuals.Bodies);
-            new StoryWiring(_storyKit, _flow, services, states).Bind(scene, world, outputs);
-            StoryRadar.Attach(_hud.PauseButton.transform.parent, world, _player.transform, Camera.main);
         }
 
-        private void BindAudio(GameStateMachine states, WaveDirector director, IRandomSource random)
+        private void BindAudio(GameStateMachine states, IRandomSource random)
         {
             _sfx.Bind(random);
             _playerFootsteps.Bind(_sfx);
             var audio = new AudioWiring(_sfx);
             audio.BindPlayer(_weapon, _playerHealth.Health, states);
             audio.BindSession(_props, _orbs, _dodge, _jump);
-            audio.BindEnemies(_burrows, director, _bosses);
+            audio.BindEnemies(_burrows, _director, _bosses);
         }
 
         private void BindProgression(GameStateMachine states, HudPresenter presenter, SessionServices services)
@@ -186,13 +184,16 @@ namespace ALS.Game
             }
 
             _livingWorld = LivingWorldWiring.BindWave(_player.transform);
-            var tracker = new ExperienceTracker(new LevelCurve(_progression.ToCurve()));
-            var roller = new CardRoller(services.Random, _progression.ToWeights());
-            var effects = new UpgradeEffects(services.Stats, _playerHealth.Health);
-            new LevelUpFlow(states, _hud, _progression, roller).Bind(tracker, effects);
-            presenter.BindExperience(tracker);
-            _orbs.Bind(tracker, services.Stats, _player.transform, services.Spawner);
-            new OrbWiring(_orbs).Bind(_burrows, _bosses, _props, _playerHealth.Health);
+            var wiring = new WaveProgressionWiring(_progression, _hud, _orbs, _player.transform);
+            var levelUp = wiring.Bind(states, services, _playerHealth.Health, presenter);
+            wiring.BindOrbs(_burrows, _bosses, _props, _playerHealth.Health);
+            if (TryGetComponent<WaveArsenal>(out var arsenal) && arsenal.IsReady)
+            {
+                var waveWeapons = arsenal.CreateFlow(services, _player, _hud);
+                waveWeapons.BindCombat(_weapon, _visuals, _shaker, _sfx);
+                waveWeapons.BindWorld(_director, _burrows, _bosses, _navigation);
+                levelUp.BindWeaponChoice(waveWeapons.Choice);
+            }
         }
     }
 }

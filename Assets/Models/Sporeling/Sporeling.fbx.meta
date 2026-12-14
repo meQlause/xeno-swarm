@@ -19,6 +19,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Glow_Spore
     second: {fileID: 2100000, guid: 8805c0eb341adb54bb8b3fa7f4abac92, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sporeling_Body
+    second: {fileID: 2100000, guid: 8eba127371bf3614d80af317ffd0f47d, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

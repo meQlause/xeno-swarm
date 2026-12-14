@@ -51,6 +51,7 @@ namespace ALS.Enemies
         private BossPose _pose;
         private ArmatureRig _rig;
         private BossAttack _lastAttack;
+        private BossAppearance _appearance;
         private float _corpseRemaining;
         private bool _isDead;
 
@@ -64,11 +65,13 @@ namespace ALS.Enemies
         public bool IsAlive => gameObject.activeInHierarchy && !_isDead;
         internal AcidGlob Projectile => _globPrefab;
 
-        public void SetStoryAppearance(GameObject model, RuntimeAnimatorController controller)
+        public void SetAppearance(GameObject model, RuntimeAnimatorController controller, ISpawner spawner)
         {
-            var appearance = BossAppearance.Use(_armature, model, _renderer, controller);
+            _appearance ??= new BossAppearance(_armature, _renderer, _animator);
+            var appearance = _appearance.Show(model, controller, spawner);
             _renderer = appearance.Body;
             _animator = appearance.Animator ?? _animator;
+            _flash?.SetRenderers(appearance.Renderers);
         }
 
         public void Initialize(BossData data, BossContext context, FlowLayer flow, ISpawner spawner)

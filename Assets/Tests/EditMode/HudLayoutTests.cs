@@ -66,8 +66,8 @@ namespace ALS.Tests.EditMode
                 (RectTransform)extras.transform.Find("GrenadeButton"),
                 (RectTransform)weapon.transform,
             };
-            AssertBottomRightClear(new Rect(0f, 0f, 1920f, 1080f), targets);
-            AssertBottomRightClear(new Rect(120f, 40f, 2160f, 1020f), targets);
+            AssertClear(new Rect(0f, 0f, 1920f, 1080f), targets);
+            AssertClear(new Rect(120f, 40f, 2160f, 1020f), targets);
         }
 
         [Test]
@@ -76,18 +76,17 @@ namespace ALS.Tests.EditMode
             var root = CreateRoot();
             var vitals = StoryVitalsView.Create(root);
             var extras = ExtrasHudView.Create(root);
-            var safeArea = new Rect(0f, 0f, 1920f, 1080f);
-            var rects = new[]
-            {
-                RectInRoot((RectTransform)vitals.transform, safeArea),
-                RectInRoot((RectTransform)extras.transform.Find("Buff0"), safeArea),
-                RectInRoot((RectTransform)extras.transform.Find("Buff1"), safeArea),
-                RectInRoot((RectTransform)extras.transform.Find("Buff2"), safeArea),
-            };
-
             extras.SetBuff(BuffKind.Overdrive, 5f);
             Assert.AreEqual(new Vector2(0f, 1f), ((RectTransform)extras.transform.Find("Buff0")).pivot);
-            AssertAllDisjoint(rects, safeArea);
+            var targets = new[]
+            {
+                (RectTransform)vitals.transform,
+                (RectTransform)extras.transform.Find("Buff0"),
+                (RectTransform)extras.transform.Find("Buff1"),
+                (RectTransform)extras.transform.Find("Buff2"),
+            };
+            AssertClear(new Rect(0f, 0f, 1920f, 1080f), targets);
+            AssertClear(new Rect(120f, 40f, 2160f, 1020f), targets);
         }
 
         [Test]
@@ -140,7 +139,7 @@ namespace ALS.Tests.EditMode
 
         private static GameObject Load(string path) => AssetDatabase.LoadAssetAtPath<GameObject>(path);
 
-        private static void AssertBottomRightClear(Rect safeArea, RectTransform[] targets)
+        private static void AssertClear(Rect safeArea, RectTransform[] targets)
         {
             var rects = new Rect[targets.Length];
             for (var index = 0; index < targets.Length; index++)

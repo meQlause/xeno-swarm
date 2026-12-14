@@ -94,6 +94,13 @@ namespace ALS.Navigation
             return cellX >= 0 && cellX < Width && cellZ >= 0 && cellZ < Height && !_blocked[(cellZ * Width) + cellX];
         }
 
+        public bool IsWalkableAt(Vector3 world)
+        {
+            var cellX = Mathf.FloorToInt((world.x - _originX) / CellSize);
+            var cellZ = Mathf.FloorToInt((world.z - _originZ) / CellSize);
+            return IsWalkable(cellX, cellZ);
+        }
+
         public int NearestWalkable(int cell)
         {
             if (!_blocked[cell])

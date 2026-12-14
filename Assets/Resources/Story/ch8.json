@@ -1,0 +1,190 @@
+{
+  "_beats": [
+    {
+      "_zone": "SB1",
+      "_look": true,
+      "_worldX": -295,
+      "_worldZ": 100,
+      "_lines": [
+        "Kawah yang sama. Sinyalnya ada di bawah kapalku."
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "SB2",
+      "_look": true,
+      "_worldX": -295,
+      "_worldZ": 30,
+      "_lines": [
+        "Dulu aku lari keluar dari sini."
+      ],
+      "_effect": 3
+    },
+    {
+      "_zone": "SB3",
+      "_look": true,
+      "_worldX": -170,
+      "_worldZ": -30,
+      "_lines": [
+        "Lampu sorot di tepi seberang. Cahaya sarang... atau ada orang di luar sana."
+      ],
+      "_effect": 6
+    },
+    {
+      "_zone": "SB4",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Semua yang ada di planet ini datang ke sini, mengejar inti itu."
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "SB5",
+      "_look": true,
+      "_worldX": -292,
+      "_worldZ": -320,
+      "_lines": [
+        "Statis, lalu suar yang sama lagi.",
+        "Aku harus sampai ke kapal."
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "SB6",
+      "_look": true,
+      "_worldX": -188,
+      "_worldZ": -495,
+      "_lines": [
+        "Jangan lagi."
+      ],
+      "_effect": 3
+    },
+    {
+      "_zone": "SB7",
+      "_look": true,
+      "_worldX": -40,
+      "_worldZ": -390,
+      "_lines": [
+        "Jejak sepatu baru. Pasti tiruan buatan sarang."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "SB8",
+      "_look": true,
+      "_worldX": -10,
+      "_worldZ": -365,
+      "_lines": [
+        "Lentera hijau... kemahnya."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB9",
+      "_look": true,
+      "_worldX": 230,
+      "_worldZ": -75,
+      "_lines": [
+        "Pos itu sudah mengajariku. Aku tahu kamu apa."
+      ],
+      "_effect": 6
+    },
+    {
+      "_zone": "SB10",
+      "_look": true,
+      "_worldX": 80,
+      "_worldZ": 0,
+      "_lines": [
+        "Kalau reaktornya kubebani berlebih, selaput di atas lubang itu terbakar.",
+        "Aku harus mempertahankan kapal."
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "SB11",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Meja kerja terakhirku."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB12",
+      "_look": true,
+      "_worldX": 0,
+      "_worldZ": 10,
+      "_lines": [
+        "Kalian tertarik ke inti? Baiklah. Ayo ambil."
+      ],
+      "_effect": 6
+    },
+    {
+      "_zone": "SB13",
+      "_look": true,
+      "_worldX": -40,
+      "_worldZ": 60,
+      "_lines": [
+        "Itu kokpitku. Ada yang mencengkeramnya."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB14",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Dia di dalam. Aku yakin."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB15",
+      "_look": true,
+      "_worldX": 482,
+      "_worldZ": 10,
+      "_lines": [
+        "Lepaskan dia."
+      ],
+      "_effect": 7
+    },
+    {
+      "_zone": "after:E14",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_wait": true,
+      "_lines": [
+        "Kokpitnya terbuka...",
+        "Itu... aku. Masih di kursi pilot, memegang fotonya.",
+        "Lampu sorot. Lyra berlari... menembusku... lalu berlutut di sana.",
+        "Dia bilang dia kembali untukku.",
+        "Lyra... kamu bisa merasakanku?",
+        "Mereka memotong akar-akar itu dan membawa tubuhku ke kapal.",
+        "Ada cahaya hangat naik dari kawah. Itu aku. Aku ikut denganmu.",
+        "Sarang ini tidak bisa menahanku lagi.",
+        "Bawa aku pulang, Lyra."
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "seen:Hollow",
+      "_lines": [
+        "Matanya kosong... dulu itu manusia?"
+      ],
+      "_effect": 6
+    },
+    {
+      "_zone": "seen:Mimic",
+      "_lines": [
+        "Dia menirukan bentuk barang di sini.",
+        "Jangan percaya apa pun."
+      ],
+      "_effect": 6
+    }
+  ]
+}

@@ -19,6 +19,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Glow_White
     second: {fileID: 2100000, guid: 042d0a8ef85a7b3418d05385b8df20af, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hollow_Body
+    second: {fileID: 2100000, guid: 2990e3175010fbd439f3a60da436187d, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

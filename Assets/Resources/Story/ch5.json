@@ -1,0 +1,157 @@
+{
+  "_beats": [
+    {
+      "_zone": "SB1",
+      "_look": true,
+      "_worldX": 20,
+      "_worldZ": -40,
+      "_lines": [
+        "Statis lagi. Ada sesuatu di dinding ini yang menelan sinyal.",
+        "Dindingnya... bernapas."
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "SB2",
+      "_look": true,
+      "_worldX": 135,
+      "_worldZ": -90,
+      "_lines": [
+        "Simpul itu yang menahan pintu. Aku tembak jantungnya."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB3",
+      "_look": true,
+      "_worldX": 300,
+      "_worldZ": -140,
+      "_lines": [
+        "Depannya berlapis baja. Aku putari, lalu hantam yang menyala."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB4",
+      "_look": true,
+      "_worldX": 460,
+      "_worldZ": -320,
+      "_lines": [
+        "Ada sosok di dalam kantong-kantong itu. Sarang ini menyimpan mereka."
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "SB5",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Pintu-pintu di bawah. Aku terus bergerak."
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "SB6",
+      "_look": true,
+      "_worldX": 280,
+      "_worldZ": -420,
+      "_lines": [
+        "Detak jantungnya makin keras."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB7",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Aku harus tetap di dalam cahaya."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB8",
+      "_look": true,
+      "_worldX": -131,
+      "_worldZ": -620,
+      "_lines": [
+        "Helmnya... ada namanya. Talinya terpotong rapi.",
+        "Tidak. Tidak, dia masih hidup."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB9",
+      "_look": true,
+      "_worldX": -30,
+      "_worldZ": -740,
+      "_lines": [
+        "Ada sesuatu yang besar bernapas di sana."
+      ],
+      "_effect": 3
+    },
+    {
+      "_zone": "SB10",
+      "_look": true,
+      "_worldX": 69,
+      "_worldZ": -767,
+      "_lines": [
+        "Rekaman Lyra... katanya sarang menyimpan apa yang dimakannya, dan mengingat mereka.",
+        "Lyra... apa yang sarang ini lakukan padamu?"
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "SB11",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Aku hampir tembus."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB12",
+      "_look": true,
+      "_worldX": 398,
+      "_worldZ": -935,
+      "_lines": [
+        "Ini kemahnya. Sudah dingin berminggu-minggu. Dia sampai sejauh ini.",
+        "Kupanggil lewat radio... cuma statis."
+      ],
+      "_effect": 6
+    },
+    {
+      "_zone": "SB13",
+      "_look": true,
+      "_worldX": 471,
+      "_worldZ": -975,
+      "_lines": [
+        "Lantainya terbuka. Yang ini besar."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "after:E14",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_wait": true,
+      "_lines": [
+        "Sudah tumbang. Seluruh terowongan ikut runtuh!",
+        "Ada cahaya siang di depan. Aku harus pergi!"
+      ],
+      "_effect": 7
+    },
+    {
+      "_zone": "seen:Carapace",
+      "_lines": [
+        "Cangkangnya tebal. Peluru biasa mental."
+      ],
+      "_effect": 3
+    }
+  ]
+}

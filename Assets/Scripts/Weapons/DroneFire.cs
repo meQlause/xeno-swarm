@@ -17,7 +17,7 @@ namespace ALS.Weapons
         public DroneFire(HeavyWeaponData data, PlasmaBolt boltPrefab, FireContext context)
         {
             _data = data;
-            _bolts = new BoltPool(boltPrefab, data.Bolt, context);
+            _bolts = new BoltPool(boltPrefab, data.Bolt, context, data.WeaponId);
             var size = MaxActiveDrones + 1;
             _pool = new ObjectPool<CompanionDroneUnit>(
                 Create,

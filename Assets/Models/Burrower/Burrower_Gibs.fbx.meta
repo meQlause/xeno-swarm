@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Burrower_Body
+    second: {fileID: 2100000, guid: b3715f0ffc908a648b755bc75560cde1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Ground_Dark
     second: {fileID: 2100000, guid: 84c568460ca46a44fa0d9f21a5f16ad1, type: 2}
   - first:

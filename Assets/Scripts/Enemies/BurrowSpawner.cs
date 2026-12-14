@@ -13,6 +13,7 @@ namespace ALS.Enemies
         private const int BossBurrowIndex = 0;
         private readonly IRandomSource _random = new UnityRandomSource();
         private readonly List<CrawlerController> _live = new List<CrawlerController>();
+        private readonly List<StoryEnemyKind> _waveQueue = new List<StoryEnemyKind>();
 
         [SerializeField]
         private EnemyData _data;
@@ -46,20 +47,15 @@ namespace ALS.Enemies
         private BurrowRumbles _rumbles;
         private ISpawner _spawner;
         private float _bossTimer;
+        private int _waveCursor;
 
         public event Action<DamageInfo> CrawlerDamaged;
-
         public event Action<Vector3> CrawlerDied;
-
         public event Action<Vector3, DamageKind, bool> CrawlerDiedWithKind;
-
         public event Action<Vector3> CrawlerAttacked;
-
         public event Action<CrawlerController> CrawlerCreated;
         public event Action<CrawlerController> CrawlerDefeated;
-
         public event Action<Vector3> BossEmerged;
-
         public event Action<Vector3> RumbleStarted;
 
         public int SpawnCapacity => Mathf.Max(0, _rules.AliveCap - _live.Count);
@@ -84,6 +80,7 @@ namespace ALS.Enemies
                 _rules.AliveCap
             );
             _rumbles = new BurrowRumbles(spawner, _rumblePrefab, _burrows);
+            _director.WaveStarted += (wave, _) => PlanWave(wave);
             _director.SpawnTelegraphed += StartRumble;
             _director.SpawnRequested += SpawnCrawler;
             _director.BossRequested += StartBoss;
@@ -161,7 +158,18 @@ namespace ALS.Enemies
         private void SpawnCrawler(int burrow)
         {
             _rumbles.Stop(burrow);
-            SpawnAt(_burrows[burrow].Spawn.position);
+            var kind = _waveCursor < _waveQueue.Count ? _waveQueue[_waveCursor++] : StoryEnemyKind.Crawler;
+            SpawnTrackedAt(_burrows[burrow].Spawn.position, kind);
+        }
+
+        private void PlanWave(int wave)
+        {
+            _waveQueue.Clear();
+            _waveCursor = 0;
+            if (_chapterModels != null && _chapterModels.Length > 0)
+            {
+                WaveComposition.PlanWave(wave, _random, _waveQueue);
+            }
         }
 
         private void StartBoss()

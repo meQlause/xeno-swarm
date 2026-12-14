@@ -3,7 +3,12 @@ guid: 942540998173aa54e9f76c0e14d0867c
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Critter_Scavenger_Body
+    second: {fileID: 2100000, guid: 23b50a50d8f89144ca632588c6f4baad, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

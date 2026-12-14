@@ -28,3 +28,7 @@ Assets/Resources/GDKEditionAutoGen*
 # Local Blender kits, cutscenes, VDBs, and renders (~3 GB)
 Tools/Blender/
 .utmp/
+
+# Local agent notes and one-off MCP snippets
+HANDOFF_*.md
+Tools/Ch1/unity/

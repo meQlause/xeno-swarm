@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ALS.Enemies;
+using UnityEngine;
 
 namespace ALS.Game
 {
@@ -18,6 +19,8 @@ namespace ALS.Game
             _completed = completed;
             _spawner.CrawlerDefeated += OnDefeated;
         }
+
+        public event Action<StoryEnemyKind, Vector3> Spawned;
 
         public void Begin(ChapterZone zone)
         {
@@ -58,6 +61,7 @@ namespace ALS.Game
                     var crawler = _spawner.SpawnTrackedAt(point, kind);
                     _owners.Add(crawler, encounter);
                     encounter.Alive++;
+                    Spawned?.Invoke(kind, point);
                 }
             }
         }

@@ -78,7 +78,7 @@ namespace ALS.Game
 
         private int ResolveStatus()
         {
-            var isReloading = _loadout.IsHeavyActive ? _heavy.IsReloadingNow : _pistol.IsReloadingNow;
+            var isReloading = _loadout.IsHeavyActive ? _heavy.IsReloadingNow : _pistol.IsReloading;
             if (isReloading)
             {
                 return StatusReloading;
@@ -123,7 +123,7 @@ namespace ALS.Game
 
         private void UpdateReload()
         {
-            var progress = !_loadout.IsHeavyActive && _pistol.IsReloadingNow ? _pistol.ReloadProgress : 0f;
+            var progress = !_loadout.IsHeavyActive && _pistol.IsReloading ? _pistol.ReloadProgress : 0f;
             _view.SetReloadProgress(progress);
         }
     }

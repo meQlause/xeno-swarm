@@ -1,0 +1,60 @@
+{
+  "_steps": [
+    {
+      "_key": "SB2",
+      "_text": "Ikuti arah suara",
+      "_worldX": -88,
+      "_worldZ": 151,
+      "_optional": true
+    },
+    {
+      "_key": "PC1",
+      "_text": "Cari sel daya pertama",
+      "_worldX": -117,
+      "_worldZ": 373
+    },
+    {
+      "_key": "PC2",
+      "_text": "Cari sel daya kedua",
+      "_worldX": 191,
+      "_worldZ": 375
+    },
+    {
+      "_key": "lyra:ch2",
+      "_text": "Periksa sosok di balik batu",
+      "_worldX": 180,
+      "_worldZ": 401,
+      "_ghost": true
+    },
+    {
+      "_key": "PY1",
+      "_text": "Pasang sel daya di pylon",
+      "_worldX": 51,
+      "_worldZ": 689
+    },
+    {
+      "_key": "E10",
+      "_text": "Pertahankan pylon",
+      "_worldX": 74,
+      "_worldZ": 719
+    },
+    {
+      "_key": "BR1",
+      "_text": "Turunkan jembatan",
+      "_worldX": 40,
+      "_worldZ": 752
+    },
+    {
+      "_key": "BOSS",
+      "_text": "Ikuti jejak ke ujung ngarai",
+      "_worldX": 141,
+      "_worldZ": 1331
+    },
+    {
+      "_key": "exit",
+      "_text": "Cari jalan keluar",
+      "_worldX": 185,
+      "_worldZ": 1415
+    }
+  ]
+}

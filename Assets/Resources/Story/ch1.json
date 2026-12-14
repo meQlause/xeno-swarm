@@ -1,0 +1,94 @@
+{
+  "_beats": [
+    {
+      "_zone": "Zone_A1",
+      "_look": true,
+      "_worldX": -4,
+      "_worldZ": 6,
+      "_lines": [
+        "Lambung bocor, komunikasi mati, navigasi hilang... monitor vitalku juga mati.",
+        "Aku masih utuh. Kokpitnya macet, jadi aku keluar lewat palka kargo.",
+        "Suar itu... Lyra, itu kamu?"
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "Zone_A2",
+      "_look": true,
+      "_worldX": 230,
+      "_worldZ": -54,
+      "_lines": [
+        "Ada orang di tepi kawah!",
+        "Lyra? Tunggu!"
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "Zone_A3",
+      "_look": true,
+      "_worldX": 345,
+      "_worldZ": -195,
+      "_lines": [
+        "Reaktorku retak. Apa pun di luar sini bakal tertarik ke intinya."
+      ],
+      "_effect": 3
+    },
+    {
+      "_zone": "Zone_A4",
+      "_look": true,
+      "_worldX": 235,
+      "_worldZ": -545,
+      "_lines": [
+        "Sinyalnya makin kuat. Aku makin dekat."
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "Zone_A5",
+      "_look": true,
+      "_worldX": 60,
+      "_worldZ": -615,
+      "_lines": [
+        "Apa pun yang mati di sini... turun ke bawah sana."
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "Zone_A6",
+      "_look": true,
+      "_worldX": -285,
+      "_worldZ": -300,
+      "_lines": [
+        "Menara suar. Ayolah, siapa saja, jawab aku.",
+        "...Cuma statis."
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "Zone_A7",
+      "_look": true,
+      "_worldX": -190,
+      "_worldZ": -20,
+      "_lines": [
+        "Mereka mengerubungi kapalku. Gara-gara inti reaktor. Pasti itu."
+      ],
+      "_effect": 6
+    },
+    {
+      "_zone": "lyra:ch1",
+      "_lines": [
+        "...Cuma debu.",
+        "Aku yakin tadi lihat dia."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "seen:Crawler",
+      "_lines": [
+        "Apa itu?! Dia keluar dari tanah.",
+        "Oke. Tembak dulu, tanya nanti."
+      ],
+      "_effect": 4
+    }
+  ]
+}

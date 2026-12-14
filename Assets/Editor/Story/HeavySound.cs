@@ -7,6 +7,8 @@ namespace ALS.Editor
     {
         public SoundId Sound { get; set; }
 
+        public SoundId ReloadSound { get; set; }
+
         public string[] Clips { get; set; }
 
         public float Volume { get; set; }

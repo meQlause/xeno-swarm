@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Critter_Skitter_Body
+    second: {fileID: 2100000, guid: 94b424b3cab49b041b16bada56fffd3a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Fungus_Cap
     second: {fileID: 2100000, guid: 526981ad13bbd63458982a90f2afe015, type: 2}
   - first:

@@ -17,6 +17,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: BroodTitan_Body
+    second: {fileID: 2100000, guid: 35a596ec78d1b754f976af7f65ddbac3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Glow_Green
     second: {fileID: 2100000, guid: 0288406a87a77ac4caef148ee2a7a521, type: 2}
   materials:

@@ -56,7 +56,19 @@ namespace ALS.Player
         public Vector3 Velocity => _velocity;
 
         public Vector3 WorldStick => _worldStick;
+
         public float EnvironmentSpeed { get; set; } = 1f;
+
+        public bool IsLocked { get; set; }
+
+        public void Face(Vector3 point)
+        {
+            var toward = point - transform.position;
+            if (toward.x != 0f || toward.z != 0f)
+            {
+                _yaw = Mathf.Atan2(toward.x, toward.z) * Mathf.Rad2Deg;
+            }
+        }
 
         public void Leap(Vector3 velocity)
         {
@@ -82,16 +94,9 @@ namespace ALS.Player
             }
         }
 
-        public void Bind(StatModifiers stats)
-        {
-            _stats = stats;
-        }
+        public void Bind(StatModifiers stats) => _stats = stats;
 
-        public void Halt()
-        {
-            _aimDirection = Vector3.zero;
-            enabled = false;
-        }
+        public void Halt() => (_aimDirection, enabled) = (Vector3.zero, false);
 
         private void Awake()
         {
@@ -129,32 +134,32 @@ namespace ALS.Player
             }
 
             Move(deltaTime);
-            _aimDirection = ResolveAim(_aimInput.ReadValue<Vector2>()).normalized;
+            _aimDirection = ResolveAim(Read(_aimInput)).normalized;
             _yaw = _aimRules.Step(_yaw, _aimDirection, _velocity, deltaTime);
             transform.rotation = Quaternion.Euler(0f, _yaw, 0f);
             Animate(deltaTime);
         }
 
+        private Vector2 Read(InputAction input) => IsLocked ? Vector2.zero : input.ReadValue<Vector2>();
+
         private void Move(float deltaTime)
         {
-            _worldStick = MoveRules.ToWorld(_moveInput.ReadValue<Vector2>(), _data.ViewYaw);
+            _worldStick = MoveRules.ToWorld(Read(_moveInput), _data.ViewYaw);
             var scale = MoveRules.SpeedScale(_stats.MoveSpeedBonus, IsAiming, _feel.FiringSpeedScale);
             scale *= _stats.Stance.MoveScale * EnvironmentSpeed;
             _velocity = _isLeaping ? _leapVelocity : _moveRules.Step(_velocity, _worldStick, deltaTime, scale);
             var start = transform.position;
             var end = MoveRules.ClampToArena(start + (_velocity * deltaTime), _data.ArenaCenter, _data.ArenaRadius);
             _body.Move(end - start + (Physics.gravity * deltaTime));
-            var moved = transform.position - start;
-            moved.y = 0f;
-            _velocity = moved / deltaTime;
+            _velocity = Vector3.ProjectOnPlane(transform.position - start, Vector3.up) / deltaTime;
             ApplyKnockback(deltaTime);
         }
 
         private void ApplyKnockback(float deltaTime)
         {
             var origin = transform.position;
-            var target = origin + _knockback.Step(deltaTime);
-            _body.Move(MoveRules.ClampToArena(target, _data.ArenaCenter, _data.ArenaRadius) - origin);
+            var pushed = _knockback.Step(deltaTime) + origin;
+            _body.Move(MoveRules.ClampToArena(pushed, _data.ArenaCenter, _data.ArenaRadius) - origin);
         }
 
         private Vector3 ResolveAim(Vector2 stick)

@@ -22,6 +22,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: HeartOfTheHive_Body
+    second: {fileID: 2100000, guid: e0dc23c4780f5fa49b8c897409c3f3bd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Hive_Flesh
     second: {fileID: 2100000, guid: ed0993ae203f02041b4a6764b4e9f315, type: 2}
   materials:

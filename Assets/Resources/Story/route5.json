@@ -1,0 +1,94 @@
+{
+  "_steps": [
+    {
+      "_key": "N1",
+      "_text": "Hancurkan sarang pertama",
+      "_worldX": 130,
+      "_worldZ": -47
+    },
+    {
+      "_key": "D1",
+      "_text": "Buka pintu pertama",
+      "_worldX": 125,
+      "_worldZ": -77
+    },
+    {
+      "_key": "N2",
+      "_text": "Cari sarang di terowongan",
+      "_worldX": 304,
+      "_worldZ": -369
+    },
+    {
+      "_key": "N3",
+      "_text": "Cari sarang berikutnya",
+      "_worldX": 249,
+      "_worldZ": -451
+    },
+    {
+      "_key": "D2a",
+      "_text": "Buka pintu kedua",
+      "_worldX": 279,
+      "_worldZ": -410
+    },
+    {
+      "_key": "N4",
+      "_text": "Cari sarang berikutnya",
+      "_worldX": 199,
+      "_worldZ": -397
+    },
+    {
+      "_key": "D2b",
+      "_text": "Buka jalan di belakangnya",
+      "_worldX": 218,
+      "_worldZ": -432
+    },
+    {
+      "_key": "N5",
+      "_text": "Cari sarang berikutnya",
+      "_worldX": 67,
+      "_worldZ": -525
+    },
+    {
+      "_key": "D3",
+      "_text": "Buka pintu ketiga",
+      "_worldX": 8,
+      "_worldZ": -521
+    },
+    {
+      "_key": "N6",
+      "_text": "Hancurkan tiga sarang: pertama",
+      "_worldX": 216,
+      "_worldZ": -891
+    },
+    {
+      "_key": "N7",
+      "_text": "Hancurkan tiga sarang: kedua",
+      "_worldX": 289,
+      "_worldZ": -819
+    },
+    {
+      "_key": "N8",
+      "_text": "Hancurkan tiga sarang: ketiga",
+      "_worldX": 285,
+      "_worldZ": -917
+    },
+    {
+      "_key": "D4",
+      "_text": "Buka pintu keempat",
+      "_worldX": 321,
+      "_worldZ": -885
+    },
+    {
+      "_key": "E14",
+      "_text": "Hadapi penjaga sarang",
+      "_worldX": 537,
+      "_worldZ": -985
+    },
+    {
+      "_key": "exit",
+      "_text": "Cari jalan keluar",
+      "_worldX": 830,
+      "_worldZ": -1080
+    }
+  ]
+}

@@ -7,10 +7,10 @@ namespace ALS.Weapons
     {
         private readonly ObjectPool<PlasmaBolt> _pool;
 
-        public BoltPool(PlasmaBolt prefab, WeaponData data, FireContext context)
+        public BoltPool(PlasmaBolt prefab, WeaponData data, FireContext context, string weaponId = "pistol")
         {
             _pool = new ObjectPool<PlasmaBolt>(
-                () => Create(prefab, data, context),
+                () => Create(prefab, data, context, weaponId),
                 bolt => bolt.gameObject.SetActive(true),
                 bolt => bolt.gameObject.SetActive(false),
                 ALS.Core.PooledObjects.Destroy,
@@ -32,10 +32,11 @@ namespace ALS.Weapons
             bolt.Launch(origin, direction, shooter);
         }
 
-        private PlasmaBolt Create(PlasmaBolt prefab, WeaponData data, FireContext context)
+        private PlasmaBolt Create(PlasmaBolt prefab, WeaponData data, FireContext context, string weaponId)
         {
             var bolt = context.Spawner.Spawn(prefab);
             bolt.Initialize(data, context.Services, context.HitEffects, spent => _pool.Release(spent));
+            bolt.ApplyStyle(weaponId);
             return bolt;
         }
     }

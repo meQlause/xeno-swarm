@@ -13,8 +13,9 @@ namespace ALS.Game
             _flow = flow;
         }
 
-        public void Bind(PropField props)
+        public void Bind(PropField props, Transform target)
         {
+            _flow.Bind(target);
             props.BarricadeBroken += _flow.MarkDirty;
             props.BarrelExploded += _flow.MarkDirty;
             props.CrystalShattered += OnCrystalShattered;

@@ -19,6 +19,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Glow_Green
     second: {fileID: 2100000, guid: 0288406a87a77ac4caef148ee2a7a521, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Spitter_Body
+    second: {fileID: 2100000, guid: 78a817faae83c634d887dfe554b13a3a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

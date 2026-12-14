@@ -1,0 +1,46 @@
+{
+  "_steps": [
+    {
+      "_key": "reactor",
+      "_text": "Datangi reaktor",
+      "_worldX": 6,
+      "_worldZ": -4
+    },
+    {
+      "_key": "E12",
+      "_text": "Bersihkan jalan ke membran",
+      "_worldX": -76,
+      "_worldZ": 2
+    },
+    {
+      "_key": "membrane",
+      "_text": "Tembus membran",
+      "_worldX": -76,
+      "_worldZ": 2
+    },
+    {
+      "_key": "E14",
+      "_text": "Hadapi jantung sarang",
+      "_worldX": 448,
+      "_worldZ": -26
+    },
+    {
+      "_key": "Lyra_NPC",
+      "_text": "Temui Lyra",
+      "_worldX": 468,
+      "_worldZ": 26
+    },
+    {
+      "_key": "Rescue_Rover",
+      "_text": "Cari rover penyelamat",
+      "_worldX": 443,
+      "_worldZ": -44
+    },
+    {
+      "_key": "exit",
+      "_text": "Pulang",
+      "_worldX": 466,
+      "_worldZ": 22
+    }
+  ]
+}

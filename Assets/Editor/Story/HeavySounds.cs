@@ -19,6 +19,7 @@ namespace ALS.Editor
             {
                 WeaponId = "rifle",
                 Sound = SoundId.RifleShot,
+                ReloadSound = SoundId.ReloadMag,
                 Clips = _blaster,
                 Volume = 0.7f,
                 Pitch = 0.78f,
@@ -33,6 +34,7 @@ namespace ALS.Editor
             {
                 WeaponId = "shotgun",
                 Sound = SoundId.ShotgunShot,
+                ReloadSound = SoundId.ReloadShell,
                 Clips = new[] { "shotgun_blast" },
                 Volume = 0.9f,
                 Pitch = 1f,
@@ -47,6 +49,7 @@ namespace ALS.Editor
             {
                 WeaponId = "launcher",
                 Sound = SoundId.LauncherShot,
+                ReloadSound = SoundId.ReloadHeavy,
                 Clips = new[] { "shotgun_blast" },
                 Volume = 0.8f,
                 Pitch = 0.55f,
@@ -60,6 +63,7 @@ namespace ALS.Editor
             {
                 WeaponId = "railgun",
                 Sound = SoundId.RailgunShot,
+                ReloadSound = SoundId.ReloadTech,
                 Clips = new[] { "blaster_shot_03" },
                 Volume = 1f,
                 Pitch = 0.4f,
@@ -73,6 +77,7 @@ namespace ALS.Editor
             {
                 WeaponId = "flamer",
                 Sound = SoundId.FlamerShot,
+                ReloadSound = SoundId.ReloadCanister,
                 Clips = new[] { "weapon_overheat" },
                 Volume = 0.5f,
                 Pitch = 1.4f,
@@ -83,5 +88,27 @@ namespace ALS.Editor
                 MuzzleColor = new Color(1f, 0.45f, 0.05f, 1f),
             },
         };
+
+        public static readonly HeavySound[] Reloads =
+        {
+            MakeReload(SoundId.ReloadMag, "reload_mag", 0.75f),
+            MakeReload(SoundId.ReloadShell, "reload_shell", 0.8f),
+            MakeReload(SoundId.ReloadCanister, "reload_canister", 0.75f),
+            MakeReload(SoundId.ReloadHeavy, "reload_heavy", 0.85f),
+            MakeReload(SoundId.ReloadTech, "reload_tech", 0.75f),
+        };
+
+        private static HeavySound MakeReload(SoundId sound, string clip, float volume)
+        {
+            return new HeavySound
+            {
+                Sound = sound,
+                Clips = new[] { clip },
+                Volume = volume,
+                Pitch = 1f,
+                Cooldown = 0.1f,
+                Voices = 2,
+            };
+        }
     }
 }

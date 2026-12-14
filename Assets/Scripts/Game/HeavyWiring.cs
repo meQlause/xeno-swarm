@@ -14,7 +14,7 @@ namespace ALS.Game
                 look.ShowActive(loadout);
             };
             pistol.Fired += () => look.PlayShot(WeaponIds.Pistol);
-            pistol.ReloadStarted += look.PlayReload;
+            pistol.ReloadStarted += () => look.PlayReload(WeaponIds.Pistol);
             if (pistol.Heat != null)
             {
                 pistol.Heat.Overheated += () => look.SetOverheated(true);
@@ -22,28 +22,46 @@ namespace ALS.Game
             }
 
             heavy.Fired += () => look.PlayShot(loadout.HeavyId);
-            heavy.ReloadStarted += look.PlayReload;
+            heavy.ReloadStarted += () => look.PlayReload(loadout.HeavyId);
             heavy.StateChanged += look.SetWeaponState;
             pistol.IsSuppressed = loadout.IsHeavyActive;
             look.ShowActive(loadout);
         }
 
-        public static void BindVisuals(WeaponLoadout loadout, WeaponMount pistol, PlayerVisuals visuals)
+        public static void BindVisuals(
+            WeaponLoadout loadout,
+            WeaponMount pistol,
+            HeavyMount heavy,
+            PlayerVisuals visuals
+        )
         {
             if (visuals == null)
             {
                 return;
             }
 
-            pistol.ReloadStartedWithDuration += visuals.BeginReload;
-            pistol.ReloadCompleted += visuals.CancelReload;
+            ApplyHoldStyle(loadout, visuals);
+            pistol.ReloadStartedWithDuration += duration => visuals.BeginReload(duration, WeaponReloadStyle.MagSwap);
+            if (heavy != null)
+            {
+                heavy.ReloadStarted += () =>
+                    visuals.BeginReload(
+                        heavy.ReloadSeconds > 0f ? heavy.ReloadSeconds : 1.5f,
+                        WeaponStanceMap.ReloadFor(loadout.HeavyId)
+                    );
+            }
+
             loadout.ActiveChanged += () =>
             {
-                if (loadout.IsHeavyActive)
-                {
-                    visuals.CancelReload();
-                }
+                visuals.CancelReload();
+                ApplyHoldStyle(loadout, visuals);
             };
+        }
+
+        private static void ApplyHoldStyle(WeaponLoadout loadout, PlayerVisuals visuals)
+        {
+            var activeId = loadout.IsHeavyActive ? loadout.HeavyId : WeaponIds.Pistol;
+            visuals.SetHoldStyle(WeaponStanceMap.HoldFor(activeId));
         }
     }
 }

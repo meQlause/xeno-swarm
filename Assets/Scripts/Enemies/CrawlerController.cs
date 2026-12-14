@@ -25,6 +25,9 @@ namespace ALS.Enemies
         [SerializeField]
         private Transform _armature;
 
+        [SerializeField]
+        private GameObject _contactShadow;
+
         private EnemyData _data;
         private CrawlerContext _context;
         private Action<CrawlerController> _release;
@@ -82,6 +85,10 @@ namespace ALS.Enemies
         {
             _combat.Reset(kind);
             _visuals.ShowModel(kind, model, spawner);
+            if (_contactShadow != null)
+            {
+                _contactShadow.SetActive(ContactShadowRules.ShowsContactShadow(kind));
+            }
         }
 
         public void Activate(Vector3 position, int hp, float speed, CrawlerVariation variation)

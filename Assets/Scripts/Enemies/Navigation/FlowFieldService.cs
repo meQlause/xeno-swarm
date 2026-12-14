@@ -19,6 +19,11 @@ namespace ALS.Navigation
 
         public FlowLayer BossLayer { get; private set; }
 
+        public bool IsWalkableAt(Vector3 world)
+        {
+            return CrawlerLayer != null && CrawlerLayer.Grid.IsWalkableAt(world);
+        }
+
         public void Bind(Transform target)
         {
             _target = target;

@@ -26,7 +26,7 @@ namespace ALS.Critters
         protected override void Tick(float deltaTime)
         {
             var position = transform.position;
-            var threatened = Player != null && CritterRules.IsThreatened(position, Player.position, Data.FleeRadius);
+            var threatened = CritterRules.IsThreatened(position, Player.position, Data.FleeRadius);
             _flee.Tick(deltaTime, threatened);
             if (_flee.IsFleeing)
             {

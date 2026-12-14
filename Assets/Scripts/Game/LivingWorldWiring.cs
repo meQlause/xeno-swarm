@@ -93,6 +93,11 @@ namespace ALS.Game
             {
                 var critter = critters[index];
                 critter.BindPlayer(_player);
+                if (critter is FlockCritterGroup flock)
+                {
+                    flock.BindSpawner(new PrefabSpawner());
+                }
+
                 if (critter is ScavengerCritter scavenger && _scrapField != null && !_scavengers.Contains(scavenger))
                 {
                     _scavengers.Add(scavenger);

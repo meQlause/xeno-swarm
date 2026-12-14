@@ -74,10 +74,6 @@ namespace ALS.Editor.Campaign
             {
                 ApplyEncounter(serialized, marker, plan);
             }
-            else if (marker.Kind == "story")
-            {
-                CampaignSerialized.Text(serialized, "_storyMessage", marker.Label);
-            }
 
             serialized.ApplyModifiedPropertiesWithoutUndo();
             return zone;

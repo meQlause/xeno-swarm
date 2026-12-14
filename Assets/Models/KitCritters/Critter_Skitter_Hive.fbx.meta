@@ -3,7 +3,12 @@ guid: 137f9f7f298328c44836bea079a26a26
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Critter_Skitter_Hive_Body
+    second: {fileID: 2100000, guid: 3b6a62464d4e40648aff3f48a4d8f00d, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

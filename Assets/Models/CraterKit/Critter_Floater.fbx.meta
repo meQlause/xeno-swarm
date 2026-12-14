@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Critter_Floater_Body
+    second: {fileID: 2100000, guid: c5e9dc8080466fe47ac297573ec66f9c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Glow_Spore
     second: {fileID: 2100000, guid: 8805c0eb341adb54bb8b3fa7f4abac92, type: 2}
   - first:

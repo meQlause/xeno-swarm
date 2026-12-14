@@ -4,6 +4,8 @@ Shader "ALS/Vegetation Sway"
     {
         [MainTexture] _BaseMap("Base Map", 2D) = "white" {}
         [MainColor] _BaseColor("Color", Color) = (1, 1, 1, 1)
+        [Normal] _BumpMap("Normal Map", 2D) = "bump" {}
+        _BumpScale("Normal Scale", Range(0, 2)) = 0.8
         _Cutoff("Cutoff", Range(0, 1)) = 0.5
         _Smoothness("Smoothness", Range(0, 1)) = 0.1
         _Metallic("Metallic", Range(0, 1)) = 0
@@ -45,6 +47,7 @@ Shader "ALS/Vegetation Sway"
             #pragma target 2.0
             #pragma vertex EnvironmentVertex
             #pragma fragment EnvironmentFragment
+            #pragma shader_feature_local _NORMALMAP
             #pragma shader_feature_local_fragment _SPECULARHIGHLIGHTS_OFF
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS

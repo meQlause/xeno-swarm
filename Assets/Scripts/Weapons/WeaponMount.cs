@@ -47,7 +47,6 @@ namespace ALS.Weapons
         public Transform Muzzle => _muzzle;
         public bool IsSuppressed { get; set; }
         public bool IsReloading => _reloadLeft > 0f;
-        public bool IsReloadingNow => IsReloading;
         public float ReloadDuration => _reloadSeconds;
         public float ReloadProgress =>
             _reloadLeft > 0f && _reloadSeconds > 0f ? 1f - (_reloadLeft / _reloadSeconds) : 0f;
@@ -169,6 +168,7 @@ namespace ALS.Weapons
         {
             var bolt = spawner.Spawn(_boltPrefab);
             bolt.Initialize(_data, _services, _hitEffects, spent => _bolts.Release(spent));
+            bolt.ApplyStyle(WeaponIds.Pistol);
             return bolt;
         }
 

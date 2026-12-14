@@ -1,0 +1,182 @@
+{
+  "_beats": [
+    {
+      "_zone": "SB1",
+      "_look": true,
+      "_worldX": 5,
+      "_worldZ": 45,
+      "_lines": [
+        "Suar itu makin kuat, asalnya dari utara.",
+        "Anginnya kencang. Hampir terdengar seperti suara orang."
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "SB2",
+      "_look": true,
+      "_worldX": -130,
+      "_worldZ": 175,
+      "_lines": [
+        "Ada yang bergerak di tebing-tebing itu."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "SB3",
+      "_look": true,
+      "_worldX": -193,
+      "_worldZ": 370,
+      "_lines": [
+        "Catatan drone ini bilang spesimen melucuti bangkai kapal. Logam, bahan bakar, apa pun di dalamnya.",
+        "Makhluk rakus. Kapalku tidak akan bertahan lama."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB4",
+      "_look": true,
+      "_worldX": -107,
+      "_worldZ": 385,
+      "_lines": [
+        "Selnya masih hangat. Ada yang ingin benda ini tetap berfungsi.",
+        "Aku butuh dua sel untuk jembatan itu."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB5",
+      "_look": true,
+      "_worldX": -20,
+      "_worldZ": 450,
+      "_lines": [
+        "Apa itu tadi? Sesuatu yang besar, jauh di sana."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "SB6",
+      "_look": true,
+      "_worldX": 135,
+      "_worldZ": 410,
+      "_lines": [
+        "Drone ini mencatat sel kedua ada di sarang. Jangan lewat selatan setelah gelap... baik."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB7",
+      "_look": true,
+      "_worldX": 231,
+      "_worldZ": 620,
+      "_lines": [
+        "Jembatannya putus. Aku harus menyalakan dayanya."
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "SB8",
+      "_look": true,
+      "_worldX": 66,
+      "_worldZ": 740,
+      "_lines": [
+        "Dua sel terpasang. Aku harus bertahan sampai jembatannya tersambung."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB9",
+      "_look": true,
+      "_worldX": 40,
+      "_worldZ": 815,
+      "_lines": [
+        "Jejak baru. Sepatu kecil...",
+        "Lyra. Ini pasti kamu."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB10",
+      "_look": true,
+      "_worldX": -72,
+      "_worldZ": 930,
+      "_lines": [
+        "Lyra!",
+        "...Cuma angin yang menjawabku."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "SB11",
+      "_look": true,
+      "_worldX": 40,
+      "_worldZ": 1085,
+      "_lines": [
+        "Kenapa kamu turun ke sana, Lyra?"
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "SB12",
+      "_look": true,
+      "_worldX": 125,
+      "_worldZ": 1262,
+      "_lines": [
+        "Jejaknya berhenti begitu saja. Ada goresan melingkar di debu.",
+        "Ada yang menunggunya di sini."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "SB13",
+      "_look": true,
+      "_worldX": 134,
+      "_worldZ": 1310,
+      "_lines": [
+        "Dindingnya bergerak!"
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "after:BOSS",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_wait": true,
+      "_lines": [
+        "Ada cahaya di tepi utara...",
+        "...Hilang."
+      ],
+      "_effect": 6
+    },
+    {
+      "_zone": "seen:Spitter",
+      "_lines": [
+        "Yang itu meludah dari jauh.",
+        "Jangan diam di tempat, Kai."
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "seen:Burrower",
+      "_lines": [
+        "Tanahnya bergerak... ada yang menggali ke arahku."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "lyra:ch2",
+      "_lines": [
+        "...Bukan siapa-siapa. Cuma debu di balik batu."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "see:lyra:ch2",
+      "_lines": [
+        "Tunggu... ada orang di sana.",
+        "Lyra?"
+      ],
+      "_effect": 1
+    }
+  ]
+}

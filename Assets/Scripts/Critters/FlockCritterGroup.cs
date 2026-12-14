@@ -1,3 +1,4 @@
+using ALS.Core;
 using UnityEngine;
 
 namespace ALS.Critters
@@ -31,8 +32,11 @@ namespace ALS.Critters
         private Transform[] _members;
         private CritterAnimDriver[] _anims;
         private FlockRules _rules;
+        private ISpawner _spawner;
         private Vector3 _anchor;
         private float _clock;
+
+        public void BindSpawner(ISpawner spawner) => _spawner = spawner;
 
         protected override void Begin()
         {
@@ -41,21 +45,17 @@ namespace ALS.Critters
             _rules = new FlockRules(_scatterRadius, FlockRules.RegroupSeconds, _scatterDistance, _orbitRadius);
             _members = new Transform[count];
             _anims = new CritterAnimDriver[count];
-            for (var index = 0; index < count; index++)
-            {
-                var member = CreateMember(index, count);
-                _members[index] = member;
-                _anims[index] = member.GetComponentInChildren<CritterAnimDriver>();
-            }
         }
 
         protected override void Tick(float deltaTime)
         {
-            _clock += deltaTime;
-            if (Player != null)
+            if (_members[0] == null)
             {
-                _rules.Tick(deltaTime, _anchor, Player.position);
+                SpawnMembers();
             }
+
+            _clock += deltaTime;
+            _rules.Tick(deltaTime, _anchor, Player.position);
 
             var speed = _rules.IsScattered ? _moveSpeed * 1.4f : _moveSpeed;
             for (var index = 0; index < _members.Length; index++)
@@ -64,20 +64,25 @@ namespace ALS.Critters
             }
         }
 
+        private void SpawnMembers()
+        {
+            for (var index = 0; index < _members.Length; index++)
+            {
+                var member = CreateMember(index, _members.Length);
+                _members[index] = member;
+                _anims[index] = member.GetComponentInChildren<CritterAnimDriver>();
+            }
+        }
+
         private Transform CreateMember(int index, int count)
         {
-            var initial = _rules.ComputeTarget(_anchor, index, count, 0f);
-            var instance =
+            var member =
                 _memberPrefab != null
-                    ? Instantiate(_memberPrefab, initial, Quaternion.identity, transform)
-                    : new GameObject("FlockMember").transform.gameObject;
-            if (_memberPrefab == null)
-            {
-                instance.transform.SetParent(transform, false);
-                instance.transform.position = initial;
-            }
-
-            return instance.transform;
+                    ? _spawner.Spawn(_memberPrefab).transform
+                    : new GameObject("FlockMember").transform;
+            member.SetParent(transform, false);
+            member.SetPositionAndRotation(_rules.ComputeTarget(_anchor, index, count, 0f), Quaternion.identity);
+            return member;
         }
 
         private void StepMember(int index, float speed, float deltaTime)

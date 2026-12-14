@@ -3,7 +3,12 @@ guid: 8f122f2b847bf6b49bc04185570b8514
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Critter_Hopper_Body
+    second: {fileID: 2100000, guid: b69b8246319e50f4bbf412ffdbbbd6bb, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

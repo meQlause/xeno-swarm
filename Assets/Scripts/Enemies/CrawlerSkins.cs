@@ -8,6 +8,7 @@ namespace ALS.Enemies
     internal sealed class CrawlerSkins
     {
         private readonly Transform _armature;
+        private readonly Quaternion _inverseArmatureRotation;
         private readonly Animator _baseAnimator;
         private readonly Renderer _original;
         private readonly Renderer[] _originalRenderers;
@@ -22,6 +23,8 @@ namespace ALS.Enemies
         internal CrawlerSkins(Transform armature, Animator baseAnimator, Renderer original)
         {
             _armature = armature;
+            _inverseArmatureRotation =
+                armature != null ? Quaternion.Inverse(armature.localRotation) : Quaternion.identity;
             _baseAnimator = baseAnimator;
             _original = original;
             _originalRenderers = original != null ? new[] { original } : Array.Empty<Renderer>();
@@ -76,6 +79,8 @@ namespace ALS.Enemies
         {
             var instance = spawner.Spawn(model);
             instance.transform.SetParent(_armature, false);
+            instance.transform.localPosition = Vector3.zero;
+            instance.transform.localRotation = _inverseArmatureRotation;
             var animator = instance.GetComponentInChildren<Animator>(true);
             if (animator != null)
             {

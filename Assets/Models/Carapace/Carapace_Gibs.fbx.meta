@@ -17,6 +17,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Carapace_Body
+    second: {fileID: 2100000, guid: 865b732201d5aa04aba14c6422d4f677, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Carapace_Plate
     second: {fileID: 2100000, guid: 9c6ac43dfd53fec4ca3aae5542eafbae, type: 2}
   - first:

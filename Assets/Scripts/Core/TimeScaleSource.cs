@@ -8,5 +8,7 @@ namespace ALS.Core
         Hitstop,
         PerfectDodge,
         Death,
+        Cutscene,
+        Map,
     }
 }

@@ -31,6 +31,7 @@ namespace ALS.Weapons
         private bool _isStaggering;
         private bool _isCharged;
         private SignatureMod _signatureMod;
+        private BoltLook _look;
 
         public void Initialize(
             WeaponData data,
@@ -47,7 +48,10 @@ namespace ALS.Weapons
             _chainArc = new ChainArcBurst(data, services, hitEffects);
             _hitEffects = hitEffects;
             _release = release;
+            _look ??= new BoltLook(_visual, _trail);
         }
+
+        public void ApplyStyle(string weaponId) => _look?.Apply(BoltStyleCatalog.For(weaponId));
 
         public void SetSignature(SignatureMod mod, bool isCharged)
         {
@@ -69,7 +73,7 @@ namespace ALS.Weapons
                 Mathf.Max(shooter.position.y, _ground.Height(origin, shooter.position.y)) + _data.BoltHeight;
             var gameplayOrigin = new Vector3(origin.x, flightHeight, origin.z);
             transform.SetPositionAndRotation(gameplayOrigin, Quaternion.LookRotation(_direction));
-            _visual.localPosition = new Vector3(0f, origin.y - flightHeight, 0f);
+            _look?.Reset(origin.y - flightHeight);
             _trail.Clear();
             _trail.emitting = true;
         }
@@ -77,9 +81,8 @@ namespace ALS.Weapons
         private float FlightSlope(Vector3 feet, Vector3 aim)
         {
             var ahead = feet + (new Vector3(aim.x, 0f, aim.z).normalized * _data.ProbeAhead);
-            var heightHere = _ground.Height(feet, feet.y);
-            var heightAhead = _ground.Height(ahead, feet.y);
-            return BoltRules.Slope(heightHere, heightAhead, _data.ProbeAhead, _data.MaxSlope);
+            var rise = new Vector2(_ground.Height(feet, feet.y), _ground.Height(ahead, feet.y));
+            return BoltRules.Slope(rise.x, rise.y, _data.ProbeAhead, _data.MaxSlope);
         }
 
         private void Update()
@@ -93,6 +96,7 @@ namespace ALS.Weapons
             }
 
             transform.position = origin + (_direction * distance);
+            _look?.Step(Time.deltaTime);
             _travelled += distance;
             if (_travelled >= _data.Range)
             {

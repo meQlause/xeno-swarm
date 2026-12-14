@@ -1,0 +1,191 @@
+{
+  "_beats": [
+    {
+      "_zone": "SB1",
+      "_look": true,
+      "_worldX": 25,
+      "_worldZ": 25,
+      "_lines": [
+        "Komunikasiku masih diganggu.",
+        "Kedip merah itu... markasnya."
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "SB2",
+      "_look": true,
+      "_worldX": 113,
+      "_worldZ": 40,
+      "_lines": [
+        "Kendaraan salju timnya. Dia pernah di sini."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB3",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Sepi. Terlalu sepi."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "SB4",
+      "_look": true,
+      "_worldX": 400,
+      "_worldZ": 260,
+      "_lines": [
+        "Ada orang di atap!",
+        "...Dia menghilang."
+      ],
+      "_effect": 4
+    },
+    {
+      "_zone": "SB5",
+      "_look": true,
+      "_worldX": 485,
+      "_worldZ": 330,
+      "_lines": [
+        "Gerbang macet, turet mati, pemindai beku. Tidak ada yang beres di sini."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB6",
+      "_look": true,
+      "_worldX": 487,
+      "_worldZ": 405,
+      "_lines": [
+        "Log stasiun ini bilang ada badai, lalu evakuasi. Komunikasi putus."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB7",
+      "_look": true,
+      "_worldX": 528,
+      "_worldZ": 460,
+      "_lines": [
+        "Personel nol, suhu minus 999... pemindai rongsokan."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB8",
+      "_look": true,
+      "_worldX": 579,
+      "_worldZ": 485,
+      "_lines": [
+        "Catatannya bilang sarang meniru apa yang dimakannya.",
+        "Mereka bertahan setelah evakuasi karena Lyra menemukan sinyalnya."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB9",
+      "_look": true,
+      "_worldX": 700,
+      "_worldZ": 690,
+      "_lines": [
+        "Lampu di kubah. Ada orang berdiri di dalam...",
+        "Lyra."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB10",
+      "_look": true,
+      "_worldX": 685,
+      "_worldZ": 750,
+      "_lines": [
+        "Lagu itu... dulu dia suka menyenandungkannya."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB11",
+      "_look": true,
+      "_worldX": 662,
+      "_worldZ": 768,
+      "_lines": [
+        "Kamu nyata. Kamu benar-benar di sini.",
+        "...Lyra? Lepas. LEPASKAN AKU!"
+      ],
+      "_effect": 7
+    },
+    {
+      "_zone": "SB12",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Aku harus lari!"
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB13",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "..."
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "SB14",
+      "_look": true,
+      "_worldX": 510,
+      "_worldZ": 790,
+      "_lines": [
+        "Jurnalnya: ada kapal jatuh di kawah, dia kenal kapal itu, dan akan membawanya pulang.",
+        "Dia tahu aku di sini. Dia datang menjemputku."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB15",
+      "_look": true,
+      "_worldX": 361,
+      "_worldZ": 770,
+      "_lines": [
+        "Tim penyelamat dikirim ke sektor kawah.",
+        "Personel 412, lalu minus 3... yang penting dia sudah minta bantuan."
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "SB16",
+      "_look": true,
+      "_worldX": 278,
+      "_worldZ": 780,
+      "_lines": [
+        "Kawah. Semuanya mengarah ke kawah."
+      ],
+      "_effect": 6
+    },
+    {
+      "_zone": "SB17",
+      "_look": true,
+      "_worldX": 152,
+      "_worldZ": 675,
+      "_lines": [
+        "Kamu bukan dia."
+      ],
+      "_effect": 7
+    },
+    {
+      "_zone": "SB18",
+      "_look": true,
+      "_worldX": 40,
+      "_worldZ": 562,
+      "_lines": [
+        "Bertahanlah, Lyra. Aku datang."
+      ],
+      "_effect": 6
+    }
+  ]
+}

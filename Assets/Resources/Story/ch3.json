@@ -1,0 +1,191 @@
+{
+  "_beats": [
+    {
+      "_zone": "SB1",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Kadar spora tinggi. Aku harus hati-hati bernapas.",
+        "Suarnya tertimbun statis. Badai ini mengacaukan semuanya."
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "SB2",
+      "_look": true,
+      "_worldX": 150,
+      "_worldZ": 100,
+      "_lines": [
+        "Kabutnya naik. Aku tetap di tempat tinggi."
+      ],
+      "_effect": 3
+    },
+    {
+      "_zone": "SB3",
+      "_look": true,
+      "_worldX": 240,
+      "_worldZ": 175,
+      "_lines": [
+        "Suara itu... dia memanggilku.",
+        "Lyra! Aku di sini!",
+        "...Tidak ada jawaban."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB4",
+      "_look": true,
+      "_worldX": 200,
+      "_worldZ": 250,
+      "_lines": [
+        "Cahaya di balik punggung bukit itu... ada yang berdenyut di sana."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB5",
+      "_look": true,
+      "_worldX": 279,
+      "_worldZ": 470,
+      "_lines": [
+        "Airnya beracun. Aku harus tetap di atas papan."
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "SB6",
+      "_look": true,
+      "_worldX": 260,
+      "_worldZ": 575,
+      "_lines": [
+        "Ada yang memanggilku dari sana.",
+        "...Tapi tidak ada siapa-siapa."
+      ],
+      "_effect": 3
+    },
+    {
+      "_zone": "SB7",
+      "_look": true,
+      "_worldX": 250,
+      "_worldZ": 770,
+      "_lines": [
+        "Jadi dari situ asalnya."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB8",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Aku terus mendengar suaranya. Entah apa aku bisa mempercayainya."
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "SB9",
+      "_look": true,
+      "_worldX": 160,
+      "_worldZ": 960,
+      "_lines": [
+        "Menurut log perahu ini, dermaganya tenggelam. Aku bisa menaikkannya dari suar di pulau."
+      ],
+      "_effect": 2
+    },
+    {
+      "_zone": "SB10",
+      "_look": true,
+      "_worldX": 140,
+      "_worldZ": 1035,
+      "_lines": [
+        "Masih ada daya. Sedikit."
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "SB11",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Suarnya berkedip. Aku jalan terus."
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "SB12",
+      "_look": true,
+      "_worldX": -43,
+      "_worldZ": 1005,
+      "_lines": [
+        "Satu cahaya, jauh di selatan. Cuma berkedip sekali."
+      ],
+      "_effect": 6
+    },
+    {
+      "_zone": "SB13",
+      "_look": true,
+      "_worldX": -106,
+      "_worldZ": 1125,
+      "_lines": [
+        "Ini cincinnya. Dia tidak pernah melepasnya.",
+        "...Suara-suara itu berhenti."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "SB14",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_lines": [
+        "Namaku... dari segala arah.",
+        "Dia sudah dekat. Atau tempat ini ingin aku berpikir begitu."
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "SB15",
+      "_look": true,
+      "_worldX": -140,
+      "_worldZ": 815,
+      "_lines": [
+        "Tinggal sedikit lagi."
+      ],
+      "_effect": 1
+    },
+    {
+      "_zone": "SB16",
+      "_look": true,
+      "_worldX": -30,
+      "_worldZ": 830,
+      "_lines": [
+        "Tudung jamurnya membuka!"
+      ],
+      "_effect": 8
+    },
+    {
+      "_zone": "after:BOSS",
+      "_look": false,
+      "_worldX": 0,
+      "_worldZ": 0,
+      "_wait": true,
+      "_lines": [
+        "Lampu senter di seberang danau. Itu dia!",
+        "LYRA! Aku di sini!",
+        "Dia tidak bisa mendengarku... anginnya... dia berbalik pergi."
+      ],
+      "_effect": 6
+    },
+    {
+      "_zone": "seen:Sporeling",
+      "_lines": [
+        "Kantong spora berjalan.",
+        "Jangan sampai meledak di dekatku."
+      ],
+      "_effect": 8
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "_steps": [
+    {
+      "_key": "Zone_A2",
+      "_text": "Ikuti arah ke suar di tepi kawah",
+      "_worldX": 215,
+      "_worldZ": -30,
+      "_optional": true
+    },
+    {
+      "_key": "lyra:ch1",
+      "_text": "Periksa sosok di tepi kawah",
+      "_worldX": 230,
+      "_worldZ": -54,
+      "_ghost": true
+    },
+    {
+      "_key": "pickup:rifle_cache_A3",
+      "_text": "Cari peti berisi senjata",
+      "_worldX": 265,
+      "_worldZ": -62,
+      "_optional": true
+    },
+    {
+      "_key": "Zone_A3",
+      "_text": "Periksa reaktor yang retak",
+      "_worldX": 320,
+      "_worldZ": -215,
+      "_optional": true
+    },
+    {
+      "_key": "Zone_A4",
+      "_text": "Ikuti arah sinyal",
+      "_worldX": 225,
+      "_worldZ": -490,
+      "_optional": true
+    },
+    {
+      "_key": "Zone_A5",
+      "_text": "Cek bangkai di dasar jurang",
+      "_worldX": 65,
+      "_worldZ": -660,
+      "_optional": true
+    },
+    {
+      "_key": "Zone_A6",
+      "_text": "Cari menara suar",
+      "_worldX": -240,
+      "_worldZ": -380,
+      "_optional": true
+    },
+    {
+      "_key": "Zone_A7",
+      "_text": "Kembali ke kapal",
+      "_worldX": -205,
+      "_worldZ": -45,
+      "_optional": true
+    },
+    {
+      "_key": "Exit",
+      "_text": "Cari jalan keluar",
+      "_worldX": -300,
+      "_worldZ": 60
+    }
+  ]
+}

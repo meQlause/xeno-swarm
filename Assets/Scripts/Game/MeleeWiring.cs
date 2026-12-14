@@ -10,9 +10,9 @@ namespace ALS.Game
     {
         private const float StrikeShakeStrength = 0.12f;
 
-        public static void Bind(SkillScene scene, SkillOutputs outputs, StoryHudView storyHud)
+        public static PlayerMelee Bind(PlayerController player, WeaponMount weapon, CameraShaker shaker)
         {
-            var playerObject = scene.Player.gameObject;
+            var playerObject = player.gameObject;
             var melee = playerObject.GetComponent<PlayerMelee>();
             if (melee == null)
             {
@@ -20,23 +20,29 @@ namespace ALS.Game
             }
 
             var slashVfx = new GameObject("MeleeSlashVfx").AddComponent<MeleeSlashVfx>();
-            melee.Bind(scene.Player, scene.Weapon);
-            var playerTransform = scene.Player.transform;
-            storyHud.MeleePressed += () => melee.TryStrike(playerTransform.position, playerTransform.forward);
-            melee.CooldownChanged += storyHud.SetMeleeFill;
-            storyHud.SetMeleeFill(1f);
+            melee.Bind(player, weapon);
             var visuals = playerObject.GetComponentInChildren<PlayerVisuals>(true);
             if (visuals != null)
             {
                 melee.Struck += visuals.PlayMelee;
             }
 
-            if (outputs.Shaker != null)
+            if (shaker != null)
             {
-                melee.Struck += () => outputs.Shaker.Shake(StrikeShakeStrength);
+                melee.Struck += () => shaker.Shake(StrikeShakeStrength);
             }
 
             melee.StruckAt += slashVfx.Play;
+            return melee;
+        }
+
+        public static void Bind(SkillScene scene, SkillOutputs outputs, StoryHudView storyHud)
+        {
+            var melee = Bind(scene.Player, scene.Weapon, outputs.Shaker);
+            var playerTransform = scene.Player.transform;
+            storyHud.MeleePressed += () => melee.TryStrike(playerTransform.position, playerTransform.forward);
+            melee.CooldownChanged += storyHud.SetMeleeFill;
+            storyHud.SetMeleeFill(1f);
         }
     }
 }

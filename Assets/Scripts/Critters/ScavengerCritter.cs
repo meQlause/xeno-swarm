@@ -51,7 +51,7 @@ namespace ALS.Critters
                 return;
             }
 
-            if (Player != null && _rules.TryCatch(transform.position, Player.position))
+            if (_rules.TryCatch(transform.position, Player.position))
             {
                 DropAndDisable(_rules.ScrapAmount);
                 return;
@@ -79,9 +79,9 @@ namespace ALS.Critters
         {
             var position = transform.position;
             var radius = Data != null ? Data.FleeRadius : DefaultFleeRadius;
-            var threatened = Player != null && CritterRules.IsThreatened(position, Player.position, radius);
+            var threatened = CritterRules.IsThreatened(position, Player.position, radius);
             _flee.Tick(deltaTime, threatened);
-            if (_flee.IsFleeing && Player != null)
+            if (_flee.IsFleeing)
             {
                 Move(CritterRules.FleeDirection(position, Player.position), _rules.FleeSpeed, deltaTime);
                 _anim?.Apply(_rules.FleeSpeed, true, false);

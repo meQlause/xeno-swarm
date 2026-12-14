@@ -24,6 +24,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Glow_Weak
     second: {fileID: 2100000, guid: c508b907c745ba8449a1d7e8a6c86b21, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HiveWarden_Body
+    second: {fileID: 2100000, guid: ff6f89ab9dd415c4792a8ae638dfc609, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

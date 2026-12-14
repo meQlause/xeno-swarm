@@ -97,3 +97,16 @@ Assets/
 ## 8. Existing code that will be brought into line before gameplay starts
 `HudView.cs` (308 lines), `Editor/UIBuilder.cs` (379), comments in `Footsteps.cs`, `SafeArea.cs`, `StickView.cs`,
 `AssetShowcase.cs`, `UIDemo.cs` → split, rename, strip comments, move harnesses to `Assets/Dev/`.
+
+## 9. MP-readiness (D5 approved 2026-12-13; co-op milestone not started)
+Every rule below exists so the netcode milestone (MECHANICS.md D5) does not have to undo new work.
+Enforced by review; the player-hunt ban is also caught by `check_rules.py` (no `Find*` in runtime code).
+
+- Gameplay gets player positions through injection: a `Bind`/constructor parameter or a method argument
+  (`Vector3 playerPosition`). Runtime code never searches for the player itself (no `Find*`,
+  `FindAnyObjectByType`) and never caches "the" player in static or global state.
+- Pure rules stay player-agnostic: they take positions and values as parameters, never a player object.
+- A system whose binding has not arrived yet stays idle: it skips its tick instead of hunting for a
+  fallback target, so a network session can wire it later.
+- Visual-only layers (`*Visuals`, `*Pose`, VFX, audio, UI) read gameplay state and never write it back:
+  the co-op server runs gameplay without them.

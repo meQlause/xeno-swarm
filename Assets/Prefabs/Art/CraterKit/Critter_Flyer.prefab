@@ -184,9 +184,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8470015deb98884498fe7c5b58bd73e7, type: 2}
-  - {fileID: 2100000, guid: c07aa5b3c1ed0824c81af9710f9c4e86, type: 2}
-  - {fileID: 2100000, guid: 46fe0e754f5b44d4cabd1f27216cf0a7, type: 2}
+  - {fileID: 2100000, guid: 3862a707496bab24bbfc9369258697d6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -268,8 +266,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7300000000000000002}
   - component: {fileID: 1361752869253659078}
+  - component: {fileID: 7300000000000000002}
   - component: {fileID: 1121559708573186879}
   m_Layer: 0
   m_Name: Critter_Flyer
@@ -295,6 +293,20 @@ Transform:
   - {fileID: 1253119891996902320}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7300000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4014522760934429522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37334b177ed4d15a4eaddeaec0746f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Critters::ALS.Critters.FlyerCritter
+  _data: {fileID: 11400000, guid: 6b0f3c1e2a4d4f7e9c58d1a3b7e20f41, type: 2}
+  _anim: {fileID: 0}
 --- !u!95 &1121559708573186879
 Animator:
   serializedVersion: 7
@@ -446,16 +458,3 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8787388325869617760}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7300000000000000002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4014522760934429522}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b37334b177ed4d15a4eaddeaec0746f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ALS.Critters::ALS.Critters.FlyerCritter
-  _data: {fileID: 11400000, guid: 6b0f3c1e2a4d4f7e9c58d1a3b7e20f41, type: 2}

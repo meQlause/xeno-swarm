@@ -4,13 +4,20 @@ Endless twin-stick survival in the Crash Site crater. Survive waves of Xeno Craw
 No win state: the run ends when the player dies. Score = wave reached, kills, seconds survived (`GameOverScreen`).
 Every number below is a starting value, stored in a ScriptableObject under `Assets/Data/<Module>/`, tuned in play-tests.
 
-## 0. Decisions (approved 2026-12-03)
+## 0. Decisions (D1–D4 approved 2026-12-03, D5 approved 2026-12-13)
 | # | Question | Proposal |
 |---|----------|----------|
 | D1 | Swarm tech | MVP: pooled GameObject crawlers (seek + separation), hard cap **150 alive**. Target: 150 crawlers at 60 fps on a mid-range Android phone. If the profiler misses it, switch to Jobs/Burst + flow field + VAT (task 13) |
 | D2 | Weapon unlocks | Only Plasma Blaster has art. Slots 2–4 show locked. Shotgun / Laser / Rocket come later as "New weapon" cards |
 | D3 | Level-up | Game pauses, 3 cards, pick 1 |
 | D4 | Retry | Retry reloads the scene. Best wave is saved on the phone |
+| D5 | Multiplayer | Co-op survival, 2 players, online. A separate milestone, not started; until it starts every new runtime file follows the MP-readiness rules (CODING_STANDARDS section 9) |
+| D5a | Server | Dedicated: Linux Server build on the project VPS (Indonesia/Singapore, 2 GB), systemd auto-restart. No host phone |
+| D5b | Netcode | Netcode for GameObjects, server mode; Android clients connect directly to the VPS IP, no Relay |
+| D5c | Level-up | Never pauses in MP: cards show as a small overlay, the run continues |
+| D5d | XP | One team level, card picked alternately |
+| D5e | Friendly fire | Bolts pass teammates, blasts never hurt them |
+| D5f | Waves | Crawler count +50% for 2 players, alive cap stays 150 |
 
 ## 1. Player (`ALS.Player`) — data `PlayerData`
 - Left stick moves: speed 6 m/s, acceleration 40 m/s², stop 50 m/s², dead zone 0.15. `CharacterController`, stays inside the arena radius.

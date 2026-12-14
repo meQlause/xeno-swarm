@@ -28,5 +28,5 @@ MonoBehaviour:
   _neighbourMask:
     serializedVersion: 2
     m_Bits: 256
-  _flashColor: {r: 1, g: 1, b: 1, a: 1}
+  _flashColor: {r: 4, g: 4, b: 4, a: 1}
   _feel: {fileID: 11400000, guid: 7329fc9a843cfdf46bd63c48de99ca08, type: 2}

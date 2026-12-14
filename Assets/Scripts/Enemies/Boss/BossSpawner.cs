@@ -35,6 +35,15 @@ namespace ALS.Enemies
         [SerializeField]
         private RuntimeAnimatorController _storyAnimator;
 
+        [SerializeField]
+        private GameObject[] _waveBossModels;
+
+        [SerializeField]
+        private RuntimeAnimatorController[] _waveBossOverrides;
+
+        [SerializeField]
+        private string[] _waveBossNames;
+
         private WaveContext _waves;
         private BurrowSpawner _burrows;
         private BossContext _context;
@@ -44,17 +53,13 @@ namespace ALS.Enemies
         private AcidSpitter _chapterAcid;
         private Vector3[] _ring;
         private bool _isStoryBoss;
+        private int _waveBossIndex;
 
         public event Action<string> Spawned;
-
         public event Action<BossController> Created;
-
         public event Action<float> HealthChanged;
-
         public event Action Stomped;
-
         public event Action<DamageInfo> Damaged;
-
         public event Action<Vector3, int> Died;
 
         public void Bind(WaveContext waves, BurrowSpawner burrows, Transform target, ISpawner spawner)
@@ -105,41 +110,44 @@ namespace ALS.Enemies
             return false;
         }
 
-        private void Update()
-        {
-            _effects.Recycle();
-        }
+        private static TItem ElementAt<TItem>(TItem[] items, int index) =>
+            items != null && items.Length > 0 ? items[index % items.Length] : default;
 
-        private EffectPool CreatePool(ParticleSystem prefab)
-        {
-            return new EffectPool(prefab, _data.EffectPoolSize, _spawner);
-        }
+        private void Update() => _effects.Recycle();
+
+        private EffectPool CreatePool(ParticleSystem prefab) => new EffectPool(prefab, _data.EffectPoolSize, _spawner);
 
         private void Emerge(Vector3 position)
         {
             _isStoryBoss = false;
-            Activate(position, _data.DisplayName, Mathf.RoundToInt(_waves.Rules.BossHp(_waves.Director.Wave)));
+            _waveBossIndex = WaveComposition.BossIndexForWave(_waves.Director.Wave);
+            var customTitle = ElementAt(_waveBossNames, _waveBossIndex);
+            var title = string.IsNullOrEmpty(customTitle) ? _data.DisplayName : customTitle;
+            Activate(position, title, Mathf.RoundToInt(_waves.Rules.BossHp(_waves.Director.Wave)));
         }
 
         private void Activate(Vector3 position, string title, int health)
         {
-            if (_boss == null)
-            {
-                _boss = CreateBoss();
-            }
-
+            _boss ??= CreateBoss();
+            ApplyAppearance();
             _boss.Activate(position, health);
             Spawned?.Invoke(title);
+        }
+
+        private void ApplyAppearance()
+        {
+            var model = _isStoryBoss ? _storyModel : ElementAt(_waveBossModels, _waveBossIndex);
+            var animator = _isStoryBoss ? _storyAnimator : ElementAt(_waveBossOverrides, _waveBossIndex);
+            var hasWaveModels = _waveBossModels != null && _waveBossModels.Length > 0;
+            if (_isStoryBoss ? model != null : hasWaveModels)
+            {
+                _boss.SetAppearance(model, animator, _spawner);
+            }
         }
 
         private BossController CreateBoss()
         {
             var boss = _spawner.Spawn(_bossPrefab);
-            if (_isStoryBoss && _storyModel != null)
-            {
-                boss.SetStoryAppearance(_spawner.Spawn(_storyModel), _storyAnimator);
-            }
-
             boss.Initialize(_data, _context, _flow.BossLayer, _spawner);
             boss.Summoned += SummonCrawlers;
             boss.Damaged += RaiseDamaged;
@@ -164,20 +172,11 @@ namespace ALS.Enemies
             }
         }
 
-        private void RaiseStomped()
-        {
-            Stomped?.Invoke();
-        }
+        private void RaiseStomped() => Stomped?.Invoke();
 
-        private void RaiseDamaged(DamageInfo info)
-        {
-            Damaged?.Invoke(info);
-        }
+        private void RaiseDamaged(DamageInfo info) => Damaged?.Invoke(info);
 
-        private void OnHealthChanged(int current, int max)
-        {
-            HealthChanged?.Invoke(current / (float)max);
-        }
+        private void OnHealthChanged(int current, int max) => HealthChanged?.Invoke(current / (float)max);
 
         private void OnDied(Vector3 position)
         {

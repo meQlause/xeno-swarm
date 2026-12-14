@@ -27,6 +27,11 @@ namespace ALS.Game
                 return false;
             }
 
+            if (director.Route != null && director.Route.TryTarget(out targetPosition))
+            {
+                return true;
+            }
+
             if (TryFindPrimary(director, playerPosition, out targetPosition))
             {
                 return true;
@@ -64,7 +69,7 @@ namespace ALS.Game
                 return new ObjectiveCandidate(zone.transform.position, available, true, hasRequirement);
             }
 
-            var isObjective = zone.HasEncounter || zone.BossHealth > 0 || !string.IsNullOrEmpty(zone.StoryMessage);
+            var isObjective = zone.HasEncounter || zone.BossHealth > 0 || zone.IsStory;
             var isAvailable = isObjective && !progress.IsCompleted(zone.ZoneId) && zone.CanEnter(progress);
             return new ObjectiveCandidate(zone.transform.position, isAvailable, false, false);
         }
@@ -186,11 +191,7 @@ namespace ALS.Game
             return found;
         }
 
-        private static float HorizontalDistanceSq(Vector3 origin, Vector3 target)
-        {
-            var deltaX = target.x - origin.x;
-            var deltaZ = target.z - origin.z;
-            return (deltaX * deltaX) + (deltaZ * deltaZ);
-        }
+        private static float HorizontalDistanceSq(Vector3 origin, Vector3 target) =>
+            Vector3.ProjectOnPlane(target - origin, Vector3.up).sqrMagnitude;
     }
 }

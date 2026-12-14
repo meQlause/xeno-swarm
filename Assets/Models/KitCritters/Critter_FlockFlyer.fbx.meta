@@ -3,7 +3,12 @@ guid: 1c36b2e97d8ba004eab76deaa51081ab
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Critter_FlockFlyer_Body
+    second: {fileID: 2100000, guid: 06525b67e4da1f94b9b388a6e700d0d3, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

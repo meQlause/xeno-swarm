@@ -34,6 +34,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Hive_Flesh
     second: {fileID: 2100000, guid: ed0993ae203f02041b4a6764b4e9f315, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MycoMother_Body
+    second: {fileID: 2100000, guid: 7b29c68817a003d46845ad8332e43488, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

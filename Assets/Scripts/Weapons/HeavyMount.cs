@@ -54,6 +54,8 @@ namespace ALS.Weapons
 
         public bool IsReloadingNow => _reloadLeft > 0f;
 
+        public float ReloadSeconds => _data != null ? _data.ReloadSeconds : 0f;
+
         public bool IsChargeShown => _loadout.IsHeavyActive && _data != null && _data.IsCharged;
 
         public float ChargeFraction => IsChargeShown ? _charge.Progress(ChargeSeconds()) : 0f;

@@ -2,9 +2,16 @@
     "name": "ALS.Tests.PlayMode",
     "references": [
         "ALS.Core",
+        "ALS.Enemies",
         "ALS.Game",
         "ALS.Player",
-        "ALS.Streaming"
+        "ALS.Streaming",
+        "ALS.Weapons",
+        "Unity.InputSystem",
+        "ALS.UI",
+        "Unity.TextMeshPro",
+        "Unity.Cinemachine",
+        "UnityEngine.UI"
     ],
     "optionalUnityReferences": [
         "TestAssemblies"

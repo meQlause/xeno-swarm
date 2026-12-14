@@ -29,6 +29,11 @@ namespace ALS.UI
         public static Color Overheat { get; } = Parse("FF3B2F");
         public static Color Locked { get; } = Parse("3A464A");
         public static Color Normal { get; } = Parse("E8F4F6");
+        public static Color GlassBorder { get; } = new Color32(24, 68, 82, 185);
+        public static Color GlassCard { get; } = new Color32(8, 16, 22, 190);
+        public static Color GlassTrim { get; } = new Color32(58, 228, 245, 220);
+        public static Color GlassTrack { get; } = new Color32(14, 24, 32, 220);
+        public static Color GlassDivider { get; } = new Color32(8, 16, 22, 210);
 
         public static Color ForRarity(Rarity rarity)
         {

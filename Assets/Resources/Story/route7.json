@@ -1,0 +1,40 @@
+{
+  "_steps": [
+    {
+      "_key": "V1",
+      "_text": "Cari katup pertama",
+      "_worldX": 381,
+      "_worldZ": 291
+    },
+    {
+      "_key": "V2",
+      "_text": "Cari katup kedua",
+      "_worldX": 413,
+      "_worldZ": 294
+    },
+    {
+      "_key": "V3",
+      "_text": "Cari katup ketiga",
+      "_worldX": 403,
+      "_worldZ": 324
+    },
+    {
+      "_key": "G5",
+      "_text": "Buka gerbang lab",
+      "_worldX": 400,
+      "_worldZ": 943
+    },
+    {
+      "_key": "E12",
+      "_text": "Hadapi penjaga lab",
+      "_worldX": 532,
+      "_worldZ": 1058
+    },
+    {
+      "_key": "exit",
+      "_text": "Cari jalan keluar",
+      "_worldX": 590,
+      "_worldZ": 1115
+    }
+  ]
+}

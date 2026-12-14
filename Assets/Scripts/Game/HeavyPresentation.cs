@@ -48,16 +48,21 @@ namespace ALS.Game
 
             if (weaponId != WeaponIds.Pistol)
             {
-                _sfx.Play(entry.Sound);
-                _shaker.Shake(entry.Shake);
+                PlayImpact(entry);
             }
         }
 
-        public void PlayReload()
+        public void PlayReload(string weaponId)
         {
             if (_models != null && _models.ActiveAnimator != null)
             {
                 _models.ActiveAnimator.PlayReload();
+            }
+
+            var entry = _feel != null ? _feel.Find(weaponId) : null;
+            if (entry != null && _sfx != null)
+            {
+                _sfx.Play(entry.ReloadSound);
             }
         }
 
@@ -78,6 +83,19 @@ namespace ALS.Game
 
             _models.ActiveAnimator.SetCharging(isCharging);
             _models.ActiveAnimator.SetSpinning(isSpinning);
+        }
+
+        private void PlayImpact(HeavyFeelEntry entry)
+        {
+            if (_sfx != null)
+            {
+                _sfx.Play(entry.Sound);
+            }
+
+            if (_shaker != null)
+            {
+                _shaker.Shake(entry.Shake);
+            }
         }
     }
 }
