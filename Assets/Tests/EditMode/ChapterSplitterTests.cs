@@ -43,6 +43,7 @@ namespace ALS.Tests.EditMode
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             EditorBuildSettings.scenes = _buildScenes;
             AssetDatabase.DeleteAsset(Folder);
+            AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
         }
 
