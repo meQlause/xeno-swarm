@@ -8,6 +8,8 @@ namespace ALS.Game
 {
     public class WaveRadar : MonoBehaviour
     {
+        private static readonly Color _teammateColor = new Color32(120, 255, 150, 255);
+
         [SerializeField]
         private float _radarRange = 45f;
 
@@ -19,6 +21,9 @@ namespace ALS.Game
         private BossSpawner _bosses;
         private Transform _player;
         private Transform _cameraTransform;
+        private RadarMarker _teammateMarker;
+
+        public Transform Teammate { get; set; }
 
         public static WaveRadar Attach(Transform hudParent, Transform player, FlowFieldService navigation)
         {
@@ -26,6 +31,7 @@ namespace ALS.Game
             var radar = view.gameObject.AddComponent<WaveRadar>();
             var mainCamera = Camera.main;
             radar._view = view;
+            radar._teammateMarker = view.CreateMarker(_teammateColor);
             radar._player = player;
             radar._cameraTransform = mainCamera != null ? mainCamera.transform : null;
             if (navigation != null)
@@ -60,6 +66,13 @@ namespace ALS.Game
             _bosses = bosses;
         }
 
+        private RadarSample ProjectTeammate(Vector3 playerPosition, float cameraYaw)
+        {
+            return Teammate == null
+                ? RadarSample.None
+                : RadarMath.Project(playerPosition, Teammate.position, cameraYaw, _radarRange);
+        }
+
         private void LateUpdate()
         {
             if (_view == null || _player == null)
@@ -77,6 +90,7 @@ namespace ALS.Game
                 ? RadarMath.Project(playerPosition, targetPosition, cameraYaw, _radarRange)
                 : RadarSample.None;
             _view.UpdateTerrain(playerPosition, cameraYaw, _terrainRange);
+            _teammateMarker.Set(ProjectTeammate(playerPosition, cameraYaw));
             _view.SetState(playerAngle, sample);
         }
     }

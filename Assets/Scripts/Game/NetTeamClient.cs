@@ -12,6 +12,7 @@ namespace ALS.Game
         private readonly HudRoot _hud;
         private readonly GameData _data;
         private readonly WaveProgress _progress;
+        private readonly TeamUpgradeLog _log;
         private UpgradeEffects _effects;
         private NetworkManager _manager;
 
@@ -21,17 +22,31 @@ namespace ALS.Game
             _hud = hud;
             _data = data;
             _progress = progress;
+            _log = new TeamUpgradeLog(progress.Data.Upgrades);
         }
 
         public void Bind(NetworkManager manager, Health sceneHealth)
         {
             _manager = manager;
-            _effects = new UpgradeEffects(_progress.Stats, new[] { sceneHealth });
+            _log.Enroll(sceneHealth);
+            _effects = new UpgradeEffects(_progress.Stats, _log.Healths);
             _progress.LevelUp.Detach();
             _relay.XpReceived += _hud.Experience.SetExperience;
             _relay.OfferReceived += OnOffer;
             _relay.UpgradeApplied += OnUpgrade;
         }
+
+        public void Add(NetPlayerAvatar avatar)
+        {
+            _log.Enroll(avatar.Health.Health);
+        }
+
+        public void Remove(NetPlayerAvatar avatar)
+        {
+            _log.Withdraw(avatar.Health.Health);
+        }
+
+        public void ReplaySceneHealth(Health sceneHealth) => _log.Replay(sceneHealth);
 
         private void OnOffer(ulong pickerId, int[] upgradeIndices, int count)
         {
@@ -54,6 +69,8 @@ namespace ALS.Game
         private void OnUpgrade(int upgradeIndex)
         {
             _hud.TeamNote.Hide();
+            _hud.LevelUp.Dismiss();
+            _log.Record(upgradeIndex);
             _effects.Apply(_progress.Data.Upgrades[upgradeIndex]);
         }
     }

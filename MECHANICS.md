@@ -20,7 +20,8 @@ Every number below is a starting value, stored in a ScriptableObject under `Asse
 | D5f | Waves | Crawler count +50% for 2 players, alive cap stays 150 |
 | D5g | Modes | Co-op is wave mode only; story mode (cutscenes, story bosses, save) stays single-player |
 | D5h | Death | A dead player spectates the teammate and respawns at full HP when the next wave starts; game over only when both players are dead |
-| D5i | Upgrades | Level-up cards apply to the whole team; clients show the team XP bar, no XP orbs |
+| D5i | Upgrades | Level-up cards apply to the whole team; clients show the team XP bar, no XP orbs. A picker idle past the pick timeout gets a random card |
+| D5j | Session reset | After a co-op game over the server starts a fresh run by itself (wave 1, full HP, XP and upgrades reset) once the game-over screen has shown; no process restart needed |
 
 ## 1. Player (`ALS.Player`) — data `PlayerData`
 - Left stick moves: speed 6 m/s, acceleration 40 m/s², stop 50 m/s², dead zone 0.15. `CharacterController`, stays inside the arena radius.

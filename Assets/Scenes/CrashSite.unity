@@ -1119,6 +1119,8 @@ MonoBehaviour:
   _session: {fileID: 254255778}
   _scenePlayer: {fileID: 2087299644}
   _sceneHealth: {fileID: 2087299648}
+  _sceneRegen: {fileID: 2087299650}
+  _camera: {fileID: 1682506893}
   _burrows: {fileID: 824318680}
   _bosses: {fileID: 2071056880}
   _ghosts: {fileID: 254255782}

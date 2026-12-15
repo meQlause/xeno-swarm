@@ -4,6 +4,7 @@ using ALS.Net;
 using ALS.Player;
 using ALS.Progression;
 using ALS.UI;
+using Unity.Cinemachine;
 using UnityEngine;
 
 namespace ALS.Game
@@ -14,6 +15,10 @@ namespace ALS.Game
         private const int LinkOrder = 100;
 
         private NetServerWiring _server;
+        private NetClientWiring _client;
+        private NetLifeServer _life;
+        private NetLifeClient _lifeClient;
+        private NetTeammateHud _teammates;
 
         [SerializeField]
         private GameBootstrap _bootstrap;
@@ -26,6 +31,12 @@ namespace ALS.Game
 
         [SerializeField]
         private HealthComponent _sceneHealth;
+
+        [SerializeField]
+        private PlayerRegen _sceneRegen;
+
+        [SerializeField]
+        private CinemachineCamera _camera;
 
         [SerializeField]
         private BurrowSpawner _burrows;
@@ -65,18 +76,11 @@ namespace ALS.Game
             var enemies = new NetEnemyWiring(_burrows, _bosses, _ghosts, (_channel, _relay, _combat.Hits));
             if (_session.Mode == NetMode.Server)
             {
-                _bootstrap.Targets.Remove(_scenePlayer.transform);
-                _scenePlayer.gameObject.SetActive(false);
-                enemies.BindServer(_session.Manager);
-                _server = new NetServerWiring(_bootstrap.Progress, _combat);
-                _server.Bind(_session.Manager);
+                BindServer(enemies);
             }
             else
             {
-                enemies.BindClient(_session.Manager, new HudPresenter(_hud, _data));
-                _orbs.enabled = false;
-                var client = new NetClientWiring(_combat, _bootstrap.Progress, _hud, _data);
-                client.Bind(_session.Manager, _scenePlayer, _sceneHealth);
+                BindClient(enemies);
             }
 
             _session.Roster.Added += OnAvatarAdded;
@@ -85,26 +89,70 @@ namespace ALS.Game
 
         private void Update() => _server?.Tick(Time.deltaTime);
 
+        private void BindServer(NetEnemyWiring enemies)
+        {
+            _bootstrap.Targets.Remove(_scenePlayer.transform);
+            _scenePlayer.gameObject.SetActive(false);
+            enemies.BindServer(_session.Manager);
+            _server = new NetServerWiring(_bootstrap.Progress, _combat);
+            _server.Bind(_session.Manager);
+            _life = new NetLifeServer(_bootstrap.Targets, _burrows.Director, _data.RespawnGraceSeconds);
+            _life.Bind();
+            _life.Wiped += OnWiped;
+        }
+
+        private void BindClient(NetEnemyWiring enemies)
+        {
+            enemies.BindClient(_session.Manager, new HudPresenter(_hud, _data));
+            _orbs.enabled = false;
+            _sceneRegen.enabled = false;
+            _client = new NetClientWiring(_combat, _bootstrap.Progress, _hud, _data);
+            _client.Bind(_session.Manager, _scenePlayer, _sceneHealth);
+            var parent = _hud.TeamNote.transform.parent;
+            var note = TeamNoteView.Create(parent);
+            var spectate = new NetSpectate(_camera);
+            _lifeClient = new NetLifeClient(_bootstrap.Targets, _scenePlayer, spectate, (note, _data.SpectateNote));
+            _teammates = new NetTeammateHud(
+                TeammateHudView.Create(parent),
+                _hud.GetComponentInChildren<WaveRadar>(true),
+                _data
+            );
+            _relay.GameOverReceived += _bootstrap.Flow.EndNetRun;
+        }
+
+        private void OnWiped()
+        {
+            var stats = _bootstrap.Flow.Stats;
+            _relay.PublishGameOver(stats.Wave, stats.Kills, stats.Seconds);
+            _bootstrap.Flow.EndRun();
+        }
+
         private void OnAvatarAdded(NetPlayerAvatar avatar)
         {
             _server?.Add(avatar);
+            _client?.Add(avatar);
+            _life?.Add(avatar);
+            _lifeClient?.Add(avatar);
+            _teammates?.Add(avatar);
             if (!avatar.IsOwner)
             {
-                _bootstrap.Targets.Add(avatar.transform);
-                avatar.Health.Health.Died += () => _bootstrap.Targets.Remove(avatar.transform);
                 return;
             }
 
             avatar.Follow(_scenePlayer.transform);
             _scenePlayer.Teleport(avatar.SpawnPoint);
             _sceneHealth.ResetHealth(avatar.MaxHealth);
+            _client?.ReplaySceneHealth(_sceneHealth.Health);
             avatar.Health.Health.Changed += MirrorHealth;
         }
 
         private void OnAvatarRemoved(NetPlayerAvatar avatar)
         {
             _server?.Remove(avatar);
-            _bootstrap.Targets.Remove(avatar.transform);
+            _client?.Remove(avatar);
+            _life?.Remove(avatar);
+            _lifeClient?.Remove(avatar);
+            _teammates?.Remove(avatar);
         }
 
         private void MirrorHealth(int current, int maximum)

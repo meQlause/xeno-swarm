@@ -9,6 +9,7 @@ namespace ALS.Net
     {
         private const string WaveMessage = "als.wave";
         private const string BossMessage = "als.boss";
+        private const string OverMessage = "als.over";
 
         private NetworkManager _manager;
         private int _wave;
@@ -17,6 +18,8 @@ namespace ALS.Net
         public event Action<int> WaveReceived;
 
         public event Action<int> BossHealthReceived;
+
+        public event Action<int, int, float> GameOverReceived;
 
         public void BindServer(NetworkManager manager)
         {
@@ -28,6 +31,7 @@ namespace ALS.Net
         {
             manager.CustomMessagingManager.RegisterNamedMessageHandler(WaveMessage, OnWave);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(BossMessage, OnBossHealth);
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(OverMessage, OnGameOver);
         }
 
         public void PublishWave(int wave)
@@ -40,6 +44,24 @@ namespace ALS.Net
         {
             _bossHealth = current;
             Broadcast(BossMessage, current);
+        }
+
+        public void PublishGameOver(int wave, int kills, float seconds)
+        {
+            if (_manager.ConnectedClientsIds.Count == 0)
+            {
+                return;
+            }
+
+            using var writer = new FastBufferWriter(sizeof(int) + sizeof(int) + sizeof(float), Allocator.Temp);
+            writer.WriteValueSafe(wave);
+            writer.WriteValueSafe(kills);
+            writer.WriteValueSafe(seconds);
+            _manager.CustomMessagingManager.SendNamedMessageToAll(
+                OverMessage,
+                writer,
+                NetworkDelivery.ReliableSequenced
+            );
         }
 
         private void OnDestroy()
@@ -99,6 +121,14 @@ namespace ALS.Net
         {
             reader.ReadValueSafe(out int current);
             BossHealthReceived?.Invoke(current);
+        }
+
+        private void OnGameOver(ulong senderId, FastBufferReader reader)
+        {
+            reader.ReadValueSafe(out int wave);
+            reader.ReadValueSafe(out int kills);
+            reader.ReadValueSafe(out float seconds);
+            GameOverReceived?.Invoke(wave, kills, seconds);
         }
     }
 }

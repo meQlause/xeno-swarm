@@ -53,6 +53,8 @@ namespace ALS.UI
             return view;
         }
 
+        public RadarMarker CreateMarker(Color color) => new RadarMarker(transform, _sprites, color);
+
         public void SetTerrainSource(Func<Vector3, bool> isWalkable)
         {
             _terrainMap.SetSource(isWalkable);

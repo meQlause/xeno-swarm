@@ -26,10 +26,12 @@ namespace ALS.Net
 
         public event Action<ulong, int> PickReceived;
 
+        public event Action<ulong> ClientConnected;
+
         public void BindServer(NetworkManager manager)
         {
             _manager = manager;
-            manager.OnClientConnectedCallback += SendXpTo;
+            manager.OnClientConnectedCallback += OnClientConnected;
             manager.CustomMessagingManager.RegisterNamedMessageHandler(PickMessage, OnPick);
         }
 
@@ -70,6 +72,18 @@ namespace ALS.Net
             Broadcast(UpgradeMessage, writer);
         }
 
+        public void SendUpgradeTo(ulong clientId, int upgradeIndex)
+        {
+            using var writer = new FastBufferWriter(sizeof(byte), Allocator.Temp);
+            writer.WriteValueSafe((byte)upgradeIndex);
+            _manager.CustomMessagingManager.SendNamedMessage(
+                UpgradeMessage,
+                clientId,
+                writer,
+                NetworkDelivery.ReliableSequenced
+            );
+        }
+
         public void SendPick(int cardIndex)
         {
             using var writer = new FastBufferWriter(sizeof(byte), Allocator.Temp);
@@ -86,8 +100,14 @@ namespace ALS.Net
         {
             if (_manager != null)
             {
-                _manager.OnClientConnectedCallback -= SendXpTo;
+                _manager.OnClientConnectedCallback -= OnClientConnected;
             }
+        }
+
+        private void OnClientConnected(ulong clientId)
+        {
+            SendXpTo(clientId);
+            ClientConnected?.Invoke(clientId);
         }
 
         private void WriteXp(FastBufferWriter writer)

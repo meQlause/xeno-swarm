@@ -10,6 +10,13 @@ namespace ALS.Game
 
         public float Seconds { get; private set; }
 
+        public void Load(int wave, int kills, float seconds)
+        {
+            Wave = wave;
+            Kills = kills;
+            Seconds = seconds;
+        }
+
         public void StartWave(int wave)
         {
             Wave = wave;

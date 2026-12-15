@@ -1,4 +1,5 @@
 using ALS.Combat;
+using ALS.Net;
 using ALS.Player;
 using ALS.UI;
 using Unity.Netcode;
@@ -8,16 +9,12 @@ namespace ALS.Game
     public class NetClientWiring
     {
         private readonly NetCombatLinks _combat;
-        private readonly WaveProgress _progress;
-        private readonly HudRoot _hud;
-        private readonly GameData _data;
+        private readonly NetTeamClient _team;
 
         public NetClientWiring(NetCombatLinks combat, WaveProgress progress, HudRoot hud, GameData data)
         {
             _combat = combat;
-            _progress = progress;
-            _hud = hud;
-            _data = data;
+            _team = new NetTeamClient(combat.Team, hud, data, progress);
         }
 
         public void Bind(NetworkManager manager, PlayerController player, HealthComponent health)
@@ -25,7 +22,13 @@ namespace ALS.Game
             _combat.Fire.BindClient(manager);
             _combat.Team.BindClient(manager);
             new NetShotClient(_combat, player).Bind();
-            new NetTeamClient(_combat.Team, _hud, _data, _progress).Bind(manager, health.Health);
+            _team.Bind(manager, health.Health);
         }
+
+        public void Add(NetPlayerAvatar avatar) => _team.Add(avatar);
+
+        public void Remove(NetPlayerAvatar avatar) => _team.Remove(avatar);
+
+        public void ReplaySceneHealth(Health sceneHealth) => _team.ReplaySceneHealth(sceneHealth);
     }
 }

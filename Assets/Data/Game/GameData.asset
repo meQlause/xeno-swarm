@@ -15,4 +15,11 @@ MonoBehaviour:
   _bestWaveKey: BestWave
   _waveBannerFormat: WAVE {0}
   _deathDelaySeconds: 1.5
+  _storyDeathSeconds: 0.5
+  _storyDeathTimeScale: 0.35
+  _checkpointBanner: CHECKPOINT
+  _spectateNote: SPECTATING - RESPAWN NEXT WAVE
+  _teammateLabelFormat: P{0}
+  _respawnGraceSeconds: 2
   _weaponSlotCount: 4
+  _teamPickNote: TEAMMATE IS CHOOSING A CARD

@@ -28,6 +28,10 @@ namespace ALS.Progression
         private int _cardsPerLevel = 3;
 
         [SerializeField]
+        [Min(0f)]
+        private float _pickTimeoutSeconds = 12f;
+
+        [SerializeField]
         private UpgradeData[] _upgrades;
 
         [SerializeField]
@@ -61,6 +65,8 @@ namespace ALS.Progression
         public float ContactDistance => _contactDistance;
 
         public float OrbHeight => _orbHeight;
+
+        public float PickTimeoutSeconds => _pickTimeoutSeconds;
 
         public UpgradeData[] Upgrades => _upgrades;
 

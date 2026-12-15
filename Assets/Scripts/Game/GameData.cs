@@ -25,6 +25,16 @@ namespace ALS.Game
         private string _checkpointBanner = "CHECKPOINT";
 
         [SerializeField]
+        private string _spectateNote = "SPECTATING - RESPAWN NEXT WAVE";
+
+        [SerializeField]
+        private string _teammateLabelFormat = "P{0}";
+
+        [SerializeField]
+        [Min(0f)]
+        private float _respawnGraceSeconds = 2f;
+
+        [SerializeField]
         private int _weaponSlotCount = 4;
 
         [SerializeField]
@@ -43,6 +53,12 @@ namespace ALS.Game
         public string CheckpointBanner => _checkpointBanner;
 
         public string TeamPickNote => _teamPickNote;
+
+        public string SpectateNote => _spectateNote;
+
+        public string TeammateLabelFormat => _teammateLabelFormat;
+
+        public float RespawnGraceSeconds => _respawnGraceSeconds;
 
         public int WeaponSlotCount => _weaponSlotCount;
     }

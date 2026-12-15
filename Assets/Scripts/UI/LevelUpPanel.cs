@@ -43,6 +43,13 @@ namespace ALS.UI
 
         public void ShowCompact(CardData[] data, Action<int> onPicked) => Open(data, onPicked, true);
 
+        public void Dismiss()
+        {
+            _onPicked = null;
+            _group.DOKill();
+            gameObject.SetActive(false);
+        }
+
         public void Pick(int index)
         {
             foreach (var card in _cards)

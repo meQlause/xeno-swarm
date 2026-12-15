@@ -30,6 +30,8 @@ namespace ALS.Game
             hud.GameOver.RetryRequested += SceneRestart.Reload;
         }
 
+        public SessionStats Stats => _stats;
+
         public void Bind(Health playerHealth, WaveDirector director, BurrowSpawner spawner, BossSpawner bosses)
         {
             playerHealth.Died += OnPlayerDied;
@@ -62,6 +64,22 @@ namespace ALS.Game
             {
                 FinishDeath();
             }
+        }
+
+        public void EndNetRun(int wave, int kills, float seconds)
+        {
+            _stats.Load(wave, kills, seconds);
+            EndRun();
+        }
+
+        public void EndRun()
+        {
+            _isDying = false;
+            _states.TryEnter(GameState.GameOver);
+            var best = _stats.BestWave(PlayerPrefs.GetInt(_data.BestWaveKey, 0));
+            PlayerPrefs.SetInt(_data.BestWaveKey, best);
+            PlayerPrefs.Save();
+            _hud.GameOver.Show(_stats.Wave, _stats.Kills, _stats.Seconds);
         }
 
         private void OnPausePressed()
@@ -117,16 +135,6 @@ namespace ALS.Game
             }
 
             RespawnInStory();
-        }
-
-        private void EndRun()
-        {
-            _isDying = false;
-            _states.TryEnter(GameState.GameOver);
-            var best = _stats.BestWave(PlayerPrefs.GetInt(_data.BestWaveKey, 0));
-            PlayerPrefs.SetInt(_data.BestWaveKey, best);
-            PlayerPrefs.Save();
-            _hud.GameOver.Show(_stats.Wave, _stats.Kills, _stats.Seconds);
         }
     }
 }

@@ -41,6 +41,10 @@ namespace ALS.Game
             _team.Remove(avatar);
         }
 
-        public void Tick(float deltaTime) => _shots.Tick(deltaTime);
+        public void Tick(float deltaTime)
+        {
+            _shots.Tick(deltaTime);
+            _team.Tick(deltaTime);
+        }
     }
 }

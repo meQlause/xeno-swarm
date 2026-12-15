@@ -92,13 +92,13 @@ namespace ALS.Game
         [SerializeField]
         private Footsteps _playerFootsteps;
 
-        private RunFlow _flow;
         private Hitstop _hitstop;
         private LivingWorldWiring _livingWorld;
         private WaveDirector _director;
 
         public PlayerTargets Targets { get; } = new PlayerTargets();
         public WaveProgress Progress { get; private set; }
+        public RunFlow Flow { get; private set; }
 
         private void Start()
         {
@@ -122,7 +122,7 @@ namespace ALS.Game
 
         private void Update()
         {
-            _flow.Tick(Time.deltaTime);
+            Flow.Tick(Time.deltaTime);
             _hitstop.Tick(Time.unscaledDeltaTime);
         }
 
@@ -140,8 +140,8 @@ namespace ALS.Game
             HeatWiring.Bind(_weapon.Heat, _heatFx, _visuals, _hud);
             playerWiring.Bind(_weapon, _visuals, _dodge, _jump);
             BindAudio(states, services.Random);
-            _flow = new RunFlow(states, new SessionStats(), _hud, _data);
-            _flow.Bind(_playerHealth.Health, _director, _burrows, _bosses);
+            Flow = new RunFlow(states, new SessionStats(), _hud, _data);
+            Flow.Bind(_playerHealth.Health, _director, _burrows, _bosses);
             var presenter = new HudPresenter(_hud, _data);
             presenter.Bind(_playerHealth.Health, _director, _burrows, _bosses);
             presenter.BindHeat(_weapon.Heat);
@@ -160,7 +160,7 @@ namespace ALS.Game
                 var world = new SkillWorld(_burrows, _bosses, _chapter, _scale);
                 _chapter.Bind(world, _navigation, _hud.Banner, _data.CheckpointBanner);
                 var outputs = new SkillOutputs(_sfx, _shaker, _hud.Banner, _visuals.Bodies);
-                new StoryWiring(_storyKit, _flow, services, states).Bind(scene, world, outputs);
+                new StoryWiring(_storyKit, Flow, services, states).Bind(scene, world, outputs);
                 StoryRadar.Attach(_hud.PauseButton.transform.parent, world, _player.transform, _navigation);
             }
         }
