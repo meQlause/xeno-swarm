@@ -1,3 +1,5 @@
+using System;
+
 namespace ALS.Progression
 {
     public class OrbLedger
@@ -31,6 +33,12 @@ namespace ALS.Progression
             _values[slot] = value;
             _ages[slot] = ++_clock;
             return slot;
+        }
+
+        public void Clear()
+        {
+            Array.Clear(_values, 0, _values.Length);
+            Array.Clear(_ages, 0, _ages.Length);
         }
 
         public int Remove(int slot)

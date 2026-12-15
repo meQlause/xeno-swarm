@@ -59,6 +59,19 @@ namespace ALS.Enemies
             }
         }
 
+        public void Reset()
+        {
+            _pending.Clear();
+            _breakTimer = 0f;
+            _clock = 0f;
+            _slotTimer = 0f;
+            _toClaim = 0;
+            _remaining = 0;
+            _alive = 0;
+            Wave = 0;
+            State = WaveState.Break;
+        }
+
         public void NotifyKilled()
         {
             if (State == WaveState.Break)
@@ -117,7 +130,8 @@ namespace ALS.Enemies
         {
             while (_pending.Count > 0 && _pending.Peek().DueAt <= _clock)
             {
-                SpawnRequested?.Invoke(_pending.Dequeue().Burrow);
+                var burrow = _pending.Dequeue().Burrow;
+                SpawnRequested?.Invoke(burrow);
             }
         }
 

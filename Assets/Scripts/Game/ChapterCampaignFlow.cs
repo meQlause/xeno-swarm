@@ -112,7 +112,7 @@ namespace ALS.Game
         {
             if (_bossZone != null)
             {
-                _bosses.ResetStoryBoss();
+                _bosses.Dismiss();
                 _bossZone = null;
             }
         }

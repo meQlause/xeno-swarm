@@ -6,6 +6,8 @@ namespace ALS.Enemies
 
         internal void Start(float seconds) => _remaining = seconds;
 
+        internal void Cancel() => _remaining = 0f;
+
         internal bool Tick(float deltaTime)
         {
             if (_remaining <= 0f)

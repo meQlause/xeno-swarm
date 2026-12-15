@@ -48,6 +48,19 @@ namespace ALS.Progression
             _orbs[slot].SetActive(true);
         }
 
+        public void Clear()
+        {
+            for (var slot = 0; slot < _ledger.Capacity; slot++)
+            {
+                if (_ledger.IsActive(slot))
+                {
+                    _orbs[slot].SetActive(false);
+                }
+            }
+
+            _ledger.Clear();
+        }
+
         private void Update()
         {
             if (_players == null || _players.Count == 0)

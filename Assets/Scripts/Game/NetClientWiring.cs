@@ -25,6 +25,8 @@ namespace ALS.Game
             _team.Bind(manager, health.Health);
         }
 
+        public void Reset() => _team.Reset();
+
         public void Add(NetPlayerAvatar avatar) => _team.Add(avatar);
 
         public void Remove(NetPlayerAvatar avatar) => _team.Remove(avatar);

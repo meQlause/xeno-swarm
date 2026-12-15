@@ -11,6 +11,14 @@ namespace ALS.Progression
 
         public void AddLevel() => _queued++;
 
+        public void Reset()
+        {
+            _queued = 0;
+            _opened = 0;
+            _isOpen = false;
+            _picker = default;
+        }
+
         public bool TryOpen(IReadOnlyList<ulong> clients, out ulong pickerId)
         {
             pickerId = default;

@@ -17,6 +17,8 @@ namespace ALS.Game
             Seconds = seconds;
         }
 
+        public void Reset() => Load(0, 0, 0f);
+
         public void StartWave(int wave)
         {
             Wave = wave;

@@ -81,6 +81,16 @@ namespace ALS.Enemies
             }
         }
 
+        public void ClearAll()
+        {
+            for (var index = _active.Count - 1; index >= 0; index--)
+            {
+                Remove(index);
+            }
+
+            _boss?.Hide();
+        }
+
         public void MirrorBossHealth(int current) => _boss?.MirrorHealth(current);
 
         private void Update()

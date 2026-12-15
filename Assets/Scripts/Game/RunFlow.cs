@@ -72,6 +72,15 @@ namespace ALS.Game
             EndRun();
         }
 
+        public void Restart()
+        {
+            if (_states.Restart())
+            {
+                _stats.Reset();
+                _hud.GameOver.Hide();
+            }
+        }
+
         public void EndRun()
         {
             _isDying = false;

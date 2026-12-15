@@ -17,6 +17,7 @@ namespace ALS.Game
         private NetServerWiring _server;
         private NetClientWiring _client;
         private NetLifeServer _life;
+        private NetRunReset _reset;
         private NetLifeClient _lifeClient;
         private NetTeammateHud _teammates;
 
@@ -87,7 +88,11 @@ namespace ALS.Game
             _session.Roster.Removed += OnAvatarRemoved;
         }
 
-        private void Update() => _server?.Tick(Time.deltaTime);
+        private void Update()
+        {
+            _server?.Tick(Time.deltaTime);
+            _reset?.Tick(Time.deltaTime);
+        }
 
         private void BindServer(NetEnemyWiring enemies)
         {
@@ -99,6 +104,8 @@ namespace ALS.Game
             _life = new NetLifeServer(_bootstrap.Targets, _burrows.Director, _data.RespawnGraceSeconds);
             _life.Bind();
             _life.Wiped += OnWiped;
+            var world = (_burrows, _bosses, _orbs, _bootstrap.Progress);
+            _reset = new NetRunReset(_bootstrap.Flow, world, (_server, _life, _relay), _data.SessionResetDelaySeconds);
         }
 
         private void BindClient(NetEnemyWiring enemies)
@@ -118,6 +125,7 @@ namespace ALS.Game
                 _data
             );
             _relay.GameOverReceived += _bootstrap.Flow.EndNetRun;
+            _relay.RestartReceived += OnRestartReceived;
         }
 
         private void OnWiped()
@@ -125,6 +133,14 @@ namespace ALS.Game
             var stats = _bootstrap.Flow.Stats;
             _relay.PublishGameOver(stats.Wave, stats.Kills, stats.Seconds);
             _bootstrap.Flow.EndRun();
+            _reset.Begin();
+        }
+
+        private void OnRestartReceived()
+        {
+            _bootstrap.Flow.Restart();
+            _client.Reset();
+            _ghosts.ClearAll();
         }
 
         private void OnAvatarAdded(NetPlayerAvatar avatar)

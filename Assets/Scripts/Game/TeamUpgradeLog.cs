@@ -22,6 +22,16 @@ namespace ALS.Game
 
         public void Record(int upgradeIndex) => _taken.Add(upgradeIndex);
 
+        public void Clear()
+        {
+            foreach (var health in _healths)
+            {
+                Revert(health);
+            }
+
+            _taken.Clear();
+        }
+
         public void Enroll(Health health)
         {
             Replay(health);
@@ -38,6 +48,18 @@ namespace ALS.Game
                 if (upgrade.Effect == UpgradeEffect.MaxHealth)
                 {
                     health.SetMax(health.Max + (int)upgrade.Amount, true);
+                }
+            }
+        }
+
+        private void Revert(Health health)
+        {
+            foreach (var index in _taken)
+            {
+                var upgrade = _upgrades[index];
+                if (upgrade.Effect == UpgradeEffect.MaxHealth)
+                {
+                    health.SetMax(health.Max - (int)upgrade.Amount, false);
                 }
             }
         }

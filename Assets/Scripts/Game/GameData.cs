@@ -35,6 +35,10 @@ namespace ALS.Game
         private float _respawnGraceSeconds = 2f;
 
         [SerializeField]
+        [Min(0f)]
+        private float _sessionResetDelaySeconds = 10f;
+
+        [SerializeField]
         private int _weaponSlotCount = 4;
 
         [SerializeField]
@@ -59,6 +63,8 @@ namespace ALS.Game
         public string TeammateLabelFormat => _teammateLabelFormat;
 
         public float RespawnGraceSeconds => _respawnGraceSeconds;
+
+        public float SessionResetDelaySeconds => _sessionResetDelaySeconds;
 
         public int WeaponSlotCount => _weaponSlotCount;
     }

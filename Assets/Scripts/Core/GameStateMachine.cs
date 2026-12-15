@@ -20,6 +20,18 @@ namespace ALS.Core
             return true;
         }
 
+        public bool Restart()
+        {
+            if (State != GameState.GameOver)
+            {
+                return false;
+            }
+
+            State = GameState.Playing;
+            Changed?.Invoke(State);
+            return true;
+        }
+
         private static bool IsAllowed(GameState source, GameState target)
         {
             if (source == GameState.GameOver || source == target)

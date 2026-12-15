@@ -32,6 +32,12 @@ namespace ALS.Game
             _director.WaveStarted += (_, _) => ReviveAll();
         }
 
+        public void Restart()
+        {
+            _isOver = false;
+            ReviveAll();
+        }
+
         public void Add(NetPlayerAvatar avatar)
         {
             var id = avatar.OwnerClientId;

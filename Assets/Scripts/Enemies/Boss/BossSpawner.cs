@@ -92,9 +92,9 @@ namespace ALS.Enemies
             _chapterAcid.Fire(origin, heading);
         }
 
-        public void ResetStoryBoss()
+        public void Dismiss()
         {
-            if (_isStoryBoss && _boss != null)
+            if (_boss != null)
             {
                 _boss.gameObject.SetActive(false);
             }

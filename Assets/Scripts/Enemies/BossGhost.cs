@@ -43,6 +43,14 @@ namespace ALS.Enemies
             }
         }
 
+        internal void Hide()
+        {
+            if (IsShown)
+            {
+                _boss.gameObject.SetActive(false);
+            }
+        }
+
         internal bool TryGetPosition(out Vector3 position)
         {
             position = IsShown ? _boss.transform.position : default;

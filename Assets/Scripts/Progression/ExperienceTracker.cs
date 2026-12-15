@@ -21,6 +21,13 @@ namespace ALS.Progression
 
         public float Progress => (float)_xp / _curve.XpForNextLevel(Level);
 
+        public void Reset()
+        {
+            _xp = 0;
+            Level = 1;
+            ExperienceChanged?.Invoke(Progress, Level);
+        }
+
         public void Add(int amount)
         {
             if (amount <= 0)

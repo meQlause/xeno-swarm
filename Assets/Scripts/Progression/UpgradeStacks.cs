@@ -11,6 +11,8 @@ namespace ALS.Progression
             return _counts.TryGetValue(definition.UpgradeId, out var count) ? count : 0;
         }
 
+        public void Clear() => _counts.Clear();
+
         public bool CanOffer(UpgradeDefinition definition)
         {
             return CountOf(definition) < definition.MaxStacks;

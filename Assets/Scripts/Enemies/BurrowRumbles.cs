@@ -22,6 +22,15 @@ namespace ALS.Enemies
             }
         }
 
+        internal void StopAll()
+        {
+            for (var index = 0; index < _effects.Length; index++)
+            {
+                _pending[index] = 0;
+                _effects[index].Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
+        }
+
         internal void Start(int burrow)
         {
             _pending[burrow]++;

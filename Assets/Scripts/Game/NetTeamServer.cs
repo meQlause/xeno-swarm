@@ -63,6 +63,15 @@ namespace ALS.Game
             }
         }
 
+        public void Reset()
+        {
+            _timer.Stop();
+            _queue.Reset();
+            _stacks.Clear();
+            _log.Clear();
+            _offered = 0;
+        }
+
         public void Add(NetPlayerAvatar avatar)
         {
             _clients.Add(avatar.OwnerClientId);

@@ -29,6 +29,8 @@ namespace ALS.Game
             _team.Bind();
         }
 
+        public void Reset() => _team.Reset();
+
         public void Add(NetPlayerAvatar avatar)
         {
             _shots.Add(avatar);

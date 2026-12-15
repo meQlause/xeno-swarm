@@ -36,6 +36,14 @@ namespace ALS.Game
             _relay.UpgradeApplied += OnUpgrade;
         }
 
+        public void Reset()
+        {
+            _log.Clear();
+            _progress.Stats.Reset();
+            _hud.TeamNote.Hide();
+            _hud.LevelUp.Dismiss();
+        }
+
         public void Add(NetPlayerAvatar avatar)
         {
             _log.Enroll(avatar.Health.Health);

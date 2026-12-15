@@ -105,11 +105,8 @@ namespace ALS.Enemies
             return crawler;
         }
 
-        public GameObject ModelFor(StoryEnemyKind kind)
-        {
-            var index = (int)kind;
-            return _chapterModels != null && index < _chapterModels.Length ? _chapterModels[index] : null;
-        }
+        public GameObject ModelFor(StoryEnemyKind kind) =>
+            _chapterModels != null && (int)kind < _chapterModels.Length ? _chapterModels[(int)kind] : null;
 
         public void ReleaseAll()
         {
@@ -119,6 +116,13 @@ namespace ALS.Enemies
             }
 
             _live.Clear();
+        }
+
+        public void ResetRun()
+        {
+            ReleaseAll();
+            _rumbles.StopAll();
+            _bossTelegraph.Cancel();
         }
 
         private void Update()
