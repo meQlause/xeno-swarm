@@ -16,6 +16,7 @@ namespace ALS.Game
     public class GameBootstrap : MonoBehaviour
     {
         private readonly TimeScaleController _scale = new TimeScaleController();
+        private readonly PlayerTargets _targets = new PlayerTargets();
 
         [SerializeField]
         private PlayerController _player;
@@ -97,24 +98,26 @@ namespace ALS.Game
         private LivingWorldWiring _livingWorld;
         private WaveDirector _director;
 
+        public PlayerTargets Targets => _targets;
+
         private void Start()
         {
+            _targets.Add(_player.transform);
             var services = new SessionServices(new StatModifiers(), new UnityRandomSource(), new PrefabSpawner());
-            _player.Bind(services.Stats);
-            _regen.Bind(services.Stats);
-            _dodge.Bind(services.Stats);
+            var playerWiring = new PlayerWiring(_hud, _jetFx, _landingDust, _heatFx);
+            services.BindPlayer(_player, _regen, _dodge);
+            playerWiring.BindPools(services.Spawner, _feedback.DustPoolSize);
             var damage = new DamageRules(services.Random);
             var weaponServices = new WeaponServices(damage, services.Random, services.Stats, Camera.main.transform);
             _weapon.Bind(_player, weaponServices, services.Spawner);
-            var settings = _waves.ToSettings();
-            var rules = new WaveRules(settings);
-            _director = new WaveDirector(rules, settings);
-            new NavigationWiring(_navigation).Bind(_props, _player.transform);
-            var waveContext = new WaveContext(_director, rules);
-            _burrows.Bind(waveContext, _player.transform, services.Spawner, _bosses.FireChapterAcid);
-            _bosses.Bind(waveContext, _burrows, _player.transform, services.Spawner);
+            var waveContext = new WaveContext(_waves.ToSettings());
+            _director = waveContext.Director;
+            _targets.CountChanged += count => _director.PlayerCount = count;
+            new NavigationWiring(_navigation).Bind(_props, _targets);
+            _burrows.Bind(waveContext, _targets, services.Spawner, _bosses.FireChapterAcid);
+            _bosses.Bind(waveContext, _burrows, _targets, services.Spawner);
             _props.Bind(_player.transform, _playerHealth, services.Spawner);
-            BindSession(services);
+            BindSession(services, playerWiring);
         }
 
         private void Update()
@@ -123,7 +126,7 @@ namespace ALS.Game
             _hitstop.Tick(Time.unscaledDeltaTime);
         }
 
-        private void BindSession(SessionServices services)
+        private void BindSession(SessionServices services, PlayerWiring playerWiring)
         {
             var states = new GameStateMachine();
             TimeScaleDriver.Bind(states, _scale);
@@ -134,11 +137,8 @@ namespace ALS.Game
             feedback.BindUnits(_burrows, _storyKit != null ? _storyKit.Heavy : waveHeavy);
             feedback.BindDodge(_dodge, _landingDust, _jetFx.Roll);
             feedback.BindJump(_jump, _landingDust, _jetFx);
-            _jetFx.Bind(services.Spawner, _feedback.DustPoolSize);
-            _landingDust.Bind(services.Spawner, _feedback.DustPoolSize);
-            _heatFx.Bind(services.Spawner);
             HeatWiring.Bind(_weapon.Heat, _heatFx, _visuals, _hud);
-            new PlayerWiring(_hud).Bind(_weapon, _visuals, _dodge, _jump);
+            playerWiring.Bind(_weapon, _visuals, _dodge, _jump);
             BindAudio(states, services.Random);
             _flow = new RunFlow(states, new SessionStats(), _hud, _data);
             _flow.Bind(_playerHealth.Health, _director, _burrows, _bosses);

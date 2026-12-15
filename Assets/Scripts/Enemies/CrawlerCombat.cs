@@ -29,7 +29,7 @@ namespace ALS.Enemies
             _attack.Reset();
         }
 
-        internal bool InRange(bool stopped, Vector3 heading, Vector3 origin)
+        internal bool InRange(bool stopped, Vector3 heading, Vector3 origin, PlayerTarget target)
         {
             if (stopped)
             {
@@ -40,10 +40,10 @@ namespace ALS.Enemies
             {
                 var height = Vector3.up * 0.85f;
                 return heading.sqrMagnitude <= 18f * 18f
-                    && !Physics.Linecast(origin + height, _context.Target.position + height, 1 << 9);
+                    && !Physics.Linecast(origin + height, target.Position + height, 1 << 9);
             }
 
-            return !_context.Reach.IsOutOfReach && heading.sqrMagnitude <= _data.AttackRange * _data.AttackRange;
+            return !target.IsOutOfReach && heading.sqrMagnitude <= _data.AttackRange * _data.AttackRange;
         }
 
         internal bool Advance(float seconds, bool inRange)
@@ -58,7 +58,7 @@ namespace ALS.Enemies
             return phase == AttackPhase.Strike;
         }
 
-        internal void Strike(Vector3 origin, Vector3 heading)
+        internal void Strike(Vector3 origin, Vector3 heading, PlayerTarget target)
         {
             if (_kind == StoryEnemyKind.Spitter && _context.FireAcid != null)
             {
@@ -67,7 +67,7 @@ namespace ALS.Enemies
             }
 
             var damage = Mathf.Max(1, Mathf.RoundToInt(_data.Damage * StoryEnemyRoles.Damage(_kind)));
-            _context.Victim.ReceiveDamage(new DamageInfo(damage, false, _context.Target.position, heading.normalized));
+            target.Victim.ReceiveDamage(new DamageInfo(damage, false, target.Position, heading.normalized));
         }
     }
 }

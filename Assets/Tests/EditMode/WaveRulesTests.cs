@@ -14,7 +14,23 @@ namespace ALS.Tests.EditMode
         [TestCase(10, 33)]
         public void CrawlerCountFollowsFormulaAndHalvesOnBossWaves(int wave, int expected)
         {
-            Assert.AreEqual(expected, _rules.CrawlerCount(wave));
+            Assert.AreEqual(expected, _rules.CrawlerCount(wave, 1));
+        }
+
+        [TestCase(1, 0, 12)]
+        [TestCase(1, 2, 18)]
+        [TestCase(2, 2, 27)]
+        [TestCase(5, 2, 27)]
+        [TestCase(10, 2, 49)]
+        public void SecondPlayerAddsHalfTheCrawlers(int wave, int players, int expected)
+        {
+            Assert.AreEqual(expected, _rules.CrawlerCount(wave, players));
+        }
+
+        [Test]
+        public void ExtraPlayersNeverRaiseTheAliveCap()
+        {
+            Assert.AreEqual(150, _rules.AliveCap);
         }
 
         [TestCase(1, 4f)]

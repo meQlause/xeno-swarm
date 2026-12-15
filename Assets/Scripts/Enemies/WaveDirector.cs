@@ -35,6 +35,8 @@ namespace ALS.Enemies
 
         public event Action<int> WaveCleared;
 
+        public int PlayerCount { get; set; } = 1;
+
         public WaveState State { get; private set; } = WaveState.Break;
 
         public int Wave { get; private set; }
@@ -93,7 +95,7 @@ namespace ALS.Enemies
         {
             Wave++;
             var isBoss = _rules.IsBossWave(Wave);
-            _toClaim = _rules.CrawlerCount(Wave);
+            _toClaim = _rules.CrawlerCount(Wave, PlayerCount);
             _remaining = _toClaim;
             _burrowCount = _rules.ActiveBurrows(Wave);
             _interval = 1f / _rules.SpawnRate(Wave);

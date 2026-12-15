@@ -1,3 +1,4 @@
+using ALS.Combat;
 using ALS.Map;
 using ALS.Navigation;
 using UnityEngine;
@@ -13,9 +14,9 @@ namespace ALS.Game
             _flow = flow;
         }
 
-        public void Bind(PropField props, Transform target)
+        public void Bind(PropField props, PlayerTargets targets)
         {
-            _flow.Bind(target);
+            _flow.Bind(targets);
             props.BarricadeBroken += _flow.MarkDirty;
             props.BarrelExploded += _flow.MarkDirty;
             props.CrystalShattered += OnCrystalShattered;

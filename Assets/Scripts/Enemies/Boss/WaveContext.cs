@@ -2,10 +2,10 @@ namespace ALS.Enemies
 {
     public readonly struct WaveContext
     {
-        public WaveContext(WaveDirector director, WaveRules rules)
+        public WaveContext(WaveSettings settings)
         {
-            Director = director;
-            Rules = rules;
+            Rules = new WaveRules(settings);
+            Director = new WaveDirector(Rules, settings);
         }
 
         public WaveDirector Director { get; }

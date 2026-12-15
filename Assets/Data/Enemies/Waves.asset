@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.WaveData
   _baseCount: 12
   _countPerWave: 6
+  _extraPlayerPercent: 50
   _baseHp: 20
   _hpGrowth: 0.15
   _baseSpeed: 3.5

@@ -1,4 +1,5 @@
 using ALS.Core;
+using ALS.Player;
 
 namespace ALS.Game
 {
@@ -16,5 +17,12 @@ namespace ALS.Game
         public IRandomSource Random { get; }
 
         public ISpawner Spawner { get; }
+
+        public void BindPlayer(PlayerController player, PlayerRegen regen, DodgeController dodge)
+        {
+            player.Bind(Stats);
+            regen.Bind(Stats);
+            dodge.Bind(Stats);
+        }
     }
 }

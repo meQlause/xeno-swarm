@@ -5,25 +5,52 @@ namespace ALS.Enemies
 {
     public readonly struct BossContext
     {
-        public BossContext(Transform target, IDamageable victim, BossEffects effects)
+        public BossContext(PlayerTargets targets, BossEffects effects)
         {
-            Target = target;
-            Victim = victim;
+            Targets = targets;
             Effects = effects;
         }
 
-        public Transform Target { get; }
-
-        public IDamageable Victim { get; }
+        public PlayerTargets Targets { get; }
 
         public BossEffects Effects { get; }
 
+        public bool TryAimFrom(Vector3 origin, out Vector3 direction)
+        {
+            var hasTarget = Targets.TryGetNearest(origin, out var target);
+            direction = hasTarget ? Vector3.ProjectOnPlane(target.Position - origin, Vector3.up).normalized : default;
+            return hasTarget;
+        }
+
+        public bool TryFindVictim(Vector3 position, float radius, out IDamageable victim)
+        {
+            for (var index = 0; index < Targets.Count; index++)
+            {
+                var offset = Targets.PositionAt(index) - position;
+                offset.y = 0f;
+                if (offset.sqrMagnitude <= radius * radius)
+                {
+                    victim = Targets.TargetAt(index).Victim;
+                    return true;
+                }
+            }
+
+            victim = null;
+            return false;
+        }
+
         public void StompAt(Vector3 origin, BossStompData stomp)
         {
-            var offset = Vector3.ProjectOnPlane(Target.position - origin, Vector3.up);
-            if (offset.sqrMagnitude <= stomp.Radius * stomp.Radius)
+            for (var index = 0; index < Targets.Count; index++)
             {
-                Victim.ReceiveDamage(new DamageInfo(stomp.Damage, false, Target.position, offset.normalized));
+                var target = Targets.TargetAt(index);
+                var offset = Vector3.ProjectOnPlane(target.Position - origin, Vector3.up);
+                if (offset.sqrMagnitude <= stomp.Radius * stomp.Radius)
+                {
+                    target.Victim.ReceiveDamage(
+                        new DamageInfo(stomp.Damage, false, target.Position, offset.normalized)
+                    );
+                }
             }
         }
     }

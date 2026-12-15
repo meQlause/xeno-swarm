@@ -4,6 +4,7 @@ namespace ALS.Enemies
 {
     public class WaveRules
     {
+        private const int PercentBase = 100;
         private readonly WaveSettings _settings;
 
         public WaveRules(WaveSettings settings)
@@ -25,10 +26,12 @@ namespace ALS.Enemies
             return wave / _settings.Boss.Interval;
         }
 
-        public int CrawlerCount(int wave)
+        public int CrawlerCount(int wave, int playerCount)
         {
-            var crawlers = _settings.Crawlers;
+            var crawlers = _settings.Crawlers.Count;
             var count = crawlers.BaseCount + (crawlers.CountPerWave * (wave - 1));
+            var extraPlayers = Mathf.Max(0, playerCount - 1);
+            count += count * crawlers.ExtraPlayerPercent * extraPlayers / PercentBase;
             return IsBossWave(wave) ? count / _settings.Boss.CrawlerDivisor : count;
         }
 

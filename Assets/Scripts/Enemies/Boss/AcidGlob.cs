@@ -39,11 +39,9 @@ namespace ALS.Enemies
 
             transform.position = position;
             _travelled += step;
-            var offset = _context.Target.position - position;
-            offset.y = 0f;
-            if (offset.sqrMagnitude <= _data.HitRadius * _data.HitRadius)
+            if (_context.TryFindVictim(position, _data.HitRadius, out var victim))
             {
-                Strike(position);
+                Strike(position, victim);
             }
             else if (_travelled >= _data.Range)
             {
@@ -51,9 +49,9 @@ namespace ALS.Enemies
             }
         }
 
-        private void Strike(Vector3 position)
+        private void Strike(Vector3 position, IDamageable victim)
         {
-            _context.Victim.ReceiveDamage(new DamageInfo(_data.Damage, false, position, _direction));
+            victim.ReceiveDamage(new DamageInfo(_data.Damage, false, position, _direction));
             Splash(position);
         }
 

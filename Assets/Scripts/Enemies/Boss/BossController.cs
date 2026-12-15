@@ -118,17 +118,23 @@ namespace ALS.Enemies
             var deltaTime = Time.deltaTime;
             if (_isDead)
             {
-                TickCorpse(deltaTime);
+                _corpseRemaining -= deltaTime;
+                gameObject.SetActive(_corpseRemaining > 0f);
                 return;
             }
 
             _flash.Tick(deltaTime);
-            var toTarget = Vector3.ProjectOnPlane(_context.Target.position - transform.position, Vector3.up);
+            if (!_context.Targets.TryGetNearest(transform.position, out var target))
+            {
+                return;
+            }
+
+            var toTarget = Vector3.ProjectOnPlane(target.Position - transform.position, Vector3.up);
             _brain.Tick(deltaTime, toTarget.magnitude);
             PlayClip();
             if (_brain.IsMoving && toTarget.magnitude > _data.StopDistance)
             {
-                var heading = _flow.Heading(transform.position, _context.Target.position);
+                var heading = _flow.Heading(transform.position, target.Position);
                 transform.position += heading * (_data.Speed * deltaTime);
             }
 
@@ -164,16 +170,9 @@ namespace ALS.Enemies
         private void Spit()
         {
             Spat?.Invoke(_muzzle.position);
-            var aim = Vector3.ProjectOnPlane(_context.Target.position - _muzzle.position, Vector3.up);
-            _spitter.Fire(_muzzle.position, aim.normalized);
-        }
-
-        private void TickCorpse(float deltaTime)
-        {
-            _corpseRemaining -= deltaTime;
-            if (_corpseRemaining <= 0f)
+            if (_context.TryAimFrom(_muzzle.position, out var aim))
             {
-                gameObject.SetActive(false);
+                _spitter.Fire(_muzzle.position, aim);
             }
         }
 

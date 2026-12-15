@@ -12,6 +12,9 @@ namespace ALS.Enemies
         private int _countPerWave = 6;
 
         [SerializeField]
+        private int _extraPlayerPercent = 50;
+
+        [SerializeField]
         private float _baseHp = 20f;
 
         [SerializeField]
@@ -71,8 +74,7 @@ namespace ALS.Enemies
         public WaveSettings ToSettings()
         {
             var crawlers = new CrawlerSettings(
-                _baseCount,
-                _countPerWave,
+                new CountSettings(_baseCount, _countPerWave, _extraPlayerPercent),
                 new HpSettings(_baseHp, _hpGrowth),
                 new SpeedSettings(_baseSpeed, _speedGrowth, _maxSpeed)
             );

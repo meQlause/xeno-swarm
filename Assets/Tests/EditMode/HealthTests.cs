@@ -25,6 +25,18 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
+        public void MirrorFollowsTheAuthoritativeValueAndClamps()
+        {
+            _health.Mirror(40);
+            Assert.AreEqual(40, _health.Current);
+            Assert.AreEqual((40, 100), _changes[^1]);
+            _health.Mirror(500);
+            Assert.AreEqual(100, _health.Current);
+            _health.Mirror(-5);
+            Assert.AreEqual(0, _health.Current);
+        }
+
+        [Test]
         public void StartsFull()
         {
             Assert.AreEqual(100, _health.Current);

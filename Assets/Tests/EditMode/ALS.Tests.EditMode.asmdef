@@ -15,6 +15,7 @@
         "ALS.Streaming",
         "ALS.Editor",
         "ALS.Critters",
+        "ALS.Net",
         "ALS.Game",
         "ALS.UI",
         "Unity.TextMeshPro",

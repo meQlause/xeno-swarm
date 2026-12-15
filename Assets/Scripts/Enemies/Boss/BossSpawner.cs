@@ -62,7 +62,7 @@ namespace ALS.Enemies
         public event Action<DamageInfo> Damaged;
         public event Action<Vector3, int> Died;
 
-        public void Bind(WaveContext waves, BurrowSpawner burrows, Transform target, ISpawner spawner)
+        public void Bind(WaveContext waves, BurrowSpawner burrows, PlayerTargets targets, ISpawner spawner)
         {
             _waves = waves;
             _burrows = burrows;
@@ -73,7 +73,7 @@ namespace ALS.Enemies
                 CreatePool(_gibsPrefab),
                 CreatePool(_acidHitPrefab)
             );
-            _context = new BossContext(target, target.GetComponent<IDamageable>(), _effects);
+            _context = new BossContext(targets, _effects);
             _ring = new Vector3[_data.SummonCount];
             burrows.BossEmerged += Emerge;
         }

@@ -133,25 +133,25 @@ namespace ALS.Enemies
 
             _status.Tick(deltaTime, _healthComponent.Health, transform.position);
             _visuals.Tick(deltaTime, _speed * _status.SpeedScale, _status.IsStopped);
-            if (!_isDead)
+            if (!_isDead && _context.Targets.TryGetNearest(transform.position, out var target))
             {
-                ChaseOrAttack(deltaTime);
+                ChaseOrAttack(deltaTime, target);
             }
         }
 
-        private void ChaseOrAttack(float deltaTime)
+        private void ChaseOrAttack(float deltaTime, PlayerTarget target)
         {
-            var toTarget = _context.Target.position - transform.position;
+            var toTarget = target.Position - transform.position;
             toTarget.y = 0f;
-            var isInRange = _combat.InRange(_status.IsStopped, toTarget, transform.position);
+            var isInRange = _combat.InRange(_status.IsStopped, toTarget, transform.position, target);
             if (_combat.Advance(deltaTime, isInRange))
             {
                 Attacked?.Invoke(transform.position);
-                _combat.Strike(transform.position, toTarget);
+                _combat.Strike(transform.position, toTarget, target);
             }
 
             var isHolding = isInRange || _combat.Phase == AttackPhase.WindUp;
-            var heading = isHolding ? _locomotion.Hold(toTarget) : Walk(deltaTime);
+            var heading = isHolding ? _locomotion.Hold(toTarget) : Walk(deltaTime, target.Position);
             transform.position = _flow.Grounded(
                 transform.position + _locomotion.KickStep(deltaTime),
                 _data.GroundHeight
@@ -161,11 +161,11 @@ namespace ALS.Enemies
 
         private void LateUpdate() => _visuals.StepPose(Time.deltaTime, _yawRate, _combat.Phase);
 
-        private Vector3 Walk(float deltaTime)
+        private Vector3 Walk(float deltaTime, Vector3 targetPosition)
         {
             var position = transform.position;
             var neighbours = _sensor.Gather(position, _body);
-            var target = _status.HasLure ? _status.LurePoint : _context.Target.position;
+            var target = _status.HasLure ? _status.LurePoint : targetPosition;
             var goal = position + _flow.Heading(position, target);
             var desired = _steering.Compute(position, goal, neighbours, _speed * _status.SpeedScale);
             var velocity = _locomotion.Advance(deltaTime, desired);

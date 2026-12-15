@@ -84,6 +84,12 @@ namespace ALS.Combat
             Changed?.Invoke(Current, Max);
         }
 
+        public void Mirror(int current)
+        {
+            Current = Math.Clamp(current, 0, Max);
+            Changed?.Invoke(Current, Max);
+        }
+
         public void SetVulnerability(float multiplier)
         {
             _vulnerability = Math.Clamp(multiplier, MinVulnerability, MaxVulnerability);

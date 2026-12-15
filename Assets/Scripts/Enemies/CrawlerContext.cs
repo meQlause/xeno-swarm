@@ -1,33 +1,22 @@
 using System;
 using ALS.Combat;
-using ALS.Core;
 using UnityEngine;
 
 namespace ALS.Enemies
 {
     public readonly struct CrawlerContext
     {
-        public CrawlerContext(
-            Transform target,
-            IMeleeReach reach,
-            CrawlerEffects effects,
-            Action<Vector3, Vector3> fireAcid
-        )
+        public CrawlerContext(PlayerTargets targets, CrawlerEffects effects, Action<Vector3, Vector3> fireAcid)
         {
-            Target = target;
-            Victim = target.GetComponent<IDamageable>();
-            Reach = reach;
+            Targets = targets;
             Effects = effects;
             FireAcid = fireAcid;
         }
 
-        public Transform Target { get; }
-
-        public IDamageable Victim { get; }
-
-        public IMeleeReach Reach { get; }
+        public PlayerTargets Targets { get; }
 
         public CrawlerEffects Effects { get; }
+
         public Action<Vector3, Vector3> FireAcid { get; }
     }
 }

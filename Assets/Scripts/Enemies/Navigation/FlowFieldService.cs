@@ -1,19 +1,24 @@
+using System.Collections.Generic;
+using ALS.Combat;
 using UnityEngine;
 
 namespace ALS.Navigation
 {
     public class FlowFieldService : MonoBehaviour
     {
+        private const int SignatureMultiplier = 31;
+        private readonly List<int> _cells = new List<int>();
+
         [SerializeField]
         private NavSettings _settings;
 
-        private Transform _target;
+        private PlayerTargets _targets;
         private GridBaker _baker;
         private Bounds _dirty;
         private bool _isDirty;
         private float _timer;
         private Vector3 _center;
-        private int _lastCell = -1;
+        private int _lastSignature = int.MinValue;
 
         public FlowLayer CrawlerLayer { get; private set; }
 
@@ -24,9 +29,9 @@ namespace ALS.Navigation
             return CrawlerLayer != null && CrawlerLayer.Grid.IsWalkableAt(world);
         }
 
-        public void Bind(Transform target)
+        public void Bind(PlayerTargets targets)
         {
-            _target = target;
+            _targets = targets;
             _baker = new GridBaker(_settings);
             var cells = Mathf.CeilToInt(_settings.HalfExtent * 2f / _settings.CellSize);
             var origin = new Vector3(-_settings.HalfExtent, 0f, -_settings.HalfExtent);
@@ -63,8 +68,13 @@ namespace ALS.Navigation
         private void Update()
         {
             _timer += Time.deltaTime;
-            var cell = CrawlerLayer.Grid.ToCell(_target.position);
-            if (_timer < _settings.UpdateSeconds || (!_isDirty && cell == _lastCell))
+            if (_targets == null || _targets.Count == 0)
+            {
+                return;
+            }
+
+            var isMoved = CollectCells() != _lastSignature;
+            if (_timer < _settings.UpdateSeconds || (!_isDirty && !isMoved))
             {
                 return;
             }
@@ -95,9 +105,26 @@ namespace ALS.Navigation
         private void Rebuild()
         {
             _timer = 0f;
-            _lastCell = CrawlerLayer.Grid.ToCell(_target.position);
-            CrawlerLayer.Field.Rebuild(_lastCell);
-            BossLayer.Field.Rebuild(_lastCell);
+            if (_targets != null && _targets.Count > 0)
+            {
+                _lastSignature = CollectCells();
+                CrawlerLayer.Field.Rebuild(_cells);
+                BossLayer.Field.Rebuild(_cells);
+            }
+        }
+
+        private int CollectCells()
+        {
+            _cells.Clear();
+            var signature = 0;
+            for (var index = 0; index < _targets.Count; index++)
+            {
+                var cell = CrawlerLayer.Grid.ToCell(_targets.PositionAt(index));
+                _cells.Add(cell);
+                signature = unchecked((signature * SignatureMultiplier) + cell);
+            }
+
+            return signature;
         }
     }
 }

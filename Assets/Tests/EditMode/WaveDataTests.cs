@@ -12,7 +12,8 @@ namespace ALS.Tests.EditMode
             var data = ScriptableObject.CreateInstance<WaveData>();
             var rules = new WaveRules(data.ToSettings());
             Object.DestroyImmediate(data);
-            Assert.AreEqual(12, rules.CrawlerCount(1));
+            Assert.AreEqual(12, rules.CrawlerCount(1, 1));
+            Assert.AreEqual(18, rules.CrawlerCount(1, 2));
             Assert.AreEqual(150, rules.AliveCap);
             Assert.AreEqual(4f, rules.SpawnRate(1), 0.0001f);
             Assert.AreEqual(23f, rules.CrawlerHp(2), 0.0001f);

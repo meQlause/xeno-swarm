@@ -60,7 +60,7 @@ namespace ALS.Enemies
 
         public int SpawnCapacity => Mathf.Max(0, _rules.AliveCap - _live.Count);
 
-        public void Bind(WaveContext waves, Transform target, ISpawner spawner, Action<Vector3, Vector3> fireAcid)
+        public void Bind(WaveContext waves, PlayerTargets targets, ISpawner spawner, Action<Vector3, Vector3> fireAcid)
         {
             _director = waves.Director;
             _rules = waves.Rules;
@@ -68,8 +68,7 @@ namespace ALS.Enemies
             _deathEffects = new EffectPool(_deathEffectPrefab, _data.EffectPoolSize, spawner);
             _gibs = new EffectPool(_gibsPrefab, _data.EffectPoolSize, spawner);
             var effects = new CrawlerEffects(_deathEffects, _gibs);
-            var reach = target.GetComponent<IMeleeReach>();
-            var context = new CrawlerContext(target, reach, effects, fireAcid);
+            var context = new CrawlerContext(targets, effects, fireAcid);
             _crawlers = new ObjectPool<CrawlerController>(
                 () => CreateCrawler(context, spawner),
                 crawler => crawler.gameObject.SetActive(true),

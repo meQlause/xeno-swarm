@@ -2,17 +2,14 @@ namespace ALS.Enemies
 {
     public readonly struct CrawlerSettings
     {
-        public CrawlerSettings(int baseCount, int countPerWave, HpSettings health, SpeedSettings speed)
+        public CrawlerSettings(CountSettings count, HpSettings health, SpeedSettings speed)
         {
-            BaseCount = baseCount;
-            CountPerWave = countPerWave;
+            Count = count;
             Health = health;
             Speed = speed;
         }
 
-        public int BaseCount { get; }
-
-        public int CountPerWave { get; }
+        public CountSettings Count { get; }
 
         public HpSettings Health { get; }
 

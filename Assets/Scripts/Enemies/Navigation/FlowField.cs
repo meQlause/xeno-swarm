@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ALS.Navigation
@@ -12,12 +13,12 @@ namespace ALS.Navigation
         private static readonly int[] _stepZ = { 0, 0, 1, -1, 1, -1, 1, -1 };
 
         private readonly NavGrid _grid;
+        private readonly List<int> _sources = new List<int>();
         private readonly int[] _distance;
         private readonly int[] _queue;
         private readonly bool[] _isQueued;
         private int _head;
         private int _count;
-        private int _target;
 
         public FlowField(NavGrid grid)
         {
@@ -32,14 +33,20 @@ namespace ALS.Navigation
             return _distance[cell];
         }
 
-        public void Rebuild(int targetCell)
+        public void Rebuild(IReadOnlyList<int> targetCells)
         {
-            _target = _grid.NearestWalkable(targetCell);
             Array.Fill(_distance, Unreached);
-            _distance[_target] = 0;
+            _sources.Clear();
             _head = 0;
             _count = 0;
-            Enqueue(_target);
+            for (var index = 0; index < targetCells.Count; index++)
+            {
+                var source = _grid.NearestWalkable(targetCells[index]);
+                _sources.Add(source);
+                _distance[source] = 0;
+                Enqueue(source);
+            }
+
             while (_count > 0)
             {
                 Relax(Dequeue());
@@ -48,7 +55,7 @@ namespace ALS.Navigation
 
         public Vector3 Direction(int cell)
         {
-            if (cell == _target)
+            if (_sources.Count == 0 || _distance[cell] == 0)
             {
                 return Vector3.zero;
             }
@@ -66,7 +73,7 @@ namespace ALS.Navigation
                 }
             }
 
-            var goal = best == cell ? _grid.CellCenter(_target) : _grid.CellCenter(best);
+            var goal = best == cell ? _grid.CellCenter(_sources[0]) : _grid.CellCenter(best);
             return (goal - _grid.CellCenter(cell)).normalized;
         }
 

@@ -42,6 +42,15 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
+        public void TwoPlayersSpawnHalfAgainAsManyCrawlers()
+        {
+            Create(150, 5);
+            _director.PlayerCount = 2;
+            Run(40f);
+            Assert.AreEqual(18, _requestTimes.Count);
+        }
+
+        [Test]
         public void WaveSpawnsAllCrawlersThenClearsOnKills()
         {
             Create(150, 5);

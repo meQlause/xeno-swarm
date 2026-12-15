@@ -59,6 +59,17 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
+        public void TwoTargetsFlowTowardTheNearerOne()
+        {
+            var grid = Build("........", "........", "........");
+            var field = new FlowField(grid);
+            field.Rebuild(new[] { Cell(grid, 0, 1), Cell(grid, 7, 1) });
+            Assert.AreEqual(Vector3.left, field.Direction(Cell(grid, 2, 1)));
+            Assert.AreEqual(Vector3.right, field.Direction(Cell(grid, 5, 1)));
+            Assert.AreEqual(Vector3.zero, field.Direction(Cell(grid, 7, 1)));
+        }
+
+        [Test]
         public void BlockedTargetUsesNearestWalkableCell()
         {
             var grid = Build(".....", ".....", "..#..", ".....", ".....");
@@ -100,7 +111,7 @@ namespace ALS.Tests.EditMode
         private static FlowField Solve(NavGrid grid, int targetX, int targetZ)
         {
             var field = new FlowField(grid);
-            field.Rebuild(Cell(grid, targetX, targetZ));
+            field.Rebuild(new[] { Cell(grid, targetX, targetZ) });
             return field;
         }
 
