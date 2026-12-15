@@ -17,3 +17,4 @@ MonoBehaviour:
   _port: 7777
   _connectTimeoutSeconds: 10
   _connectedHoldSeconds: 0.8
+  _serverFrameRate: 30

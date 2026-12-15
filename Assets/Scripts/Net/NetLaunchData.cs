@@ -19,6 +19,11 @@ namespace ALS.Net
         [SerializeField]
         private float _connectedHoldSeconds = 0.8f;
 
+        [SerializeField]
+        private int _serverFrameRate = 30;
+
+        public int ServerFrameRate => _serverFrameRate;
+
         public float ConnectTimeoutSeconds => _connectTimeoutSeconds;
 
         public float ConnectedHoldSeconds => _connectedHoldSeconds;

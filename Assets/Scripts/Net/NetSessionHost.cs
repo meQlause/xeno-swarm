@@ -40,6 +40,7 @@ namespace ALS.Net
             _manager.gameObject.SetActive(Mode != NetMode.Offline);
             if (Mode == NetMode.Server)
             {
+                Application.targetFrameRate = _defaultLaunch.ServerFrameRate;
                 _transport.SetConnectionData(launch.Address, launch.Port, ListenAddress);
                 _manager.StartServer();
             }
