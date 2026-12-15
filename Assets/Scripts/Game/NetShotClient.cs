@@ -22,7 +22,15 @@ namespace ALS.Game
             _links.TeammateFx.Bind(new PrefabSpawner());
             _links.SceneWeapon.Fired += () => SendShot(NetShotServer.PrimarySlot);
             _heavy.Fired += () => SendShot(NetShotServer.HeavySlot);
-            _links.Fire.ShotReceived += _links.TeammateFx.Play;
+            _links.Fire.ShotReceived += OnTeammateShot;
+        }
+
+        private void OnTeammateShot(ShotRequest request)
+        {
+            if (request.WeaponSlot <= NetShotServer.HeavySlot)
+            {
+                _links.TeammateFx.Play(request);
+            }
         }
 
         private void SendShot(int slot)

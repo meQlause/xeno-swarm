@@ -74,9 +74,9 @@ namespace ALS.Tests.EditMode
             var enemy = CreateEnemy(new Vector3(0f, 0f, 2f));
             var struck = 0;
             melee.Struck += () => struck++;
-            Assert.IsTrue(PlayerMelee.IsWithinArc(new Vector3(0.5f, 0f, 1.5f), Vector3.forward, 2.4f, 110f));
-            Assert.IsFalse(PlayerMelee.IsWithinArc(new Vector3(0f, 0f, -1f), Vector3.forward, 2.4f, 110f));
-            Assert.IsFalse(PlayerMelee.IsWithinArc(new Vector3(0f, 0f, 3f), Vector3.forward, 2.4f, 110f));
+            Assert.IsTrue(MeleeArc.IsWithinArc(new Vector3(0.5f, 0f, 1.5f), Vector3.forward, 2.4f, 110f));
+            Assert.IsFalse(MeleeArc.IsWithinArc(new Vector3(0f, 0f, -1f), Vector3.forward, 2.4f, 110f));
+            Assert.IsFalse(MeleeArc.IsWithinArc(new Vector3(0f, 0f, 3f), Vector3.forward, 2.4f, 110f));
             Assert.IsTrue(melee.TryStrike(Vector3.zero, Vector3.forward));
             Assert.AreEqual(1, struck);
             Assert.AreEqual(melee.Damage, 100 - enemy.GetComponent<HealthComponent>().Health.Current);

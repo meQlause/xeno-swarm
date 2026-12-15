@@ -35,6 +35,12 @@ namespace ALS.Player
         [SerializeField]
         private float _plantHoldSeconds = 0.5f;
 
+        [SerializeField]
+        [Min(1)]
+        private int _flickerCharges = 2;
+
+        public int FlickerCharges => _flickerCharges;
+
         public float Distance => _distance;
 
         public float AirSeconds => _airSeconds;

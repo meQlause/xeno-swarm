@@ -107,7 +107,7 @@ namespace ALS.Player
             }
 
             _machine.SetCooldownReduction(_stats.RollCooldownReduction);
-            _machine.SetCharges(_stats.IsActive(UpgradeEffect.FlickerRoll) ? 2 : 1);
+            _machine.SetCharges(_stats.IsActive(UpgradeEffect.FlickerRoll) ? _data.FlickerCharges : 1);
             _machine.Tick(deltaTime);
             RaiseCooldown();
             var canPlant = _stats.IsActive(UpgradeEffect.Siege) && !IsBusy && !_jump.IsBusy;

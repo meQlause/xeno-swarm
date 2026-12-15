@@ -34,6 +34,7 @@ namespace ALS.Weapons
 
         private IAimSource _aim;
         private WeaponMount _weapon;
+        private Func<Vector3, Vector3, bool> _remoteProbe;
         private float _lastFill;
 
         public event Action Struck;
@@ -42,27 +43,11 @@ namespace ALS.Weapons
 
         public float CooldownFill => _cooldown.Fill;
         public bool IsReady => _cooldown.IsReady;
-        public float Range => _range;
         public int Damage => _damage;
         public float Knockback => _knockback;
-
-        public static bool IsWithinArc(Vector3 offset, Vector3 forward, float range, float arcDegrees)
-        {
-            offset.y = 0f;
-            var distanceSquared = offset.sqrMagnitude;
-            if (distanceSquared > range * range)
-            {
-                return false;
-            }
-
-            if (distanceSquared <= 0.0001f)
-            {
-                return true;
-            }
-
-            var flatForward = FlatForward(forward, Vector3.forward);
-            return Vector3.Dot(flatForward, offset.normalized) >= Mathf.Cos(arcDegrees * 0.5f * Mathf.Deg2Rad);
-        }
+        public float Range => _range;
+        public float ArcDegrees => _arcDegrees;
+        public float CooldownSeconds => _cooldownSeconds;
 
         public void SetEnemyMask(LayerMask enemyMask) => _enemyMask = enemyMask;
 
@@ -78,20 +63,49 @@ namespace ALS.Weapons
             RaiseCooldown();
         }
 
+        public void UseRemoteTargets(Func<Vector3, Vector3, bool> probe) => _remoteProbe = probe;
+
         public bool HasTargetInArc(Vector3 origin, Vector3 forward)
         {
-            var direction = FlatForward(forward, transform.forward);
+            if (_remoteProbe != null)
+            {
+                return _remoteProbe(origin, forward);
+            }
+
+            var direction = MeleeArc.FlatForward(forward, transform.forward);
             var count = OverlapTargets(origin);
             for (var index = 0; index < count; index++)
             {
                 var hit = _hits[index];
-                if (hit != null && IsWithinArc(hit.transform.position - origin, direction, _range, _arcDegrees))
+                if (
+                    hit != null
+                    && MeleeArc.IsWithinArc(hit.transform.position - origin, direction, _range, _arcDegrees)
+                )
                 {
                     return true;
                 }
             }
 
             return false;
+        }
+
+        public void Strike(Vector3 origin, Vector3 direction)
+        {
+            var count = OverlapTargets(origin);
+            for (var index = 0; index < count; index++)
+            {
+                var hit = _hits[index];
+                if (hit == null)
+                {
+                    continue;
+                }
+
+                var offset = hit.transform.position - origin;
+                if (MeleeArc.IsWithinArc(offset, direction, _range, _arcDegrees))
+                {
+                    ApplyHit(hit, offset, direction);
+                }
+            }
         }
 
         public bool TryStrike(Vector3 origin, Vector3 forward)
@@ -103,8 +117,8 @@ namespace ALS.Weapons
 
             _cooldown.Start(_cooldownSeconds);
             RaiseCooldown();
-            var direction = FlatForward(forward, transform.forward);
-            HitTargets(origin, direction);
+            var direction = MeleeArc.FlatForward(forward, transform.forward);
+            Strike(origin, direction);
             Struck?.Invoke();
             StruckAt?.Invoke(origin, direction);
             return true;
@@ -120,18 +134,6 @@ namespace ALS.Weapons
             && !weapon.IsSuppressed
             && TryAutoStrike(aim.Body.position, aim.AimDirection, weapon.IsEmpty || weapon.IsReloading);
 
-        private static Vector3 FlatForward(Vector3 forward, Vector3 fallback)
-        {
-            forward.y = 0f;
-            if (forward.sqrMagnitude > 0.0001f)
-            {
-                return forward.normalized;
-            }
-
-            fallback.y = 0f;
-            return fallback.sqrMagnitude > 0.0001f ? fallback.normalized : Vector3.forward;
-        }
-
         private void Update()
         {
             var deltaTime = Time.deltaTime;
@@ -145,25 +147,6 @@ namespace ALS.Weapons
         }
 
         private int OverlapTargets(Vector3 origin) => Physics.OverlapSphereNonAlloc(origin, _range, _hits, _enemyMask);
-
-        private void HitTargets(Vector3 origin, Vector3 direction)
-        {
-            var count = OverlapTargets(origin);
-            for (var index = 0; index < count; index++)
-            {
-                var hit = _hits[index];
-                if (hit == null)
-                {
-                    continue;
-                }
-
-                var offset = hit.transform.position - origin;
-                if (IsWithinArc(offset, direction, _range, _arcDegrees))
-                {
-                    ApplyHit(hit, offset, direction);
-                }
-            }
-        }
 
         private void ApplyHit(Collider hit, Vector3 offset, Vector3 fallbackDirection)
         {

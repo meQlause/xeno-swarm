@@ -20,6 +20,12 @@ namespace ALS.Weapons
         [Min(1)]
         private int _teammateEffectPoolSize = 8;
 
+        [SerializeField]
+        [Min(1f)]
+        private float _meleeBurstStrikes = 1f;
+
+        public float MeleeBurstStrikes => _meleeBurstStrikes;
+
         public int TeammateEffectPoolSize => _teammateEffectPoolSize;
 
         public float MaxOriginDistance => _maxOriginDistance;

@@ -1,4 +1,5 @@
 using ALS.Net;
+using ALS.Player;
 using ALS.Weapons;
 using UnityEngine;
 
@@ -27,11 +28,16 @@ namespace ALS.Game
         [SerializeField]
         private WeaponMount _sceneWeapon;
 
+        [SerializeField]
+        private DodgeData _dodgeData;
+
         public NetFireChannel Fire => _fire;
 
         public NetHitRelay Hits => _hits;
 
         public NetTeamRelay Team => _team;
+
+        public DodgeData DodgeData => _dodgeData;
 
         public WeaponData WeaponData => _weaponData;
 

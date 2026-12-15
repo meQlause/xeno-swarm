@@ -116,7 +116,7 @@ namespace ALS.Game
             _sceneRegen.enabled = false;
             var arsenal = _bootstrap.GetComponent<WaveArsenal>();
             _client = new NetClientWiring(_combat, _bootstrap.Progress, (_hud, _data), arsenal);
-            _client.Bind(_session.Manager, _scenePlayer, _sceneHealth);
+            _client.Bind(_session.Manager, _scenePlayer, _sceneHealth, _ghosts);
             var parent = _hud.TeamNote.transform.parent;
             var note = TeamNoteView.Create(parent);
             var spectate = new NetSpectate(_camera);

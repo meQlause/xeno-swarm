@@ -1,8 +1,10 @@
 using ALS.Combat;
 using ALS.Core;
+using ALS.Enemies;
 using ALS.Net;
 using ALS.Player;
 using ALS.UI;
+using ALS.Weapons;
 using Unity.Netcode;
 
 namespace ALS.Game
@@ -27,11 +29,13 @@ namespace ALS.Game
             _weapons = new NetWeaponClient(combat.Fire, arsenal, ui.Hud, ui.Data);
         }
 
-        public void Bind(NetworkManager manager, PlayerController player, HealthComponent health)
+        public void Bind(NetworkManager manager, PlayerController player, HealthComponent health, GhostField ghosts)
         {
             _combat.Fire.BindClient(manager);
             _combat.Team.BindClient(manager);
             new NetShotClient(_combat, player, _arsenal.HeavyMount).Bind();
+            var own = (player.GetComponent<PlayerMelee>(), player.GetComponent<DodgeController>());
+            new NetAbilityClient(_combat, own, ghosts).Bind();
             _team.Bind(manager, health.Health);
             _team.BindWeaponCards(BuildWeaponCard);
             _weapons.Bind();

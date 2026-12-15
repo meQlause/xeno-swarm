@@ -10,6 +10,8 @@ namespace ALS.Game
     {
         public const int PrimarySlot = 0;
         public const int HeavySlot = 1;
+        public const int MeleeSlot = 2;
+        public const int DodgeSlot = 3;
 
         private readonly Dictionary<ulong, ServerPlayer> _players = new Dictionary<ulong, ServerPlayer>();
         private readonly NetCombatLinks _links;
@@ -31,7 +33,9 @@ namespace ALS.Game
             var shooter = new ServerShooter(_links.WeaponData, _links.ShotLimits, _services, avatar.transform);
             var fires = new HeavyFireSet(_arsenal.Catalog, _arsenal.HeavyMount.Kit, _services, _spawner);
             var heavy = new ServerHeavy(fires, _links.ShotLimits, _services.Stats);
-            _players[avatar.OwnerClientId] = new ServerPlayer(avatar, shooter, heavy);
+            var melee = avatar.gameObject.AddComponent<PlayerMelee>();
+            var abilities = new ServerAbilities(melee, _links.DodgeData, _links.ShotLimits, _services.Stats);
+            _players[avatar.OwnerClientId] = new ServerPlayer(avatar, shooter, heavy, abilities);
         }
 
         public void Remove(NetPlayerAvatar avatar) => _players.Remove(avatar.OwnerClientId);
@@ -42,6 +46,7 @@ namespace ALS.Game
             {
                 player.Shooter.Tick(deltaTime);
                 player.Heavy.Tick(deltaTime);
+                player.Abilities.Tick(deltaTime);
             }
         }
 
@@ -73,6 +78,7 @@ namespace ALS.Game
             foreach (var player in _players.Values)
             {
                 player.Heavy.Clear();
+                player.Abilities.Reset();
             }
         }
 
@@ -82,8 +88,21 @@ namespace ALS.Game
             {
                 PrimarySlot => player.Shooter.TryShoot(request, Time.time),
                 HeavySlot => player.Heavy.TryShoot(request, Time.time, player.Avatar.transform),
+                MeleeSlot => player.Abilities.TryMelee(request, Time.time, player.Avatar.transform),
+                DodgeSlot => TryDodge(player),
                 _ => false,
             };
+        }
+
+        private static bool TryDodge(ServerPlayer player)
+        {
+            if (!player.Abilities.TryDodge())
+            {
+                return false;
+            }
+
+            player.Avatar.Health.GrantInvulnerability(player.Abilities.DodgeInvulnerableSeconds);
+            return true;
         }
 
         private void OnFire(ulong senderId, ShotRequest request)
@@ -93,7 +112,7 @@ namespace ALS.Game
                 return;
             }
 
-            if (TryShoot(player, request))
+            if (TryShoot(player, request) && request.WeaponSlot != DodgeSlot)
             {
                 _links.Fire.Relay(senderId, request);
             }
@@ -101,11 +120,17 @@ namespace ALS.Game
 
         private readonly struct ServerPlayer
         {
-            public ServerPlayer(NetPlayerAvatar avatar, ServerShooter shooter, ServerHeavy heavy)
+            public ServerPlayer(
+                NetPlayerAvatar avatar,
+                ServerShooter shooter,
+                ServerHeavy heavy,
+                ServerAbilities abilities
+            )
             {
                 Avatar = avatar;
                 Shooter = shooter;
                 Heavy = heavy;
+                Abilities = abilities;
             }
 
             public NetPlayerAvatar Avatar { get; }
@@ -113,6 +138,8 @@ namespace ALS.Game
             public ServerShooter Shooter { get; }
 
             public ServerHeavy Heavy { get; }
+
+            public ServerAbilities Abilities { get; }
         }
     }
 }

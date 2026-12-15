@@ -1223,6 +1223,7 @@ MonoBehaviour:
   _shotLimits: {fileID: 11400000, guid: 7662c5cd22d318d4fb7109b1f08bafe0, type: 2}
   _teammateFx: {fileID: 254255784}
   _sceneWeapon: {fileID: 1457303132}
+  _dodgeData: {fileID: 11400000, guid: f57b018d0e4e6ca45b32848817b3eaab, type: 2}
 --- !u!114 &254255784
 MonoBehaviour:
   m_ObjectHideFlags: 0

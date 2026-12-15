@@ -8,7 +8,7 @@ using UnityEngine.Pool;
 
 namespace ALS.Enemies
 {
-    public class GhostField : MonoBehaviour
+    public class GhostField : MonoBehaviour, ITargetSource
     {
         private readonly Dictionary<int, CrawlerGhost> _byId = new Dictionary<int, CrawlerGhost>();
         private readonly List<CrawlerGhost> _active = new List<CrawlerGhost>();
@@ -38,6 +38,19 @@ namespace ALS.Enemies
         public event Action<DamageInfo> HitShown;
 
         public int Wave { get; set; }
+
+        public int Count => _isBound && _boss.TryGetPosition(out _) ? _active.Count + 1 : _active.Count;
+
+        public Vector3 PositionAt(int index)
+        {
+            if (index < _active.Count)
+            {
+                return _active[index].Position;
+            }
+
+            _boss.TryGetPosition(out var position);
+            return position;
+        }
 
         public void Bind(ISpawner spawner)
         {
