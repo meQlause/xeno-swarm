@@ -11,6 +11,7 @@ namespace ALS.Net
         private const string BossMessage = "als.boss";
         private const string OverMessage = "als.over";
         private const string RestartMessage = "als.restart";
+        private const string BarrelMessage = "als.barrel";
 
         private NetworkManager _manager;
         private int _wave;
@@ -24,6 +25,8 @@ namespace ALS.Net
 
         public event Action RestartReceived;
 
+        public event Action<int> BarrelReceived;
+
         public void BindServer(NetworkManager manager)
         {
             _manager = manager;
@@ -36,6 +39,7 @@ namespace ALS.Net
             manager.CustomMessagingManager.RegisterNamedMessageHandler(BossMessage, OnBossHealth);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(OverMessage, OnGameOver);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(RestartMessage, OnRestart);
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(BarrelMessage, OnBarrel);
         }
 
         public void PublishWave(int wave)
@@ -66,6 +70,11 @@ namespace ALS.Net
                 writer,
                 NetworkDelivery.ReliableSequenced
             );
+        }
+
+        public void PublishBarrel(int barrelIndex)
+        {
+            Broadcast(BarrelMessage, barrelIndex + 1);
         }
 
         public void PublishRestart()
@@ -132,6 +141,12 @@ namespace ALS.Net
         {
             reader.ReadValueSafe(out int current);
             BossHealthReceived?.Invoke(current);
+        }
+
+        private void OnBarrel(ulong senderId, FastBufferReader reader)
+        {
+            reader.ReadValueSafe(out int shifted);
+            BarrelReceived?.Invoke(shifted - 1);
         }
 
         private void OnRestart(ulong senderId, FastBufferReader reader) => RestartReceived?.Invoke();

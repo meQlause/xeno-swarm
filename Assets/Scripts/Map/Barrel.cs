@@ -28,10 +28,27 @@ namespace ALS.Map
         private BarrelContext _context;
         private Fuse _fuse;
         private Collider[] _hits;
+        private PropAuthority _authority;
 
         public event Action<Vector3> Exploded;
 
         public string BarrelId => _id ?? string.Empty;
+
+        public void SetAuthority(PropAuthority authority)
+        {
+            _authority = authority;
+        }
+
+        public void Detonate()
+        {
+            if (!gameObject.activeSelf)
+            {
+                return;
+            }
+
+            var info = new DamageInfo(_data.Health, false, _center.position, Vector3.zero);
+            _health.ReceiveDamage(info.WithKind(DamageKind.Fire));
+        }
 
         public void Restore()
         {
@@ -73,10 +90,18 @@ namespace ALS.Map
         {
             var center = _center.position;
             _context.Effects.Play(center, Quaternion.identity);
-            HurtEnemies(center);
             ChainBarrels(center);
-            HurtBreakables(center);
-            HurtPlayer(center);
+            if (PropRules.BlastsEnemies(_authority))
+            {
+                HurtEnemies(center);
+                HurtBreakables(center);
+            }
+
+            if (PropRules.BlastsPlayers(_authority))
+            {
+                HurtPlayer(center);
+            }
+
             Exploded?.Invoke(center);
             gameObject.SetActive(false);
         }

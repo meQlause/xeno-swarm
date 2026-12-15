@@ -1124,6 +1124,7 @@ MonoBehaviour:
   _burrows: {fileID: 824318680}
   _bosses: {fileID: 2071056880}
   _ghosts: {fileID: 254255782}
+  _props: {fileID: 914465320}
   _channel: {fileID: 254255781}
   _relay: {fileID: 254255780}
   _combat: {fileID: 254255783}

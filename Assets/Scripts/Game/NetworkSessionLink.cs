@@ -1,5 +1,7 @@
 using ALS.Combat;
+using ALS.Core;
 using ALS.Enemies;
+using ALS.Map;
 using ALS.Net;
 using ALS.Player;
 using ALS.Progression;
@@ -47,6 +49,9 @@ namespace ALS.Game
 
         [SerializeField]
         private GhostField _ghosts;
+
+        [SerializeField]
+        private PropField _props;
 
         [SerializeField]
         private NetGhostChannel _channel;
@@ -99,6 +104,8 @@ namespace ALS.Game
             _bootstrap.Targets.Remove(_scenePlayer.transform);
             _scenePlayer.gameObject.SetActive(false);
             enemies.BindServer(_session.Manager);
+            _props.SetAuthority(PropAuthority.Server);
+            _props.BarrelDetonated += _relay.PublishBarrel;
             var arsenal = _bootstrap.GetComponent<WaveArsenal>();
             _server = new NetServerWiring(_bootstrap.Progress, _combat, arsenal, _burrows.Director);
             _server.Bind(_session.Manager);
@@ -112,6 +119,8 @@ namespace ALS.Game
         private void BindClient(NetEnemyWiring enemies)
         {
             enemies.BindClient(_session.Manager, new HudPresenter(_hud, _data));
+            _props.SetAuthority(PropAuthority.Client);
+            _relay.BarrelReceived += _props.Detonate;
             _orbs.enabled = false;
             _sceneRegen.enabled = false;
             var arsenal = _bootstrap.GetComponent<WaveArsenal>();

@@ -36,6 +36,8 @@ namespace ALS.Map
 
         public event Action<Vector3> BarrelExploded;
 
+        public event Action<int> BarrelDetonated;
+
         public event Action<Vector3> BarricadeHit;
 
         public event Action<Vector3> BarricadeBroken;
@@ -53,16 +55,34 @@ namespace ALS.Map
                 barricade.Broken += RaiseBarricadeBroken;
             }
 
-            foreach (var barrel in _barrels)
+            for (var index = 0; index < _barrels.Length; index++)
             {
-                barrel.Bind(context);
-                barrel.Exploded += RaiseBarrelExploded;
+                var barrelIndex = index;
+                _barrels[index].Bind(context);
+                _barrels[index].Exploded += RaiseBarrelExploded;
+                _barrels[index].Exploded += _ => BarrelDetonated?.Invoke(barrelIndex);
             }
 
             foreach (var crystal in _crystals)
             {
                 crystal.Bind(_shatterEffects);
                 crystal.Shattered += RaiseCrystalShattered;
+            }
+        }
+
+        public void SetAuthority(PropAuthority authority)
+        {
+            foreach (var barrel in _barrels)
+            {
+                barrel.SetAuthority(authority);
+            }
+        }
+
+        public void Detonate(int barrelIndex)
+        {
+            if (barrelIndex >= 0 && barrelIndex < _barrels.Length)
+            {
+                _barrels[barrelIndex].Detonate();
             }
         }
 

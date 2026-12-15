@@ -79,7 +79,9 @@ namespace ALS.Net
                 FireMessage,
                 NetworkManager.ServerClientId,
                 writer,
-                NetworkDelivery.UnreliableSequenced
+                NetSlotRules.IsReliable(request.WeaponSlot)
+                    ? NetworkDelivery.ReliableSequenced
+                    : NetworkDelivery.UnreliableSequenced
             );
         }
 
