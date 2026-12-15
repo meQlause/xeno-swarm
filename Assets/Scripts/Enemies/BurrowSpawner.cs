@@ -14,6 +14,7 @@ namespace ALS.Enemies
         private readonly IRandomSource _random = new UnityRandomSource();
         private readonly List<CrawlerController> _live = new List<CrawlerController>();
         private readonly List<StoryEnemyKind> _waveQueue = new List<StoryEnemyKind>();
+        private readonly BossTelegraph _bossTelegraph = new BossTelegraph();
 
         [SerializeField]
         private EnemyData _data;
@@ -42,12 +43,10 @@ namespace ALS.Enemies
         private WaveDirector _director;
         private WaveRules _rules;
         private ObjectPool<CrawlerController> _crawlers;
-        private EffectPool _deathEffects;
-        private EffectPool _gibs;
         private BurrowRumbles _rumbles;
         private ISpawner _spawner;
-        private float _bossTimer;
         private int _waveCursor;
+        private int _nextId;
 
         public event Action<DamageInfo> CrawlerDamaged;
         public event Action<Vector3> CrawlerDied;
@@ -58,6 +57,10 @@ namespace ALS.Enemies
         public event Action<Vector3> BossEmerged;
         public event Action<Vector3> RumbleStarted;
 
+        public bool IsSimulating { get; set; } = true;
+        public IReadOnlyList<CrawlerController> Live => _live;
+        public CrawlerEffects Effects { get; private set; }
+        public WaveDirector Director => _director;
         public int SpawnCapacity => Mathf.Max(0, _rules.AliveCap - _live.Count);
 
         public void Bind(WaveContext waves, PlayerTargets targets, ISpawner spawner, Action<Vector3, Vector3> fireAcid)
@@ -65,10 +68,9 @@ namespace ALS.Enemies
             _director = waves.Director;
             _rules = waves.Rules;
             _spawner = spawner;
-            _deathEffects = new EffectPool(_deathEffectPrefab, _data.EffectPoolSize, spawner);
-            _gibs = new EffectPool(_gibsPrefab, _data.EffectPoolSize, spawner);
-            var effects = new CrawlerEffects(_deathEffects, _gibs);
-            var context = new CrawlerContext(targets, effects, fireAcid);
+            var death = new EffectPool(_deathEffectPrefab, _data.EffectPoolSize, spawner);
+            Effects = new CrawlerEffects(death, new EffectPool(_gibsPrefab, _data.EffectPoolSize, spawner));
+            var context = new CrawlerContext(targets, Effects, fireAcid);
             _crawlers = new ObjectPool<CrawlerController>(
                 () => CreateCrawler(context, spawner),
                 crawler => crawler.gameObject.SetActive(true),
@@ -95,14 +97,17 @@ namespace ALS.Enemies
             var variation = CrawlerVariation.Roll(_random, _data.Feel);
             var crawler = _crawlers.Get();
             _live.Add(crawler);
-            var index = (int)kind;
-            crawler.SetStoryRole(
-                kind,
-                _chapterModels != null && index < _chapterModels.Length ? _chapterModels[index] : null,
-                _spawner
-            );
+            _nextId = GhostFrame.NextId(_nextId);
+            crawler.EnemyId = _nextId;
+            crawler.SetStoryRole(kind, ModelFor(kind), _spawner);
             crawler.Activate(position, hp, speed, variation);
             return crawler;
+        }
+
+        public GameObject ModelFor(StoryEnemyKind kind)
+        {
+            var index = (int)kind;
+            return _chapterModels != null && index < _chapterModels.Length ? _chapterModels[index] : null;
         }
 
         public void ReleaseAll()
@@ -117,10 +122,17 @@ namespace ALS.Enemies
 
         private void Update()
         {
-            _director.Tick(Time.deltaTime);
-            TickBoss(Time.deltaTime);
-            _deathEffects.Recycle();
-            _gibs.Recycle();
+            if (IsSimulating)
+            {
+                _director.Tick(Time.deltaTime);
+                if (_bossTelegraph.Tick(Time.deltaTime))
+                {
+                    EmergeBoss();
+                }
+            }
+
+            Effects.Death.Recycle();
+            Effects.Gibs.Recycle();
         }
 
         private CrawlerController CreateCrawler(CrawlerContext context, ISpawner spawner)
@@ -173,23 +185,14 @@ namespace ALS.Enemies
 
         private void StartBoss()
         {
-            _bossTimer = _rules.TelegraphSeconds;
+            _bossTelegraph.Start(_rules.TelegraphSeconds);
             StartRumble(BossBurrowIndex);
         }
 
-        private void TickBoss(float deltaTime)
+        private void EmergeBoss()
         {
-            if (_bossTimer <= 0f)
-            {
-                return;
-            }
-
-            _bossTimer -= deltaTime;
-            if (_bossTimer <= 0f)
-            {
-                _rumbles.Stop(BossBurrowIndex);
-                BossEmerged?.Invoke(_burrows[BossBurrowIndex].Spawn.position);
-            }
+            _rumbles.Stop(BossBurrowIndex);
+            BossEmerged?.Invoke(_burrows[BossBurrowIndex].Spawn.position);
         }
     }
 }

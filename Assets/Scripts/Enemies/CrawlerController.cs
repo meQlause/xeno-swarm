@@ -44,20 +44,17 @@ namespace ALS.Enemies
         private bool _isDead;
 
         public event Action<DamageInfo> Damaged;
-
         public event Action<Vector3> Died;
-
         public event Action<Vector3, DamageKind, bool> DiedWithKind;
-
         public event Action<Vector3> Attacked;
-
         public bool IsFrozen => _status.IsFrozen;
-
         public bool IsWet => _status.IsWet;
-
         public bool IsOiled => _status.IsOiled;
-
         public DamageKind LastDamageKind => _status.LastDamageKind;
+        public int EnemyId { get; set; }
+        public StoryEnemyKind Kind => _combat.Kind;
+        public GhostState GhostState => GhostRules.StateOf(_isDead, _combat.Phase);
+        internal CrawlerVisuals Visuals => _visuals;
 
         public void Initialize(
             EnemyData data,
@@ -102,6 +99,13 @@ namespace ALS.Enemies
             _visuals.Begin(_speed, variation);
             _body.enabled = true;
             _healthComponent.ResetHealth(hp);
+        }
+
+        public void ActivateGhost(Vector3 position, CrawlerVariation variation)
+        {
+            Activate(position, 1, 0f, variation);
+            _body.enabled = false;
+            enabled = false;
         }
 
         public void Stagger(StaggerImpulse impulse)

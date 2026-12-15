@@ -1,0 +1,131 @@
+using System.Collections.Generic;
+using ALS.Combat;
+using ALS.Core;
+using ALS.Navigation;
+using UnityEngine;
+using UnityEngine.Pool;
+
+namespace ALS.Enemies
+{
+    public class GhostField : MonoBehaviour
+    {
+        private readonly Dictionary<int, CrawlerGhost> _byId = new Dictionary<int, CrawlerGhost>();
+        private readonly List<CrawlerGhost> _active = new List<CrawlerGhost>();
+
+        [SerializeField]
+        private GhostSettings _settings;
+
+        [SerializeField]
+        private EnemyData _data;
+
+        [SerializeField]
+        private CrawlerController _crawlerPrefab;
+
+        [SerializeField]
+        private FlowFieldService _flow;
+
+        [SerializeField]
+        private BurrowSpawner _burrows;
+
+        [SerializeField]
+        private BossSpawner _bosses;
+
+        private ObjectPool<CrawlerGhost> _pool;
+        private BossGhost _boss;
+        private bool _isBound;
+
+        public int Wave { get; set; }
+
+        public void Bind(ISpawner spawner)
+        {
+            var context = new GhostContext(_data, _settings, _flow.CrawlerLayer, spawner);
+            var crawlerContext = new CrawlerContext(new PlayerTargets(), _burrows.Effects, null);
+            _pool = new ObjectPool<CrawlerGhost>(
+                () => CreateGhost(spawner, crawlerContext, context),
+                ghost => ghost.Crawler.gameObject.SetActive(true),
+                ghost => ghost.Crawler.gameObject.SetActive(false),
+                ghost => PooledObjects.Destroy(ghost.Crawler),
+                false,
+                _settings.PoolSize,
+                _settings.PoolSize
+            );
+            _boss = new BossGhost(_bosses, _settings);
+            _isBound = true;
+        }
+
+        public void Apply(GhostFrame[] frames, int count)
+        {
+            var now = Time.unscaledTime;
+            for (var index = 0; index < count; index++)
+            {
+                if (frames[index].Tag.Kind == GhostKind.Boss)
+                {
+                    _boss.Receive(frames[index], Wave, now);
+                }
+                else
+                {
+                    ApplyCrawler(frames[index], now);
+                }
+            }
+        }
+
+        public void MirrorBossHealth(int current) => _boss?.MirrorHealth(current);
+
+        private void Update()
+        {
+            if (!_isBound)
+            {
+                return;
+            }
+
+            var now = Time.unscaledTime;
+            for (var index = _active.Count - 1; index >= 0; index--)
+            {
+                var ghost = _active[index];
+                if (now - ghost.LastSeen > _settings.StaleSeconds)
+                {
+                    Remove(index);
+                    continue;
+                }
+
+                ghost.Step(Time.deltaTime);
+            }
+
+            _boss.Step(Time.deltaTime, now);
+        }
+
+        private CrawlerGhost CreateGhost(ISpawner spawner, CrawlerContext crawlerContext, GhostContext context)
+        {
+            var crawler = spawner.Spawn(_crawlerPrefab);
+            crawler.Initialize(_data, crawlerContext, _flow.CrawlerLayer, null);
+            return new CrawlerGhost(crawler, crawlerContext.Effects, context);
+        }
+
+        private void ApplyCrawler(GhostFrame frame, float now)
+        {
+            if (_byId.TryGetValue(frame.Key, out var ghost))
+            {
+                if (!ghost.IsRespawnedBy(frame))
+                {
+                    ghost.Receive(frame, now);
+                    return;
+                }
+
+                Remove(_active.IndexOf(ghost));
+            }
+
+            ghost = _pool.Get();
+            ghost.Show(frame, _burrows.ModelFor((StoryEnemyKind)frame.Tag.Variant), now);
+            _byId[frame.Key] = ghost;
+            _active.Add(ghost);
+        }
+
+        private void Remove(int index)
+        {
+            var ghost = _active[index];
+            _byId.Remove(ghost.Key);
+            _active.RemoveAt(index);
+            _pool.Release(ghost);
+        }
+    }
+}

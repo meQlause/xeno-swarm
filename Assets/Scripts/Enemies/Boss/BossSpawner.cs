@@ -62,6 +62,8 @@ namespace ALS.Enemies
         public event Action<DamageInfo> Damaged;
         public event Action<Vector3, int> Died;
 
+        public BossController Active => _boss;
+
         public void Bind(WaveContext waves, BurrowSpawner burrows, PlayerTargets targets, ISpawner spawner)
         {
             _waves = waves;
@@ -98,6 +100,13 @@ namespace ALS.Enemies
             }
         }
 
+        public BossController ShowGhost(int wave, Vector3 position)
+        {
+            EmergeAt(wave, position);
+            _boss.EnterGhostMode();
+            return _boss;
+        }
+
         public bool TryGetActivePosition(out Vector3 position)
         {
             if (_boss != null && _boss.IsAlive)
@@ -117,13 +126,15 @@ namespace ALS.Enemies
 
         private EffectPool CreatePool(ParticleSystem prefab) => new EffectPool(prefab, _data.EffectPoolSize, _spawner);
 
-        private void Emerge(Vector3 position)
+        private void Emerge(Vector3 position) => EmergeAt(_waves.Director.Wave, position);
+
+        private void EmergeAt(int wave, Vector3 position)
         {
             _isStoryBoss = false;
-            _waveBossIndex = WaveComposition.BossIndexForWave(_waves.Director.Wave);
+            _waveBossIndex = WaveComposition.BossIndexForWave(wave);
             var customTitle = ElementAt(_waveBossNames, _waveBossIndex);
             var title = string.IsNullOrEmpty(customTitle) ? _data.DisplayName : customTitle;
-            Activate(position, title, Mathf.RoundToInt(_waves.Rules.BossHp(_waves.Director.Wave)));
+            Activate(position, title, Mathf.RoundToInt(_waves.Rules.BossHp(wave)));
         }
 
         private void Activate(Vector3 position, string title, int health)
@@ -150,11 +161,11 @@ namespace ALS.Enemies
             var boss = _spawner.Spawn(_bossPrefab);
             boss.Initialize(_data, _context, _flow.BossLayer, _spawner);
             boss.Summoned += SummonCrawlers;
-            boss.Damaged += RaiseDamaged;
-            boss.Stomped += RaiseStomped;
+            boss.Damaged += info => Damaged?.Invoke(info);
+            boss.Stomped += () => Stomped?.Invoke();
             boss.Died += OnDied;
             Created?.Invoke(boss);
-            boss.Health.Changed += OnHealthChanged;
+            boss.Health.Changed += (current, max) => HealthChanged?.Invoke(current / (float)max);
             return boss;
         }
 
@@ -171,12 +182,6 @@ namespace ALS.Enemies
                 _burrows.SpawnAt(_ring[index]);
             }
         }
-
-        private void RaiseStomped() => Stomped?.Invoke();
-
-        private void RaiseDamaged(DamageInfo info) => Damaged?.Invoke(info);
-
-        private void OnHealthChanged(int current, int max) => HealthChanged?.Invoke(current / (float)max);
 
         private void OnDied(Vector3 position)
         {

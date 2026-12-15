@@ -1,0 +1,9 @@
+namespace ALS.Core
+{
+    public enum GhostState
+    {
+        Moving,
+        Attacking,
+        Dying,
+    }
+}

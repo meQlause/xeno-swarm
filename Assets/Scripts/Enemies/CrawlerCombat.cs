@@ -21,6 +21,7 @@ namespace ALS.Enemies
         }
 
         internal AttackPhase Phase => _attack.Phase;
+        internal StoryEnemyKind Kind => _kind;
 
         internal void Reset(StoryEnemyKind kind)
         {

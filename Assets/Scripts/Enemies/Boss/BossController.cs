@@ -9,14 +9,6 @@ namespace ALS.Enemies
     public class BossController : MonoBehaviour
     {
         private static readonly int _deathId = Animator.StringToHash("Death");
-        private static readonly int[] _clipIds =
-        {
-            Animator.StringToHash("Walk"),
-            Animator.StringToHash("Roar"),
-            Animator.StringToHash("Stomp"),
-            Animator.StringToHash("Spit"),
-            Animator.StringToHash("Spawn"),
-        };
 
         [SerializeField]
         private HealthComponent _healthComponent;
@@ -50,7 +42,7 @@ namespace ALS.Enemies
         private HitFlash _flash;
         private BossPose _pose;
         private ArmatureRig _rig;
-        private BossAttack _lastAttack;
+        private BossClips _clips;
         private BossAppearance _appearance;
         private float _corpseRemaining;
         private bool _isDead;
@@ -62,6 +54,7 @@ namespace ALS.Enemies
         public event Action<Vector3> Died;
 
         public Health Health => _healthComponent.Health;
+        public BossAttack Attack => _brain.CurrentAttack;
         public bool IsAlive => gameObject.activeInHierarchy && !_isDead;
         internal AcidGlob Projectile => _globPrefab;
 
@@ -71,6 +64,7 @@ namespace ALS.Enemies
             var appearance = _appearance.Show(model, controller, spawner);
             _renderer = appearance.Body;
             _animator = appearance.Animator ?? _animator;
+            _clips?.SetAnimator(_animator);
             _flash?.SetRenderers(appearance.Renderers);
         }
 
@@ -82,6 +76,7 @@ namespace ALS.Enemies
             _spitter = new AcidSpitter(data.Spit, context, _globPrefab, spawner);
             _flash = new HitFlash(_renderer, data.FlashColor, data.HitFlashSeconds);
             _rig = new ArmatureRig(_armature);
+            _clips = new BossClips(_animator);
             var diameter = data.Stomp.Radius * 2f;
             _warningRing.localScale = new Vector3(diameter, 1f, diameter);
             Health.Damaged += OnDamaged;
@@ -102,6 +97,18 @@ namespace ALS.Enemies
             _healthComponent.ResetHealth(hp);
         }
 
+        public void EnterGhostMode()
+        {
+            _body.enabled = false;
+            enabled = false;
+        }
+
+        internal void ShowGhost(float deltaTime, BossAttack attack)
+        {
+            _clips.Follow(attack);
+            StepPose(deltaTime, attack);
+        }
+
         private void CreateBrain()
         {
             _brain = new BossBrain(_data.ToSettings());
@@ -109,8 +116,7 @@ namespace ALS.Enemies
             _brain.Stomped += Stomp;
             _brain.Spat += Spit;
             _brain.Spawned += () => Summoned?.Invoke(transform.position);
-            _lastAttack = _brain.CurrentAttack;
-            _animator.Play(_clipIds[(int)_lastAttack], 0, 0f);
+            _clips.Restart(_brain.CurrentAttack);
         }
 
         private void Update()
@@ -131,7 +137,7 @@ namespace ALS.Enemies
 
             var toTarget = Vector3.ProjectOnPlane(target.Position - transform.position, Vector3.up);
             _brain.Tick(deltaTime, toTarget.magnitude);
-            PlayClip();
+            _clips.Follow(_brain.CurrentAttack);
             if (_brain.IsMoving && toTarget.magnitude > _data.StopDistance)
             {
                 var heading = _flow.Heading(transform.position, target.Position);
@@ -141,19 +147,12 @@ namespace ALS.Enemies
             HeadingTurn.Apply(transform, toTarget, _data.TurnSpeed * deltaTime);
         }
 
-        private void LateUpdate()
-        {
-            _pose.Step(Time.deltaTime, _brain.CurrentAttack);
-            _rig.Apply(Vector3.up * _pose.Lift, Vector3.right * _pose.Pitch, 1f);
-        }
+        private void LateUpdate() => StepPose(Time.deltaTime, _brain.CurrentAttack);
 
-        private void PlayClip()
+        private void StepPose(float deltaTime, BossAttack attack)
         {
-            if (_brain.CurrentAttack != _lastAttack)
-            {
-                _lastAttack = _brain.CurrentAttack;
-                _animator.Play(_clipIds[(int)_lastAttack], 0, 0f);
-            }
+            _pose.Step(deltaTime, attack);
+            _rig.Apply(Vector3.up * _pose.Lift, Vector3.right * _pose.Pitch, 1f);
         }
 
         private void ShowWarning() => _warningRing.gameObject.SetActive(true);

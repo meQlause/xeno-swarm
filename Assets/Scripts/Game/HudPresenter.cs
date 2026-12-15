@@ -60,7 +60,7 @@ namespace ALS.Game
             tracker.ExperienceChanged += _hud.Experience.SetExperience;
         }
 
-        private void ShowWave(int wave)
+        public void ShowWave(int wave)
         {
             if (_isStory)
             {

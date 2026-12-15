@@ -25,6 +25,8 @@ namespace ALS.Net
 
         public NetAvatarRoster Roster => _roster;
 
+        public NetworkManager Manager => _manager;
+
         private void Start()
         {
             var launch = NetLaunchParser.Parse(Environment.GetCommandLineArgs(), _defaultLaunch.ToLaunch());
