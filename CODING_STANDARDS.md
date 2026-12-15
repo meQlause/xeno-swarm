@@ -61,7 +61,7 @@ Editor ──> any runtime module      Tests ──> the module under test
 | Audio | `ALS.Audio` | SFX player (variations, cooldowns, voice limits), footsteps, music |
 | Streaming | `ALS.Streaming` | chapter layout (areas, bounds, checkpoints, vegetation data), pure streaming plan, `ZoneStreamer` (additive scene load/unload). Depends on nothing; `Game` wires it |
 | Atmosphere | `ALS.Atmosphere` | lighting profiles (sun, ambient, fog, sky, post-process, flashlight, wind), camera-radius GPU-instanced vegetation (`Vegetation*`), foliage fade over the player |
-| Net | `ALS.Net` | Netcode for GameObjects and Unity Transport code: launch modes (`-server`, `-client <ip> <port>`), session host, network player avatar, replicated health. Only `ALS.Game` (and Tests) reference it; gameplay modules never reference `ALS.Net` or NGO |
+| Net | `ALS.Net` | Netcode for GameObjects and Unity Transport code: launch modes (`-server`, `-client <ip> <port>`), session host, network player avatar, replicated health. Only `ALS.Game` (and Tests) reference it; `ALS.Game` may also reference NGO directly to wire network objects; gameplay modules never reference `ALS.Net` or NGO |
 | UI | `ALS.UI` | HUD views, joystick views, menus |
 | Game | `ALS.Game` | `GameBootstrap`, scene wiring |
 | Editor | `ALS.Editor` | asset builders, importers (Editor platform only) |

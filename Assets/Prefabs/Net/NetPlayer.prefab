@@ -8731,14 +8731,13 @@ GameObject:
   m_Component:
   - component: {fileID: 5647245228563208213}
   - component: {fileID: 206156670404636555}
-  - component: {fileID: 8484297381233671702}
   - component: {fileID: 6106205966627027609}
-  - component: {fileID: 6402830095210407787}
   - component: {fileID: 4699376805229255024}
   - component: {fileID: 6223663368675444803}
   - component: {fileID: 9122700232949247229}
   - component: {fileID: 4037849865573385373}
   - component: {fileID: 96274123327138781}
+  - component: {fileID: 7159827193471474903}
   m_Layer: 0
   m_Name: NetPlayer
   m_TagString: Untagged
@@ -8787,31 +8786,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!143 &8484297381233671702
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6126273896653646837}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 1.8
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.2
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!114 &6106205966627027609
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8825,25 +8799,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ALS.Audio::ALS.Audio.Footsteps
   _sound: 20
---- !u!114 &6402830095210407787
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6126273896653646837}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eaf5b3928ecb84847a2c07fc3d85f5de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ALS.Player::ALS.Player.PlayerController
-  _data: {fileID: 11400000, guid: 50381ae375284a348b9508c9deb0fe7a, type: 2}
-  _feel: {fileID: 11400000, guid: bfa0a806ecc02bb4cb70803e34ea9bc7, type: 2}
-  _controls: {fileID: -944628639613478452, guid: ab2111bd39f25404bbe3ed5fa7b16d83, type: 3}
-  _animator: {fileID: 206156670404636555}
-  _enemyMask:
-    serializedVersion: 2
-    m_Bits: 256
 --- !u!114 &4699376805229255024
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8944,7 +8899,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ALS.Net::ALS.Net.NetPlayerAvatar
   ShowTopMostFoldoutHeaderGroup: 1
-  _controller: {fileID: 6402830095210407787}
+  _avatar: {fileID: 11400000, guid: 4f29961b4ac83254aaa73618359afaf4, type: 2}
+  _player: {fileID: 11400000, guid: 50381ae375284a348b9508c9deb0fe7a, type: 2}
+  _health: {fileID: 4699376805229255024}
+  _puppet: {fileID: 7159827193471474903}
+  _animator: {fileID: 206156670404636555}
 --- !u!114 &96274123327138781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8959,6 +8918,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: ALS.Net::ALS.Net.NetHealth
   ShowTopMostFoldoutHeaderGroup: 1
   _health: {fileID: 4699376805229255024}
+--- !u!114 &7159827193471474903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6126273896653646837}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d72c061d351ec743ae4cbdc1a4e6d74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Net::ALS.Net.NetAvatarPuppet
+  _animator: {fileID: 206156670404636555}
+  _player: {fileID: 11400000, guid: 50381ae375284a348b9508c9deb0fe7a, type: 2}
+  _feel: {fileID: 11400000, guid: bfa0a806ecc02bb4cb70803e34ea9bc7, type: 2}
+  _avatar: {fileID: 11400000, guid: 4f29961b4ac83254aaa73618359afaf4, type: 2}
 --- !u!1 &6149529539214638358
 GameObject:
   m_ObjectHideFlags: 0

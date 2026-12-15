@@ -5,6 +5,9 @@ namespace ALS.Player
     public class PlayerData : ScriptableObject
     {
         [SerializeField]
+        private int _maxHealth = 100;
+
+        [SerializeField]
         private float _maxSpeed = 6f;
 
         [SerializeField]
@@ -48,6 +51,8 @@ namespace ALS.Player
 
         [SerializeField]
         private float _landingPushOut = 0.6f;
+
+        public int MaxHealth => _maxHealth;
 
         public float MaxSpeed => _maxSpeed;
 

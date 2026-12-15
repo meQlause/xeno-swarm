@@ -10,10 +10,6 @@ namespace ALS.Player
         private const string MoveActionName = "Move";
         private const string AimActionName = "Aim";
 
-        private static readonly int _moveXId = Animator.StringToHash("MoveX");
-        private static readonly int _moveZId = Animator.StringToHash("MoveZ");
-        private static readonly int _legSpeedId = Animator.StringToHash("LegSpeed");
-
         [SerializeField]
         private PlayerData _data;
 
@@ -36,6 +32,7 @@ namespace ALS.Player
         private AimRules _aimRules;
         private AimAssist _aimAssist;
         private Knockback _knockback;
+        private LegAnimator _legs;
         private StatModifiers _stats;
         private EnemyPushOut _pushOut;
         private Collider[] _hits;
@@ -46,6 +43,8 @@ namespace ALS.Player
         private Vector3 _aimDirection;
         private bool _isLeaping;
         private float _yaw;
+
+        public int MaxHealth => _data.MaxHealth;
 
         public bool IsAiming => _aimDirection.sqrMagnitude > 0f;
 
@@ -94,6 +93,13 @@ namespace ALS.Player
             }
         }
 
+        public void Teleport(Vector3 position)
+        {
+            _body.enabled = false;
+            transform.position = position;
+            _body.enabled = true;
+        }
+
         public void Bind(StatModifiers stats) => _stats = stats;
 
         public void Halt() => (_aimDirection, enabled) = (Vector3.zero, false);
@@ -107,6 +113,7 @@ namespace ALS.Player
             _aimRules = new AimRules(_data.AimThreshold, _data.TurnSpeed, _data.IdleSpeed);
             _aimAssist = new AimAssist(_data.AssistAngle, _data.AssistRange);
             _knockback = new Knockback(_feel.KnockbackDistance, _feel.KnockbackDecay);
+            _legs = new LegAnimator(_animator, _data, _feel);
             _pushOut = new EnemyPushOut(_body, _enemyMask, _data.AssistCandidates);
             _hits = new Collider[_data.AssistCandidates];
             _targets = new Vector3[_data.AssistCandidates];
@@ -181,16 +188,7 @@ namespace ALS.Player
 
         private void Animate(float deltaTime)
         {
-            var blend = LegBlend.Compute(
-                _velocity,
-                _yaw,
-                _data.MaxSpeed * (1f + _stats.MoveSpeedBonus),
-                _data.IdleSpeed
-            );
-            _animator.SetFloat(_moveXId, blend.x, _data.BlendDamping, deltaTime);
-            _animator.SetFloat(_moveZId, blend.y, _data.BlendDamping, deltaTime);
-            var playback = LegBlend.PlaybackSpeed(_velocity.magnitude, _feel.LegClipSpeed, _data.IdleSpeed);
-            _animator.SetFloat(_legSpeedId, playback);
+            _legs.Apply(_velocity, _yaw, _data.MaxSpeed * (1f + _stats.MoveSpeedBonus), deltaTime);
         }
     }
 }

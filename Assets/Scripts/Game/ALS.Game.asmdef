@@ -1,7 +1,7 @@
 {
     "name": "ALS.Game",
     "rootNamespace": "",
-    "references": ["ALS.Core", "ALS.Combat", "ALS.Player", "ALS.Weapons", "ALS.Enemies", "ALS.Progression", "ALS.Map", "ALS.Feedback", "ALS.Audio", "ALS.UI", "ALS.Atmosphere", "ALS.Streaming", "ALS.Critters", "ALS.Net", "Unity.Cinemachine"],
+    "references": ["ALS.Core", "ALS.Combat", "ALS.Player", "ALS.Weapons", "ALS.Enemies", "ALS.Progression", "ALS.Map", "ALS.Feedback", "ALS.Audio", "ALS.UI", "ALS.Atmosphere", "ALS.Streaming", "ALS.Critters", "ALS.Net", "Unity.Netcode.Runtime", "Unity.Cinemachine"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
