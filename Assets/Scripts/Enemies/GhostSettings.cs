@@ -20,6 +20,10 @@ namespace ALS.Enemies
         [Min(1)]
         private int _poolSize = 160;
 
+        [SerializeField]
+        [Min(0f)]
+        private float _hitNumberHeight = 1.2f;
+
         public float FollowRate => _followRate;
 
         public float TeleportDistance => _teleportDistance;
@@ -27,5 +31,7 @@ namespace ALS.Enemies
         public float StaleSeconds => _staleSeconds;
 
         public int PoolSize => _poolSize;
+
+        public float HitNumberHeight => _hitNumberHeight;
     }
 }

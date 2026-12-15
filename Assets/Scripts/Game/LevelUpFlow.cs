@@ -20,6 +20,7 @@ namespace ALS.Game
         private readonly PendingLevelUps _pending = new PendingLevelUps();
         private readonly Queue<int> _pendingLevels = new Queue<int>();
         private UpgradeEffects _effects;
+        private ExperienceTracker _tracker;
         private WaveWeaponChoice _weaponChoice;
         private HeavyWeaponData _weaponOffer;
         private int _weaponOfferIndex = -1;
@@ -38,8 +39,11 @@ namespace ALS.Game
         public void Bind(ExperienceTracker tracker, UpgradeEffects effects)
         {
             _effects = effects;
+            _tracker = tracker;
             tracker.LeveledUp += OnLeveledUp;
         }
+
+        public void Detach() => _tracker.LeveledUp -= OnLeveledUp;
 
         public void BindWeaponChoice(WaveWeaponChoice weaponChoice) => _weaponChoice = weaponChoice;
 

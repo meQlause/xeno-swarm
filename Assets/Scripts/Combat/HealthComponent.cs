@@ -17,8 +17,15 @@ namespace ALS.Combat
 
         public Health Health { get; private set; }
 
+        public bool IsProtectedFromPlayers { get; set; }
+
         public void ReceiveDamage(DamageInfo info)
         {
+            if (FriendlyFire.Blocks(info.Team, IsProtectedFromPlayers))
+            {
+                return;
+            }
+
             if (_window.TryHit(Time.time))
             {
                 Health.Damage(info);

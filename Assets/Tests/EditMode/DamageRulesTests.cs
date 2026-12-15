@@ -57,6 +57,26 @@ namespace ALS.Tests.EditMode
             Assert.AreEqual(Vector3.forward, info.Direction);
         }
 
+        [Test]
+        public void RollIsStampedAsPlayerTeam()
+        {
+            Assert.AreEqual(DamageTeam.Players, Roll(0.9f, new HitStats(10, 0f, 0f, 2f)).Team);
+        }
+
+        [Test]
+        public void ModifiersKeepTeam()
+        {
+            var info = Roll(0.9f, new HitStats(10, 0f, 0f, 2f));
+            Assert.AreEqual(DamageTeam.Players, info.WithKind(DamageKind.Fire).Team);
+            Assert.AreEqual(DamageTeam.Players, info.WithAmount(3).Team);
+        }
+
+        [Test]
+        public void PlainDamageIsNeutral()
+        {
+            Assert.AreEqual(DamageTeam.Neutral, new DamageInfo(5, false, Vector3.zero, Vector3.forward).Team);
+        }
+
         private static DamageInfo Roll(float roll, HitStats stats)
         {
             return new DamageRules(new FixedRandom(roll)).Roll(stats, Vector3.one, Vector3.forward);

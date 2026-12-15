@@ -12,24 +12,17 @@ namespace ALS.Combat
             Point = point;
             Direction = direction;
             Kind = DamageKind.Plasma;
+            Team = DamageTeam.Neutral;
         }
 
-        private DamageInfo(DamageInfo source, DamageKind kind)
-        {
-            Amount = source.Amount;
-            IsCrit = source.IsCrit;
-            Point = source.Point;
-            Direction = source.Direction;
-            Kind = kind;
-        }
-
-        private DamageInfo(DamageInfo source, int amount)
+        private DamageInfo(DamageInfo source, int amount, DamageKind kind, DamageTeam team)
         {
             Amount = amount;
             IsCrit = source.IsCrit;
             Point = source.Point;
             Direction = source.Direction;
-            Kind = source.Kind;
+            Kind = kind;
+            Team = team;
         }
 
         public int Amount { get; }
@@ -42,14 +35,21 @@ namespace ALS.Combat
 
         public DamageKind Kind { get; }
 
+        public DamageTeam Team { get; }
+
         public DamageInfo WithKind(DamageKind kind)
         {
-            return new DamageInfo(this, kind);
+            return new DamageInfo(this, Amount, kind, Team);
         }
 
         public DamageInfo WithAmount(int amount)
         {
-            return new DamageInfo(this, amount);
+            return new DamageInfo(this, amount, Kind, Team);
+        }
+
+        public DamageInfo WithTeam(DamageTeam team)
+        {
+            return new DamageInfo(this, Amount, Kind, team);
         }
     }
 }

@@ -43,6 +43,12 @@ namespace ALS.Enemies
             }
         }
 
+        internal bool TryGetPosition(out Vector3 position)
+        {
+            position = IsShown ? _boss.transform.position : default;
+            return IsShown;
+        }
+
         internal void MirrorHealth(int current)
         {
             if (IsShown && !_isDying)

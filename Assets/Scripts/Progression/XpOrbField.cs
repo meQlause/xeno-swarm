@@ -16,16 +16,16 @@ namespace ALS.Progression
         private GameObject[] _orbs;
         private ExperienceTracker _tracker;
         private StatModifiers _stats;
-        private Transform _player;
+        private ITargetSource _players;
         private ISpawner _spawner;
 
         public event Action<Vector3> Collected;
 
-        public void Bind(ExperienceTracker tracker, StatModifiers stats, Transform player, ISpawner spawner)
+        public void Bind(ExperienceTracker tracker, StatModifiers stats, ITargetSource players, ISpawner spawner)
         {
             _tracker = tracker;
             _stats = stats;
-            _player = player;
+            _players = players;
             _spawner = spawner;
             _ledger = new OrbLedger(_data.OrbCap);
             _orbs = new GameObject[_data.OrbCap];
@@ -33,6 +33,11 @@ namespace ALS.Progression
 
         public void Drop(Vector3 position)
         {
+            if (!enabled)
+            {
+                return;
+            }
+
             var slot = _ledger.Add(_data.OrbValue);
             if (_orbs[slot] == null)
             {
@@ -45,26 +50,26 @@ namespace ALS.Progression
 
         private void Update()
         {
-            if (_player == null)
+            if (_players == null || _players.Count == 0)
             {
                 return;
             }
 
             var radius = _data.PickupRadius * (1f + _stats.PickupRadiusBonus);
-            var target = _player.position;
-            target.y = _data.OrbHeight;
             for (var slot = 0; slot < _ledger.Capacity; slot++)
             {
                 if (_ledger.IsActive(slot))
                 {
-                    Pull(slot, target, radius);
+                    Pull(slot, radius);
                 }
             }
         }
 
-        private void Pull(int slot, Vector3 target, float radius)
+        private void Pull(int slot, float radius)
         {
             var orb = _orbs[slot].transform;
+            var target = _players.PositionAt(NearestRule.Index(orb.position, _players));
+            target.y = _data.OrbHeight;
             var distance = Vector3.Distance(orb.position, target);
             if (distance <= _data.ContactDistance)
             {

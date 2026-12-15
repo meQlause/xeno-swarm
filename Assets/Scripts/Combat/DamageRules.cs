@@ -17,7 +17,7 @@ namespace ALS.Combat
             var isCrit = _random.NextValue() < stats.CritChance;
             var multiplier = isCrit ? stats.CritMultiplier : 1f;
             var amount = Mathf.RoundToInt(stats.BaseDamage * (1f + stats.DamageBonus) * multiplier);
-            return new DamageInfo(amount, isCrit, point, direction);
+            return new DamageInfo(amount, isCrit, point, direction).WithTeam(DamageTeam.Players);
         }
     }
 }

@@ -46,6 +46,9 @@ namespace ALS.UI
         [SerializeField]
         private OverheatLabel _overheat;
 
+        [SerializeField]
+        private TeamNoteView _teamNote;
+
         public HealthBar Health => _health;
 
         public WaveLabel Wave => _wave;
@@ -73,5 +76,7 @@ namespace ALS.UI
         public ActionButton Jump => _jump;
 
         public OverheatLabel Overheat => _overheat;
+
+        public TeamNoteView TeamNote => _teamNote;
     }
 }

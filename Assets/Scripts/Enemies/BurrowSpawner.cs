@@ -13,7 +13,7 @@ namespace ALS.Enemies
         private const int BossBurrowIndex = 0;
         private readonly IRandomSource _random = new UnityRandomSource();
         private readonly List<CrawlerController> _live = new List<CrawlerController>();
-        private readonly List<StoryEnemyKind> _waveQueue = new List<StoryEnemyKind>();
+        private readonly WaveQueue _queue = new WaveQueue();
         private readonly BossTelegraph _bossTelegraph = new BossTelegraph();
 
         [SerializeField]
@@ -45,10 +45,10 @@ namespace ALS.Enemies
         private ObjectPool<CrawlerController> _crawlers;
         private BurrowRumbles _rumbles;
         private ISpawner _spawner;
-        private int _waveCursor;
         private int _nextId;
 
         public event Action<DamageInfo> CrawlerDamaged;
+        public event Action<int, DamageInfo> CrawlerHit;
         public event Action<Vector3> CrawlerDied;
         public event Action<Vector3, DamageKind, bool> CrawlerDiedWithKind;
         public event Action<Vector3> CrawlerAttacked;
@@ -81,7 +81,8 @@ namespace ALS.Enemies
                 _rules.AliveCap
             );
             _rumbles = new BurrowRumbles(spawner, _rumblePrefab, _burrows);
-            _director.WaveStarted += (wave, _) => PlanWave(wave);
+            _director.WaveStarted += (wave, _) =>
+                _queue.Plan(wave, _random, _chapterModels != null && _chapterModels.Length > 0);
             _director.SpawnTelegraphed += StartRumble;
             _director.SpawnRequested += SpawnCrawler;
             _director.BossRequested += StartBoss;
@@ -141,10 +142,16 @@ namespace ALS.Enemies
             crawler.Initialize(_data, context, _flow.CrawlerLayer, ReleaseCrawler);
             crawler.Died += position => RaiseCrawlerDied(crawler, position);
             crawler.DiedWithKind += (pos, kind, isHeavy) => CrawlerDiedWithKind?.Invoke(pos, kind, isHeavy);
-            crawler.Damaged += info => CrawlerDamaged?.Invoke(info);
+            crawler.Damaged += info => RaiseCrawlerDamaged(crawler, info);
             crawler.Attacked += pos => CrawlerAttacked?.Invoke(pos);
             CrawlerCreated?.Invoke(crawler);
             return crawler;
+        }
+
+        private void RaiseCrawlerDamaged(CrawlerController crawler, DamageInfo info)
+        {
+            CrawlerDamaged?.Invoke(info);
+            CrawlerHit?.Invoke(crawler.EnemyId, info);
         }
 
         private void ReleaseCrawler(CrawlerController crawler)
@@ -169,18 +176,7 @@ namespace ALS.Enemies
         private void SpawnCrawler(int burrow)
         {
             _rumbles.Stop(burrow);
-            var kind = _waveCursor < _waveQueue.Count ? _waveQueue[_waveCursor++] : StoryEnemyKind.Crawler;
-            SpawnTrackedAt(_burrows[burrow].Spawn.position, kind);
-        }
-
-        private void PlanWave(int wave)
-        {
-            _waveQueue.Clear();
-            _waveCursor = 0;
-            if (_chapterModels != null && _chapterModels.Length > 0)
-            {
-                WaveComposition.PlanWave(wave, _random, _waveQueue);
-            }
+            SpawnTrackedAt(_burrows[burrow].Spawn.position, _queue.Next());
         }
 
         private void StartBoss()

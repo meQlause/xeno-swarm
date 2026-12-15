@@ -37,6 +37,7 @@ namespace ALS.Net
 
         public override void OnNetworkSpawn()
         {
+            _health.IsProtectedFromPlayers = true;
             if (IsServer)
             {
                 _spawnPoint.Value = _avatar.PointFor(OwnerClientId);

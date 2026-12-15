@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ALS.Combat;
 using ALS.Core;
@@ -34,6 +35,8 @@ namespace ALS.Enemies
         private BossGhost _boss;
         private bool _isBound;
 
+        public event Action<DamageInfo> HitShown;
+
         public int Wave { get; set; }
 
         public void Bind(ISpawner spawner)
@@ -69,6 +72,15 @@ namespace ALS.Enemies
             }
         }
 
+        public void ShowHit(HitReport report)
+        {
+            if (TryPlayHit(report, out var position))
+            {
+                var point = position + (Vector3.up * _settings.HitNumberHeight);
+                HitShown?.Invoke(new DamageInfo(report.Amount, report.IsCrit, point, Vector3.zero));
+            }
+        }
+
         public void MirrorBossHealth(int current) => _boss?.MirrorHealth(current);
 
         private void Update()
@@ -92,6 +104,24 @@ namespace ALS.Enemies
             }
 
             _boss.Step(Time.deltaTime, now);
+        }
+
+        private bool TryPlayHit(HitReport report, out Vector3 position)
+        {
+            position = default;
+            if (report.TargetId == GhostFrame.BossId)
+            {
+                return _boss.TryGetPosition(out position);
+            }
+
+            if (!_byId.TryGetValue(report.TargetId, out var ghost))
+            {
+                return false;
+            }
+
+            ghost.PlayHit(report.IsCrit);
+            position = ghost.Position;
+            return true;
         }
 
         private CrawlerGhost CreateGhost(ISpawner spawner, CrawlerContext crawlerContext, GhostContext context)

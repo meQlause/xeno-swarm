@@ -16,3 +16,4 @@ MonoBehaviour:
   _teleportDistance: 6
   _staleSeconds: 0.5
   _poolSize: 160
+  _hitNumberHeight: 1.2

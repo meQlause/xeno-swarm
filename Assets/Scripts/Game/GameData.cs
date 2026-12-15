@@ -27,6 +27,9 @@ namespace ALS.Game
         [SerializeField]
         private int _weaponSlotCount = 4;
 
+        [SerializeField]
+        private string _teamPickNote = "TEAMMATE IS CHOOSING A CARD";
+
         public string BestWaveKey => _bestWaveKey;
 
         public string WaveBannerFormat => _waveBannerFormat;
@@ -38,6 +41,8 @@ namespace ALS.Game
         public float StoryDeathTimeScale => _storyDeathTimeScale;
 
         public string CheckpointBanner => _checkpointBanner;
+
+        public string TeamPickNote => _teamPickNote;
 
         public int WeaponSlotCount => _weaponSlotCount;
     }

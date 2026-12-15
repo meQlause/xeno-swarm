@@ -31,6 +31,16 @@ namespace ALS.Enemies
 
         internal float LastSeen { get; private set; }
 
+        internal Vector3 Position => _crawler.transform.position;
+
+        internal void PlayHit(bool isCrit)
+        {
+            if (_state != GhostState.Dying)
+            {
+                _visuals.PlayHit(isCrit);
+            }
+        }
+
         internal bool IsRespawnedBy(GhostFrame frame)
         {
             return _state == GhostState.Dying && frame.Tag.State != GhostState.Dying;

@@ -171,7 +171,9 @@ namespace ALS.Weapons
             var hitDirection = offset.sqrMagnitude > 0.0001f ? offset.normalized : fallbackDirection;
             if (hit.TryGetComponent<IDamageable>(out var damageable))
             {
-                damageable.ReceiveDamage(new DamageInfo(_damage, false, hit.transform.position, hitDirection));
+                damageable.ReceiveDamage(
+                    new DamageInfo(_damage, false, hit.transform.position, hitDirection).WithTeam(DamageTeam.Players)
+                );
             }
 
             if (hit.TryGetComponent<IStaggerable>(out var staggerable))

@@ -5,7 +5,6 @@ namespace ALS.Enemies
 {
     public class GhostCollector
     {
-        private const int BossId = 0;
         private readonly BurrowSpawner _burrows;
         private readonly BossSpawner _bosses;
 
@@ -42,7 +41,7 @@ namespace ALS.Enemies
             var state = boss.Health.IsDead ? GhostState.Dying : GhostState.Moving;
             var body = boss.transform;
             var tag = new GhostTag(GhostKind.Boss, state, (int)boss.Attack);
-            buffer[count] = new GhostFrame(BossId, tag, body.position, body.eulerAngles.y);
+            buffer[count] = new GhostFrame(GhostFrame.BossId, tag, body.position, body.eulerAngles.y);
             return count + 1;
         }
     }

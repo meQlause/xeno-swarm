@@ -30,10 +30,10 @@ namespace ALS.Game
 
             playerHealth.Changed += _hud.Health.SetHealth;
             director.WaveStarted += (wave, _) => ShowWave(wave);
-            spawner.CrawlerDamaged += OnCrawlerDamaged;
+            spawner.CrawlerDamaged += ShowDamage;
             bosses.Spawned += _hud.Boss.Show;
             bosses.HealthChanged += _hud.Boss.SetHealth;
-            bosses.Damaged += OnCrawlerDamaged;
+            bosses.Damaged += ShowDamage;
             bosses.Died += (_, _) => _hud.Boss.Hide();
         }
 
@@ -71,7 +71,7 @@ namespace ALS.Game
             _hud.Banner.Show(string.Format(_data.WaveBannerFormat, wave));
         }
 
-        private void OnCrawlerDamaged(DamageInfo info)
+        public void ShowDamage(DamageInfo info)
         {
             _hud.DamageNumbers.Show(info.Point, info.Amount, info.IsCrit);
         }

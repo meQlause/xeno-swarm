@@ -16,7 +16,6 @@ namespace ALS.Game
     public class GameBootstrap : MonoBehaviour
     {
         private readonly TimeScaleController _scale = new TimeScaleController();
-        private readonly PlayerTargets _targets = new PlayerTargets();
 
         [SerializeField]
         private PlayerController _player;
@@ -98,11 +97,12 @@ namespace ALS.Game
         private LivingWorldWiring _livingWorld;
         private WaveDirector _director;
 
-        public PlayerTargets Targets => _targets;
+        public PlayerTargets Targets { get; } = new PlayerTargets();
+        public WaveProgress Progress { get; private set; }
 
         private void Start()
         {
-            _targets.Add(_player.transform);
+            Targets.Add(_player.transform);
             var services = new SessionServices(new StatModifiers(), new UnityRandomSource(), new PrefabSpawner());
             var playerWiring = new PlayerWiring(_hud, _jetFx, _landingDust, _heatFx);
             services.BindPlayer(_player, _regen, _dodge);
@@ -112,10 +112,10 @@ namespace ALS.Game
             _weapon.Bind(_player, weaponServices, services.Spawner);
             var waveContext = new WaveContext(_waves.ToSettings());
             _director = waveContext.Director;
-            _targets.CountChanged += count => _director.PlayerCount = count;
-            new NavigationWiring(_navigation).Bind(_props, _targets);
-            _burrows.Bind(waveContext, _targets, services.Spawner, _bosses.FireChapterAcid);
-            _bosses.Bind(waveContext, _burrows, _targets, services.Spawner);
+            Targets.CountChanged += count => _director.PlayerCount = count;
+            new NavigationWiring(_navigation).Bind(_props, Targets);
+            _burrows.Bind(waveContext, Targets, services.Spawner, _bosses.FireChapterAcid);
+            _bosses.Bind(waveContext, _burrows, Targets, services.Spawner);
             _props.Bind(_player.transform, _playerHealth, services.Spawner);
             BindSession(services, playerWiring);
         }
@@ -184,15 +184,15 @@ namespace ALS.Game
             }
 
             _livingWorld = LivingWorldWiring.BindWave(_player.transform);
-            var wiring = new WaveProgressionWiring(_progression, _hud, _orbs, _player.transform);
-            var levelUp = wiring.Bind(states, services, _playerHealth.Health, presenter);
+            var wiring = new WaveProgressionWiring(_progression, _hud, _orbs, Targets);
+            Progress = wiring.Bind(states, services, _playerHealth.Health, presenter);
             wiring.BindOrbs(_burrows, _bosses, _props, _playerHealth.Health);
             if (TryGetComponent<WaveArsenal>(out var arsenal) && arsenal.IsReady)
             {
                 var waveWeapons = arsenal.CreateFlow(services, _player, _hud);
                 waveWeapons.BindCombat(_weapon, _visuals, _shaker, _sfx);
                 waveWeapons.BindWorld(_director, _burrows, _bosses, _navigation);
-                levelUp.BindWeaponChoice(waveWeapons.Choice);
+                Progress.LevelUp.BindWeaponChoice(waveWeapons.Choice);
             }
         }
     }
