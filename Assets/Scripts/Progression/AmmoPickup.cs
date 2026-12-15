@@ -27,6 +27,11 @@ namespace ALS.Progression
 
         private void Update()
         {
+            if (_player == null)
+            {
+                return;
+            }
+
             var target = _player.position;
             target.y = transform.position.y;
             var distance = Vector3.Distance(transform.position, target);

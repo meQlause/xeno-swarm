@@ -22,6 +22,11 @@ namespace ALS.Game
 
         private void Update()
         {
+            if (_player == null)
+            {
+                return;
+            }
+
             var isInside = _checkpoint.Contains(_player.position);
             if (isInside != _isInside)
             {

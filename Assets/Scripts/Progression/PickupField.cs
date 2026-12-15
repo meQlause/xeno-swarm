@@ -42,6 +42,11 @@ namespace ALS.Progression
 
         private void Update()
         {
+            if (_player == null)
+            {
+                return;
+            }
+
             var radius = _data.PullRadius * (1f + _stats.PickupRadiusBonus);
             var target = _player.position;
             target.y = _data.Height;

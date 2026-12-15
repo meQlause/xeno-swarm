@@ -39,6 +39,11 @@ namespace ALS.Game
 
         private void Update()
         {
+            if (_player == null)
+            {
+                return;
+            }
+
             var target = _player.position;
             target.y = _data.Height;
             for (var slot = 0; slot < _ledger.Capacity; slot++)

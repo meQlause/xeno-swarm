@@ -18,6 +18,7 @@ Every number below is a starting value, stored in a ScriptableObject under `Asse
 | D5d | XP | One team level, card picked alternately |
 | D5e | Friendly fire | Bolts pass teammates, blasts never hurt them |
 | D5f | Waves | Crawler count +50% for 2 players, alive cap stays 150 |
+| D5g | Modes | Co-op is wave mode only; story mode (cutscenes, story bosses, save) stays single-player |
 
 ## 1. Player (`ALS.Player`) — data `PlayerData`
 - Left stick moves: speed 6 m/s, acceleration 40 m/s², stop 50 m/s², dead zone 0.15. `CharacterController`, stays inside the arena radius.
