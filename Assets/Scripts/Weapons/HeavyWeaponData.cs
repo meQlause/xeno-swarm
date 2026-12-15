@@ -172,5 +172,8 @@ namespace ALS.Weapons
         public bool IsCharged => _chargeSeconds > 0f;
 
         public int PickupReserve => Mathf.RoundToInt(_maxReserve * _pickupReserveShare);
+
+        public float ShotsPerSecond(float rateBonus) =>
+            (IsCharged ? 1f / _chargeSeconds : _fireRate) * (1f + rateBonus);
     }
 }

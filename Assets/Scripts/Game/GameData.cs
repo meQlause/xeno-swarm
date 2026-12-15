@@ -44,6 +44,11 @@ namespace ALS.Game
         [SerializeField]
         private string _teamPickNote = "TEAMMATE IS CHOOSING A CARD";
 
+        [SerializeField]
+        private string _podBannerFormat = "SUPPLY DROP: {0}";
+
+        public string PodBannerFormat => _podBannerFormat;
+
         public string BestWaveKey => _bestWaveKey;
 
         public string WaveBannerFormat => _waveBannerFormat;

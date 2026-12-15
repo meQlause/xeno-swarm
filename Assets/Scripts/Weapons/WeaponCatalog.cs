@@ -45,6 +45,19 @@ namespace ALS.Weapons
 
         public HeavyWeaponData[] Heavies => _heavies;
 
+        public int IndexOf(string weaponId)
+        {
+            for (var index = 0; index < _heavies.Length; index++)
+            {
+                if (_heavies[index].WeaponId == weaponId)
+                {
+                    return index;
+                }
+            }
+
+            return -1;
+        }
+
         public HeavyWeaponData Find(string weaponId)
         {
             foreach (var heavy in _heavies)

@@ -1,4 +1,5 @@
 using System;
+using ALS.Core;
 using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
@@ -7,11 +8,14 @@ namespace ALS.Net
 {
     public class NetTeamRelay : MonoBehaviour
     {
+        public const int NoUpgrade = byte.MaxValue;
+
         private const string XpMessage = "als.xp";
         private const string OfferMessage = "als.offer";
         private const string PickMessage = "als.pick";
         private const string UpgradeMessage = "als.upgrade";
         private const int MaxOffered = 8;
+        private const byte NoWeapon = byte.MaxValue;
 
         private readonly int[] _offered = new int[MaxOffered];
         private NetworkManager _manager;
@@ -20,7 +24,7 @@ namespace ALS.Net
 
         public event Action<float, int> XpReceived;
 
-        public event Action<ulong, int[], int> OfferReceived;
+        public event Action<ulong, int[], int, WeaponOffer> OfferReceived;
 
         public event Action<int> UpgradeApplied;
 
@@ -52,9 +56,10 @@ namespace ALS.Net
             Broadcast(XpMessage, writer);
         }
 
-        public void PublishOffer(ulong pickerId, int[] upgradeIndices, int count)
+        public void PublishOffer(ulong pickerId, int[] upgradeIndices, int count, WeaponOffer weapon)
         {
-            using var writer = new FastBufferWriter(sizeof(ulong) + sizeof(byte) + MaxOffered, Allocator.Temp);
+            const int offerBytes = sizeof(ulong) + sizeof(byte) + MaxOffered + sizeof(byte) + sizeof(byte);
+            using var writer = new FastBufferWriter(offerBytes, Allocator.Temp);
             writer.WriteValueSafe(pickerId);
             writer.WriteValueSafe((byte)count);
             for (var index = 0; index < count; index++)
@@ -62,6 +67,8 @@ namespace ALS.Net
                 writer.WriteValueSafe((byte)upgradeIndices[index]);
             }
 
+            writer.WriteValueSafe(weapon.IsOffered ? (byte)weapon.CatalogIndex : NoWeapon);
+            writer.WriteValueSafe((byte)weapon.Rarity);
             Broadcast(OfferMessage, writer);
         }
 
@@ -163,7 +170,10 @@ namespace ALS.Net
                 _offered[index] = upgradeIndex;
             }
 
-            OfferReceived?.Invoke(pickerId, _offered, offered);
+            reader.ReadValueSafe(out byte weaponIndex);
+            reader.ReadValueSafe(out byte rarity);
+            var weapon = weaponIndex == NoWeapon ? WeaponOffer.None : new WeaponOffer(weaponIndex, rarity);
+            OfferReceived?.Invoke(pickerId, _offered, offered, weapon);
         }
 
         private void OnUpgrade(ulong senderId, FastBufferReader reader)

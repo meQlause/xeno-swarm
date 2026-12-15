@@ -83,6 +83,15 @@ namespace ALS.Map
             Collect();
         }
 
+        public void Withdraw()
+        {
+            IsAvailable = false;
+            _onCollected = null;
+            ClearPreview();
+            SetBeaconActive(false);
+            gameObject.SetActive(false);
+        }
+
         private void Awake()
         {
             if (_animator == null)
@@ -139,12 +148,8 @@ namespace ALS.Map
 
         private void Collect()
         {
-            IsAvailable = false;
             var callback = _onCollected;
-            _onCollected = null;
-            ClearPreview();
-            SetBeaconActive(false);
-            gameObject.SetActive(false);
+            Withdraw();
             callback?.Invoke(WeaponId);
         }
 

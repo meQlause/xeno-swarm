@@ -51,6 +51,16 @@ namespace ALS.Game
             loadout.Equip(new HeavyStack(weapon.WeaponId, weapon.MagazineSize, weapon.MaxReserve));
         }
 
+        public static Rarity RarityForWave(int wave)
+        {
+            if (wave >= TierThreeWave)
+            {
+                return Rarity.Legendary;
+            }
+
+            return wave >= TierTwoWave ? Rarity.Epic : Rarity.Rare;
+        }
+
         public bool TryBuildOffer(int level, out CardData card, out HeavyWeaponData weapon)
         {
             if (!ShouldOffer(level))
@@ -68,11 +78,16 @@ namespace ALS.Game
                 return false;
             }
 
+            card = BuildCard(weapon, RarityForWave(wave));
+            return true;
+        }
+
+        public CardData BuildCard(HeavyWeaponData weapon, Rarity rarity)
+        {
             var title = "EQUIP " + weapon.Title.ToUpperInvariant();
             var category = WeaponCategoryLabel.Format(weapon.Category);
             var description = category + " | " + weapon.MagazineSize + "/" + weapon.MaxReserve + " AMMO";
-            card = new CardData(title, description, _icon, RarityForWave(wave));
-            return true;
+            return new CardData(title, description, _icon, rarity);
         }
 
         public void ApplyOffer(HeavyWeaponData weapon)
@@ -82,16 +97,6 @@ namespace ALS.Game
             {
                 WeaponEquipped?.Invoke(weapon);
             }
-        }
-
-        private static Rarity RarityForWave(int wave)
-        {
-            if (wave >= TierThreeWave)
-            {
-                return Rarity.Legendary;
-            }
-
-            return wave >= TierTwoWave ? Rarity.Epic : Rarity.Rare;
         }
     }
 }

@@ -22,6 +22,7 @@ Every number below is a starting value, stored in a ScriptableObject under `Asse
 | D5h | Death | A dead player spectates the teammate and respawns at full HP when the next wave starts; game over only when both players are dead |
 | D5i | Upgrades | Level-up cards apply to the whole team; clients show the team XP bar, no XP orbs. A picker idle past the pick timeout gets a random card |
 | D5j | Session reset | After a co-op game over the server starts a fresh run by itself (wave 1, full HP, XP and upgrades reset) once the game-over screen has shown; no process restart needed |
+| D5k | Heavy weapons, weapon cards, supply pod | Server-authoritative. Each player owns one heavy slot; the server keeps its ammo, reload and fire gate and simulates every fire style from a fire request with slot 1 (same als.fire message as the pistol; teammates see the muzzle flash only). The weapon card is the last card of every third team level and equips only the picker. The supply drop (every second wave cleared) lands near the team centroid; the first living player to reach it wins, the pod vanishes for everyone and equips that player (same weapon refills). Every wave clear refills each player's heavy; no ammo drops in co-op |
 
 ## 1. Player (`ALS.Player`) — data `PlayerData`
 - Left stick moves: speed 6 m/s, acceleration 40 m/s², stop 50 m/s², dead zone 0.15. `CharacterController`, stays inside the arena radius.

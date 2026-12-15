@@ -99,13 +99,14 @@ namespace ALS.Game
             _bootstrap.Targets.Remove(_scenePlayer.transform);
             _scenePlayer.gameObject.SetActive(false);
             enemies.BindServer(_session.Manager);
-            _server = new NetServerWiring(_bootstrap.Progress, _combat);
+            var arsenal = _bootstrap.GetComponent<WaveArsenal>();
+            _server = new NetServerWiring(_bootstrap.Progress, _combat, arsenal, _burrows.Director);
             _server.Bind(_session.Manager);
             _life = new NetLifeServer(_bootstrap.Targets, _burrows.Director, _data.RespawnGraceSeconds);
             _life.Bind();
             _life.Wiped += OnWiped;
-            var world = (_burrows, _bosses, _orbs, _bootstrap.Progress);
-            _reset = new NetRunReset(_bootstrap.Flow, world, (_server, _life, _relay), _data.SessionResetDelaySeconds);
+            var pieces = (_burrows, _bosses, _orbs, _bootstrap.Progress);
+            _reset = new NetRunReset(_bootstrap.Flow, pieces, (_server, _life, _relay), _data.SessionResetDelaySeconds);
         }
 
         private void BindClient(NetEnemyWiring enemies)
@@ -113,7 +114,8 @@ namespace ALS.Game
             enemies.BindClient(_session.Manager, new HudPresenter(_hud, _data));
             _orbs.enabled = false;
             _sceneRegen.enabled = false;
-            _client = new NetClientWiring(_combat, _bootstrap.Progress, _hud, _data);
+            var arsenal = _bootstrap.GetComponent<WaveArsenal>();
+            _client = new NetClientWiring(_combat, _bootstrap.Progress, (_hud, _data), arsenal);
             _client.Bind(_session.Manager, _scenePlayer, _sceneHealth);
             var parent = _hud.TeamNote.transform.parent;
             var note = TeamNoteView.Create(parent);

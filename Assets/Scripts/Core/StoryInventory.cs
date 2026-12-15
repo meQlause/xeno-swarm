@@ -140,5 +140,12 @@ namespace ALS.Core
                 Weapons.Add(weaponId);
             }
         }
+
+        public void ClearHeavy()
+        {
+            _heavyId = string.Empty;
+            _heavyMagazine = 0;
+            _heavyReserve = 0;
+        }
     }
 }

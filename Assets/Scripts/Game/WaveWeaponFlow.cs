@@ -32,6 +32,7 @@ namespace ALS.Game
         private BurrowSpawner _burrows;
         private FlowFieldService _navigation;
         private CameraShaker _shaker;
+        private bool _isCoop;
 
         public WaveWeaponFlow(WaveArsenal arsenal, SessionServices services, PlayerController player, HudRoot hud)
         {
@@ -47,6 +48,19 @@ namespace ALS.Game
         }
 
         public WaveWeaponChoice Choice => _choice;
+
+        public WeaponLoadout Loadout => _loadout;
+
+        public SupplyDropPod Pod => _pod;
+
+        public bool IsWalkable(Vector3 point) => _navigation == null || _navigation.IsWalkableAt(point);
+
+        public void EnterCoop()
+        {
+            _isCoop = true;
+            _director.WaveCleared -= OnWaveCleared;
+            _burrows.CrawlerDied -= OnCrawlerDied;
+        }
 
         public void BindCombat(WeaponMount weapon, PlayerVisuals visuals, CameraShaker shaker, SfxPlayer sfx)
         {
@@ -94,7 +108,7 @@ namespace ALS.Game
         public void Tick()
         {
             _heavyHud?.Tick();
-            if (_pod != null && _pod.gameObject.activeSelf)
+            if (_pod != null && !_isCoop && _pod.gameObject.activeSelf)
             {
                 _pod.Tick(_player.transform.position);
             }

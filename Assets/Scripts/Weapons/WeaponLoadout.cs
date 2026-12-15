@@ -73,6 +73,14 @@ namespace ALS.Weapons
             }
         }
 
+        public void Clear()
+        {
+            _inventory.ClearHeavy();
+            ActiveSlot = LoadoutSlot.Pistol;
+            ActiveChanged?.Invoke();
+            AmmoChanged?.Invoke();
+        }
+
         public bool Toggle()
         {
             var target = IsHeavyActive ? LoadoutSlot.Pistol : LoadoutSlot.Heavy;

@@ -57,6 +57,8 @@ namespace ALS.Game
 
         private WaveWeaponFlow _flow;
 
+        public WaveWeaponFlow Flow => _flow;
+
         public WeaponCatalog Catalog => _catalog;
 
         public HeavyFeel HeavyFeel => _heavyFeel;

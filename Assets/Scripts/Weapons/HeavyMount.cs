@@ -33,13 +33,11 @@ namespace ALS.Weapons
 
         private HeavyRig _rig;
         private WeaponLoadout _loadout;
-        private HeavyArsenal _arsenal;
+        private HeavyFireSet _fires;
         private HeavyWeaponData _data;
         private IHeavyFire _fire;
         private FireTimer _timer;
         private EffectPool _muzzleEffects;
-        private EffectPool _hitEffects;
-        private EffectPool _blastEffects;
         private float _reloadLeft;
         private bool _wasCharging;
         private bool _wasSpinning;
@@ -51,6 +49,14 @@ namespace ALS.Weapons
         public event Action<bool, bool> StateChanged;
 
         public event Action<Vector3, float, DamageKind> Blasted;
+
+        public HeavyKit Kit =>
+            new HeavyKit(
+                new HeavyPrefabs(_boltPrefab, _grenadePrefab),
+                _hitEffectPrefab,
+                _blastEffectPrefab,
+                _effectPoolSize
+            );
 
         public bool IsReloadingNow => _reloadLeft > 0f;
 
@@ -75,11 +81,8 @@ namespace ALS.Weapons
             _loadout = loadout;
             _timer = new FireTimer(1f);
             _muzzleEffects = new EffectPool(_muzzleEffectPrefab, _effectPoolSize, rig.Spawner);
-            _hitEffects = new EffectPool(_hitEffectPrefab, _effectPoolSize, rig.Spawner);
-            _blastEffects = new EffectPool(_blastEffectPrefab, _effectPoolSize, rig.Spawner);
             var services = rig.Services.WithBlast((pos, radius, kind) => Blasted?.Invoke(pos, radius, kind));
-            var context = new FireContext(services, rig.Spawner, _hitEffects, _blastEffects);
-            _arsenal = new HeavyArsenal(_catalog, context, new HeavyPrefabs(_boltPrefab, _grenadePrefab));
+            _fires = new HeavyFireSet(_catalog, Kit, services, rig.Spawner);
             loadout.ActiveChanged += SelectWeapon;
             SelectWeapon();
         }
@@ -87,9 +90,7 @@ namespace ALS.Weapons
         private void Update()
         {
             _muzzleEffects.Recycle();
-            _hitEffects.Recycle();
-            _blastEffects.Recycle();
-            _arsenal.Tick(Time.deltaTime);
+            _fires.Tick(Time.deltaTime);
             if (!_loadout.IsHeavyActive || _fire == null || IsReloading(Time.deltaTime))
             {
                 _charge.Tick(Time.deltaTime, false, 1f);
@@ -110,7 +111,7 @@ namespace ALS.Weapons
             _spinUp.Reset();
             NotifyState(false, false);
             _data = _catalog.Find(_loadout.HeavyId);
-            _fire = _data == null ? null : _arsenal.For(_data.WeaponId);
+            _fire = _data == null ? null : _fires.For(_data.WeaponId);
         }
 
         private bool IsReloading(float deltaTime)

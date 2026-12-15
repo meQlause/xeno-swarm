@@ -17,6 +17,7 @@ namespace ALS.Game
         private readonly PickTimer _timer;
         private readonly WaveProgress _progress;
         private readonly NetTeamRelay _relay;
+        private readonly TeamWeaponCards _cards;
         private readonly IRandomSource _random;
         private readonly CardRoller _roller;
         private readonly UpgradeDefinition[] _definitions;
@@ -24,12 +25,14 @@ namespace ALS.Game
         private readonly int[] _indices;
         private readonly UpgradeEffects _effects;
         private ulong _pickerId;
+        private WeaponOffer _weapon;
         private int _offered;
 
-        public NetTeamServer(WaveProgress progress, NetTeamRelay relay, IRandomSource random)
+        public NetTeamServer(WaveProgress progress, NetTeamRelay relay, IRandomSource random, TeamWeaponCards cards)
         {
             _progress = progress;
             _relay = relay;
+            _cards = cards;
             _random = random;
             _roller = new CardRoller(random, progress.Data.ToWeights());
             _definitions = progress.Data.ToDefinitions();
@@ -40,11 +43,13 @@ namespace ALS.Game
             _effects = new UpgradeEffects(progress.Stats, _log.Healths);
         }
 
+        public event Action<ulong, int> WeaponChosen;
+
         public void Bind()
         {
             _progress.LevelUp.Detach();
             _progress.Tracker.ExperienceChanged += _relay.PublishXp;
-            _progress.Tracker.LeveledUp += _ => OnLevelUp();
+            _progress.Tracker.LeveledUp += OnLevelUp;
             _relay.PickReceived += OnPick;
             _relay.ClientConnected += SendHistoryTo;
         }
@@ -69,6 +74,7 @@ namespace ALS.Game
             _queue.Reset();
             _stacks.Clear();
             _log.Clear();
+            _cards.Reset();
             _offered = 0;
         }
 
@@ -85,6 +91,7 @@ namespace ALS.Game
             _log.Withdraw(avatar.Health.Health);
             if (_queue.Release(avatar.OwnerClientId))
             {
+                _cards.Requeue();
                 _timer.Stop();
                 TryOpen();
             }
@@ -100,8 +107,9 @@ namespace ALS.Game
 
         private int RandomCard() => Math.Min((int)(_random.NextValue() * _offered), _offered - 1);
 
-        private void OnLevelUp()
+        private void OnLevelUp(int level)
         {
+            _cards.Enqueue(level);
             _queue.AddLevel();
             TryOpen();
         }
@@ -111,15 +119,18 @@ namespace ALS.Game
             while (_queue.TryOpen(_clients, out var pickerId))
             {
                 _pickerId = pickerId;
-                _offered = _roller.Roll(_definitions, _stacks, _rolled);
-                for (var index = 0; index < _offered; index++)
+                _weapon = _cards.Open();
+                var upgradeCount = _roller.Roll(_definitions, _stacks, _rolled);
+                upgradeCount = Math.Min(upgradeCount, _progress.Data.CardsPerLevel - (_weapon.IsOffered ? 1 : 0));
+                for (var index = 0; index < upgradeCount; index++)
                 {
                     _indices[index] = UpgradeLookup.IndexOf(_definitions, _rolled[index].UpgradeId);
                 }
 
+                _offered = upgradeCount + (_weapon.IsOffered ? 1 : 0);
                 if (_offered > 0)
                 {
-                    _relay.PublishOffer(pickerId, _indices, _offered);
+                    _relay.PublishOffer(pickerId, _indices, upgradeCount, _weapon);
                     _timer.Start();
                     return;
                 }
@@ -136,10 +147,19 @@ namespace ALS.Game
             }
 
             _timer.Stop();
-            _stacks.Take(_rolled[cardIndex]);
-            _log.Record(_indices[cardIndex]);
-            _effects.Apply(_progress.Data.Upgrades[_indices[cardIndex]]);
-            _relay.PublishUpgrade(_indices[cardIndex]);
+            if (_weapon.IsOffered && cardIndex == _offered - 1)
+            {
+                WeaponChosen?.Invoke(senderId, _weapon.CatalogIndex);
+                _relay.PublishUpgrade(NetTeamRelay.NoUpgrade);
+            }
+            else
+            {
+                _stacks.Take(_rolled[cardIndex]);
+                _log.Record(_indices[cardIndex]);
+                _effects.Apply(_progress.Data.Upgrades[_indices[cardIndex]]);
+                _relay.PublishUpgrade(_indices[cardIndex]);
+            }
+
             TryOpen();
         }
     }

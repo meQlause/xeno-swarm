@@ -1,4 +1,6 @@
+using System;
 using ALS.Combat;
+using ALS.Core;
 using ALS.Net;
 using ALS.Progression;
 using ALS.UI;
@@ -13,6 +15,7 @@ namespace ALS.Game
         private readonly GameData _data;
         private readonly WaveProgress _progress;
         private readonly TeamUpgradeLog _log;
+        private Func<WeaponOffer, CardData> _weaponCard;
         private UpgradeEffects _effects;
         private NetworkManager _manager;
 
@@ -36,6 +39,8 @@ namespace ALS.Game
             _relay.UpgradeApplied += OnUpgrade;
         }
 
+        public void BindWeaponCards(Func<WeaponOffer, CardData> weaponCard) => _weaponCard = weaponCard;
+
         public void Reset()
         {
             _log.Clear();
@@ -56,7 +61,7 @@ namespace ALS.Game
 
         public void ReplaySceneHealth(Health sceneHealth) => _log.Replay(sceneHealth);
 
-        private void OnOffer(ulong pickerId, int[] upgradeIndices, int count)
+        private void OnOffer(ulong pickerId, int[] upgradeIndices, int count, WeaponOffer weapon)
         {
             if (pickerId != _manager.LocalClientId)
             {
@@ -64,11 +69,16 @@ namespace ALS.Game
                 return;
             }
 
-            var cards = new CardData[count];
+            var cards = new CardData[count + (weapon.IsOffered ? 1 : 0)];
             for (var index = 0; index < count; index++)
             {
                 var offer = _progress.Data.Upgrades[upgradeIndices[index]];
                 cards[index] = new CardData(offer.Title, offer.Description, offer.Icon, offer.Rarity);
+            }
+
+            if (weapon.IsOffered)
+            {
+                cards[count] = _weaponCard(weapon);
             }
 
             _hud.LevelUp.ShowCompact(cards, _relay.SendPick);
@@ -78,6 +88,11 @@ namespace ALS.Game
         {
             _hud.TeamNote.Hide();
             _hud.LevelUp.Dismiss();
+            if (upgradeIndex == NetTeamRelay.NoUpgrade)
+            {
+                return;
+            }
+
             _log.Record(upgradeIndex);
             _effects.Apply(_progress.Data.Upgrades[upgradeIndex]);
         }
