@@ -8,7 +8,7 @@ namespace ALS.UI
     public class MainMenuView : MonoBehaviour
     {
         private const float PanelWidth = 680f;
-        private const float PanelHeight = 620f;
+        private const float PanelHeight = 760f;
         private const float ButtonWidth = 560f;
         private const float ModeButtonHeight = 108f;
 
@@ -18,6 +18,7 @@ namespace ALS.UI
         private static readonly Color _accentColor = new Color(0.24f, 0.96f, 1f, 0.95f);
         private static readonly Color _storyButtonColor = new Color(0.11f, 0.28f, 0.34f, 1f);
         private static readonly Color _waveButtonColor = new Color(0.28f, 0.18f, 0.11f, 1f);
+        private static readonly Color _coopButtonColor = new Color(0.11f, 0.3f, 0.2f, 1f);
         private static readonly Color _quitButtonColor = new Color(0.16f, 0.19f, 0.23f, 1f);
         private static readonly Color _mutedColor = new Color(0.68f, 0.8f, 0.85f, 1f);
         private static readonly Color _bestWaveColor = new Color(1f, 0.7f, 0.1f, 1f);
@@ -26,6 +27,7 @@ namespace ALS.UI
 
         public event Action SinglePlayerPressed;
         public event Action WavePressed;
+        public event Action CoopPressed;
         public event Action QuitPressed;
 
         public static MainMenuView Create(Transform parent)
@@ -122,6 +124,14 @@ namespace ALS.UI
             );
             PositionModeButton(wave, -306f);
             wave.onClick.AddListener(() => WavePressed?.Invoke());
+            var coop = AddModeButton(
+                parent,
+                "CO-OP",
+                "ONLINE WAVE SURVIVAL  |  2 PLAYERS  |  JOIN BY IP",
+                _coopButtonColor
+            );
+            PositionModeButton(coop, -436f);
+            coop.onClick.AddListener(() => CoopPressed?.Invoke());
             BuildFooter(parent);
         }
 
@@ -135,14 +145,14 @@ namespace ALS.UI
                 _bestWave.rectTransform,
                 new Vector2(0.5f, 1f),
                 new Vector2(560f, 34f),
-                new Vector2(0f, -442f)
+                new Vector2(0f, -572f)
             );
             var quit = RuntimeUi.Button("Quit", parent, _quitButtonColor, "QUIT");
             RuntimeUi.Place(
                 quit.GetComponent<RectTransform>(),
                 new Vector2(0.5f, 1f),
                 new Vector2(260f, 56f),
-                new Vector2(0f, -504f)
+                new Vector2(0f, -634f)
             );
             quit.onClick.AddListener(() => QuitPressed?.Invoke());
         }

@@ -45,6 +45,7 @@ namespace ALS.Net
         public void PublishWave(int wave)
         {
             _wave = wave;
+            Debug.Log("[Net] wave " + wave + " started");
             Broadcast(WaveMessage, wave);
         }
 

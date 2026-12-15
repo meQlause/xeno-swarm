@@ -21,6 +21,7 @@ namespace ALS.Net
         private GhostFrame[] _frames;
         private FastBufferWriter _writer;
         private float _timer;
+        private bool _hasLoggedFirst;
 
         public void BindServer(NetworkManager manager, Func<GhostFrame[], int> source)
         {
@@ -121,6 +122,12 @@ namespace ALS.Net
                     _codec.DecodeCoordinate(coordinateZ)
                 );
                 _frames[index] = new GhostFrame(id, GhostCodec.Unpack(flags), position, GhostCodec.DecodeYaw(yaw));
+            }
+
+            if (!_hasLoggedFirst)
+            {
+                _hasLoggedFirst = true;
+                Debug.Log("[Net] first ghost snapshot received, entries=" + entries);
             }
 
             _sink(_frames, entries);

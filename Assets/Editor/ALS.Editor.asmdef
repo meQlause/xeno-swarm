@@ -16,6 +16,7 @@
         "ALS.Streaming",
         "ALS.Atmosphere",
         "ALS.Critters",
+        "ALS.Net",
         "Unity.TextMeshPro",
         "Unity.InputSystem",
         "UnityEngine.UI",

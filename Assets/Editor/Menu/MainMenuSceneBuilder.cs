@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using ALS.Game;
+using ALS.Net;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -13,6 +14,7 @@ namespace ALS.Editor
     {
         private const string ScenePath = "Assets/Scenes/MainMenu.unity";
         private const string GameDataPath = "Assets/Data/Game/GameData.asset";
+        private const string NetLaunchPath = "Assets/Data/Net/NetLaunch.asset";
 
         private static readonly Color _backgroundColor = new Color(0.03f, 0.05f, 0.08f, 1f);
 
@@ -62,6 +64,8 @@ namespace ALS.Editor
             {
                 UiFactory.Wire(controller, "_data", data);
             }
+
+            UiFactory.Wire(controller, "_netDefaults", AssetDatabase.LoadAssetAtPath<NetLaunchData>(NetLaunchPath));
         }
 
         private static void RegisterSceneAtStart()

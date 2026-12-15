@@ -27,10 +27,16 @@ namespace ALS.Net
 
         public NetworkManager Manager => _manager;
 
+        public NetLaunchData Launch => _defaultLaunch;
+
         private void Start()
         {
-            var launch = NetLaunchParser.Parse(Environment.GetCommandLineArgs(), _defaultLaunch.ToLaunch());
+            var launch = NetLaunchParser.Parse(
+                Environment.GetCommandLineArgs(),
+                NetLaunchPrefs.ConsumeQueued(_defaultLaunch.ToLaunch())
+            );
             Mode = launch.Mode;
+            Debug.Log("[Net] mode " + Mode + " " + launch.Address + ":" + launch.Port);
             _manager.gameObject.SetActive(Mode != NetMode.Offline);
             if (Mode == NetMode.Server)
             {

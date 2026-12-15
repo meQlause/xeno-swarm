@@ -314,6 +314,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ALS.Game::ALS.Game.MainMenuController
   _data: {fileID: 11400000, guid: 6c1e19ca5a9a7b2449b62b9fa3754ad8, type: 2}
+  _netDefaults: {fileID: 11400000, guid: 789e62c9784d6a24f9d3c5f9d68ec504, type: 2}
 --- !u!114 &1592933471
 MonoBehaviour:
   m_ObjectHideFlags: 0

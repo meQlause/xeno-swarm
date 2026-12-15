@@ -13,6 +13,16 @@ namespace ALS.Net
         [SerializeField]
         private ushort _port = 7777;
 
+        [SerializeField]
+        private float _connectTimeoutSeconds = 10f;
+
+        [SerializeField]
+        private float _connectedHoldSeconds = 0.8f;
+
+        public float ConnectTimeoutSeconds => _connectTimeoutSeconds;
+
+        public float ConnectedHoldSeconds => _connectedHoldSeconds;
+
         public NetLaunch ToLaunch() => new NetLaunch(_mode, _address, _port);
     }
 }

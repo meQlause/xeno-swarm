@@ -22,6 +22,7 @@ namespace ALS.Game
         private NetRunReset _reset;
         private NetLifeClient _lifeClient;
         private NetTeammateHud _teammates;
+        private NetConnectScreen _connect;
 
         [SerializeField]
         private GameBootstrap _bootstrap;
@@ -97,6 +98,7 @@ namespace ALS.Game
         {
             _server?.Tick(Time.deltaTime);
             _reset?.Tick(Time.deltaTime);
+            _connect?.Tick(Time.unscaledDeltaTime);
         }
 
         private void BindServer(NetEnemyWiring enemies)
@@ -128,6 +130,7 @@ namespace ALS.Game
             _client.Bind(_session.Manager, _scenePlayer, _sceneHealth, _ghosts);
             var parent = _hud.TeamNote.transform.parent;
             var note = TeamNoteView.Create(parent);
+            _connect = new NetConnectScreen(_session.Manager, parent, _session.Launch);
             var spectate = new NetSpectate(_camera);
             _lifeClient = new NetLifeClient(_bootstrap.Targets, _scenePlayer, spectate, (note, _data.SpectateNote));
             _teammates = new NetTeammateHud(
@@ -156,6 +159,7 @@ namespace ALS.Game
 
         private void OnAvatarAdded(NetPlayerAvatar avatar)
         {
+            Debug.Log("[Net] avatar added, owner client " + avatar.OwnerClientId + ", local=" + avatar.IsOwner);
             _server?.Add(avatar);
             _client?.Add(avatar);
             _life?.Add(avatar);

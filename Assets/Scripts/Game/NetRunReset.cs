@@ -46,6 +46,7 @@ namespace ALS.Game
 
         private void Run()
         {
+            UnityEngine.Debug.Log("[Net] run reset after game over");
             _relay.PublishRestart();
             _flow.Restart();
             _bosses.Dismiss();
