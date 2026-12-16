@@ -34,7 +34,7 @@ namespace ALS.Game
 
         public void Remove(NetPlayerAvatar avatar)
         {
-            if (avatar != _teammate)
+            if (avatar != _teammate || _view == null)
             {
                 return;
             }

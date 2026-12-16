@@ -72,6 +72,12 @@ namespace ALS.Game
             EndRun();
         }
 
+        public void EnterCoop()
+        {
+            _hud.GameOver.HideRetry();
+            _hud.PauseMenu.HideRestart();
+        }
+
         public void Restart()
         {
             if (_states.Restart())

@@ -41,6 +41,8 @@ namespace ALS.UI
             _popup.Hide();
         }
 
+        public void HideRetry() => _retry.gameObject.SetActive(false);
+
         private void Awake()
         {
             _retry.onClick.AddListener(OnRetry);

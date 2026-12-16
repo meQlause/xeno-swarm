@@ -50,5 +50,16 @@ namespace ALS.Net
                 _manager.StartClient();
             }
         }
+
+        private void OnDestroy()
+        {
+            if (_manager == null)
+            {
+                return;
+            }
+
+            _manager.Shutdown();
+            Destroy(_manager.gameObject);
+        }
     }
 }

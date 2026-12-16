@@ -121,6 +121,7 @@ namespace ALS.Game
         private void BindClient(NetEnemyWiring enemies)
         {
             enemies.BindClient(_session.Manager, new HudPresenter(_hud, _data));
+            _bootstrap.Flow.EnterCoop();
             _props.SetAuthority(PropAuthority.Client);
             _relay.BarrelReceived += _props.Detonate;
             _orbs.enabled = false;

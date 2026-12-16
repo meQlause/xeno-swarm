@@ -36,6 +36,8 @@ namespace ALS.UI
             _popup.Hide();
         }
 
+        public void HideRestart() => _restart.gameObject.SetActive(false);
+
         private void Awake()
         {
             _resume.onClick.AddListener(OnResume);
