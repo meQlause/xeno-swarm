@@ -2,7 +2,9 @@
 *.cs text eol=lf diff=csharp
 *.unity text eol=lf merge=unityyamlmerge
 *.prefab text eol=lf merge=unityyamlmerge
-*.asset text eol=lf merge=unityyamlmerge
+*.asset text=auto eol=lf merge=unityyamlmerge
+*TerrainData.asset binary
+Assets/Data/Story/Ch*/Terrain.asset binary
 *.mat text eol=lf merge=unityyamlmerge
 *.meta text eol=lf
 *.fbx filter=lfs diff=lfs merge=lfs -text
