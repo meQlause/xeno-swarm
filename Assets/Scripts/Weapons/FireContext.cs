@@ -4,20 +4,17 @@ namespace ALS.Weapons
 {
     public readonly struct FireContext
     {
-        public FireContext(WeaponServices services, ISpawner spawner, EffectPool hitEffects, EffectPool blastEffects)
+        public FireContext(WeaponServices services, ISpawner spawner, ShotEffects effects)
         {
             Services = services;
             Spawner = spawner;
-            HitEffects = hitEffects;
-            BlastEffects = blastEffects;
+            Effects = effects;
         }
 
         public WeaponServices Services { get; }
 
         public ISpawner Spawner { get; }
 
-        public EffectPool HitEffects { get; }
-
-        public EffectPool BlastEffects { get; }
+        public ShotEffects Effects { get; }
     }
 }

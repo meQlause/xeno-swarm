@@ -5,14 +5,6 @@ namespace ALS.Editor
 {
     public static class HeavySounds
     {
-        private static readonly string[] _blaster =
-        {
-            "blaster_shot_01",
-            "blaster_shot_02",
-            "blaster_shot_03",
-            "blaster_shot_04",
-        };
-
         public static readonly HeavySound[] All =
         {
             new HeavySound
@@ -20,9 +12,9 @@ namespace ALS.Editor
                 WeaponId = "rifle",
                 Sound = SoundId.RifleShot,
                 ReloadSound = SoundId.ReloadMag,
-                Clips = _blaster,
+                Clips = new[] { "rifle_shot_01", "rifle_shot_02" },
                 Volume = 0.7f,
-                Pitch = 0.78f,
+                Pitch = 1f,
                 Cooldown = 0.04f,
                 Voices = 6,
                 Shake = 0.05f,
@@ -50,9 +42,9 @@ namespace ALS.Editor
                 WeaponId = "launcher",
                 Sound = SoundId.LauncherShot,
                 ReloadSound = SoundId.ReloadHeavy,
-                Clips = new[] { "shotgun_blast" },
-                Volume = 0.8f,
-                Pitch = 0.55f,
+                Clips = new[] { "launcher_shot_01" },
+                Volume = 0.85f,
+                Pitch = 1f,
                 Cooldown = 0.15f,
                 Voices = 2,
                 Shake = 0.3f,
@@ -64,9 +56,9 @@ namespace ALS.Editor
                 WeaponId = "railgun",
                 Sound = SoundId.RailgunShot,
                 ReloadSound = SoundId.ReloadTech,
-                Clips = new[] { "blaster_shot_03" },
+                Clips = new[] { "railgun_shot_01" },
                 Volume = 1f,
-                Pitch = 0.4f,
+                Pitch = 1f,
                 Cooldown = 0.2f,
                 Voices = 2,
                 Shake = 0.4f,
@@ -78,11 +70,11 @@ namespace ALS.Editor
                 WeaponId = "flamer",
                 Sound = SoundId.FlamerShot,
                 ReloadSound = SoundId.ReloadCanister,
-                Clips = new[] { "weapon_overheat" },
-                Volume = 0.5f,
-                Pitch = 1.4f,
+                Clips = new[] { "flamer_shot_01", "flamer_shot_02" },
+                Volume = 0.6f,
+                Pitch = 1f,
                 Cooldown = 0.12f,
-                Voices = 3,
+                Voices = 4,
                 Shake = 0.03f,
                 RecoilKick = 0.04f,
                 MuzzleColor = new Color(1f, 0.45f, 0.05f, 1f),

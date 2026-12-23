@@ -167,8 +167,9 @@ namespace ALS.Weapons
         private PlasmaBolt CreateBolt(ISpawner spawner)
         {
             var bolt = spawner.Spawn(_boltPrefab);
-            bolt.Initialize(_data, _services, _hitEffects, spent => _bolts.Release(spent));
-            bolt.ApplyStyle(WeaponIds.Pistol);
+            var effects = new ShotEffects(_hitEffects, _hitEffects, null, null);
+            bolt.Initialize(_data, _services, effects, spent => _bolts.Release(spent));
+            bolt.ApplyStyle(WeaponIds.Pistol, null);
             return bolt;
         }
 

@@ -1,4 +1,5 @@
 using System;
+using ALS.Core;
 using UnityEngine;
 
 namespace ALS.Weapons
@@ -21,7 +22,12 @@ namespace ALS.Weapons
         private float _remaining;
         private float _angle;
 
-        public void Initialize(HeavyWeaponData data, BoltPool bolts, Action<CompanionDroneUnit> release)
+        public void Initialize(
+            HeavyWeaponData data,
+            BoltPool bolts,
+            ISpawner spawner,
+            Action<CompanionDroneUnit> release
+        )
         {
             _data = data;
             _bolts = bolts;
@@ -30,7 +36,7 @@ namespace ALS.Weapons
             _hits = new Collider[capacity];
             _positions = new Vector3[capacity];
             _timer = new FireTimer(Mathf.Max(0.5f, data.Bolt.FireRate));
-            if (_visual == null)
+            if (_visual == null && !ShotBody.TryAttach(data.Look, spawner, transform, out _visual))
             {
                 _visual = WeaponFallbackVisual.Create(transform, PrimitiveType.Sphere, _visualScale, _visualColor);
             }

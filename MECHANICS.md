@@ -22,7 +22,7 @@ Every number below is a starting value, stored in a ScriptableObject under `Asse
 | D5h | Death | A dead player spectates the teammate and respawns at full HP when the next wave starts; game over only when both players are dead |
 | D5i | Upgrades | Level-up cards apply to the whole team; clients show the team XP bar, no XP orbs. A picker idle past the pick timeout gets a random card |
 | D5j | Session reset | After a co-op game over the server starts a fresh run by itself (wave 1, full HP, XP and upgrades reset) once the game-over screen has shown; no process restart needed |
-| D5k | Heavy weapons, weapon cards, supply pod | Server-authoritative. Each player owns one heavy slot; the server keeps its ammo, reload and fire gate and simulates every fire style from a fire request with slot 1 (same als.fire message as the pistol; teammates see the muzzle flash only). The weapon card is the last card of every third team level and equips only the picker. The supply drop (every second wave cleared) lands near the team centroid; the first living player to reach it wins, the pod vanishes for everyone and equips that player (same weapon refills). Every wave clear refills each player's heavy; no ammo drops in co-op |
+| D5k | Heavy weapons, weapon cards, supply pod | Server-authoritative. Each player owns one heavy slot; the server keeps its ammo, reload and fire gate and simulates every fire style from a fire request with slot 1 (same als.fire message as the pistol; the als.shot relay adds the weapon index, so teammates see and hear the shot of that weapon through `TeammateShotFx`, visual only). The weapon card is the last card of every third team level and equips only the picker. The supply drop (every second wave cleared) lands near the team centroid; the first living player to reach it wins, the pod vanishes for everyone and equips that player (same weapon refills). Every wave clear refills each player's heavy; no ammo drops in co-op |
 | D5l | Melee and dodge | Server-authoritative, requested over the same als.fire message (slot 2 = melee, slot 3 = dodge). Melee auto-swings on the client when the pistol is empty or reloading and a ghost is in the arc; the server validates the cooldown (FireGate with rate tolerance), strikes from the avatar position with the single-player damage, and relays the swing so teammates see the slash arc. Dodge movement stays client-side; the server validates the roll cooldown and charges with the team stats (Flicker Roll) and gives the avatar invulnerability for the roll, so enemy hits on the avatar are evaded. Requests from dead players are dropped; a session reset clears the dodge state. Melee and dodge requests travel reliably (slots 2 and 3 use reliable delivery on the same message) so a dropped packet cannot lose a hit or the roll invulnerability; pistol and heavy stay unreliable |
 | D5m | Props | Wave-mode props are server-authoritative: only the server's blasts hurt enemies and breakables, and co-op barrel blasts never hurt players (like D5e). On clients barrels, barricades and crystals are cosmetic (effects and sound only, no damage, no orbs); when a server barrel explodes the server tells the clients (als.barrel) and the client barrel detonates too. Crystal orbs drop on the server only and feed team XP. Workbench, heal fields, ammo and item pickups exist only in story mode, which stays single-player (D5g), so co-op has none. Late joiners do not receive barrels destroyed before they connected |
 | D5n | Launching co-op | Dedicated server: `XenoSwarm -batchmode -nographics -server [port] -logFile server.log` (default port from `Assets/Data/Net/NetLaunch.asset`, 7777; open UDP on the VPS). Command-line client: `XenoSwarm -client <ip> [port]`. Players: main menu CO-OP, enter the server IPv4 and an optional port (the last values are remembered), CONNECT loads wave mode and joins; a status screen shows connecting, connected, failed (after `Connect Timeout Seconds` in NetLaunch.asset, default 10) or disconnected, with BACK to the menu. Either launch argument skips the menu and loads the wave scene directly. Plain menu play stays offline |
@@ -410,7 +410,7 @@ Authoring: menu `ALS/Story/Build Weapon Assets` creates the data (`HeavySpecs` i
 
 **Wiring (built).** `HeavyKit` (Game, made by `StoryKit.BindHeavy`) binds `HeavyMount`, `HeavyHud`, `HeavyPresentation` (held model through
 `HeavyModels` under the player's WeaponSocket, pistol parts hidden while a heavy is active; shot sound and camera shake per weapon from
-`HeavyFeel` SO, sounds `RifleShot`..`FlamerShot` built from existing blaster/shotgun/overheat clips pitched down or up), `HeavyPickups`
+`HeavyFeel` SO, sounds `RifleShot`..`FlamerShot`, each with its own clip from `Tools/make_weapon_sfx.py`, the shotgun keeps `shotgun_blast`), `HeavyPickups`
 and `AmmoPickups`, both bound to every scene as it streams in (`SceneManager.sceneLoaded`), so pickups inside area scenes work.
 Ch1: `Pickup_rifle` (id `rifle_cache_A3`) sits inside the A3 locked cache (appears when the lock is shot; the lock must be shot from its
 open side, bolts fly 0.4 m above the feet and the crate body blocks them), the shotgun is `IsListedInShop`. Pickup visuals reuse the art
@@ -483,6 +483,19 @@ dust per biome, dripping water; `AmbientScatter` places 6-14 per area on a seede
 **Phase 5 - unique feel per weapon.** Each weapon (pistol + heavy) gets a `WeaponFeel` entry: muzzle flash prefab, tracer/trail,
 impact VFX, shell or cell eject, recoil kick (camera impulse + model back 0.05-0.15 m), fire/reload/overheat SoundIds. Moving-part clips
 (Fire, Reload, Idle, ChargeUp, SpinUp, Overheat) are driven by an Animator on the Weapons_v2 models when they land; current visuals stay.
+**Shot looks (built).** Every `HeavyWeaponData` links a `ShotLook` (`Assets/Data/Weapons/Looks/`): muzzle, impact, blast, stream,
+lightning, bolt trail and projectile body. An empty field falls back to the plasma effects on `HeavyMount`.
+| Weapon | Element | What you see |
+|--------|---------|--------------|
+| Pistol, Launcher | Plasma | round cyan plasma balls; the grenade bursts in a cyan ring |
+| Rifle, Minigun, Shotgun | Kinetic | short hot tracers, pronged flash, sparks and dust; the shotgun throws embers, its Incendiary mod lights flames on hit |
+| Flamer | Fire | flame stream that follows the muzzle, embers, soot, flames on the target |
+| Cryo Blaster | Frost | freezing mist, snowflakes and ice shards |
+| Arc Gun, Railgun | Shock | jagged violet lightning (`LightningArc`) from the muzzle and between chained targets; the railgun leaves an electric trail |
+| Black-Hole Grenade | Void | dark core with a violet swirl that grows while it pulls, then collapses |
+| Saw Launcher, Mine Layer, Companion Drone | own model | spinning blade with sparks, blinking mine, drone with green bolts |
+Textures, materials, prefabs and looks come from `python Tools/ShotVfx/build.py` (rerunning overwrites edits made in Unity).
+
 **Phase 6 - explosions and deaths.** Damage types Plasma, Fire, Cryo, Shock, Acid each with explosion VFX, shockwave ring, debris,
 scorch/frost decal (pooled, max 24, fade 20 s), shake scaled by radius. Deaths: burned (ash dissolve 1.2 s), frozen (shatter into shards),
 shocked (twitch 0.6 s), acid (melt to puddle), gib (heavy blast). Meshes from Weapons_v2.

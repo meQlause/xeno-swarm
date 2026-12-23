@@ -4,12 +4,17 @@ using UnityEngine;
 
 namespace ALS.Weapons
 {
-    public class ConeFire : IHeavyFire
+    public class ConeFire : IHeavyFire, IHeavyTicker
     {
+        private const float HoldShots = 1.8f;
+        private const int MaxImpacts = 4;
+
         private readonly HeavyWeaponData _data;
         private readonly FireContext _context;
         private readonly FlameBurn _burn;
         private readonly Collider[] _hits;
+        private readonly ShotStream _stream;
+        private int _impactsLeft;
 
         public ConeFire(HeavyWeaponData data, FireContext context, FlameBurn burn)
         {
@@ -17,10 +22,22 @@ namespace ALS.Weapons
             _context = context;
             _burn = burn;
             _hits = new Collider[data.Bolt.BlastCapacity];
+            var look = data.Look;
+            if (look != null && look.Stream != null)
+            {
+                _stream = new ShotStream(look.Stream, context.Spawner, HoldShots / data.FireRate);
+            }
+        }
+
+        public void Tick(float deltaTime)
+        {
+            _stream?.Tick(deltaTime);
         }
 
         public void Fire(Vector3 origin, Vector3 aim, Transform shooter)
         {
+            _stream?.Hold(origin, aim, shooter);
+            _impactsLeft = MaxImpacts;
             var cone = new Cone(origin, aim, _data.ConeRange, _data.ConeHalfAngle);
             var count = Physics.OverlapSphereNonAlloc(origin, _data.ConeRange, _hits, _data.Bolt.EnemyMask);
             for (var index = 0; index < count; index++)
@@ -51,7 +68,18 @@ namespace ALS.Weapons
             }
 
             ApplyStaggerAndPatch(target, point, aim, stats.HasSignature((int)_data.Signature.Mod));
-            _context.HitEffects.Play(point, Quaternion.LookRotation(aim));
+            PlayImpact(point, aim);
+        }
+
+        private void PlayImpact(Vector3 point, Vector3 aim)
+        {
+            if (_impactsLeft <= 0)
+            {
+                return;
+            }
+
+            _impactsLeft--;
+            _context.Effects.Hit.Play(point, Quaternion.LookRotation(aim));
         }
 
         private void ApplyStaggerAndPatch(Collider target, Vector3 point, Vector3 aim, bool hasSignature)

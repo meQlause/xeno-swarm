@@ -15,6 +15,8 @@ namespace ALS.Game
         private readonly WaveArsenal _arsenal;
         private readonly NetTeamClient _team;
         private readonly NetWeaponClient _weapons;
+        private readonly WaveProgress _progress;
+        private NetShotClient _shots;
 
         public NetClientWiring(
             NetCombatLinks combat,
@@ -25,6 +27,7 @@ namespace ALS.Game
         {
             _combat = combat;
             _arsenal = arsenal;
+            _progress = progress;
             _team = new NetTeamClient(combat.Team, ui.Hud, ui.Data, progress);
             _weapons = new NetWeaponClient(combat.Fire, arsenal, ui.Hud, ui.Data);
         }
@@ -33,7 +36,8 @@ namespace ALS.Game
         {
             _combat.Fire.BindClient(manager);
             _combat.Team.BindClient(manager);
-            new NetShotClient(_combat, player, _arsenal.HeavyMount).Bind();
+            _shots = new NetShotClient(_combat, player, _arsenal);
+            _shots.Bind(_progress.Stats);
             var own = (player.GetComponent<PlayerMelee>(), player.GetComponent<DodgeController>());
             new NetAbilityClient(_combat, own, ghosts).Bind();
             _team.Bind(manager, health.Health);
@@ -47,9 +51,17 @@ namespace ALS.Game
             _weapons.Reset();
         }
 
-        public void Add(NetPlayerAvatar avatar) => _team.Add(avatar);
+        public void Add(NetPlayerAvatar avatar)
+        {
+            _team.Add(avatar);
+            _shots.Add(avatar);
+        }
 
-        public void Remove(NetPlayerAvatar avatar) => _team.Remove(avatar);
+        public void Remove(NetPlayerAvatar avatar)
+        {
+            _team.Remove(avatar);
+            _shots.Remove(avatar);
+        }
 
         public void ReplaySceneHealth(Health sceneHealth) => _team.ReplaySceneHealth(sceneHealth);
 

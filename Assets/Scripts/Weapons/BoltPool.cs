@@ -5,12 +5,18 @@ namespace ALS.Weapons
 {
     public class BoltPool
     {
+        private readonly WeaponData _data;
+        private readonly FireContext _context;
+        private readonly BoltSkin _skin;
         private readonly ObjectPool<PlasmaBolt> _pool;
 
-        public BoltPool(PlasmaBolt prefab, WeaponData data, FireContext context, string weaponId = "pistol")
+        public BoltPool(PlasmaBolt prefab, WeaponData data, FireContext context, BoltSkin skin)
         {
+            _data = data;
+            _context = context;
+            _skin = skin;
             _pool = new ObjectPool<PlasmaBolt>(
-                () => Create(prefab, data, context, weaponId),
+                () => Create(prefab),
                 bolt => bolt.gameObject.SetActive(true),
                 bolt => bolt.gameObject.SetActive(false),
                 ALS.Core.PooledObjects.Destroy,
@@ -32,11 +38,11 @@ namespace ALS.Weapons
             bolt.Launch(origin, direction, shooter);
         }
 
-        private PlasmaBolt Create(PlasmaBolt prefab, WeaponData data, FireContext context, string weaponId)
+        private PlasmaBolt Create(PlasmaBolt prefab)
         {
-            var bolt = context.Spawner.Spawn(prefab);
-            bolt.Initialize(data, context.Services, context.HitEffects, spent => _pool.Release(spent));
-            bolt.ApplyStyle(weaponId);
+            var bolt = _context.Spawner.Spawn(prefab);
+            bolt.Initialize(_data, _context.Services, _context.Effects, spent => _pool.Release(spent));
+            bolt.ApplyStyle(_skin.WeaponId, _skin.Trail);
             return bolt;
         }
     }

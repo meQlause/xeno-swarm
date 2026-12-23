@@ -8,6 +8,7 @@ namespace ALS.Weapons
     {
         private const float SpinDegreesPerSecond = 360f;
         private const float LureRefreshSeconds = 0.25f;
+        private const float PullScale = 2.2f;
         private static readonly Vector3 _visualScale = new Vector3(0.75f, 0.75f, 0.75f);
         private static readonly Color _visualColor = new Color(0.45f, 0.15f, 0.85f, 1f);
 
@@ -19,6 +20,7 @@ namespace ALS.Weapons
         private Action<VortexField> _release;
         private Transform _shooter;
         private Transform _visual;
+        private Vector3 _restScale;
         private Vector3 _velocity;
         private float _age;
         private float _damageBonus;
@@ -33,10 +35,12 @@ namespace ALS.Weapons
             _caster = new BoltCaster(data.Bolt);
             _hits = new Collider[Math.Max(4, data.Bolt.BlastCapacity)];
             _release = release;
-            if (_visual == null)
+            if (_visual == null && !ShotBody.TryAttach(data.Look, context.Spawner, transform, out _visual))
             {
                 _visual = WeaponFallbackVisual.Create(transform, PrimitiveType.Sphere, _visualScale, _visualColor);
             }
+
+            _restScale = _visual.localScale;
         }
 
         public void Launch(Vector3 origin, Vector3 aim, Transform shooter)
@@ -48,6 +52,7 @@ namespace ALS.Weapons
             _damageBonus = _context.Services.Stats.DamageBonus;
             _velocity = LobRules.LaunchVelocity(aim, _data.LobRange, _data.LobSeconds, _data.LobGravity);
             transform.position = origin;
+            _visual.localScale = _restScale;
         }
 
         public bool Tick(float deltaTime)
@@ -101,6 +106,7 @@ namespace ALS.Weapons
             _isPulling = true;
             _age = 0f;
             transform.position = new Vector3(point.x, Mathf.Max(point.y, _floorHeight), point.z);
+            _visual.localScale = _restScale * PullScale;
         }
 
         private void PullEnemies(float deltaTime)
@@ -123,7 +129,7 @@ namespace ALS.Weapons
         private void Implode()
         {
             _blast.Detonate(transform.position, _damageBonus);
-            _context.BlastEffects.Play(transform.position, Quaternion.identity);
+            _context.Effects.Blast.Play(transform.position, Quaternion.identity);
             _release(this);
         }
     }

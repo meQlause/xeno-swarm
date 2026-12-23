@@ -9,16 +9,16 @@ namespace ALS.Weapons
     {
         private readonly WeaponData _data;
         private readonly WeaponServices _services;
-        private readonly EffectPool _hitEffects;
+        private readonly ShotEffects _effects;
         private readonly Collider[] _hits;
         private readonly Vector3[] _positions;
         private readonly bool[] _visited;
 
-        public ChainArcBurst(WeaponData data, WeaponServices services, EffectPool hitEffects)
+        public ChainArcBurst(WeaponData data, WeaponServices services, ShotEffects effects)
         {
             _data = data;
             _services = services;
-            _hitEffects = hitEffects;
+            _effects = effects;
             var capacity = Math.Max(4, data.BlastCapacity);
             _hits = new Collider[capacity];
             _positions = new Vector3[capacity];
@@ -37,6 +37,7 @@ namespace ALS.Weapons
             var positionsSpan = new ReadOnlySpan<Vector3>(_positions, 0, count);
             var visitedSpan = new Span<bool>(_visited, 0, count);
             var cursor = startPoint;
+            _effects.Arcs?.StartAt(startPoint);
             var hops = SignatureRules.ChainArcCountFor(true);
             for (var hop = 1; hop <= hops; hop++)
             {
@@ -80,7 +81,8 @@ namespace ALS.Weapons
                 status.ApplyElement(DamageKind.Shock, 1f);
             }
 
-            _hitEffects.Play(point, Quaternion.LookRotation(direction));
+            _effects.Arcs?.Leap(point);
+            _effects.Hit.Play(point, Quaternion.LookRotation(direction));
         }
 
         private readonly struct ChainStep

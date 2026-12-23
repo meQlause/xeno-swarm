@@ -1,0 +1,3 @@
+VFX_ShotElements.png -filter -diff -merge -text
+VFX_ShotBeam.png -filter -diff -merge -text
+VFX_ShotArc.png -filter -diff -merge -text

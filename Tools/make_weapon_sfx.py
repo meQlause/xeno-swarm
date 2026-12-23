@@ -51,6 +51,52 @@ def arcgun_shot(seed, pitch_scale):
     return reverb(y, 0.22, 0.18, 2600, seed + 10)[:int(SR * d)]
 
 
+def rifle_shot(seed, pitch_scale):
+    r = R(seed)
+    d = 0.16
+    crack = hp(nz(r, 0.012), 1500 * pitch_scale) * env(0.012, 0.0002, 7)
+    bark = bp(nz(r, 0.06), 420, 2600) * env(0.06, 0.0004, 8)
+    punch = sweep(210 * pitch_scale, 50, 0.1, "sine", 6) * env(0.1, 0.0006, 7)
+    bolt = at(0.3 * bp(nz(r, 0.02), 1500, 3600) * env(0.02, 0.0004, 9), 0.03, d)
+    y = drive(mix(0.7 * crack, 0.8 * bark, punch, bolt), 2.4)
+    return reverb(y, 0.16, 0.14, 1700, seed + 10)[:int(SR * d)]
+
+
+def launcher_shot():
+    r = R(1460)
+    d = 0.42
+    thoomp = sweep(150, 38, 0.26, "sine", 4.5) * env(0.26, 0.002, 5)
+    hollow = bp(nz(r, 0.12), 160, 620) * env(0.12, 0.002, 6)
+    clack = 0.5 * bp(nz(r, 0.016), 900, 2800) * env(0.016, 0.0003, 9)
+    hum = 0.35 * sweep(320, 760, 0.3, "sine", -1.5) * env(0.3, 0.03, 4.5)
+    y = drive(mix(thoomp, 0.9 * hollow, clack, at(hum, 0.05, d)), 1.9)
+    return reverb(y, 0.3, 0.2, 1500, 1461)[:int(SR * d)]
+
+
+def railgun_shot():
+    r = R(1470)
+    d = 0.62
+    x = t(d)
+    snap = hp(nz(r, 0.018), 1200) * env(0.018, 0.0002, 6)
+    slam = sweep(130, 28, 0.36, "sine", 4) * env(0.36, 0.001, 5)
+    coil = lp(osc(glide(2600, 130, d, 7) * (1 + 0.05 * np.sin(2 * np.pi * 57 * x)), "saw"), 3800) * env(d, 0.0005, 7)
+    crackle = mix(*[at(0.6 * grain(r, 0.009, 4200, 1.0, 6), off, d) for off in (0.05, 0.09, 0.15, 0.21, 0.3, 0.41)])
+    y = drive(mix(0.9 * snap, slam, 0.7 * coil, crackle), 2.3)
+    return reverb(y, 0.5, 0.26, 2400, 1471)[:int(SR * d)]
+
+
+def flamer_shot(seed):
+    r = R(seed)
+    d = 0.36
+    x = t(d)
+    swell = np.minimum(1, x / 0.05) * np.minimum(1, (d - x) / 0.16)
+    flutter = 1 + 0.35 * lp(nz(r, d), 26) / 0.04
+    roar = bp(nz(r, d), 90, 720) * np.clip(flutter, 0.3, 2)
+    rush = 0.5 * bp(nz(r, d), 700, 2600)
+    pops = lp(nz(r, d) * (r.random(len(x)) > 0.996), 2400) * 2.2
+    return drive(mix(1.5 * roar, rush, pops) * swell, 1.8)
+
+
 def cryo_shot():
     r = R(1410)
     d = 0.25
@@ -206,6 +252,12 @@ WEAPON_SOUNDS = {
     "pistol_shot_02": lambda: pistol_shot(1402, 0.94),
     "minigun_shot_01": lambda: minigun_shot(1403, 1.0),
     "minigun_shot_02": lambda: minigun_shot(1404, 0.92),
+    "rifle_shot_01": lambda: rifle_shot(1480, 1.0),
+    "rifle_shot_02": lambda: rifle_shot(1481, 0.93),
+    "launcher_shot_01": launcher_shot,
+    "railgun_shot_01": railgun_shot,
+    "flamer_shot_01": lambda: flamer_shot(1490),
+    "flamer_shot_02": lambda: flamer_shot(1491),
     "arcgun_shot_01": lambda: arcgun_shot(1405, 1.0),
     "arcgun_shot_02": lambda: arcgun_shot(1406, 0.93),
     "cryo_shot_01": cryo_shot,

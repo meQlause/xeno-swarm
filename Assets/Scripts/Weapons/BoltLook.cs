@@ -30,11 +30,11 @@ namespace ALS.Weapons
             }
         }
 
-        public void Apply(BoltVisualStyle style)
+        public void Apply(BoltVisualStyle style, Material trail)
         {
             _style = style;
             ApplyRenderers(style.CoreColor);
-            ApplyTrail(style);
+            ApplyTrail(style, trail);
         }
 
         public void Reset(float baseHeight)
@@ -81,11 +81,16 @@ namespace ALS.Weapons
             }
         }
 
-        private void ApplyTrail(BoltVisualStyle style)
+        private void ApplyTrail(BoltVisualStyle style, Material material)
         {
             if (_trail == null)
             {
                 return;
+            }
+
+            if (material != null)
+            {
+                _trail.sharedMaterial = material;
             }
 
             var fade = new Color(style.TrailColor.r, style.TrailColor.g, style.TrailColor.b, 0f);

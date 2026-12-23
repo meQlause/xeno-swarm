@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Sound_FlamerShot
   m_EditorClassIdentifier: ALS.Audio::ALS.Audio.SoundData
   _clips:
-  - {fileID: 8300000, guid: 49e8d17cf6d0b5942a5331195d6b62b4, type: 3}
-  _volume: 0.5
-  _pitch: 1.4
+  - {fileID: 8300000, guid: 42902990a87bc1ea4c9a5f24373258e7, type: 3}
+  - {fileID: 8300000, guid: 22e735f5b31f0f7fd5f4c070dff22069, type: 3}
+  _volume: 0.6
+  _pitch: 1
   _pitchJitter: 0.05
   _cooldown: 0.12
-  _maxVoices: 3
+  _maxVoices: 4
   _priority: 150
