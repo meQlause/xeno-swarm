@@ -8934,6 +8934,8 @@ MonoBehaviour:
   _player: {fileID: 11400000, guid: 50381ae375284a348b9508c9deb0fe7a, type: 2}
   _feel: {fileID: 11400000, guid: bfa0a806ecc02bb4cb70803e34ea9bc7, type: 2}
   _avatar: {fileID: 11400000, guid: 4f29961b4ac83254aaa73618359afaf4, type: 2}
+  _armature: {fileID: 1516718734792573400}
+  _spine: {fileID: 3272071993375517256}
 --- !u!1 &6149529539214638358
 GameObject:
   m_ObjectHideFlags: 0

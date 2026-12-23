@@ -60,6 +60,15 @@ namespace ALS.Player
         private float _legClipSpeed = 6f;
 
         [SerializeField]
+        private float _backClipSpeed = 3.25f;
+
+        [SerializeField]
+        private float _sideClipSpeed = 2.87f;
+
+        [SerializeField]
+        private GlideData _glide;
+
+        [SerializeField]
         private float _ventPitch = -45f;
 
         [SerializeField]
@@ -139,6 +148,12 @@ namespace ALS.Player
         public float KnockbackDecay => _knockbackDecay;
 
         public float LegClipSpeed => _legClipSpeed;
+
+        public float BackClipSpeed => _backClipSpeed;
+
+        public float SideClipSpeed => _sideClipSpeed;
+
+        public GlideData Glide => _glide;
 
         public float VentPitch => _ventPitch;
 

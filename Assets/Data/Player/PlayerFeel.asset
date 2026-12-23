@@ -30,6 +30,9 @@ MonoBehaviour:
   _knockbackDistance: 0.3
   _knockbackDecay: 12
   _legClipSpeed: 6
+  _backClipSpeed: 3.25
+  _sideClipSpeed: 2.87
+  _glide: {fileID: 11400000, guid: 936c2ef900947e2ff16d2f62d1e0f7ce, type: 2}
   _ventPitch: -45
   _ventRoll: 40
   _ventFrequency: 7

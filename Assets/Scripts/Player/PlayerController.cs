@@ -60,6 +60,8 @@ namespace ALS.Player
 
         public bool IsLocked { get; set; }
 
+        public bool IsGliding => enabled && _legs.IsGliding;
+
         public void Face(Vector3 point)
         {
             var toward = point - transform.position;
@@ -188,6 +190,7 @@ namespace ALS.Player
 
         private void Animate(float deltaTime)
         {
+            _legs.CanGlide = !_isLeaping;
             _legs.Apply(_velocity, _yaw, _data.MaxSpeed * (1f + _stats.MoveSpeedBonus), deltaTime);
         }
     }
