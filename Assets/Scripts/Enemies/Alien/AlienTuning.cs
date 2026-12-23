@@ -27,6 +27,9 @@ namespace ALS.Enemies
         [SerializeField]
         private SporeTuning _sporeling = new SporeTuning();
 
+        [SerializeField]
+        private StrikeLook[] _strikes = Array.Empty<StrikeLook>();
+
         public StandoffTuning Spitter => _spitter;
 
         public BurrowTuning Burrower => _burrower;
@@ -40,5 +43,18 @@ namespace ALS.Enemies
         public HearingTuning Hollow => _hollow;
 
         public SporeTuning Sporeling => _sporeling;
+
+        public float WindUpOf(StoryEnemyKind kind, float standardSeconds)
+        {
+            return kind switch
+            {
+                StoryEnemyKind.Stalker => _stalker.Lunge.WindUpSeconds,
+                StoryEnemyKind.Mimic => _mimic.Lunge.WindUpSeconds,
+                _ => standardSeconds,
+            };
+        }
+
+        public StrikeLook StrikeOf(StoryEnemyKind kind) =>
+            (int)kind < _strikes.Length ? _strikes[(int)kind] : null;
     }
 }

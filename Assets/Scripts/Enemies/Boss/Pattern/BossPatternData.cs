@@ -37,9 +37,6 @@ namespace ALS.Enemies
         private BossWeakSpotData _weakSpot = new BossWeakSpotData();
 
         [SerializeField]
-        private Material _warning;
-
-        [SerializeField]
         private Material _exposed;
 
         public BossMove[] Moves => _moves;
@@ -61,8 +58,6 @@ namespace ALS.Enemies
         public float MarkerRadius => _markerRadius;
 
         public BossWeakSpotData WeakSpot => _weakSpot;
-
-        public Material Warning => _warning;
 
         public Material Exposed => _exposed;
     }

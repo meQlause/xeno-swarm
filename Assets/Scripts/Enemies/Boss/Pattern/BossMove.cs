@@ -1,4 +1,5 @@
 using System;
+using ALS.Core;
 using UnityEngine;
 
 namespace ALS.Enemies
@@ -72,6 +73,9 @@ namespace ALS.Enemies
         [SerializeField]
         private StoryEnemyKind _summonKind;
 
+        [SerializeField]
+        private StrikeLook _look;
+
         public BossAttack WindUp => _windUp;
 
         public BossAttack Strike => _strike == BossAttack.None ? _windUp : _strike;
@@ -107,6 +111,8 @@ namespace ALS.Enemies
         public bool LeavesPoison => _leavesPoison;
 
         public StoryEnemyKind SummonKind => _summonKind;
+
+        public StrikeLook Look => _look;
 
         public float ExposeSeconds(bool hasHit) => hasHit && _exposesOnlyOnMiss ? 0f : _exposeSeconds;
     }

@@ -6,6 +6,12 @@ namespace ALS.Enemies
 {
     public class AcidGlob : MonoBehaviour
     {
+        [SerializeField]
+        private StampEffect _splash;
+
+        [SerializeField]
+        private StrikeSound _splashSound;
+
         private BossSpitData _data;
         private BossContext _context;
         private Action<AcidGlob> _release;
@@ -51,13 +57,18 @@ namespace ALS.Enemies
 
         private void Strike(Vector3 position, IDamageable victim)
         {
-            victim.ReceiveDamage(new DamageInfo(_data.Damage, false, position, _direction));
+            if (!_context.IsMirror)
+            {
+                victim.ReceiveDamage(new DamageInfo(_data.Damage, false, position, _direction));
+            }
+
             Splash(position);
         }
 
         private void Splash(Vector3 position)
         {
-            _context.Effects.AcidHit.Play(position, Quaternion.identity);
+            _context.Stage.Burst(_splash, position, transform.rotation);
+            _context.Stage.Sound(_splashSound, position);
             _release(this);
         }
     }

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcecb45d936fe7bbb5b30d6de3884098, type: 3}
+  m_Name: Strike_Hollow
+  m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.StrikeLook
+  _gather: {fileID: 6345174898139813945, guid: 4e85be2313ed7515dbaeab3c7d789236, type: 3}
+  _tell: {fileID: 0}
+  _strike: {fileID: 4781913919524399755, guid: 97488b68cf9fe613c53eba0b4cc75526, type: 3}
+  _flourish: {fileID: 0}
+  _wake: {fileID: 0}
+  _warning: {fileID: 0}
+  _fill: {fileID: 0}
+  _gatherForward: 0.3
+  _gatherHeight: 1.6
+  _strikeForward: 0.9
+  _strikeHeight: 1
+  _spacing: 1.6
+  _sweepSeconds: 0.2
+  _contactSeconds: 0.9
+  _windUpSound: 13
+  _strikeSound: 14
+  _leavesCloud: 0

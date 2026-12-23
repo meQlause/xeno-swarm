@@ -40,7 +40,7 @@ namespace ALS.Tests.EditMode
 
         [TestCase(true, AttackPhase.Chase, GhostState.Dying)]
         [TestCase(false, AttackPhase.WindUp, GhostState.Attacking)]
-        [TestCase(false, AttackPhase.Strike, GhostState.Attacking)]
+        [TestCase(false, AttackPhase.Strike, GhostState.Striking)]
         [TestCase(false, AttackPhase.Cooldown, GhostState.Moving)]
         [TestCase(false, AttackPhase.Chase, GhostState.Moving)]
         public void StateFollowsDeathAndAttackPhase(bool isDead, AttackPhase phase, GhostState expected)
@@ -56,8 +56,16 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
+        public void HiddenAliensTellBeforeTheyErupt()
+        {
+            Assert.AreEqual(GhostState.Telling, GhostRules.StateOf(false, true, AttackPhase.WindUp));
+            Assert.AreEqual(AttackPhase.WindUp, GhostRules.PhaseOf(GhostState.Telling));
+        }
+
+        [Test]
         public void AttackingGhostShowsTheWindUpPose()
         {
+            Assert.AreEqual(AttackPhase.Strike, GhostRules.PhaseOf(GhostState.Striking));
             Assert.AreEqual(AttackPhase.WindUp, GhostRules.PhaseOf(GhostState.Attacking));
             Assert.AreEqual(AttackPhase.Chase, GhostRules.PhaseOf(GhostState.Moving));
         }

@@ -18,6 +18,7 @@ namespace ALS.Enemies
         private readonly AlienPresenter _alien;
         private Animator _activeAnimator;
         private float _bodyScale;
+        private AttackPhase _phase;
 
         public CrawlerVisuals(Animator animator, Renderer renderer, Transform armature, EnemyData data)
         {
@@ -31,6 +32,8 @@ namespace ALS.Enemies
         }
 
         public CrawlerPose Pose => _pose;
+
+        internal float WindUpRate { get; set; } = 1f;
 
         public void ShowModel(StoryEnemyKind kind, GameObject model, ISpawner spawner)
         {
@@ -54,11 +57,12 @@ namespace ALS.Enemies
         public void Tick(float deltaTime, float effectiveSpeed, bool isStopped)
         {
             _flash.Tick(deltaTime);
-            SetSpeed(isStopped ? 0f : effectiveSpeed / _feel.ClipSpeed);
+            SetSpeed(isStopped ? 0f : ClipRate(effectiveSpeed));
         }
 
         public void StepPose(float deltaTime, float yawRate, AttackPhase phase)
         {
+            _phase = phase;
             _pose.Step(deltaTime, yawRate, phase);
             _alien.Step(deltaTime);
             if (_pose.NeedsApply || _alien.IsShifting)
@@ -98,6 +102,16 @@ namespace ALS.Enemies
             {
                 PlayState(stateId, 0f);
             }
+        }
+
+        private float ClipRate(float effectiveSpeed)
+        {
+            return _phase switch
+            {
+                AttackPhase.Chase => effectiveSpeed / _feel.ClipSpeed,
+                AttackPhase.WindUp => WindUpRate,
+                _ => 1f,
+            };
         }
 
         private void SetSpeed(float speed)

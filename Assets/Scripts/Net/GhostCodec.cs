@@ -6,7 +6,7 @@ namespace ALS.Net
     public class GhostCodec
     {
         public const int EntryBytes = 8;
-        private const int StateBits = 2;
+        private const int StateBits = 3;
         private const int StateMask = (1 << StateBits) - 1;
         private const int BossBit = 1 << StateBits;
         private const int VariantShift = StateBits + 1;

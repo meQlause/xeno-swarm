@@ -47,7 +47,7 @@ namespace ALS.Game
         {
             burrows.CrawlerCreated += BindCrawlerSteps;
             burrows.CrawlerDamaged += info => _sfx.Play(SoundId.CrawlerHit, info.Point);
-            burrows.CrawlerAttacked += position => _sfx.Play(SoundId.CrawlerAttack, position);
+            burrows.World.Stage.Sounded += (sound, position) => _sfx.Play(StrikeSounds.IdOf(sound), position);
             burrows.CrawlerDied += OnCrawlerDied;
             director.SpawnTelegraphed += _ => _sfx.Play(SoundId.BurrowRumble);
             director.BossRequested += () => _sfx.Play(SoundId.BurrowRumble);
@@ -108,8 +108,6 @@ namespace ALS.Game
         {
             _boss = boss.transform;
             boss.GetComponent<Footsteps>().Bind(_sfx);
-            boss.Signals.Stomped += () => _sfx.Play(SoundId.BossStomp, _boss.position);
-            boss.Signals.Spat += position => _sfx.Play(SoundId.BossSpit, position);
         }
     }
 }

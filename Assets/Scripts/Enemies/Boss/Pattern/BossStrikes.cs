@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using ALS.Combat;
+using ALS.Core;
 using UnityEngine;
 
 namespace ALS.Enemies

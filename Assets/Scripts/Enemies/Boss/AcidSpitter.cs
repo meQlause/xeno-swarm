@@ -16,8 +16,9 @@ namespace ALS.Enemies
             _data = data;
             _context = context;
             _directions = new Vector3[data.Count];
+            var body = data.Projectile != null ? data.Projectile : prefab;
             _pool = new ObjectPool<AcidGlob>(
-                () => Create(prefab, spawner),
+                () => Create(body, spawner),
                 glob => glob.gameObject.SetActive(true),
                 glob => glob.gameObject.SetActive(false),
                 PooledObjects.Destroy,

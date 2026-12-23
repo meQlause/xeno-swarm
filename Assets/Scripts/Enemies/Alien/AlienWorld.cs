@@ -22,6 +22,7 @@ namespace ALS.Enemies
         public AlienWorld(AlienTuning tuning, PlayerTargets targets, IRandomSource random, AlienAssets assets)
         {
             _tuning = tuning;
+            Stage = new StrikeStage(assets.Spawner);
             _targets = targets;
             _random = random;
             _steps = new StepNoise(tuning.Hollow, Noise);
@@ -31,6 +32,8 @@ namespace ALS.Enemies
         }
 
         public event Action<Vector3> AmbushTold;
+
+        public StrikeStage Stage { get; }
 
         public NoiseBoard Noise { get; } = new NoiseBoard();
 

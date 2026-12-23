@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ALS.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -6,53 +7,54 @@ namespace ALS.Enemies
 {
     internal sealed class BossMarkers
     {
-        private const float Lift = 0.09f;
         private const float FullTurn = 360f;
-        private const float RingInner = 0.88f;
 
-        private readonly Material _material;
-        private readonly List<MeshFilter> _slots = new List<MeshFilter>();
+        private readonly float _lift;
+        private readonly List<MeshRenderer> _slots = new List<MeshRenderer>();
+        private readonly List<MeshFilter> _shapes = new List<MeshFilter>();
         private readonly Dictionary<float, Mesh> _cones = new Dictionary<float, Mesh>();
         private readonly Mesh _lane = GroundShapes.Lane();
-        private readonly Mesh _circle = GroundShapes.Sector(FullTurn, 0f);
-        private readonly Mesh _ring = GroundShapes.Sector(FullTurn, RingInner);
+        private readonly Mesh _circle = GroundShapes.Sector(FullTurn);
 
-        internal BossMarkers(Material material)
+        internal BossMarkers(float lift)
         {
-            _material = material;
+            _lift = lift;
         }
 
-        internal void Show(List<BossArea> areas)
+        internal void Show(IReadOnlyList<BossArea> areas, Material material, float share)
         {
-            for (var index = 0; index < areas.Count; index++)
+            var count = material != null ? areas.Count : 0;
+            for (var index = 0; index < count; index++)
             {
-                Place(index, areas[index]);
+                Place(index, areas[index], material, share);
             }
 
-            HideFrom(areas.Count);
+            HideFrom(count);
         }
 
-        internal void Show(BossArea area)
+        internal void Show(BossArea area, Material material)
         {
-            Place(0, area);
+            Place(0, area, material, 1f);
             HideFrom(1);
         }
 
         internal void Clear() => HideFrom(0);
 
-        private void Place(int index, BossArea area)
+        private void Place(int index, BossArea area, Material material, float share)
         {
             if (index == _slots.Count)
             {
-                _slots.Add(CreateSlot());
+                AddSlot();
             }
 
             var slot = _slots[index];
             var isLane = area.Shape == BossShape.Lanes || area.Shape == BossShape.Dash;
-            slot.sharedMesh = MeshFor(area);
+            var reach = area.Reach * share;
+            slot.sharedMaterial = material;
+            _shapes[index].sharedMesh = MeshFor(area);
             var body = slot.transform;
-            body.SetPositionAndRotation(area.Origin + (Vector3.up * Lift), Quaternion.LookRotation(area.Heading));
-            body.localScale = new Vector3(isLane ? area.Width : area.Reach, 1f, area.Reach);
+            body.SetPositionAndRotation(area.Origin + (Vector3.up * _lift), Quaternion.LookRotation(area.Heading));
+            body.localScale = new Vector3(isLane ? area.Width : reach, 1f, reach);
             slot.gameObject.SetActive(true);
         }
 
@@ -70,7 +72,6 @@ namespace ALS.Enemies
             {
                 BossShape.Lanes => _lane,
                 BossShape.Dash => _lane,
-                BossShape.Ring => _ring,
                 BossShape.Cone => ConeFor(area.Width),
                 _ => _circle,
             };
@@ -80,21 +81,21 @@ namespace ALS.Enemies
         {
             if (!_cones.TryGetValue(degrees, out var cone))
             {
-                cone = GroundShapes.Sector(degrees, 0f);
+                cone = GroundShapes.Sector(degrees);
                 _cones.Add(degrees, cone);
             }
 
             return cone;
         }
 
-        private MeshFilter CreateSlot()
+        private void AddSlot()
         {
             var slot = new GameObject("BossMarker");
             var renderer = slot.AddComponent<MeshRenderer>();
-            renderer.sharedMaterial = _material;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = false;
-            return slot.AddComponent<MeshFilter>();
+            _slots.Add(renderer);
+            _shapes.Add(slot.AddComponent<MeshFilter>());
         }
     }
 }

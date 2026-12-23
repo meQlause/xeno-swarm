@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcecb45d936fe7bbb5b30d6de3884098, type: 3}
+  m_Name: Strike_Stalker
+  m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.StrikeLook
+  _gather: {fileID: 3124202546679773657, guid: da71a71664d849d9ddbaca2087432cd1, type: 3}
+  _tell: {fileID: 0}
+  _strike: {fileID: 5482506368082724116, guid: 6f9c0f03333f3fdcf680b69d7a5d67c7, type: 3}
+  _flourish: {fileID: 0}
+  _wake: {fileID: 5165442129567892356, guid: 0c79f5390bd1d3f3be1f4a7adb831619, type: 3}
+  _warning: {fileID: 0}
+  _fill: {fileID: 0}
+  _gatherForward: 0.5
+  _gatherHeight: 1.1
+  _strikeForward: 0.3
+  _strikeHeight: 0.9
+  _spacing: 1.6
+  _sweepSeconds: 0.2
+  _contactSeconds: 0.3
+  _windUpSound: 11
+  _strikeSound: 12
+  _leavesCloud: 0

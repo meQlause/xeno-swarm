@@ -5,15 +5,21 @@ namespace ALS.Enemies
 {
     public readonly struct BossContext
     {
-        public BossContext(PlayerTargets targets, BossEffects effects)
+        public BossContext(PlayerTargets targets, BossEffects effects, StrikeStage stage, bool isMirror)
         {
             Targets = targets;
             Effects = effects;
+            Stage = stage;
+            IsMirror = isMirror;
         }
 
         public PlayerTargets Targets { get; }
 
         public BossEffects Effects { get; }
+
+        public StrikeStage Stage { get; }
+
+        public bool IsMirror { get; }
 
         public bool TryAimFrom(Vector3 origin, out Vector3 direction)
         {

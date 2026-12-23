@@ -54,7 +54,9 @@ namespace ALS.Enemies
 
         public void Bind(ISpawner spawner)
         {
-            var context = new GhostContext(_data, _settings, _flow.CrawlerLayer, (spawner, _burrows.World));
+            _bosses.MirrorOnly();
+            var crawlers = (spawner, _burrows.World, (Action<Vector3, Vector3>)_bosses.FireChapterAcid);
+            var context = new GhostContext(_data, _settings, _flow.CrawlerLayer, crawlers);
             var crawlerContext = new CrawlerContext(new PlayerTargets(), _burrows.Effects, _burrows.World, null);
             _pool = new ObjectPool<CrawlerGhost>(
                 () => CreateGhost(spawner, crawlerContext, context),
@@ -102,6 +104,11 @@ namespace ALS.Enemies
             }
 
             _boss?.Hide();
+        }
+
+        public void ShowBossCue(BossCue cue)
+        {
+            _boss?.Show(cue);
         }
 
         public void MirrorBossHealth(int current) => _boss?.MirrorHealth(current);

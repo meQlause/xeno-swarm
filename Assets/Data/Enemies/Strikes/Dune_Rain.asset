@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcecb45d936fe7bbb5b30d6de3884098, type: 3}
+  m_Name: Dune_Rain
+  m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.StrikeLook
+  _gather: {fileID: 5450832445761114686, guid: 99f78033ce22f85bc578b3d40bc6cf6a, type: 3}
+  _tell: {fileID: 6307794162096583893, guid: 8c91da299571cb4bcf1af88bb5e750ad, type: 3}
+  _strike: {fileID: 5551204540449367199, guid: 929ea1b035fdd487f38fddec2c3acf19, type: 3}
+  _flourish: {fileID: 0}
+  _wake: {fileID: 0}
+  _warning: {fileID: 2100000, guid: 05b3689b47fb78c1c447d91b9cf95587, type: 2}
+  _fill: {fileID: 2100000, guid: b0603ff440721e0b7f98ee4ad5567149, type: 2}
+  _gatherForward: 0
+  _gatherHeight: 0.2
+  _strikeForward: 0
+  _strikeHeight: 0
+  _spacing: 1.5
+  _sweepSeconds: 0.14
+  _contactSeconds: 1
+  _windUpSound: 26
+  _strikeSound: 27
+  _leavesCloud: 0

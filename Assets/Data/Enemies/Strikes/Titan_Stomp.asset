@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcecb45d936fe7bbb5b30d6de3884098, type: 3}
+  m_Name: Titan_Stomp
+  m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.StrikeLook
+  _gather: {fileID: 3055960107017137153, guid: 30b954a42061e0469a5621c37b7d362f, type: 3}
+  _tell: {fileID: 0}
+  _strike: {fileID: 5716793368935209520, guid: faa0b1785e8c2043b543611d60ab8871, type: 3}
+  _flourish: {fileID: 0}
+  _wake: {fileID: 0}
+  _warning: {fileID: 2100000, guid: a9ffc1f457ad2385d78b7087de4d705a, type: 2}
+  _fill: {fileID: 2100000, guid: b0603ff440721e0b7f98ee4ad5567149, type: 2}
+  _gatherForward: 0
+  _gatherHeight: 1.5
+  _strikeForward: 0
+  _strikeHeight: 0
+  _spacing: 1.7
+  _sweepSeconds: 0.1
+  _contactSeconds: 0.43
+  _windUpSound: 5
+  _strikeSound: 18
+  _leavesCloud: 0

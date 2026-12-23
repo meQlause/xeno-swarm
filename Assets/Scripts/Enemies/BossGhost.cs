@@ -43,11 +43,19 @@ namespace ALS.Enemies
             }
         }
 
+        internal void Show(BossCue cue)
+        {
+            if (IsShown && !_isDying)
+            {
+                _boss.ShowCue(cue);
+            }
+        }
+
         internal void Hide()
         {
             if (IsShown)
             {
-                _boss.gameObject.SetActive(false);
+                _boss.Dismiss();
             }
         }
 
@@ -74,7 +82,7 @@ namespace ALS.Enemies
 
             if (now - _lastSeen > _settings.StaleSeconds)
             {
-                _boss.gameObject.SetActive(false);
+                _boss.Dismiss();
                 return;
             }
 

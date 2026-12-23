@@ -32,22 +32,31 @@ namespace ALS.Enemies
 
             if (isHidden)
             {
-                return GhostState.Hidden;
+                return phase == AttackPhase.WindUp ? GhostState.Telling : GhostState.Hidden;
             }
 
-            return phase == AttackPhase.WindUp || phase == AttackPhase.Strike
-                ? GhostState.Attacking
-                : GhostState.Moving;
+            return phase switch
+            {
+                AttackPhase.WindUp => GhostState.Attacking,
+                AttackPhase.Strike => GhostState.Striking,
+                _ => GhostState.Moving,
+            };
         }
 
         public static AttackPhase PhaseOf(GhostState state)
         {
-            return state == GhostState.Attacking ? AttackPhase.WindUp : AttackPhase.Chase;
+            return state switch
+            {
+                GhostState.Attacking => AttackPhase.WindUp,
+                GhostState.Telling => AttackPhase.WindUp,
+                GhostState.Striking => AttackPhase.Strike,
+                _ => AttackPhase.Chase,
+            };
         }
 
         internal static AlienForm FormOf(GhostState state, StoryEnemyKind kind)
         {
-            if (state != GhostState.Hidden)
+            if (state != GhostState.Hidden && state != GhostState.Telling)
             {
                 return AlienForm.Plain;
             }

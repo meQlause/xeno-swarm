@@ -33,6 +33,9 @@ namespace ALS.Enemies
         [SerializeField]
         private LayerMask _obstacleMask;
 
+        [SerializeField]
+        private AcidGlob _projectile;
+
         public float Seconds => _seconds;
 
         public int Count => _count;
@@ -50,6 +53,8 @@ namespace ALS.Enemies
         public int PoolSize => _poolSize;
 
         public LayerMask ObstacleMask => _obstacleMask;
+
+        public AcidGlob Projectile => _projectile;
 
         internal static BossSpitData ForSpitter() =>
             new BossSpitData

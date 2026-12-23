@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using ALS.Combat;
 using ALS.Core;
 using ALS.Navigation;
@@ -10,7 +9,6 @@ namespace ALS.Enemies
     public class BossController : MonoBehaviour
     {
         private static readonly int _deathId = Animator.StringToHash("Death");
-        private readonly Dictionary<BossData, BossMind> _minds = new Dictionary<BossData, BossMind>();
         private readonly BossSignals _signals = new BossSignals();
 
         [SerializeField]
@@ -32,20 +30,18 @@ namespace ALS.Enemies
         private Transform _muzzle;
 
         [SerializeField]
-        private Transform _warningRing;
-
-        [SerializeField]
         private AcidGlob _globPrefab;
 
         private BossData _data;
         private BossRig _rig;
         private BossMind _mind;
-        private ISpawner _spawner;
+        private BossMinds _minds;
         private HitFlash _flash;
         private BossPose _pose;
         private ArmatureRig _armatureRig;
         private BossClips _clips;
         private BossAppearance _appearance;
+        private BossShow _show;
         private float _corpseRemaining;
         private bool _isDead;
 
@@ -70,12 +66,14 @@ namespace ALS.Enemies
 
         public void Initialize(BossData data, BossContext context, FlowLayer flow, ISpawner spawner)
         {
-            _spawner = spawner;
-            _rig = new BossRig(transform, _muzzle, _warningRing, _signals) { Context = context, Flow = flow };
+            _rig = new BossRig(transform, _muzzle, _signals) { Context = context, Flow = flow };
+            _minds = new BossMinds(_rig, _globPrefab, spawner);
             _flash = new HitFlash(_renderer, data.FlashColor, data.HitFlashSeconds);
             _armatureRig = new ArmatureRig(_armature);
             _clips = new BossClips(_animator);
+            _show = new BossShow(context.Stage, transform);
             _signals.Stomped += () => _pose.Slam();
+            _signals.Cued += Present;
             Health.Damaged += OnDamaged;
             Health.Died += OnDied;
         }
@@ -89,10 +87,10 @@ namespace ALS.Enemies
             _corpseRemaining = data.CorpseSeconds;
             _pose = new BossPose(data.Feel);
             _flash.Clear();
-            _warningRing.gameObject.SetActive(false);
+            _show.Dress(data.Pattern.Exposed, data.Pattern.MarkerRadius);
             _body.enabled = true;
             _mind?.Stop();
-            _mind = MindFor(data);
+            _mind = _minds.For(data);
             _mind.Begin();
             _clips.Restart(_mind.Attack);
             Health.SetGuard(_mind.Guard);
@@ -102,6 +100,7 @@ namespace ALS.Enemies
         public void Dismiss()
         {
             _mind.Stop();
+            _show.Clear();
             gameObject.SetActive(false);
         }
 
@@ -114,21 +113,21 @@ namespace ALS.Enemies
         internal void ShowGhost(float deltaTime, BossAttack attack)
         {
             _clips.Follow(attack);
+            _show.Tick(deltaTime);
             StepPose(deltaTime, attack);
         }
 
-        private BossMind MindFor(BossData data)
+        internal void ShowCue(BossCue cue)
         {
-            if (!_minds.TryGetValue(data, out var mind))
-            {
-                var spitter = new AcidSpitter(data.Spit, _rig.Context, _globPrefab, _spawner);
-                mind = data.HasPattern
-                    ? new PatternMind(_rig, data.Pattern, spitter)
-                    : new TitanMind(_rig, data, spitter);
-                _minds.Add(data, mind);
-            }
+            _signals.Cue(cue);
+            _mind.Mirror(cue, _data.LookAt(cue.LookIndex));
+        }
 
-            return mind;
+        private void Present(BossCue cue)
+        {
+            var look = _data.LookAt(cue.LookIndex);
+            _show.Play(cue, look);
+            _clips.Pace(cue, look);
         }
 
         private void Update()
@@ -142,6 +141,7 @@ namespace ALS.Enemies
             }
 
             _flash.Tick(deltaTime);
+            _show.Tick(deltaTime);
             if (_rig.Context.Targets.TryGetNearest(transform.position, out var target))
             {
                 Hunt(target.Position, deltaTime);
@@ -183,8 +183,8 @@ namespace ALS.Enemies
         {
             _isDead = true;
             _mind.Stop();
+            _show.Clear();
             _body.enabled = false;
-            _warningRing.gameObject.SetActive(false);
             _flash.Clear();
             _animator.Play(_deathId, 0, 0f);
             _rig.Context.Effects.Death.Play(transform.position, Quaternion.identity);

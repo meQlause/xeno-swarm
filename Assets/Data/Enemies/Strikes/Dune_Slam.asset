@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcecb45d936fe7bbb5b30d6de3884098, type: 3}
+  m_Name: Dune_Slam
+  m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.StrikeLook
+  _gather: {fileID: 5450832445761114686, guid: 99f78033ce22f85bc578b3d40bc6cf6a, type: 3}
+  _tell: {fileID: 4938549503942967959, guid: bc884911bfb32bd8ea56cee1899acc51, type: 3}
+  _strike: {fileID: 3312532373763079387, guid: ad73c8ed59717e6e586802aeb6fb0873, type: 3}
+  _flourish: {fileID: 0}
+  _wake: {fileID: 0}
+  _warning: {fileID: 2100000, guid: 29915b3dca9ef8aec4ccbdcc586655a7, type: 2}
+  _fill: {fileID: 2100000, guid: b0603ff440721e0b7f98ee4ad5567149, type: 2}
+  _gatherForward: 0
+  _gatherHeight: 0.2
+  _strikeForward: 0
+  _strikeHeight: 0
+  _spacing: 1.7
+  _sweepSeconds: 0.12
+  _contactSeconds: 0.37
+  _windUpSound: 23
+  _strikeSound: 24
+  _leavesCloud: 0

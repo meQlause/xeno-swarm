@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcecb45d936fe7bbb5b30d6de3884098, type: 3}
+  m_Name: Memory_Grab
+  m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.StrikeLook
+  _gather: {fileID: 5862243127705258541, guid: 2ae48e33c9bc6558eb693f8f2e0ad6ec, type: 3}
+  _tell: {fileID: 0}
+  _strike: {fileID: 6042723189147721454, guid: cdb714061fbc38ec55cabc721cda2fc7, type: 3}
+  _flourish: {fileID: 0}
+  _wake: {fileID: 0}
+  _warning: {fileID: 2100000, guid: 0fa8fa14836177b1218c0c96583b982c, type: 2}
+  _fill: {fileID: 2100000, guid: 4672fb5c93910b1a6d476cfb5e9c16a7, type: 2}
+  _gatherForward: 0
+  _gatherHeight: 2.4
+  _strikeForward: 0
+  _strikeHeight: 0
+  _spacing: 1.3
+  _sweepSeconds: 0.16
+  _contactSeconds: 0.3
+  _windUpSound: 13
+  _strikeSound: 33
+  _leavesCloud: 0

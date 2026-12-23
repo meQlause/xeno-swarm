@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcecb45d936fe7bbb5b30d6de3884098, type: 3}
+  m_Name: Heart_Beat
+  m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.StrikeLook
+  _gather: {fileID: 4378373349129172476, guid: 10c60b73e0abce68c989ea82e7ebb522, type: 3}
+  _tell: {fileID: 0}
+  _strike: {fileID: 3975401032615727209, guid: 76247d880f9f73308cf4bd0f0e12f2b8, type: 3}
+  _flourish: {fileID: 0}
+  _wake: {fileID: 0}
+  _warning: {fileID: 2100000, guid: 8b4e3c304c25482db2bd06b47be15a0b, type: 2}
+  _fill: {fileID: 0}
+  _gatherForward: 0
+  _gatherHeight: 3
+  _strikeForward: 0
+  _strikeHeight: 0
+  _spacing: 1.5
+  _sweepSeconds: 0.2
+  _contactSeconds: 0.4
+  _windUpSound: 40
+  _strikeSound: 40
+  _leavesCloud: 0

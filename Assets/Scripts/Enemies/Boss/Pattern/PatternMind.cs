@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ALS.Combat;
 using ALS.Core;
@@ -7,13 +8,9 @@ namespace ALS.Enemies
 {
     internal sealed class PatternMind : BossMind
     {
-        private readonly BossRig _rig;
         private readonly BossPatternData _pattern;
-        private readonly AcidSpitter _spitter;
         private readonly BossStrikes _strikes;
         private readonly BossDash _dash;
-        private readonly BossMarkers _warnings;
-        private readonly BossMarkers _glow;
         private readonly IRandomSource _random = new UnityRandomSource();
         private readonly List<BossArea> _areas = new List<BossArea>();
         private BossPatternBrain _brain;
@@ -22,16 +19,14 @@ namespace ALS.Enemies
         private BossGuard _guard;
         private BossSight _sight;
         private BossMove _live;
+        private float _shownExposure;
 
         internal PatternMind(BossRig rig, BossPatternData pattern, AcidSpitter spitter)
+            : base(rig, spitter)
         {
-            _rig = rig;
             _pattern = pattern;
-            _spitter = spitter;
             _strikes = new BossStrikes(rig.Context.Targets);
             _dash = new BossDash(rig);
-            _warnings = new BossMarkers(pattern.Warning);
-            _glow = new BossMarkers(pattern.Exposed);
         }
 
         internal override BossAttack Attack =>
@@ -48,7 +43,7 @@ namespace ALS.Enemies
         internal override void Begin()
         {
             _weakSpot = new BossWeakSpot(_pattern.WeakSpot);
-            _guard = new BossGuard(_weakSpot, _rig.Body);
+            _guard = new BossGuard(_weakSpot, Rig.Body);
             _phases = new BossPhases(_pattern.PhaseShares);
             _brain = new BossPatternBrain(_pattern.Moves, _pattern.Interval);
             _brain.Telegraphed += Telegraph;
@@ -60,7 +55,7 @@ namespace ALS.Enemies
 
         internal override void Tick(float deltaTime, Vector3 target, float healthShare)
         {
-            _sight = new BossSight(_rig.Body.position, target, _rig.Body.forward);
+            _sight = new BossSight(Rig.Body.position, target, Rig.Body.forward);
             _weakSpot.Tick(deltaTime);
             if (_phases.TryAdvance(healthShare))
             {
@@ -74,13 +69,18 @@ namespace ALS.Enemies
                 Sustain(deltaTime);
             }
 
-            ShowGlow();
+            ShowExposure();
         }
 
         internal override void Stop()
         {
             _brain.Stop();
             Quiet();
+        }
+
+        private static BossCueKind KindOf(BossMove move)
+        {
+            return move.Shape == BossShape.Volley ? BossCueKind.Volley : BossCueKind.Strike;
         }
 
         private void EnterPhase()
@@ -95,8 +95,8 @@ namespace ALS.Enemies
         {
             _live = null;
             _areas.Clear();
-            _warnings.Clear();
-            _glow.Clear();
+            _shownExposure = 0f;
+            Rig.Signals.Cue(new BossCue(BossCueKind.Quiet, 0, 0f, 0f));
         }
 
         private void Telegraph(BossMove move)
@@ -107,20 +107,20 @@ namespace ALS.Enemies
                 _areas.Add(_dash.Landing(_sight, move));
             }
 
-            _warnings.Show(_areas);
+            Cue(BossCueKind.Telegraph, move, move.Timing.Telegraph);
         }
 
         private void Strike(BossMove move)
         {
             _strikes.Begin();
-            _warnings.Clear();
+            Cue(KindOf(move), move, move.Timing.Strike);
             switch (move.Shape)
             {
                 case BossShape.Volley:
-                    _rig.Fire(_spitter);
+                    Volley();
                     break;
                 case BossShape.Summon:
-                    _rig.Signals.Summon(_rig.Body.position, move.SummonKind, move.Count);
+                    Rig.Signals.Summon(Rig.Body.position, move.SummonKind, move.Count);
                     break;
                 case BossShape.Blink:
                     _dash.Jump(_areas[0].Origin, _sight.Target);
@@ -128,7 +128,7 @@ namespace ALS.Enemies
                 case BossShape.Dash:
                 case BossShape.Ring:
                     _live = move;
-                    _rig.Signals.Stomp();
+                    Rig.Signals.Stomp();
                     break;
                 default:
                     Land(move);
@@ -139,18 +139,10 @@ namespace ALS.Enemies
         private void Land(BossMove move)
         {
             _strikes.Hit(_areas, move.Damage);
-            _rig.Signals.Stomp();
-            for (var index = 0; index < _areas.Count; index++)
+            Rig.Signals.Stomp();
+            for (var index = 0; move.LeavesPoison && index < _areas.Count; index++)
             {
-                if (_areas[index].Shape == BossShape.Circle)
-                {
-                    _rig.Context.Effects.Stomp.Play(_areas[index].Origin, Quaternion.identity);
-                }
-
-                if (move.LeavesPoison)
-                {
-                    _rig.Signals.Poison(_areas[index].Origin);
-                }
+                Rig.Signals.Poison(_areas[index].Origin);
             }
         }
 
@@ -165,13 +157,12 @@ namespace ALS.Enemies
 
             _areas[0] = area.WithReach(Mathf.Min(area.Reach + (_live.Speed * deltaTime), _live.Reach));
             _strikes.Hit(_areas[0], _live.Damage);
-            _warnings.Show(_areas[0]);
         }
 
         private void Settle(BossMove move)
         {
             _live = null;
-            _warnings.Clear();
+            Cue(BossCueKind.Settle, move, 0f);
             var exposed = move.ExposeSeconds(_strikes.HasHit);
             if (exposed > 0f)
             {
@@ -180,17 +171,20 @@ namespace ALS.Enemies
             }
         }
 
-        private void ShowGlow()
+        private void Cue(BossCueKind kind, BossMove move, float seconds)
         {
-            if (_weakSpot.IsOpen)
+            var look = Array.IndexOf(_pattern.Moves, move);
+            Rig.Signals.Cue(new BossCue(kind, (look, seconds, move.Speed), _areas));
+        }
+
+        private void ShowExposure()
+        {
+            if (_weakSpot.IsOpen && _weakSpot.OpenLeft > _shownExposure)
             {
-                var size = new Vector2(0f, _pattern.MarkerRadius);
-                _glow.Show(new BossArea(BossShape.Circle, _rig.Body.position, Vector3.forward, size));
+                Rig.Signals.Cue(new BossCue(BossCueKind.Expose, 0, _weakSpot.OpenLeft, 0f));
             }
-            else
-            {
-                _glow.Clear();
-            }
+
+            _shownExposure = _weakSpot.OpenLeft;
         }
     }
 }

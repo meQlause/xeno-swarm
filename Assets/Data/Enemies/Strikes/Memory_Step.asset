@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcecb45d936fe7bbb5b30d6de3884098, type: 3}
+  m_Name: Memory_Step
+  m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.StrikeLook
+  _gather: {fileID: 5862243127705258541, guid: 2ae48e33c9bc6558eb693f8f2e0ad6ec, type: 3}
+  _tell: {fileID: 0}
+  _strike: {fileID: 5859544645939478439, guid: 6301b5f16baf8ed72c969a3c73e2a36e, type: 3}
+  _flourish: {fileID: 0}
+  _wake: {fileID: 0}
+  _warning: {fileID: 2100000, guid: e7bdfa90bbb31f142f074f4bbf652ef2, type: 2}
+  _fill: {fileID: 2100000, guid: b0603ff440721e0b7f98ee4ad5567149, type: 2}
+  _gatherForward: 0
+  _gatherHeight: 2.4
+  _strikeForward: 0
+  _strikeHeight: 0
+  _spacing: 1.6
+  _sweepSeconds: 0
+  _contactSeconds: 0.77
+  _windUpSound: 35
+  _strikeSound: 35
+  _leavesCloud: 0

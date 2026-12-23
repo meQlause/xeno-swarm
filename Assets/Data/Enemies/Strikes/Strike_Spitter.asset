@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcecb45d936fe7bbb5b30d6de3884098, type: 3}
+  m_Name: Strike_Spitter
+  m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.StrikeLook
+  _gather: {fileID: 6560472625080921148, guid: a1e9ac5a55bbc4558a8e7cc12e476ff6, type: 3}
+  _tell: {fileID: 0}
+  _strike: {fileID: 6622375537112775331, guid: e9bd2d323d386041d94ef3117819e52b, type: 3}
+  _flourish: {fileID: 0}
+  _wake: {fileID: 0}
+  _warning: {fileID: 0}
+  _fill: {fileID: 0}
+  _gatherForward: 0.75
+  _gatherHeight: 1.05
+  _strikeForward: 0.85
+  _strikeHeight: 1
+  _spacing: 1.6
+  _sweepSeconds: 0.2
+  _contactSeconds: 0.3
+  _windUpSound: 2
+  _strikeSound: 3
+  _leavesCloud: 0

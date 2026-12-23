@@ -6,5 +6,7 @@ namespace ALS.Core
         Attacking,
         Dying,
         Hidden,
+        Striking,
+        Telling,
     }
 }

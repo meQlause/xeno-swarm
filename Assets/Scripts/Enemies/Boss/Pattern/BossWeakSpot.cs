@@ -20,6 +20,8 @@ namespace ALS.Enemies
 
         public bool IsOpen => _openTimer > 0f;
 
+        public float OpenLeft => _openTimer;
+
         public void Open(float seconds) => _openTimer = Mathf.Max(_openTimer, seconds);
 
         public void EnterPhase(int phase) => _isArmored &= phase < _data.ArmorBreaksAtPhase;

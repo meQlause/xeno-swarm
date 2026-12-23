@@ -69,10 +69,12 @@ namespace ALS.Enemies
                 return;
             }
 
+            var before = _state;
             _state = frame.Tag.State;
             var form = GhostRules.FormOf(_state, _crawler.Kind);
             _crawler.ShowForm(form);
-            _visuals.Cue(GhostRules.CueOf(form));
+            _visuals.Cue(IsLunging(_state) ? AlienCue.Lunge : GhostRules.CueOf(form));
+            ShowStrike(before);
             if (_state == GhostState.Attacking)
             {
                 _visuals.PlayAttack();
@@ -105,10 +107,30 @@ namespace ALS.Enemies
             Animate(deltaTime, body);
         }
 
+        private bool IsLunging(GhostState state) => state == GhostState.Striking && _crawler.Show.StrikesOnLanding;
+
+        private void ShowStrike(GhostState before)
+        {
+            var isDirect = _state == GhostState.Striking && !_crawler.Show.StrikesOnLanding;
+            var isLanding = IsLunging(before) && _state != GhostState.Dying;
+            var isSpore = before == GhostState.Attacking && _state == GhostState.Dying;
+            if (isDirect || isLanding || (isSpore && _crawler.Kind == StoryEnemyKind.Sporeling))
+            {
+                _crawler.Show.Strike(_crawler.transform);
+            }
+
+            if (isDirect && _crawler.Kind == StoryEnemyKind.Spitter)
+            {
+                _context.FireAcid(Position + Vector3.up, _crawler.transform.forward);
+            }
+        }
+
         private void Animate(float deltaTime, Transform body)
         {
-            _visuals.Tick(deltaTime, _speed, _state == GhostState.Attacking);
-            _visuals.StepPose(deltaTime, _yawRate, GhostRules.PhaseOf(_state));
+            var phase = GhostRules.PhaseOf(_state);
+            _visuals.Tick(deltaTime, _speed, false);
+            _visuals.StepPose(deltaTime, _yawRate, phase);
+            _crawler.Show.Follow(deltaTime, phase, body);
             if (_state == GhostState.Dying)
             {
                 _corpse.Tick(deltaTime, body);

@@ -36,6 +36,7 @@ namespace ALS.Enemies
         private CrawlerVisuals _visuals;
         private CrawlerStatus _status;
         private CrawlerCorpse _corpse;
+        private AlienShow _show;
         private AlienForm _form;
         private float _speed;
         private bool _isDead;
@@ -43,15 +44,15 @@ namespace ALS.Enemies
         public event Action<DamageInfo> Damaged;
         public event Action<Vector3> Died;
         public event Action<Vector3, DamageKind, bool> DiedWithKind;
-        public event Action<Vector3> Attacked;
         public bool IsFrozen => _status.IsFrozen;
         public bool IsWet => _status.IsWet;
         public bool IsOiled => _status.IsOiled;
         public DamageKind LastDamageKind => _status.LastDamageKind;
         public int EnemyId { get; set; }
         public StoryEnemyKind Kind => _actor.Kind;
-        public GhostState GhostState => GhostRules.StateOf(_isDead, _form != AlienForm.Plain, _actor.Phase);
+        public GhostState GhostState => GhostRules.StateOf(_isDead, _form != AlienForm.Plain, _show.PhaseSeen);
         internal CrawlerVisuals Visuals => _visuals;
+        internal AlienShow Show => _show;
 
         public void Initialize(
             EnemyData data,
@@ -68,6 +69,7 @@ namespace ALS.Enemies
             var mind = new AlienMind(data.Aliens, context.World, transform);
             _actor = new CrawlerActor(new CrawlerCombat(data, context, _visuals), _motor, mind, transform);
             _status = new CrawlerStatus();
+            _show = new AlienShow(data.Aliens, context.World.Stage);
             _corpse = new CrawlerCorpse(_visuals.Pose, context.Effects, data.CorpseSeconds);
             _healthComponent.Health.SetGuard(mind);
             _healthComponent.Health.Damaged += OnDamaged;
@@ -77,7 +79,9 @@ namespace ALS.Enemies
         public void SetStoryRole(StoryEnemyKind kind, GameObject model, ISpawner spawner)
         {
             _actor.Become(kind);
+            _show.Become(kind);
             _visuals.ShowModel(kind, model, spawner);
+            _visuals.WindUpRate = _show.ClipRate(_data.Aliens.WindUpOf(kind, _data.WindUpSeconds));
             ShowForm(AlienForm.Plain);
         }
 
@@ -148,10 +152,12 @@ namespace ALS.Enemies
         private void Act(float deltaTime, PlayerTarget target)
         {
             var hasStruck = _actor.Act(deltaTime, target, _status);
-            Present(_actor.Intent);
+            _body.enabled = _actor.Intent.Form != AlienForm.Buried;
+            ShowForm(_actor.Intent.Form);
+            _show.Follow(deltaTime, _actor.Phase, transform);
             if (hasStruck)
             {
-                Attacked?.Invoke(transform.position);
+                _show.Strike(transform);
                 BurstAfterStrike();
             }
         }
@@ -162,15 +168,6 @@ namespace ALS.Enemies
             {
                 var hp = _healthComponent.Health.Current;
                 _healthComponent.Health.Damage(new DamageInfo(hp, false, transform.position, Vector3.zero));
-            }
-        }
-
-        private void Present(AlienIntent intent)
-        {
-            _body.enabled = intent.Form != AlienForm.Buried;
-            if (intent.Form != _form)
-            {
-                ShowForm(intent.Form);
             }
         }
 

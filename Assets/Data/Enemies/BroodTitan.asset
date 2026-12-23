@@ -46,3 +46,7 @@ MonoBehaviour:
     _obstacleMask:
       serializedVersion: 2
       m_Bits: 512
+  _looks:
+  - {fileID: 11400000, guid: 91e0b6e3761214eb2536b478003ce148, type: 2}
+  - {fileID: 11400000, guid: 3a770441f006afeae22516cabc94f097, type: 2}
+  - {fileID: 11400000, guid: cd477876d34a248300521abf5ec7c19a, type: 2}

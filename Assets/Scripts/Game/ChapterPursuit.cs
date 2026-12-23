@@ -185,7 +185,7 @@ namespace ALS.Game
             var marker = new GameObject("LungeMarker");
             marker.transform.SetParent(transform, false);
             marker.transform.localScale = new Vector3(_tuning.LungeRadius, 1f, _tuning.LungeRadius);
-            marker.AddComponent<MeshFilter>().sharedMesh = GroundShapes.Sector(FullTurn, 0f);
+            marker.AddComponent<MeshFilter>().sharedMesh = GroundShapes.Sector(FullTurn);
             marker.AddComponent<MeshRenderer>().sharedMaterial = _warning;
             marker.SetActive(false);
             return marker.transform;

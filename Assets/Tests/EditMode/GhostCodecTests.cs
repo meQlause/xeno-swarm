@@ -46,7 +46,9 @@ namespace ALS.Tests.EditMode
         [TestCase(GhostKind.Crawler, GhostState.Attacking, 7)]
         [TestCase(GhostKind.Crawler, GhostState.Dying, 3)]
         [TestCase(GhostKind.Boss, GhostState.Moving, 4)]
-        [TestCase(GhostKind.Boss, GhostState.Dying, 31)]
+        [TestCase(GhostKind.Boss, GhostState.Dying, 15)]
+        [TestCase(GhostKind.Crawler, GhostState.Striking, 7)]
+        [TestCase(GhostKind.Crawler, GhostState.Telling, 2)]
         public void FlagsRoundTrip(GhostKind kind, GhostState state, int variant)
         {
             var tag = GhostCodec.Unpack(GhostCodec.Pack(new GhostTag(kind, state, variant)));

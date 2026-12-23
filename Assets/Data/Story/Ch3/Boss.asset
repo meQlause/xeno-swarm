@@ -70,6 +70,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 0
+      _look: {fileID: 11400000, guid: 8c1668af8bb45ae48b5bcac9b553b6ef, type: 2}
     - _windUp: 5
       _strike: 0
       _shape: 2
@@ -92,6 +93,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 0
+      _look: {fileID: 11400000, guid: 8c1668af8bb45ae48b5bcac9b553b6ef, type: 2}
     - _windUp: 5
       _strike: 0
       _shape: 2
@@ -114,6 +116,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 0
+      _look: {fileID: 11400000, guid: 8c1668af8bb45ae48b5bcac9b553b6ef, type: 2}
     - _windUp: 5
       _strike: 0
       _shape: 2
@@ -136,6 +139,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 0
+      _look: {fileID: 11400000, guid: 8c1668af8bb45ae48b5bcac9b553b6ef, type: 2}
     - _windUp: 10
       _strike: 0
       _shape: 3
@@ -158,6 +162,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 0
+      _look: {fileID: 11400000, guid: 4e7515c0be15623dbd4e8ef9d4f1d9f3, type: 2}
     - _windUp: 4
       _strike: 0
       _shape: 6
@@ -180,6 +185,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 3
+      _look: {fileID: 11400000, guid: d42d642969e56e39dfae9415d2a9d5d4, type: 2}
     - _windUp: 4
       _strike: 0
       _shape: 6
@@ -202,6 +208,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 0
+      _look: {fileID: 11400000, guid: d42d642969e56e39dfae9415d2a9d5d4, type: 2}
     - _windUp: 10
       _strike: 0
       _shape: 4
@@ -224,6 +231,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 1
       _summonKind: 0
+      _look: {fileID: 11400000, guid: 74775bd125ff907ade363801c3fd4536, type: 2}
     _openingSeconds: 1.5
     _interval: 1.1
     _phaseShares:
@@ -247,5 +255,4 @@ MonoBehaviour:
         _backHalfAngle: 60
         _backScale: 2
         _turnScale: 0.3
-    _warning: {fileID: 2100000, guid: 6114cc739a704b49977b629d8cd503e5, type: 2}
     _exposed: {fileID: 2100000, guid: b653f30d260b4fc7b03bcf6e4d77344b, type: 2}

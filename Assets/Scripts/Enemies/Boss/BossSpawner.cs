@@ -18,16 +18,10 @@ namespace ALS.Enemies
         private BossController _bossPrefab;
 
         [SerializeField]
-        private ParticleSystem _stompPrefab;
-
-        [SerializeField]
         private ParticleSystem _deathPrefab;
 
         [SerializeField]
         private ParticleSystem _gibsPrefab;
-
-        [SerializeField]
-        private ParticleSystem _acidHitPrefab;
 
         [SerializeField]
         private GameObject _storyModel;
@@ -75,13 +69,8 @@ namespace ALS.Enemies
             _waves = waves;
             _burrows = burrows;
             _spawner = spawner;
-            _effects = new BossEffects(
-                CreatePool(_stompPrefab),
-                CreatePool(_deathPrefab),
-                CreatePool(_gibsPrefab),
-                CreatePool(_acidHitPrefab)
-            );
-            _context = new BossContext(targets, _effects);
+            _effects = new BossEffects(CreatePool(_deathPrefab), CreatePool(_gibsPrefab));
+            _context = new BossContext(targets, _effects, burrows.World.Stage, false);
             _summoner = new BossSummoner(burrows, _flow);
             burrows.BossEmerged += Emerge;
         }
@@ -105,6 +94,8 @@ namespace ALS.Enemies
                 _boss.Dismiss();
             }
         }
+
+        public void MirrorOnly() => _context = new BossContext(_context.Targets, _effects, _context.Stage, true);
 
         public BossController ShowGhost(int wave, Vector3 position)
         {
@@ -169,7 +160,7 @@ namespace ALS.Enemies
             boss.Initialize(_data, _context, _flow.BossLayer, _spawner);
             boss.Signals.Summoned += Summon;
             boss.Signals.Poisoned += center =>
-                _burrows.World.LeaveRemains(StoryEnemyKind.Sporeling, center, true);
+                _burrows.World.LeaveRemains(StoryEnemyKind.Sporeling, center, !_context.IsMirror);
             boss.Damaged += info => Damaged?.Invoke(info);
             boss.Signals.Stomped += () => Stomped?.Invoke();
             boss.Died += OnDied;

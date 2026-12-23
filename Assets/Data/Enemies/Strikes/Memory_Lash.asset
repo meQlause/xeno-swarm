@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcecb45d936fe7bbb5b30d6de3884098, type: 3}
+  m_Name: Memory_Lash
+  m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.StrikeLook
+  _gather: {fileID: 5862243127705258541, guid: 2ae48e33c9bc6558eb693f8f2e0ad6ec, type: 3}
+  _tell: {fileID: 0}
+  _strike: {fileID: 6869441803970145214, guid: d7b2c074d101ad960f04c661bd724cc9, type: 3}
+  _flourish: {fileID: 4401831967213654527, guid: 8813a4b5018086aebab5a78808a29223, type: 3}
+  _wake: {fileID: 0}
+  _warning: {fileID: 2100000, guid: 173561878339619dad379ce1bdc9948d, type: 2}
+  _fill: {fileID: 2100000, guid: 4672fb5c93910b1a6d476cfb5e9c16a7, type: 2}
+  _gatherForward: 0
+  _gatherHeight: 2.4
+  _strikeForward: 0
+  _strikeHeight: 0
+  _spacing: 2
+  _sweepSeconds: 0.16
+  _contactSeconds: 0.3
+  _windUpSound: 34
+  _strikeSound: 32
+  _leavesCloud: 0

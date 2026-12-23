@@ -1,3 +1,4 @@
+using ALS.Core;
 using UnityEngine;
 
 namespace ALS.Enemies
@@ -26,6 +27,7 @@ namespace ALS.Enemies
 
         private Animator _animator;
         private BossAttack _last;
+        private float _pace = 1f;
 
         internal BossClips(Animator animator)
         {
@@ -34,9 +36,24 @@ namespace ALS.Enemies
 
         internal void SetAnimator(Animator animator) => _animator = animator;
 
+        internal void Pace(BossCue cue, StrikeLook look)
+        {
+            if (cue.Kind == BossCueKind.Expose)
+            {
+                return;
+            }
+
+            _pace = cue.Kind == BossCueKind.Telegraph && look != null ? look.ClipRate(cue.Seconds) : 1f;
+            if (cue.Kind != BossCueKind.Telegraph)
+            {
+                _animator.speed = _pace;
+            }
+        }
+
         internal void Restart(BossAttack attack)
         {
             _last = attack;
+            _animator.speed = _pace;
             var stateId = _clipIds[(int)attack];
             _animator.Play(_animator.HasState(0, stateId) ? stateId : _clipIds[0], 0, 0f);
         }

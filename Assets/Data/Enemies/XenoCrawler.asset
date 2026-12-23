@@ -31,6 +31,15 @@ MonoBehaviour:
   _flashColor: {r: 4, g: 4, b: 4, a: 1}
   _feel: {fileID: 11400000, guid: 7329fc9a843cfdf46bd63c48de99ca08, type: 2}
   _aliens:
+    _strikes:
+    - {fileID: 11400000, guid: ce1d841f82d502a0cd196bc91fd25eed, type: 2}
+    - {fileID: 11400000, guid: 278bd7cce0049f406b5d8d5909a94224, type: 2}
+    - {fileID: 11400000, guid: 0fa244748a7df5fb743d8dce696c1a26, type: 2}
+    - {fileID: 11400000, guid: 681c0a558209864e8e66645f1de7623d, type: 2}
+    - {fileID: 11400000, guid: 33c90dfc0641b88e6d75926c911d90ed, type: 2}
+    - {fileID: 11400000, guid: bd486e432643b6b84db8da8531edb587, type: 2}
+    - {fileID: 11400000, guid: 473b95d3d7c7c69545935dabedbb13f6, type: 2}
+    - {fileID: 11400000, guid: 4717f8ec27602b3164777e94aa36a364, type: 2}
     _spitter:
       _retreatDistance: 5
       _safeDistance: 8

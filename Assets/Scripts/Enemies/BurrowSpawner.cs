@@ -51,7 +51,6 @@ namespace ALS.Enemies
         public event Action<int, DamageInfo> CrawlerHit;
         public event Action<Vector3> CrawlerDied;
         public event Action<Vector3, DamageKind, bool> CrawlerDiedWithKind;
-        public event Action<Vector3> CrawlerAttacked;
         public event Action<CrawlerController> CrawlerCreated;
         public event Action<CrawlerController> CrawlerDefeated;
         public event Action<Vector3> BossEmerged;
@@ -148,7 +147,6 @@ namespace ALS.Enemies
             crawler.Died += position => RaiseCrawlerDied(crawler, position);
             crawler.DiedWithKind += (pos, kind, isHeavy) => CrawlerDiedWithKind?.Invoke(pos, kind, isHeavy);
             crawler.Damaged += info => RaiseCrawlerDamaged(crawler, info);
-            crawler.Attacked += pos => CrawlerAttacked?.Invoke(pos);
             CrawlerCreated?.Invoke(crawler);
             return crawler;
         }

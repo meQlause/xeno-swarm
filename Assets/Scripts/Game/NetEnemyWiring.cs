@@ -13,6 +13,7 @@ namespace ALS.Game
         private readonly NetGhostChannel _channel;
         private readonly NetWaveRelay _relay;
         private readonly NetHitRelay _hits;
+        private readonly NetCueChannel _cues = new NetCueChannel();
 
         public NetEnemyWiring(
             BurrowSpawner burrows,
@@ -34,6 +35,8 @@ namespace ALS.Game
             _channel.BindServer(manager, new GhostCollector(_burrows, _bosses).Collect);
             _relay.BindServer(manager);
             _hits.BindServer(manager);
+            _cues.BindServer(manager);
+            _bosses.Created += boss => boss.Signals.Cued += _cues.Publish;
             _burrows.CrawlerHit += (id, info) => _hits.Publish(new HitReport(id, info.Amount, info.IsCrit));
             _bosses.Damaged += info => _hits.Publish(new HitReport(GhostFrame.BossId, info.Amount, info.IsCrit));
             _burrows.Director.WaveStarted += (wave, _) => _relay.PublishWave(wave);
@@ -47,6 +50,8 @@ namespace ALS.Game
             _channel.BindClient(manager, _ghosts.Apply);
             _relay.BindClient(manager);
             _hits.BindClient(manager);
+            _cues.BindClient(manager);
+            _cues.CueReceived += _ghosts.ShowBossCue;
             _hits.HitReceived += _ghosts.ShowHit;
             _ghosts.HitShown += presenter.ShowDamage;
             _relay.WaveReceived += wave => OnWave(wave, presenter);

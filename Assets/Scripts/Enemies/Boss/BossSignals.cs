@@ -1,4 +1,5 @@
 using System;
+using ALS.Core;
 using UnityEngine;
 
 namespace ALS.Enemies
@@ -9,7 +10,7 @@ namespace ALS.Enemies
 
         public event Action Stomped;
 
-        public event Action<Vector3> Spat;
+        public event Action<BossCue> Cued;
 
         public event Action<Vector3> Poisoned;
 
@@ -17,7 +18,7 @@ namespace ALS.Enemies
 
         internal void Stomp() => Stomped?.Invoke();
 
-        internal void Spit(Vector3 muzzle) => Spat?.Invoke(muzzle);
+        internal void Cue(BossCue cue) => Cued?.Invoke(cue);
 
         internal void Poison(Vector3 center) => Poisoned?.Invoke(center);
     }

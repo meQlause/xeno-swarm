@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace ALS.Enemies
@@ -56,6 +57,9 @@ namespace ALS.Enemies
         private BossSpitData _spit;
 
         [SerializeField]
+        private StrikeLook[] _looks = Array.Empty<StrikeLook>();
+
+        [SerializeField]
         private BossPatternData _pattern = new BossPatternData();
 
         public string DisplayName => _displayName;
@@ -89,6 +93,16 @@ namespace ALS.Enemies
         public BossPatternData Pattern => _pattern;
 
         public bool HasPattern => _pattern.Moves.Length > 0;
+
+        public StrikeLook LookAt(int index)
+        {
+            if (HasPattern)
+            {
+                return index >= 0 && index < _pattern.Moves.Length ? _pattern.Moves[index].Look : null;
+            }
+
+            return index >= 0 && index < _looks.Length ? _looks[index] : null;
+        }
 
         public BossSettings ToSettings()
         {

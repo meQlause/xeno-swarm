@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcecb45d936fe7bbb5b30d6de3884098, type: 3}
+  m_Name: Dune_Surge
+  m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.StrikeLook
+  _gather: {fileID: 5450832445761114686, guid: 99f78033ce22f85bc578b3d40bc6cf6a, type: 3}
+  _tell: {fileID: 4938549503942967959, guid: bc884911bfb32bd8ea56cee1899acc51, type: 3}
+  _strike: {fileID: 0}
+  _flourish: {fileID: 0}
+  _wake: {fileID: 2704990715718110608, guid: 92be2b578ec3fdd042443661f8b7969e, type: 3}
+  _warning: {fileID: 2100000, guid: 88efea2974b89f2996a1118c4cd2731a, type: 2}
+  _fill: {fileID: 2100000, guid: 4672fb5c93910b1a6d476cfb5e9c16a7, type: 2}
+  _gatherForward: 0
+  _gatherHeight: 0.2
+  _strikeForward: 0
+  _strikeHeight: 0
+  _spacing: 2.4
+  _sweepSeconds: 0.2
+  _contactSeconds: 0.95
+  _windUpSound: 23
+  _strikeSound: 24
+  _leavesCloud: 0

@@ -31,10 +31,15 @@ namespace ALS.Enemies
             return _cycle.Phase switch
             {
                 BurrowPhase.Tunnel => Tunnel(),
-                BurrowPhase.Tell => AlienIntent.Wait.As(AlienForm.Buried, AlienCue.Submerge),
+                BurrowPhase.Tell => Tell(),
                 BurrowPhase.Dive => AlienIntent.Wait.As(AlienForm.Plain, AlienCue.Submerge),
                 _ => AlienIntent.Attack.As(AlienForm.Plain, AlienCue.Emerge),
             };
+        }
+
+        private static AlienIntent Tell()
+        {
+            return AlienIntent.Wait.As(AlienForm.Buried, AlienCue.Submerge).During(AttackPhase.WindUp);
         }
 
         private AlienIntent Tunnel()

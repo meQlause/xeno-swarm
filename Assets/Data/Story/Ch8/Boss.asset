@@ -35,6 +35,7 @@ MonoBehaviour:
     _radius: 11
     _damage: 25
   _spit:
+    _projectile: {fileID: 5762775173737857716, guid: d074064be4697deb6c2cf3476fd53055, type: 3}
     _seconds: 0.6
     _count: 8
     _fanAngle: 20
@@ -70,6 +71,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 0
+      _look: {fileID: 11400000, guid: a8d7b5d6d7c5e9b0de98c2fa1811f8ac, type: 2}
     - _windUp: 6
       _strike: 0
       _shape: 2
@@ -92,6 +94,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 0
+      _look: {fileID: 11400000, guid: a8d7b5d6d7c5e9b0de98c2fa1811f8ac, type: 2}
     - _windUp: 3
       _strike: 0
       _shape: 5
@@ -114,6 +117,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 0
+      _look: {fileID: 11400000, guid: 8b06b659fc6df880c9534a00d604a9c9, type: 2}
     - _windUp: 11
       _strike: 0
       _shape: 2
@@ -136,6 +140,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 0
+      _look: {fileID: 11400000, guid: f925158bfb8905bb133bc7e5bb926a50, type: 2}
     - _windUp: 10
       _strike: 0
       _shape: 3
@@ -158,6 +163,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 0
+      _look: {fileID: 11400000, guid: 392705954eff12306baae9cd13330445, type: 2}
     - _windUp: 4
       _strike: 0
       _shape: 6
@@ -180,6 +186,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 0
+      _look: {fileID: 11400000, guid: 54b7c3a25841db4cf1ed9cfdb871cd7d, type: 2}
     - _windUp: 4
       _strike: 0
       _shape: 6
@@ -202,6 +209,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 0
+      _look: {fileID: 11400000, guid: 54b7c3a25841db4cf1ed9cfdb871cd7d, type: 2}
     - _windUp: 4
       _strike: 0
       _shape: 6
@@ -224,6 +232,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 4
+      _look: {fileID: 11400000, guid: 54b7c3a25841db4cf1ed9cfdb871cd7d, type: 2}
     - _windUp: 4
       _strike: 0
       _shape: 6
@@ -246,6 +255,7 @@ MonoBehaviour:
       _exposesOnlyOnMiss: 0
       _leavesPoison: 0
       _summonKind: 1
+      _look: {fileID: 11400000, guid: 54b7c3a25841db4cf1ed9cfdb871cd7d, type: 2}
     _openingSeconds: 1.5
     _interval: 1.1
     _phaseShares:
@@ -269,5 +279,4 @@ MonoBehaviour:
         _backHalfAngle: 60
         _backScale: 2
         _turnScale: 0.3
-    _warning: {fileID: 2100000, guid: 6114cc739a704b49977b629d8cd503e5, type: 2}
     _exposed: {fileID: 2100000, guid: b653f30d260b4fc7b03bcf6e4d77344b, type: 2}

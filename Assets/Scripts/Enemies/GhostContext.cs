@@ -1,5 +1,7 @@
+using System;
 using ALS.Core;
 using ALS.Navigation;
+using UnityEngine;
 
 namespace ALS.Enemies
 {
@@ -9,7 +11,7 @@ namespace ALS.Enemies
             EnemyData data,
             GhostSettings settings,
             FlowLayer flow,
-            (ISpawner Spawner, AlienWorld World) crawlers
+            (ISpawner Spawner, AlienWorld World, Action<Vector3, Vector3> FireAcid) crawlers
         )
         {
             Data = data;
@@ -17,6 +19,7 @@ namespace ALS.Enemies
             Flow = flow;
             Spawner = crawlers.Spawner;
             World = crawlers.World;
+            FireAcid = crawlers.FireAcid;
         }
 
         internal EnemyData Data { get; }
@@ -28,5 +31,7 @@ namespace ALS.Enemies
         internal ISpawner Spawner { get; }
 
         internal AlienWorld World { get; }
+
+        internal Action<Vector3, Vector3> FireAcid { get; }
     }
 }
