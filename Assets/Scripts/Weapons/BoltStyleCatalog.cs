@@ -8,7 +8,7 @@ namespace ALS.Weapons
             new Color(0.22f, 0.95f, 1f, 1f),
             new Color(0.55f, 0.98f, 1f, 0.85f),
             new Vector3(1.75f, 1.75f, 0.5f),
-            new Vector2(0.5f, 0.06f)
+            new Vector2(0.42f, 0.028f)
         ).WithMotion(180f, 26f, 0.2f);
 
         private static readonly BoltVisualStyle _rifle = new BoltVisualStyle(

@@ -182,8 +182,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 3
       minMaxState: 3
-      scalar: 1.9
-      minScalar: 1.2
+      scalar: 2
+      minScalar: 1.3
       maxCurve:
         serializedVersion: 2
         m_Curve: []
@@ -283,7 +283,7 @@ ParticleSystem:
         m_RotationOrder: 4
     randomizeRotationDirection: 0
     gravitySource: 0
-    maxNumParticles: 24
+    maxNumParticles: 28
     customEmitterVelocity: {x: 0, y: 0, z: 0}
     size3D: 0
     rotation3D: 0
@@ -405,8 +405,8 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 30
-      minScalar: 30
+      scalar: 40
+      minScalar: 40
       maxCurve:
         serializedVersion: 2
         m_Curve: []
@@ -450,18 +450,18 @@ ParticleSystem:
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 0.12
-          inSlope: 1.2
-          outSlope: 1.2
+          value: 0.24
+          inSlope: 1.025
+          outSlope: 1.025
           tangentMode: 0
           weightedMode: 0
           inWeight: 0.33333334
           outWeight: 0.33333334
         - serializedVersion: 3
           time: 0.4
-          value: 0.6
-          inSlope: 1.2
-          outSlope: 0.66666667
+          value: 0.65
+          inSlope: 1.025
+          outSlope: 0.58333333
           tangentMode: 0
           weightedMode: 0
           inWeight: 0.33333334
@@ -469,8 +469,8 @@ ParticleSystem:
         - serializedVersion: 3
           time: 1
           value: 1
-          inSlope: 0.66666667
-          outSlope: 0.66666667
+          inSlope: 0.58333333
+          outSlope: 0.58333333
           tangentMode: 0
           weightedMode: 0
           inWeight: 0.33333334
@@ -2471,8 +2471,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 3
       minMaxState: 3
-      scalar: 0.6
-      minScalar: 0.35
+      scalar: 0.9
+      minScalar: 0.55
       maxCurve:
         serializedVersion: 2
         m_Curve: []
@@ -2572,7 +2572,7 @@ ParticleSystem:
         m_RotationOrder: 4
     randomizeRotationDirection: 0
     gravitySource: 0
-    maxNumParticles: 14
+    maxNumParticles: 16
     customEmitterVelocity: {x: 0, y: 0, z: 0}
     size3D: 0
     rotation3D: 0
@@ -2694,8 +2694,8 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 34
-      minScalar: 34
+      scalar: 44
+      minScalar: 44
       maxCurve:
         serializedVersion: 2
         m_Curve: []
