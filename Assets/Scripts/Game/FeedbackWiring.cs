@@ -39,6 +39,7 @@ namespace ALS.Game
         public void BindUnits(BurrowSpawner burrows, HeavyMount heavy)
         {
             _vfx.BindUnits(burrows, heavy);
+            new NoiseWiring(burrows).BindHeavy(heavy);
         }
 
         public void BindDodge(DodgeController dodge, LandingDust dust, RollFx roll)

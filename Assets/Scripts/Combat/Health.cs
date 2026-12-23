@@ -8,6 +8,7 @@ namespace ALS.Combat
         private const float MaxVulnerability = 5f;
 
         private IDeathSave _deathSave;
+        private IDamageGuard _guard;
         private float _vulnerability = 1f;
 
         public Health(int maxHealth)
@@ -39,6 +40,11 @@ namespace ALS.Combat
             _deathSave = deathSave;
         }
 
+        public void SetGuard(IDamageGuard guard)
+        {
+            _guard = guard;
+        }
+
         public void SetArmor(float fraction)
         {
             Armor = Math.Clamp(fraction, 0f, 0.9f);
@@ -51,11 +57,10 @@ namespace ALS.Combat
                 return;
             }
 
-            Current = Math.Max(0, Current - Absorb(Mitigated(info.Amount)));
-            var rescuedHealth = 0;
-            var isRescued = IsDead && _deathSave != null && _deathSave.TryRescue(Max, out rescuedHealth);
-            Current = isRescued ? rescuedHealth : Current;
-            Damaged?.Invoke(info);
+            var hit = _guard == null ? info : _guard.Filter(info);
+            Current = Math.Max(0, Current - Absorb(Mitigated(hit.Amount)));
+            var isRescued = IsDead && TryRescue();
+            Damaged?.Invoke(hit);
             Changed?.Invoke(Current, Max);
             if (isRescued)
             {
@@ -111,6 +116,17 @@ namespace ALS.Combat
             Current = fillDifference && !IsDead ? Current + difference : Current;
             Current = Math.Clamp(Current, IsDead ? 0 : 1, Max);
             Changed?.Invoke(Current, Max);
+        }
+
+        private bool TryRescue()
+        {
+            if (_deathSave == null || !_deathSave.TryRescue(Max, out var rescuedHealth))
+            {
+                return false;
+            }
+
+            Current = rescuedHealth;
+            return true;
         }
 
         private int Absorb(int amount)

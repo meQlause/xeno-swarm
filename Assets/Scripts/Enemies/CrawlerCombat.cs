@@ -9,7 +9,6 @@ namespace ALS.Enemies
         private readonly CrawlerContext _context;
         private readonly CrawlerVisuals _visuals;
         private readonly CrawlerAttack _attack;
-        private AttackPhase _lastPhase;
         private StoryEnemyKind _kind;
 
         internal CrawlerCombat(EnemyData data, CrawlerContext context, CrawlerVisuals visuals)
@@ -20,13 +19,13 @@ namespace ALS.Enemies
             _attack = new CrawlerAttack(data.WindUpSeconds, data.CooldownSeconds);
         }
 
-        internal AttackPhase Phase => _attack.Phase;
+        internal AttackPhase Phase { get; private set; }
         internal StoryEnemyKind Kind => _kind;
 
         internal void Reset(StoryEnemyKind kind)
         {
             _kind = kind;
-            _lastPhase = AttackPhase.Chase;
+            Phase = AttackPhase.Chase;
             _attack.Reset();
         }
 
@@ -47,16 +46,23 @@ namespace ALS.Enemies
             return !target.IsOutOfReach && heading.sqrMagnitude <= _data.AttackRange * _data.AttackRange;
         }
 
-        internal bool Advance(float seconds, bool inRange)
+        internal bool Advance(float seconds, AlienIntent intent, bool inRange)
         {
-            var phase = _attack.Tick(seconds, inRange);
-            if (phase == AttackPhase.WindUp && _lastPhase != AttackPhase.WindUp)
+            _visuals.Cue(intent.Cue);
+            var isScripted = intent.Strike != AlienStrike.Standard;
+            if (isScripted)
+            {
+                _attack.Reset();
+            }
+
+            var phase = isScripted ? intent.Phase : _attack.Tick(seconds, inRange);
+            if (phase == AttackPhase.WindUp && Phase != AttackPhase.WindUp)
             {
                 _visuals.PlayAttack();
             }
 
-            _lastPhase = phase;
-            return phase == AttackPhase.Strike;
+            Phase = phase;
+            return isScripted ? intent.Strike == AlienStrike.Now : phase == AttackPhase.Strike;
         }
 
         internal void Strike(Vector3 origin, Vector3 heading, PlayerTarget target)
@@ -64,6 +70,11 @@ namespace ALS.Enemies
             if (_kind == StoryEnemyKind.Spitter && _context.FireAcid != null)
             {
                 _context.FireAcid.Invoke(origin + (Vector3.up * 0.85f), heading.normalized);
+                return;
+            }
+
+            if (target.IsOutOfReach)
+            {
                 return;
             }
 

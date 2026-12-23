@@ -23,11 +23,16 @@ namespace ALS.Enemies
             return Mathf.LerpAngle(current, target, blend);
         }
 
-        public static GhostState StateOf(bool isDead, AttackPhase phase)
+        public static GhostState StateOf(bool isDead, bool isHidden, AttackPhase phase)
         {
             if (isDead)
             {
                 return GhostState.Dying;
+            }
+
+            if (isHidden)
+            {
+                return GhostState.Hidden;
             }
 
             return phase == AttackPhase.WindUp || phase == AttackPhase.Strike
@@ -38,6 +43,33 @@ namespace ALS.Enemies
         public static AttackPhase PhaseOf(GhostState state)
         {
             return state == GhostState.Attacking ? AttackPhase.WindUp : AttackPhase.Chase;
+        }
+
+        internal static AlienForm FormOf(GhostState state, StoryEnemyKind kind)
+        {
+            if (state != GhostState.Hidden)
+            {
+                return AlienForm.Plain;
+            }
+
+            return kind switch
+            {
+                StoryEnemyKind.Burrower => AlienForm.Buried,
+                StoryEnemyKind.Stalker => AlienForm.Cloaked,
+                StoryEnemyKind.Mimic => AlienForm.Disguised,
+                _ => AlienForm.Plain,
+            };
+        }
+
+        internal static AlienCue CueOf(AlienForm form)
+        {
+            return form switch
+            {
+                AlienForm.Buried => AlienCue.Submerge,
+                AlienForm.Cloaked => AlienCue.Prowl,
+                AlienForm.Disguised => AlienCue.Disguised,
+                _ => AlienCue.None,
+            };
         }
     }
 }

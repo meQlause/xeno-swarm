@@ -31,16 +31,13 @@ namespace ALS.Enemies
         private EnemyData _data;
         private CrawlerContext _context;
         private Action<CrawlerController> _release;
-        private CrawlerSteering _steering;
-        private CrawlerCombat _combat;
-        private CrawlerLocomotion _locomotion;
+        private CrawlerActor _actor;
+        private CrawlerMotor _motor;
         private CrawlerVisuals _visuals;
         private CrawlerStatus _status;
         private CrawlerCorpse _corpse;
-        private FlowLayer _flow;
-        private NeighbourSensor _sensor;
+        private AlienForm _form;
         private float _speed;
-        private float _yawRate;
         private bool _isDead;
 
         public event Action<DamageInfo> Damaged;
@@ -52,8 +49,8 @@ namespace ALS.Enemies
         public bool IsOiled => _status.IsOiled;
         public DamageKind LastDamageKind => _status.LastDamageKind;
         public int EnemyId { get; set; }
-        public StoryEnemyKind Kind => _combat.Kind;
-        public GhostState GhostState => GhostRules.StateOf(_isDead, _combat.Phase);
+        public StoryEnemyKind Kind => _actor.Kind;
+        public GhostState GhostState => GhostRules.StateOf(_isDead, _form != AlienForm.Plain, _actor.Phase);
         internal CrawlerVisuals Visuals => _visuals;
 
         public void Initialize(
@@ -65,37 +62,32 @@ namespace ALS.Enemies
         {
             _data = data;
             _context = context;
-            _flow = flow;
             _release = release;
-            _steering = new CrawlerSteering(data.SeparationRadius, data.SeparationWeight);
-            _locomotion = new CrawlerLocomotion(data.Feel, data.TurnSpeed, data.Knockback, data.HitFlashSeconds);
+            _motor = new CrawlerMotor(data, flow, _body, transform);
             _visuals = new CrawlerVisuals(_animator, _renderer, _armature, data);
-            _combat = new CrawlerCombat(data, context, _visuals);
+            var mind = new AlienMind(data.Aliens, context.World, transform);
+            _actor = new CrawlerActor(new CrawlerCombat(data, context, _visuals), _motor, mind, transform);
             _status = new CrawlerStatus();
             _corpse = new CrawlerCorpse(_visuals.Pose, context.Effects, data.CorpseSeconds);
-            _sensor = new NeighbourSensor(data.SeparationRadius, data.NeighbourMask, data.NeighbourCapacity);
+            _healthComponent.Health.SetGuard(mind);
             _healthComponent.Health.Damaged += OnDamaged;
             _healthComponent.Health.Died += OnDied;
         }
 
         public void SetStoryRole(StoryEnemyKind kind, GameObject model, ISpawner spawner)
         {
-            _combat.Reset(kind);
+            _actor.Become(kind);
             _visuals.ShowModel(kind, model, spawner);
-            if (_contactShadow != null)
-            {
-                _contactShadow.SetActive(ContactShadowRules.ShowsContactShadow(kind));
-            }
+            ShowForm(AlienForm.Plain);
         }
 
         public void Activate(Vector3 position, int hp, float speed, CrawlerVariation variation)
         {
-            transform.position = _flow.Grounded(position, _data.GroundHeight);
             _speed = speed * variation.Speed;
+            _actor.Place(position, _speed);
             _isDead = false;
             _status.Reset();
             _corpse.Begin();
-            _locomotion.Reset();
             _visuals.Begin(_speed, variation);
             _body.enabled = true;
             _healthComponent.ResetHealth(hp);
@@ -111,7 +103,7 @@ namespace ALS.Enemies
         public void Stagger(StaggerImpulse impulse)
         {
             _status.Apply(impulse);
-            _locomotion.Push(impulse.Push);
+            _motor.Push(impulse.Push);
         }
 
         public void Lure(Vector3 point, float seconds) => _status.Lure(point, seconds);
@@ -120,6 +112,16 @@ namespace ALS.Enemies
         {
             _status.ApplyElement(kind, intensity);
             _healthComponent.Health.SetVulnerability(_status.DamageTakenMultiplier);
+        }
+
+        internal void ShowForm(AlienForm form)
+        {
+            _form = form;
+            _visuals.SetForm(form);
+            if (_contactShadow != null)
+            {
+                _contactShadow.SetActive(ContactShadowRules.ShowsContactShadow(Kind) && form != AlienForm.Buried);
+            }
         }
 
         private void Update()
@@ -139,59 +141,54 @@ namespace ALS.Enemies
             _visuals.Tick(deltaTime, _speed * _status.SpeedScale, _status.IsStopped);
             if (!_isDead && _context.Targets.TryGetNearest(transform.position, out var target))
             {
-                ChaseOrAttack(deltaTime, target);
+                Act(deltaTime, target);
             }
         }
 
-        private void ChaseOrAttack(float deltaTime, PlayerTarget target)
+        private void Act(float deltaTime, PlayerTarget target)
         {
-            var toTarget = target.Position - transform.position;
-            toTarget.y = 0f;
-            var isInRange = _combat.InRange(_status.IsStopped, toTarget, transform.position, target);
-            if (_combat.Advance(deltaTime, isInRange))
+            var hasStruck = _actor.Act(deltaTime, target, _status);
+            Present(_actor.Intent);
+            if (hasStruck)
             {
                 Attacked?.Invoke(transform.position);
-                _combat.Strike(transform.position, toTarget, target);
+                BurstAfterStrike();
             }
-
-            var isHolding = isInRange || _combat.Phase == AttackPhase.WindUp;
-            var heading = isHolding ? _locomotion.Hold(toTarget) : Walk(deltaTime, target.Position);
-            transform.position = _flow.Grounded(
-                transform.position + _locomotion.KickStep(deltaTime),
-                _data.GroundHeight
-            );
-            _yawRate = _locomotion.Turn(transform, heading, deltaTime);
         }
 
-        private void LateUpdate() => _visuals.StepPose(Time.deltaTime, _yawRate, _combat.Phase);
-
-        private Vector3 Walk(float deltaTime, Vector3 targetPosition)
+        private void BurstAfterStrike()
         {
-            var position = transform.position;
-            var neighbours = _sensor.Gather(position, _body);
-            var target = _status.HasLure ? _status.LurePoint : targetPosition;
-            var goal = position + _flow.Heading(position, target);
-            var desired = _steering.Compute(position, goal, neighbours, _speed * _status.SpeedScale);
-            var velocity = _locomotion.Advance(deltaTime, desired);
-            transform.position = position + (velocity * deltaTime);
-            return velocity;
+            if (Kind == StoryEnemyKind.Sporeling)
+            {
+                var hp = _healthComponent.Health.Current;
+                _healthComponent.Health.Damage(new DamageInfo(hp, false, transform.position, Vector3.zero));
+            }
         }
+
+        private void Present(AlienIntent intent)
+        {
+            _body.enabled = intent.Form != AlienForm.Buried;
+            if (intent.Form != _form)
+            {
+                ShowForm(intent.Form);
+            }
+        }
+
+        private void LateUpdate() => _visuals.StepPose(Time.deltaTime, _motor.YawRate, _actor.Phase);
 
         private void OnDamaged(DamageInfo info)
         {
             _status.RecordHit(info, _data.Damage * HeavyBlastMultiplier);
             Damaged?.Invoke(info);
             _visuals.PlayHit(info.IsCrit);
-            var direction = info.Direction;
-            direction.y = 0f;
-            _locomotion.Hit(direction);
+            _actor.Struck(info.Direction);
         }
 
         private void OnDied()
         {
             _isDead = true;
             _body.enabled = false;
-            _visuals.PlayDeath(transform.InverseTransformDirection(_locomotion.Kick));
+            _visuals.PlayDeath(_motor.LocalKick);
             Died?.Invoke(transform.position);
             DiedWithKind?.Invoke(transform.position, _status.LastDamageKind, _status.IsHeavyBlast);
         }

@@ -60,6 +60,7 @@ namespace ALS.Enemies
         public bool IsSimulating { get; set; } = true;
         public IReadOnlyList<CrawlerController> Live => _live;
         public CrawlerEffects Effects { get; private set; }
+        public AlienWorld World { get; private set; }
         public WaveDirector Director => _director;
         public int SpawnCapacity => Mathf.Max(0, _rules.AliveCap - _live.Count);
 
@@ -68,11 +69,11 @@ namespace ALS.Enemies
             _director = waves.Director;
             _rules = waves.Rules;
             _spawner = spawner;
-            var death = new EffectPool(_deathEffectPrefab, _data.EffectPoolSize, spawner);
-            Effects = new CrawlerEffects(death, new EffectPool(_gibsPrefab, _data.EffectPoolSize, spawner));
-            var context = new CrawlerContext(targets, Effects, fireAcid);
+            Effects = CrawlerEffects.Create(_deathEffectPrefab, _gibsPrefab, _data.EffectPoolSize, spawner);
+            World = new AlienWorld(_data.Aliens, targets, _random, new AlienAssets(_rumblePrefab.gameObject, spawner));
+            World.AmbushTold += position => RumbleStarted?.Invoke(position);
             _crawlers = new ObjectPool<CrawlerController>(
-                () => CreateCrawler(context, spawner),
+                () => CreateCrawler(new CrawlerContext(targets, Effects, World, fireAcid), spawner),
                 crawler => crawler.gameObject.SetActive(true),
                 crawler => crawler.gameObject.SetActive(false),
                 PooledObjects.Destroy,
@@ -95,13 +96,12 @@ namespace ALS.Enemies
             var wave = _director.Wave;
             var hp = Mathf.RoundToInt(_rules.CrawlerHp(wave) * StoryEnemyRoles.Health(kind));
             var speed = _rules.CrawlerSpeed(wave) * StoryEnemyRoles.Speed(kind);
-            var variation = CrawlerVariation.Roll(_random, _data.Feel);
             var crawler = _crawlers.Get();
             _live.Add(crawler);
             _nextId = GhostFrame.NextId(_nextId);
             crawler.EnemyId = _nextId;
             crawler.SetStoryRole(kind, ModelFor(kind), _spawner);
-            crawler.Activate(position, hp, speed, variation);
+            crawler.Activate(position, hp, speed, CrawlerVariation.Roll(_random, _data.Feel));
             return crawler;
         }
 
@@ -116,6 +116,7 @@ namespace ALS.Enemies
             }
 
             _live.Clear();
+            World.Clear();
         }
 
         public void ResetRun()
@@ -136,8 +137,8 @@ namespace ALS.Enemies
                 }
             }
 
-            Effects.Death.Recycle();
-            Effects.Gibs.Recycle();
+            World.Tick(Time.deltaTime);
+            Effects.Recycle();
         }
 
         private CrawlerController CreateCrawler(CrawlerContext context, ISpawner spawner)
@@ -166,6 +167,7 @@ namespace ALS.Enemies
 
         private void RaiseCrawlerDied(CrawlerController crawler, Vector3 position)
         {
+            World.LeaveRemains(crawler.Kind, position, true);
             _director.NotifyKilled();
             CrawlerDefeated?.Invoke(crawler);
             CrawlerDied?.Invoke(position);

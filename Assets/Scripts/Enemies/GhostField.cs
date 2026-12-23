@@ -54,8 +54,8 @@ namespace ALS.Enemies
 
         public void Bind(ISpawner spawner)
         {
-            var context = new GhostContext(_data, _settings, _flow.CrawlerLayer, spawner);
-            var crawlerContext = new CrawlerContext(new PlayerTargets(), _burrows.Effects, null);
+            var context = new GhostContext(_data, _settings, _flow.CrawlerLayer, (spawner, _burrows.World));
+            var crawlerContext = new CrawlerContext(new PlayerTargets(), _burrows.Effects, _burrows.World, null);
             _pool = new ObjectPool<CrawlerGhost>(
                 () => CreateGhost(spawner, crawlerContext, context),
                 ghost => ghost.Crawler.gameObject.SetActive(true),

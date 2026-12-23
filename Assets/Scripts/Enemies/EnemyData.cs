@@ -52,6 +52,9 @@ namespace ALS.Enemies
         [SerializeField]
         private CrawlerFeelData _feel;
 
+        [SerializeField]
+        private AlienTuning _aliens = new AlienTuning();
+
         public float AttackRange => _attackRange;
 
         public float WindUpSeconds => _windUpSeconds;
@@ -83,5 +86,7 @@ namespace ALS.Enemies
         public Color FlashColor => _flashColor;
 
         public CrawlerFeelData Feel => _feel;
+
+        public AlienTuning Aliens => _aliens;
     }
 }

@@ -134,6 +134,7 @@ namespace ALS.Game
             var feedback = new FeedbackWiring(_hitstop, _shaker, _feedback);
             feedback.Bind(_weapon, _playerHealth.Health, _props, _bosses);
             var waveHeavy = TryGetComponent<WaveArsenal>(out var arsenal) ? arsenal.HeavyMount : null;
+            new NoiseWiring(_burrows).BindPlayer(_weapon, _playerHealth.Health);
             feedback.BindUnits(_burrows, _storyKit != null ? _storyKit.Heavy : waveHeavy);
             feedback.BindDodge(_dodge, _landingDust, _jetFx.Roll);
             feedback.BindJump(_jump, _landingDust, _jetFx);

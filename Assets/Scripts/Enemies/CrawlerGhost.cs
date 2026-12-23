@@ -70,6 +70,9 @@ namespace ALS.Enemies
             }
 
             _state = frame.Tag.State;
+            var form = GhostRules.FormOf(_state, _crawler.Kind);
+            _crawler.ShowForm(form);
+            _visuals.Cue(GhostRules.CueOf(form));
             if (_state == GhostState.Attacking)
             {
                 _visuals.PlayAttack();
@@ -77,6 +80,7 @@ namespace ALS.Enemies
             else if (_state == GhostState.Dying)
             {
                 _visuals.PlayDeath(Vector3.back);
+                _context.World.LeaveRemains(_crawler.Kind, Position, false);
             }
         }
 

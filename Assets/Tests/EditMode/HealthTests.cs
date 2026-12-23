@@ -145,9 +145,25 @@ namespace ALS.Tests.EditMode
             Assert.AreEqual(0.9f, _health.Armor, 0.0001f);
         }
 
+        [Test]
+        public void GuardRewritesTheHitBeforeItLandsAndIsReported()
+        {
+            var reported = 0;
+            _health.Damaged += info => reported = info.Amount;
+            _health.SetGuard(new HalvingGuard());
+            _health.Damage(Hit(20));
+            Assert.AreEqual(90, _health.Current);
+            Assert.AreEqual(10, reported);
+        }
+
         private static DamageInfo Hit(int amount)
         {
             return new DamageInfo(amount, false, Vector3.zero, Vector3.up);
+        }
+
+        private sealed class HalvingGuard : IDamageGuard
+        {
+            public DamageInfo Filter(DamageInfo info) => info.WithAmount(info.Amount / 2);
         }
     }
 }

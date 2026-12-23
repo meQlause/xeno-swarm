@@ -45,7 +45,14 @@ namespace ALS.Tests.EditMode
         [TestCase(false, AttackPhase.Chase, GhostState.Moving)]
         public void StateFollowsDeathAndAttackPhase(bool isDead, AttackPhase phase, GhostState expected)
         {
-            Assert.AreEqual(expected, GhostRules.StateOf(isDead, phase));
+            Assert.AreEqual(expected, GhostRules.StateOf(isDead, false, phase));
+        }
+
+        [Test]
+        public void HiddenAliensStayHiddenUntilTheyDie()
+        {
+            Assert.AreEqual(GhostState.Hidden, GhostRules.StateOf(false, true, AttackPhase.Chase));
+            Assert.AreEqual(GhostState.Dying, GhostRules.StateOf(true, true, AttackPhase.Chase));
         }
 
         [Test]

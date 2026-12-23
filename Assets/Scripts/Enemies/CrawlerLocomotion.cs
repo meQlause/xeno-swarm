@@ -64,10 +64,10 @@ namespace ALS.Enemies
             return step;
         }
 
-        public float Turn(Transform body, Vector3 heading, float deltaTime)
+        public float Turn(Transform body, Vector3 heading, float deltaTime, float turnScale = 1f)
         {
             var before = body.eulerAngles.y;
-            if (!HeadingTurn.Apply(body, heading, _turnSpeed * deltaTime))
+            if (!HeadingTurn.Apply(body, heading, _turnSpeed * turnScale * deltaTime))
             {
                 return 0f;
             }

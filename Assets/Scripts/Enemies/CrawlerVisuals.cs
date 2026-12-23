@@ -15,6 +15,7 @@ namespace ALS.Enemies
         private readonly HitFlash _flash;
         private readonly ArmatureRig _rig;
         private readonly CrawlerSkins _skins;
+        private readonly AlienPresenter _alien;
         private Animator _activeAnimator;
         private float _bodyScale;
 
@@ -26,6 +27,7 @@ namespace ALS.Enemies
             _flash = new HitFlash(renderer, data.FlashColor, data.HitFlashSeconds);
             _rig = new ArmatureRig(armature);
             _skins = new CrawlerSkins(armature, animator, renderer);
+            _alien = new AlienPresenter(data.Aliens);
         }
 
         public CrawlerPose Pose => _pose;
@@ -35,6 +37,8 @@ namespace ALS.Enemies
             var active = _skins.Show(kind, model, spawner);
             _activeAnimator = active.Animator;
             _flash.SetRenderers(active.Renderers);
+            _alien.SetForm(AlienForm.Plain);
+            _alien.SetRenderers(active.Renderers);
         }
 
         public void Begin(float speed, CrawlerVariation variation)
@@ -42,6 +46,7 @@ namespace ALS.Enemies
             _bodyScale = variation.Scale;
             _flash.Clear();
             _pose.Begin();
+            _alien.Begin();
             SetSpeed(speed / _feel.ClipSpeed);
             PlayState(_walkId, variation.CycleOffset);
         }
@@ -55,10 +60,11 @@ namespace ALS.Enemies
         public void StepPose(float deltaTime, float yawRate, AttackPhase phase)
         {
             _pose.Step(deltaTime, yawRate, phase);
-            if (_pose.NeedsApply)
+            _alien.Step(deltaTime);
+            if (_pose.NeedsApply || _alien.IsShifting)
             {
                 var euler = new Vector3(_pose.SpinDegrees, 0f, _pose.RollDegrees);
-                _rig.Apply(_pose.Offset, euler, _bodyScale * _pose.Scale.x);
+                _rig.Apply(_pose.Offset + _alien.Offset, euler, _bodyScale * _pose.Scale.x);
             }
         }
 
@@ -76,6 +82,22 @@ namespace ALS.Enemies
             _flash.Clear();
             PlayState(_deathId, 0f);
             _pose.Launch(localKick);
+        }
+
+        internal void SetForm(AlienForm form) => _alien.SetForm(form);
+
+        internal void Cue(AlienCue cue)
+        {
+            if (!_alien.TryChange(cue) || _activeAnimator == null)
+            {
+                return;
+            }
+
+            var stateId = cue == AlienCue.None ? _walkId : AlienPresenter.StateOf(cue);
+            if (_activeAnimator.HasState(0, stateId))
+            {
+                PlayState(stateId, 0f);
+            }
         }
 
         private void SetSpeed(float speed)

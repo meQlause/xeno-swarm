@@ -12,7 +12,6 @@ namespace ALS.Editor.Campaign
 {
     public static class CampaignEnemyAssets
     {
-        private const string PreviewPrefix = "__preview__";
         private const float ReturnTransitionSeconds = 0.05f;
         private static readonly string[] _walkAliases = { "Walk", "Run", "Fly", "Drift", "Prowl", "Idle" };
         private static readonly string[] _attackAliases =
@@ -27,6 +26,17 @@ namespace ALS.Editor.Campaign
         };
         private static readonly string[] _hitAliases = { "Hit", "Stagger" };
         private static readonly string[] _deathAliases = { "Death", "Burst" };
+        private static readonly string[] _cueNames =
+        {
+            "Submerge",
+            "Emerge",
+            "Disguised",
+            "Transform",
+            "Prowl",
+            "Lunge",
+            "Retreat",
+            "Scream",
+        };
 
         [MenuItem("ALS/Campaign/Bind Enemy Animators")]
         public static void BindAll()
@@ -90,7 +100,7 @@ namespace ALS.Editor.Campaign
 
         private static void BuildController(StoryEnemyKind kind)
         {
-            var clips = ExtractClips($"Assets/Models/{kind}/{kind}.fbx");
+            var clips = CampaignClips.Extract($"Assets/Models/{kind}/{kind}.fbx");
             if (clips.Count == 0)
             {
                 return;
@@ -106,13 +116,29 @@ namespace ALS.Editor.Campaign
                 machine.RemoveState(child.state);
             }
 
-            var walk = AddState(machine, "Walk", FindClip(clips, _walkAliases), null);
+            var walk = AddState(machine, "Walk", CampaignClips.Find(clips, _walkAliases), null);
             machine.defaultState = walk;
-            AddState(machine, "Attack", FindClip(clips, _attackAliases) ?? walk.motion, walk);
-            AddState(machine, "Hit", FindClip(clips, _hitAliases) ?? walk.motion, walk);
-            AddState(machine, "Death", FindClip(clips, _deathAliases) ?? walk.motion, null);
+            AddState(machine, "Attack", CampaignClips.Find(clips, _attackAliases) ?? walk.motion, walk);
+            AddState(machine, "Hit", CampaignClips.Find(clips, _hitAliases) ?? walk.motion, walk);
+            AddState(machine, "Death", CampaignClips.Find(clips, _deathAliases) ?? walk.motion, null);
+            AddCues(machine, clips, walk);
             EditorUtility.SetDirty(controller);
             EnsurePrefabController(kind, controller);
+        }
+
+        private static void AddCues(
+            AnimatorStateMachine machine,
+            Dictionary<string, AnimationClip> clips,
+            AnimatorState walk
+        )
+        {
+            foreach (var cueName in _cueNames)
+            {
+                if (clips.TryGetValue(cueName, out var clip))
+                {
+                    AddState(machine, cueName, clip, clip.isLooping ? null : walk);
+                }
+            }
         }
 
         private static void EnsurePrefabController(StoryEnemyKind kind, AnimatorController controller)
@@ -138,22 +164,6 @@ namespace ALS.Editor.Campaign
             PrefabUtility.UnloadPrefabContents(root);
         }
 
-        private static Dictionary<string, AnimationClip> ExtractClips(string fbxPath)
-        {
-            var clips = new Dictionary<string, AnimationClip>(StringComparer.OrdinalIgnoreCase);
-            foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(fbxPath))
-            {
-                if (asset is AnimationClip clip && !clip.name.StartsWith(PreviewPrefix, StringComparison.Ordinal))
-                {
-                    var separator = clip.name.LastIndexOf('|');
-                    var key = separator >= 0 ? clip.name.Substring(separator + 1) : clip.name;
-                    clips[key] = clip;
-                }
-            }
-
-            return clips;
-        }
-
         private static AnimatorState AddState(
             AnimatorStateMachine machine,
             string name,
@@ -173,20 +183,6 @@ namespace ALS.Editor.Campaign
             }
 
             return state;
-        }
-
-        private static AnimationClip FindClip(Dictionary<string, AnimationClip> clips, string[] aliases)
-        {
-            for (var index = 0; index < aliases.Length; index++)
-            {
-                if (clips.TryGetValue(aliases[index], out var clip))
-                {
-                    return clip;
-                }
-            }
-
-            using var enumerator = clips.Values.GetEnumerator();
-            return enumerator.MoveNext() ? enumerator.Current : null;
         }
     }
 }
