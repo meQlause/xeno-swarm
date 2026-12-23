@@ -45,8 +45,9 @@ namespace ALS.Game
             _links.Fire.SendFire(new ShotRequest(slot, origin, ShotRules.YawOf(direction)));
         }
 
-        private void OnTeammateShot(ShotRequest request)
+        private void OnTeammateShot(ShotNotice notice)
         {
+            var request = notice.Request;
             if (request.WeaponSlot == NetShotServer.MeleeSlot)
             {
                 _teammateSlash.Play(request.Origin, ShotRules.DirectionFromYaw(request.YawDegrees));

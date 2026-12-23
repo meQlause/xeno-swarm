@@ -15,6 +15,7 @@ namespace ALS.Net
         private const int ArmBytes = sizeof(byte) + sizeof(byte);
         private const int PodBytes = sizeof(bool) + sizeof(byte) + (sizeof(float) * 3);
         private const int ShotBytes = sizeof(byte) + (sizeof(float) * 4);
+        private const int NoticeBytes = ShotBytes + sizeof(byte);
 
         private NetworkManager _manager;
         private PodNotice _lastPod;
@@ -25,7 +26,7 @@ namespace ALS.Net
 
         public event Action<PodNotice> PodReceived;
 
-        public event Action<ShotRequest> ShotReceived;
+        public event Action<ShotNotice> ShotReceived;
 
         public void BindServer(NetworkManager manager)
         {
@@ -85,10 +86,11 @@ namespace ALS.Net
             );
         }
 
-        public void Relay(ulong shooterId, ShotRequest request)
+        public void Relay(ulong shooterId, ShotNotice notice)
         {
-            using var writer = new FastBufferWriter(ShotBytes, Allocator.Temp);
-            Write(writer, request);
+            using var writer = new FastBufferWriter(NoticeBytes, Allocator.Temp);
+            Write(writer, notice.Request);
+            writer.WriteValueSafe((byte)notice.WeaponIndex);
             foreach (var clientId in _manager.ConnectedClientsIds)
             {
                 if (clientId != shooterId)
@@ -162,7 +164,9 @@ namespace ALS.Net
 
         private void OnShot(ulong senderId, FastBufferReader reader)
         {
-            ShotReceived?.Invoke(Read(reader));
+            var request = Read(reader);
+            reader.ReadValueSafe(out byte weaponIndex);
+            ShotReceived?.Invoke(new ShotNotice(request, weaponIndex));
         }
     }
 }

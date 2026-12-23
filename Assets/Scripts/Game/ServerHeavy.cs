@@ -22,6 +22,8 @@ namespace ALS.Game
 
         public bool HasWeapon => _data != null;
 
+        public string WeaponId => HasWeapon ? _data.WeaponId : string.Empty;
+
         public void Equip(HeavyWeaponData weapon)
         {
             if (weapon == null)

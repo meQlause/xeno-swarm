@@ -21,6 +21,9 @@ namespace ALS.Weapons
         private WeaponData _bolt;
 
         [SerializeField]
+        private ShotLook _look;
+
+        [SerializeField]
         private float _fireRate = 6f;
 
         [SerializeField]
@@ -102,6 +105,8 @@ namespace ALS.Weapons
         public WeaponCategory Category => _category;
 
         public WeaponData Bolt => _bolt;
+
+        public ShotLook Look => _look;
 
         public float FireRate => _fireRate;
 

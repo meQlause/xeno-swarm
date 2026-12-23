@@ -20,7 +20,7 @@ namespace ALS.Weapons
         private BoltGround _ground;
         private ChainArcBurst _chainArc;
         private Transform _shooter;
-        private EffectPool _hitEffects;
+        private ShotEffects _effects;
         private Action<PlasmaBolt> _release;
         private Vector3 _direction;
         private float _travelled;
@@ -36,7 +36,7 @@ namespace ALS.Weapons
         public void Initialize(
             WeaponData data,
             WeaponServices services,
-            EffectPool hitEffects,
+            ShotEffects effects,
             Action<PlasmaBolt> release
         )
         {
@@ -45,13 +45,14 @@ namespace ALS.Weapons
             _blast = new BoltBlast(data, services.Rules, services.OnBlast);
             _caster = new BoltCaster(data);
             _ground = new BoltGround(data.GroundMask, data.GroundProbeRise, data.GroundProbeRange);
-            _chainArc = new ChainArcBurst(data, services, hitEffects);
-            _hitEffects = hitEffects;
+            _chainArc = new ChainArcBurst(data, services, effects);
+            _effects = effects;
             _release = release;
             _look ??= new BoltLook(_visual, _trail);
         }
 
-        public void ApplyStyle(string weaponId) => _look?.Apply(BoltStyleCatalog.For(weaponId));
+        public void ApplyStyle(string weaponId, Material trail) =>
+            _look?.Apply(BoltStyleCatalog.For(weaponId), trail);
 
         public void SetSignature(SignatureMod mod, bool isCharged)
         {
@@ -122,7 +123,7 @@ namespace ALS.Weapons
                 DeliverStrike(hit, target, point);
             }
 
-            _hitEffects.Play(point, Quaternion.LookRotation(hit.Normal));
+            _effects.ImpactFor(_signatureMod).Play(point, Quaternion.LookRotation(hit.Normal));
             Splash(hit);
             if (isDamageable && _pierceLeft > 0 && CanPierce(hit.Collider))
             {

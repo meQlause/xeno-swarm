@@ -17,6 +17,7 @@ MonoBehaviour:
   _style: 0
   _category: 3
   _bolt: {fileID: 11400000, guid: 2321f1f68a5bc244ca93bb099c989a7a, type: 2}
+  _look: {fileID: 11400000, guid: eada165f5f16e860c01a9b49515e8bc4, type: 2}
   _fireRate: 1
   _magazineSize: 3
   _maxReserve: 15

@@ -63,7 +63,7 @@ namespace ALS.Weapons
         private void Detonate(Vector3 point)
         {
             _blast.Detonate(point, _damageBonus);
-            _context.BlastEffects.Play(point, Quaternion.identity);
+            _context.Effects.Blast.Play(point, Quaternion.identity);
             if (_context.Services.Stats.HasSignature((int)_data.Signature.Mod))
             {
                 SignatureRules.FillClusterOffsets(point, _data.Bolt.BlastRadius, _clusters);
@@ -76,7 +76,7 @@ namespace ALS.Weapons
                         SignatureRules.ClusterDamageFraction,
                         DamageKind.Plasma
                     );
-                    _context.BlastEffects.Play(offset, Quaternion.identity);
+                    _context.Effects.Blast.Play(offset, Quaternion.identity);
                 }
             }
 

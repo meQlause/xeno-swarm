@@ -1,0 +1,6 @@
+rifle_shot_01.wav -filter -diff -merge -text
+rifle_shot_02.wav -filter -diff -merge -text
+launcher_shot_01.wav -filter -diff -merge -text
+railgun_shot_01.wav -filter -diff -merge -text
+flamer_shot_01.wav -filter -diff -merge -text
+flamer_shot_02.wav -filter -diff -merge -text

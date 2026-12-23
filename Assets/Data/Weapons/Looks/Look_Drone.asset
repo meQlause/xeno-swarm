@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2491caef392569f9dcf1369ead2d2b31, type: 3}
+  m_Name: Look_Drone
+  m_EditorClassIdentifier: ALS.Weapons::ALS.Weapons.ShotLook
+  _muzzle: {fileID: 0}
+  _impact: {fileID: 6416026386735064128, guid: 8589179376a72ce562da39534a15c5cf, type: 3}
+  _ignitedImpact: {fileID: 0}
+  _blast: {fileID: 0}
+  _stream: {fileID: 0}
+  _arc: {fileID: 0}
+  _trail: {fileID: 2100000, guid: 442e47271d96bdd7c5f55eaa2f84638c, type: 2}
+  _body: {fileID: 6374512777798685608, guid: 084609bff8bb4a1dabb3b7a0739e141b, type: 3}

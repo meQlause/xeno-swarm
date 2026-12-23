@@ -105,6 +105,9 @@ namespace ALS.Game
             return true;
         }
 
+        private int WeaponIndexOf(ServerPlayer player, int slot) =>
+            slot == HeavySlot ? _arsenal.Catalog.IndexOf(player.Heavy.WeaponId) : ShotNotice.NoWeapon;
+
         private void OnFire(ulong senderId, ShotRequest request)
         {
             if (!_players.TryGetValue(senderId, out var player) || player.Avatar.Health.Health.IsDead)
@@ -114,7 +117,7 @@ namespace ALS.Game
 
             if (TryShoot(player, request) && request.WeaponSlot != DodgeSlot)
             {
-                _links.Fire.Relay(senderId, request);
+                _links.Fire.Relay(senderId, new ShotNotice(request, WeaponIndexOf(player, request.WeaponSlot)));
             }
         }
 

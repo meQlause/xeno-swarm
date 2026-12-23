@@ -26,7 +26,7 @@ namespace ALS.Weapons
             _blast = new BoltBlast(data.Bolt, context.Services.Rules);
             _hits = new Collider[Math.Max(4, data.Bolt.BlastCapacity)];
             _release = release;
-            if (_visual == null)
+            if (_visual == null && !ShotBody.TryAttach(data.Look, context.Spawner, transform, out _visual))
             {
                 _visual = WeaponFallbackVisual.Create(transform, PrimitiveType.Cylinder, _visualScale, _visualColor);
             }
@@ -64,7 +64,7 @@ namespace ALS.Weapons
         public void Detonate()
         {
             _blast.Detonate(transform.position, _damageBonus);
-            _context.BlastEffects.Play(transform.position, Quaternion.identity);
+            _context.Effects.Blast.Play(transform.position, Quaternion.identity);
             _release(this);
         }
     }

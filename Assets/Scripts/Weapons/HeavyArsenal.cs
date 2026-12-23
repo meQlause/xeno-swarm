@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace ALS.Weapons
@@ -7,11 +8,15 @@ namespace ALS.Weapons
         private readonly Dictionary<string, IHeavyFire> _fires = new Dictionary<string, IHeavyFire>();
         private readonly List<IHeavyTicker> _tickers = new List<IHeavyTicker>();
 
-        public HeavyArsenal(WeaponCatalog catalog, FireContext context, HeavyPrefabs prefabs)
+        public HeavyArsenal(
+            WeaponCatalog catalog,
+            Func<HeavyWeaponData, FireContext> contextFor,
+            HeavyPrefabs prefabs
+        )
         {
             foreach (var data in catalog.Heavies)
             {
-                _fires[data.WeaponId] = Create(data, context, prefabs);
+                _fires[data.WeaponId] = Create(data, contextFor(data), prefabs);
             }
         }
 
@@ -41,7 +46,7 @@ namespace ALS.Weapons
                 FireStyle.Drone => Register(new DroneFire(data, prefabs.Bolt, context)),
                 _ => new VolleyFire(
                     data,
-                    new BoltPool(prefabs.Bolt, data.Bolt, context, data.WeaponId),
+                    new BoltPool(prefabs.Bolt, data.Bolt, context, new BoltSkin(data)),
                     context.Services
                 ),
             };
@@ -51,7 +56,7 @@ namespace ALS.Weapons
         {
             var burn = new FlameBurn(data, context.Services);
             _tickers.Add(burn);
-            return new ConeFire(data, context, burn);
+            return Register(new ConeFire(data, context, burn));
         }
 
         private IHeavyFire Register<TFire>(TFire fire)

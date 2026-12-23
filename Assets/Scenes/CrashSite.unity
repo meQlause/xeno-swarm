@@ -1239,6 +1239,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ALS.Game::ALS.Game.TeammateShotFx
   _muzzlePrefab: {fileID: 8998951292537498210, guid: 79077398aa38ee14e849b1bc7301d983, type: 3}
   _limits: {fileID: 11400000, guid: 7662c5cd22d318d4fb7109b1f08bafe0, type: 2}
+  _sfx: {fileID: 1838207772}
 --- !u!114 &254255785
 MonoBehaviour:
   m_ObjectHideFlags: 0

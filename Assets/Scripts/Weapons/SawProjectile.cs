@@ -27,7 +27,7 @@ namespace ALS.Weapons
             _context = context;
             _caster = new BoltCaster(data.Bolt);
             _release = release;
-            if (_visual == null)
+            if (_visual == null && !ShotBody.TryAttach(data.Look, context.Spawner, transform, out _visual))
             {
                 _visual = WeaponFallbackVisual.Create(transform, PrimitiveType.Cylinder, _visualScale, _visualColor);
             }
@@ -82,7 +82,7 @@ namespace ALS.Weapons
                 victim.ReceiveDamage(_context.Services.Rules.Roll(hitStats, hit.Point, _direction));
             }
 
-            _context.HitEffects.Play(hit.Point, Quaternion.LookRotation(hit.Normal));
+            _context.Effects.Hit.Play(hit.Point, Quaternion.LookRotation(hit.Normal));
             if (!RicochetRules.CanBounce(_bouncesLeft))
             {
                 _release(this);

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2491caef392569f9dcf1369ead2d2b31, type: 3}
+  m_Name: Look_Mine
+  m_EditorClassIdentifier: ALS.Weapons::ALS.Weapons.ShotLook
+  _muzzle: {fileID: 5947541342569479820, guid: 25f083f2c254fe3a374977bb7ed2cd77, type: 3}
+  _impact: {fileID: 0}
+  _ignitedImpact: {fileID: 0}
+  _blast: {fileID: 0}
+  _stream: {fileID: 0}
+  _arc: {fileID: 0}
+  _trail: {fileID: 0}
+  _body: {fileID: 2939395284694556665, guid: 2c50ac62e84c77608516eaa6905a9757, type: 3}

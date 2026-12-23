@@ -11,13 +11,15 @@ namespace ALS.Weapons
 
         private readonly HeavyWeaponData _data;
         private readonly BoltPool _bolts;
+        private readonly ISpawner _spawner;
         private readonly ObjectPool<CompanionDroneUnit> _pool;
         private readonly List<CompanionDroneUnit> _active = new List<CompanionDroneUnit>(MaxActiveDrones);
 
         public DroneFire(HeavyWeaponData data, PlasmaBolt boltPrefab, FireContext context)
         {
             _data = data;
-            _bolts = new BoltPool(boltPrefab, data.Bolt, context, data.WeaponId);
+            _bolts = new BoltPool(boltPrefab, data.Bolt, context, new BoltSkin(data));
+            _spawner = context.Spawner;
             var size = MaxActiveDrones + 1;
             _pool = new ObjectPool<CompanionDroneUnit>(
                 Create,
@@ -63,7 +65,7 @@ namespace ALS.Weapons
         private CompanionDroneUnit Create()
         {
             var drone = new GameObject("CompanionDrone", typeof(CompanionDroneUnit)).GetComponent<CompanionDroneUnit>();
-            drone.Initialize(_data, _bolts, spent => _pool.Release(spent));
+            drone.Initialize(_data, _bolts, _spawner, spent => _pool.Release(spent));
             return drone;
         }
     }
