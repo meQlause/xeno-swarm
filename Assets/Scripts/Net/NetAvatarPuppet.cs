@@ -26,15 +26,21 @@ namespace ALS.Net
         private LegAnimator _legs;
         private VelocityEstimator _velocity;
         private GlideRig _glide;
+        private RunRig _run;
+        private PuppetAim _aim;
         private Vector3 _localVelocity;
         private Vector3 _armaturePosition;
         private Quaternion _armatureRotation;
+
+        public void Shoot() => _aim.Shoot();
 
         private void Awake()
         {
             _legs = new LegAnimator(_animator, _player, _feel);
             _velocity = new VelocityEstimator(_avatar.VelocitySmoothing);
             _glide = new GlideRig(transform, _armature, _feel.Glide);
+            _run = new RunRig(transform, _armature, _feel.Run);
+            _aim = new PuppetAim(_avatar);
             _armaturePosition = _armature.localPosition;
             _armatureRotation = _armature.localRotation;
         }
@@ -51,13 +57,27 @@ namespace ALS.Net
 
         private void LateUpdate()
         {
+            var deltaTime = Time.deltaTime;
             var pose = _glide.Pose;
-            pose.Step(Time.deltaTime, _legs.IsGliding, _localVelocity);
+            pose.Step(deltaTime, _legs.IsGliding, _localVelocity);
+            StepRun(deltaTime);
             _glide.Burn(_legs.IsGliding);
-            _armature.SetLocalPositionAndRotation(_armaturePosition + pose.Offset, pose.Lean * _armatureRotation);
+            _armature.SetLocalPositionAndRotation(
+                _armaturePosition + pose.Offset + _run.Pose.Offset,
+                pose.Lean * _armatureRotation
+            );
             var facing = transform.rotation;
             _spine.rotation = facing * Quaternion.Euler(pose.SpineEuler) * Quaternion.Inverse(facing) * _spine.rotation;
             _glide.ApplyLegs(facing);
+            _run.Apply(facing);
+        }
+
+        private void StepRun(float deltaTime)
+        {
+            var isMoving = _localVelocity.magnitude > _player.IdleSpeed;
+            _aim.Step(isMoving ? Vector3.Angle(Vector3.forward, _localVelocity) : 0f, deltaTime);
+            var stepping = _legs.IsGliding ? Vector3.zero : _localVelocity;
+            _run.Step(new RunState(stepping, _aim.IsAiming, false, true), transform.forward, deltaTime);
         }
     }
 }

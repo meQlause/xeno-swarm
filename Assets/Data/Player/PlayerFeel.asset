@@ -33,6 +33,7 @@ MonoBehaviour:
   _backClipSpeed: 3.25
   _sideClipSpeed: 2.87
   _glide: {fileID: 11400000, guid: 936c2ef900947e2ff16d2f62d1e0f7ce, type: 2}
+  _run: {fileID: 11400000, guid: 24eb33e4c1125b1f5a75786956e5ff43, type: 2}
   _ventPitch: -45
   _ventRoll: 40
   _ventFrequency: 7

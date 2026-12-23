@@ -19,6 +19,8 @@ namespace ALS.Player
 
         public Vector3 ArmEuler { get; private set; }
 
+        public bool IsVenting => _isVenting;
+
         public void Begin()
         {
             _isVenting = true;

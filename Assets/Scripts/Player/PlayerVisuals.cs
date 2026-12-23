@@ -34,6 +34,7 @@ namespace ALS.Player
         private ReloadPose _reload;
         private MeleePose _melee;
         private GlideRig _glide;
+        private RunRig _run;
         private Vector3 _previousVelocity;
         private Vector3 _armaturePosition;
         private Quaternion _armatureRotation;
@@ -52,7 +53,13 @@ namespace ALS.Player
 
         public void EndVent() => _vent.End();
 
-        public void SetHoldStyle(WeaponHoldStyle style) => _hold?.SetStyle(style);
+        public void SetHoldStyle(WeaponHoldStyle style)
+        {
+            _hold.SetStyle(style);
+            _run.Style = style;
+        }
+
+        public void HoldMuzzle(Transform muzzle) => _run.HoldMuzzle(muzzle);
 
         public void BeginReload(float durationSeconds) => _reload.Begin(durationSeconds);
 
@@ -78,6 +85,7 @@ namespace ALS.Player
             _reload = new ReloadPose(_data);
             _melee = new MeleePose();
             _glide = new GlideRig(transform, _armature, _data.Glide);
+            _run = new RunRig(transform, _armature, _data.Run);
             _pose.SnapYaw(transform.eulerAngles.y);
             _armaturePosition = _armature.localPosition;
             _armatureRotation = _armature.localRotation;
@@ -104,25 +112,31 @@ namespace ALS.Player
             _hold.Step(deltaTime);
             _reload.Step(deltaTime);
             _melee.Step(deltaTime);
-            StepGlide(deltaTime, velocity);
+            StepMotion(deltaTime, transform.InverseTransformDirection(velocity));
             ApplyArmature();
             ApplySpine();
             ApplyArms();
-            _glide.ApplyLegs(transform.rotation * Quaternion.Euler(0f, _pose.YawOffset, 0f));
+            var facing = transform.rotation * Quaternion.Euler(0f, _pose.YawOffset, 0f);
+            _glide.ApplyLegs(facing);
+            _run.Apply(facing);
         }
 
-        private void StepGlide(float deltaTime, Vector3 velocity)
+        private void StepMotion(float deltaTime, Vector3 localVelocity)
         {
             var isGliding = _controller.IsGliding;
-            _glide.Pose.Step(deltaTime, isGliding, transform.InverseTransformDirection(velocity));
+            _glide.Pose.Step(deltaTime, isGliding, localVelocity);
             _glide.Burn(isGliding && !_jump.IsBusy);
+            var isBusy = !_controller.enabled || _vent.IsVenting || _reload.IsReloading || _melee.IsPlaying;
+            var isGrounded = !_jump.IsBusy && !_dodge.IsBusy;
+            var stepping = _controller.enabled && !isGliding ? localVelocity : Vector3.zero;
+            _run.Step(new RunState(stepping, _controller.IsAiming, isBusy, isGrounded), transform.forward, deltaTime);
         }
 
         private void ApplyArmature()
         {
             var lean = Quaternion.Euler(_pose.LeanEuler) * Quaternion.Euler(0f, _pose.YawOffset, 0f);
             _armature.SetLocalPositionAndRotation(
-                _armaturePosition + (Vector3.up * _jump.Height) + _glide.Pose.Offset,
+                _armaturePosition + (Vector3.up * _jump.Height) + _glide.Pose.Offset + _run.Pose.Offset,
                 _glide.Pose.Lean * lean * _armatureRotation
             );
             var tucked = _pose.Scale;

@@ -31,6 +31,7 @@ namespace ALS.Game
         public void Bind(WeaponMount weapon, PlayerVisuals visuals, DodgeController dodge, JumpController jump)
         {
             weapon.Fired += visuals.Recoil;
+            visuals.HoldMuzzle(weapon.Muzzle);
             dodge.PhaseChanged += visuals.OnPhase;
             dodge.PlantChanged += visuals.OnPlant;
             dodge.CooldownChanged += _hud.Dodge.SetFill;

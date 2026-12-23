@@ -9,6 +9,8 @@ namespace ALS.Editor
         private const string V2Folder = "Assets/Models/Weapons_v2/";
         private const string LegacyFolder = "Assets/Prefabs/Art/";
 
+        private static readonly Quaternion _socketTurn = Quaternion.Euler(90f, 0f, 0f);
+
         private static readonly Dictionary<string, string> _modelPaths = new Dictionary<string, string>
         {
             { "pistol", V2Folder + "Pistol/Pistol.fbx" },
@@ -25,6 +27,8 @@ namespace ALS.Editor
             { "blackhole", V2Folder + "BlackHole/BlackHoleGrenade.fbx" },
             { "drone", V2Folder + "Drone/CompanionDrone.fbx" },
         };
+
+        public static Quaternion SocketTurn => _socketTurn;
 
         private static readonly Dictionary<string, string> _legacyArt = new Dictionary<string, string>
         {

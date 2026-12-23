@@ -53,6 +53,10 @@ namespace ALS.Game
             if (shooter != null)
             {
                 _links.TeammateFx.Play(notice, shooter);
+                if (shooter.TryGetComponent<NetAvatarPuppet>(out var puppet))
+                {
+                    puppet.Shoot();
+                }
             }
         }
 

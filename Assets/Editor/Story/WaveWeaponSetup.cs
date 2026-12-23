@@ -66,8 +66,8 @@ namespace ALS.Editor
                 models = holder.AddComponent<HeavyModels>();
             }
 
-            var playerRoot = mount.transform.root;
-            models.transform.SetPositionAndRotation(mount.transform.position, playerRoot.rotation);
+            var facing = mount.transform.rotation * WeaponV2Builder.SocketTurn;
+            models.transform.SetPositionAndRotation(mount.transform.position, facing);
             models.transform.localScale = Vector3.one;
             var recoil = models.GetComponent<WeaponRecoilRig>() ?? models.gameObject.AddComponent<WeaponRecoilRig>();
             UiFactory.Wire(recoil, "_target", models.transform);

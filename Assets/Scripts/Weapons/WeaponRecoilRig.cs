@@ -68,7 +68,7 @@ namespace ALS.Weapons
 
         private void ApplyOffset()
         {
-            _target.localPosition = _restPosition - (Vector3.forward * _spring.Offset);
+            _target.localPosition = _restPosition - (_target.localRotation * Vector3.forward * _spring.Offset);
         }
     }
 }

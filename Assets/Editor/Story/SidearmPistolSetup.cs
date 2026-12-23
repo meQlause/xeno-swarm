@@ -144,7 +144,8 @@ namespace ALS.Editor
 
             var visual = (GameObject)PrefabUtility.InstantiatePrefab(pistolPrefab, parent);
             visual.name = VisualName;
-            visual.transform.SetPositionAndRotation(mountTransform.position, mountTransform.rotation);
+            var facing = mountTransform.rotation * WeaponV2Builder.SocketTurn;
+            visual.transform.SetPositionAndRotation(mountTransform.position, facing);
             visual.transform.localScale = Vector3.one;
             visual.SetActive(true);
             SidearmScaleGuard.NormalizeAndValidate(visual);

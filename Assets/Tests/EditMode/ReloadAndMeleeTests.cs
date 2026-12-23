@@ -21,8 +21,7 @@ namespace ALS.Tests.EditMode
         [SetUp]
         public void SetUp()
         {
-            _feel = ScriptableObject.CreateInstance<PlayerFeelData>();
-            _created.Add(_feel);
+            _feel = PlayerTestRig.CreateFeel(_created);
         }
 
         [TearDown]
@@ -146,6 +145,7 @@ namespace ALS.Tests.EditMode
         {
             var visuals = TrackObject("VisualHost").AddComponent<PlayerVisuals>();
             var rig = visuals.transform;
+            PlayerTestRig.AddBones(rig);
             var serialized = new SerializedObject(visuals);
             SetRef(serialized, "_data", _feel);
             SetRef(serialized, "_armature", rig);

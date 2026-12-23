@@ -69,6 +69,9 @@ namespace ALS.Player
         private GlideData _glide;
 
         [SerializeField]
+        private RunData _run;
+
+        [SerializeField]
         private float _ventPitch = -45f;
 
         [SerializeField]
@@ -154,6 +157,8 @@ namespace ALS.Player
         public float SideClipSpeed => _sideClipSpeed;
 
         public GlideData Glide => _glide;
+
+        public RunData Run => _run;
 
         public float VentPitch => _ventPitch;
 

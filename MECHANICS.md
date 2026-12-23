@@ -39,6 +39,13 @@ Every number below is a starting value, stored in a ScriptableObject under `Asse
   after 0.12 s under 1.6 m/s. The body leans 16° into the travel around the hips, the spine counters 85% so the gun stays level, the
   legs trail behind. Weight spring f 2.2 Hz, zeta 0.85. The Animator plays Idle under it, so no footsteps. Off during the roll and
   after death, jets off during the jet jump. Speed, collider, aim and bolts do not change. Co-op avatars glide too (`NetAvatarPuppet`).
+- **Run carry** (visual only; `CarryGate`, `RunPose`, `RunRig`, `ArmIk`, data `Assets/Data/Player/Run.asset`): running without aiming lowers
+  the weapon across the chest with both hands on it, one grip per hold style. Aiming, reload, melee or vent raises it within 0.09 s;
+  it lowers again after 0.4 s without them, so quick aim taps never drop it. The muzzle transform stays at its aim place meanwhile, so
+  the first shot starts from the usual point. While running the torso leans 9 degrees, hips and chest twist against each other with
+  the stride, the body bounces 5 cm and the head cancels 85% of it. While aiming the sway is 55% and the hands stay on the aim pose.
+  Co-op avatars do the same; `PuppetAim` reads aiming from a teammate's shots or from facing away from the travel direction.
+- Weapon models point along the hand socket's -Y (`WeaponV2Builder.SocketTurn`); `WeaponRecoilRig` kicks along the model's own forward.
 - HP 100, 0.5 s invulnerable after a hit, no regen (an upgrade adds it). Death → Death clip → Game Over after 1.5 s.
 - Firing slows movement to x0.85 (`PlayerFeelData.FiringSpeedScale`). Leg playback speed = actual speed / stride speed of the direction (`LegSpeed` animator parameter; forward 6, backward 3.25, sideways 2.87 m/s, the last two measured from the clips), idle plays at 1.
 - Feel (visual only, `PlayerVisuals` in LateUpdate, springs = `SecondOrderDynamics`, data `PlayerFeelData`; gameplay yaw, aim and bolts stay exact):
