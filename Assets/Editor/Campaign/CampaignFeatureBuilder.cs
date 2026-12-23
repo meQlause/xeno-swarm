@@ -115,6 +115,11 @@ namespace ALS.Editor.Campaign
             CampaignSerialized.Reference(serialized, "_hunter", model.transform);
             CampaignSerialized.Text(serialized, "_begin", feature.Key);
             CampaignSerialized.Text(serialized, "_finish", "ChaseFinish");
+            CampaignSerialized.Reference(
+                serialized,
+                "_warning",
+                AssetDatabase.LoadAssetAtPath<Material>("Assets/VFX/Materials/BossWarning.mat")
+            );
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
     }

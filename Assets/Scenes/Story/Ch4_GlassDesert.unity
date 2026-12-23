@@ -6464,8 +6464,7 @@ MonoBehaviour:
   _hunter: {fileID: 74898388}
   _begin: ChaseStart
   _finish: ChaseFinish
-  _speed: 5.2
-  _strikeDistance: 6
+  _warning: {fileID: 2100000, guid: 6114cc739a704b49977b629d8cd503e5, type: 2}
 --- !u!1001 &1039703487
 PrefabInstance:
   m_ObjectHideFlags: 0
