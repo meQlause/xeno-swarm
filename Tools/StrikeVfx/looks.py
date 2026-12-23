@@ -69,7 +69,7 @@ BOSS_LOOKS = {
                          strike="Strike_Chitin_Slam", marking="Warden_Disc", spacing=2, sweepSeconds=0.12),
     "Warden_Charge": look("ChitinSwing", contactSeconds=1.35, **WARDEN, windUpSound="WardenGrowl", wake="Strike_Warden_Wake",
                           marking="Warden_Dash", spacing=2.4),
-    "Warden_Brood": look("BroodCall", contactSeconds=0.9, **WARDEN, windUpSound="WardenGrowl", strike="Strike_Brood_Call"),
+    "Warden_Brood": look("BroodCall", contactSeconds=0.9, **WARDEN, windUpSound="WardenGrowl", strike="Strike_Hive_Call"),
     "Memory_Lash": look("HairLash", contactSeconds=0.3, **MEMORY, windUpSound="Whisper", strike="Strike_Hair_Lash",
                         flourish="Strike_Hair_Whip", marking="Memory_Lane", spacing=2, sweepSeconds=0.16),
     "Memory_Grab": look("GhostGrab", contactSeconds=0.3, **MEMORY, windUpSound="HollowWail", strike="Strike_Ghost_Grab", marking="Memory_Cone",

@@ -23,10 +23,13 @@ BONE = [(0, (1, 0.97, 0.88)), (0.5, (0.95, 0.82, 0.66)), (1, (0.6, 0.42, 0.36))]
 SPARKLE = [(0, (1, 0.9, 0.6)), (1, (1, 0.45, 0.12))]
 DIRT = [(0, (0.46, 0.36, 0.28)), (1, (0.3, 0.24, 0.2))]
 SANDY = [(0, (0.86, 0.7, 0.48)), (1, (0.62, 0.49, 0.34))]
+SUNLIT = [(0, (1, 0.9, 0.68)), (0.5, (0.93, 0.76, 0.52)), (1, (0.7, 0.55, 0.38))]
 SPORE = [(0, (1, 0.84, 0.36)), (0.4, (0.86, 0.58, 0.15)), (1, (0.42, 0.27, 0.09))]
 SPORE_HOT = [(0, (1, 0.95, 0.6)), (1, (1, 0.6, 0.1))]
 CRIMSON = [(0, (1, 0.55, 0.4)), (0.35, (0.95, 0.1, 0.1)), (1, (0.35, 0.01, 0.04))]
 BLOOD = [(0, (0.62, 0.03, 0.06)), (1, (0.24, 0.01, 0.03))]
+GORE = [(0, (0.17, 0.015, 0.025)), (1, (0.1, 0.01, 0.015))]
+ROSY = [(0, (1, 0.82, 0.86)), (1, (0.85, 0.42, 0.55))]
 MAGENTA = [(0, (1, 0.7, 0.95)), (0.35, (0.95, 0.16, 0.7)), (1, (0.35, 0.01, 0.25))]
 INKY = [(0, (0.07, 0.05, 0.08)), (1, (0.03, 0.02, 0.04))]
 PALE = [(0, (1, 0.98, 0.92)), (0.5, (0.86, 0.8, 0.76)), (1, (0.5, 0.42, 0.44))]
@@ -286,14 +289,14 @@ DUNE = {
         debris("Hop", SANDY, 0, (1.4, 3), (0.14, 0.26), (0.3, 0.5), r=40, shape=("cone", 25, 0.6)),
     ],
     "Strike_Dune_Wake": [
-        puff("Plume", SANDY, 0, (2.2, 3.6), (0.6, 1), (2, 6), r=62, shape=("cone", 40, 2.2)),
+        puff("Plume", SUNLIT, 0, (2.6, 4), (0.6, 1), (2, 6), r=62, shape=("cone", 40, 2.2)),
         debris("Rocks", SANDY, 0, (4, 9), (0.25, 0.55), (0.5, 0.9), r=34, shape=("cone", 45, 2)),
         solid("Glass", "Strike_GlassShard", 0, (1, 2), (0.8, 1.2), r=16, lean=24, shape=("circle", 0, 2.6), shape_pitch=90),
         stain("Furrow", [(0, (0.34, 0.25, 0.17)), (1, (0.42, 0.32, 0.22))], (3.4, 4.4), 3, DUST, r=14, n=0),
     ],
     "Strike_Dune_Slam": [
         debris("Rocks", SANDY, 2, (5, 10), (0.25, 0.55), (0.6, 1)),
-        puff("Blast", SANDY, 1, (1.9, 3), (0.5, 0.9), (2.5, 6)),
+        puff("Blast", SUNLIT, 1, (2.3, 3.6), (0.5, 0.9), (2.5, 6)),
         solid("Glass", "Strike_GlassShard", 0.5, (0.7, 1.5), (0.8, 1.2), lean=26),
         stain("Crater", SCORCH, (2, 3), 2.8, CRACK),
     ],
@@ -320,12 +323,13 @@ DUNE = {
     ],
     "Strike_Sand_Call": [
         front("Call", SANDY, 12, 0.6),
-        puff("Blast", SANDY, 16, (2, 3.2), (0.6, 1), (3, 7), shape=("circle", 0, 3), shape_pitch=90),
+        puff("Blast", SUNLIT, 16, (2.4, 3.6), (0.6, 1), (3, 7), shape=("circle", 0, 3), shape_pitch=90),
         debris("Rocks", SANDY, 18, (5, 10), (0.25, 0.55), (0.6, 1), shape=("cone", 40, 3)),
         solid("Glass", "Strike_GlassShard", 7, (0.8, 1.6), (0.8, 1.2), lean=26, shape=("circle", 0, 4), shape_pitch=90),
     ],
     "Strike_Sand_Wave": [
-        puff("Wall", SANDY, 1, (1.5, 2.4), (0.35, 0.6), (1.5, 4), shape=("cone", 30, 0.4), shape_pitch=-60),
+        puff("Wall", SUNLIT, 1, (2.2, 3.4), (0.45, 0.75), (1.5, 4), shape=("cone", 30, 0.4), shape_pitch=-60, alphas=[
+            (0, 0.95), (0.5, 0.7), (1, 0)], lift=0.4),
         debris("Rocks", SANDY, 1, (2.5, 5), (0.16, 0.32), (0.35, 0.6), shape=("cone", 30, 0.4), shape_pitch=-60),
     ],
 }
@@ -358,6 +362,12 @@ WARDEN = {
         solid("Spines", "Strike_BoneSpike", 0.5, (0.9, 1.7), (0.6, 0.9), lean=20),
         stain("Cracks", SCORCH, (2, 2.8), 2.6, CRACK),
         stain("Heat", EMBERS, (2, 2.8), 0.3, CRACK, "add", n=0.35, alphas=[(0, 0.6), (1, 0)]),
+    ],
+    "Strike_Hive_Call": [
+        front("Call", BONE, 11, 0.6),
+        solid("Spines", "Strike_BoneSpike", 14, (1.1, 2), (0.7, 1), lean=18, shape=("circle", 0, 4.2), shape_pitch=90),
+        puff("Dust", DIRT, 12, (1.6, 2.6), (0.5, 0.9), (2, 5), shape=("circle", 0, 3.4), shape_pitch=90),
+        bits("Sparks", CRIMSON, 18, (5, 11), (0.08, 0.15), (0.3, 0.55), shape=("cone", 45, 3)),
     ],
     "Strike_Rock_Fall_Tell": [
         debris("Fall", DIRT, 0, 15, (0.35, 0.8), 0.5, r=40, shape=("cone", 2, 2.4), shape_pitch=90, gravity=0,
@@ -446,7 +456,7 @@ HEART = {
         solid("Roots", "Strike_FleshRoot", 1, (1.6, 2.5), (0.6, 0.85), lean=22),
         drops("Blood", BLOOD, 3, (3, 7), (0.16, 0.3), (0.35, 0.6)),
         puff("Dust", DIRT, 1, (1.2, 2), (0.35, 0.6), (1.5, 4)),
-        stain("Pool", BLOOD, (1.9, 2.7), 2.4, INK),
+        stain("Pool", GORE, (1.9, 2.7), 2.4, INK),
     ],
     "Strike_Blood_Volley": [
         glow("Flash", CRIMSON, (3, 3.6), 0.16, lift=0),
@@ -456,18 +466,18 @@ HEART = {
         layer("Burst", "alpha", n=1, size=(1.6, 2.1), life=0.22, colors=BLOOD, cells=SPLATS, alphas=HOLD, grow=BLOOM, lift=0.3),
         glow("Flash", CRIMSON, (1.4, 1.8), 0.14),
         drops("Drops", BLOOD, 11, (3, 7), (0.14, 0.26), (0.3, 0.55)),
-        stain("Pool", BLOOD, (1.5, 2.1), 2.6, SPLATS),
+        stain("Pool", GORE, (1.5, 2.1), 2.6, SPLATS),
     ],
     "Strike_Vein_Lash": [
         solid("Roots", "Strike_FleshRoot", 1, (2, 3), (0.5, 0.75), lean=34),
         puff("Dust", DIRT, 1, (1.2, 2), (0.35, 0.6), (1.5, 4)),
-        stain("Pool", BLOOD, (1.8, 2.5), 2, INK),
+        stain("Pool", GORE, (1.8, 2.5), 2, INK),
     ],
     "Strike_Vein_Whip": [
         slash("Vein", CRIMSON, 34, 0.42, mesh="Strike_Strand", grow=[(0, 0.25), (0.35, 1), (1, 1)], lift=0.8),
     ],
     "Strike_Heart_Call": [
-        front("Call", CRIMSON, 12, 0.6),
+        front("Call", ROSY, 12, 0.6),
         drops("Burst", BLOOD, 30, (4, 9), (0.2, 0.38), (0.4, 0.7), shape=("cone", 40, 4)),
         layer("Sacs", "alpha", n=9, size=(1.4, 2.2), life=(0.5, 0.8), colors=BLOOD, cells=SPLATS, alphas=HOLD, grow=BLOOM,
               shape=("circle", 0, 4.4), shape_pitch=90, mode="flat", order=5),
@@ -495,7 +505,7 @@ GLOBS = {
         layer("Halo", "add", r=14, size=(1, 1.3), life=0.16, colors=GLASSY, cells=GLOW, alphas=[(0, 0.3), (1, 0)], world=False),
     ]},
     "Glob_Blood": {"splash": "Strike_Blood_Splash", "sound": "AcidSplash", "model": "blob", "scale": 1, "trail": [
-        layer("Core", "alpha", r=30, size=(0.9, 1.15), life=0.12, colors=BLOOD, cells=SPLATS, alphas=SOLID, world=False,
+        layer("Core", "alpha", r=30, size=(1.5, 1.8), life=0.12, colors=BLOOD, cells=MOTE, alphas=SOLID, world=False,
               spin=(-500, 500)),
         layer("Trail", "alpha", r=46, size=(0.4, 0.65), life=(0.25, 0.4), colors=BLOOD, cells=DROP, alphas=[(0, 0.9), (1, 0)],
               grow=SHRINK, gravity=0.3),

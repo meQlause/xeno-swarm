@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.StrikeLook
   _gather: {fileID: 5078282404753756717, guid: 861770ee492c6960b7b857adb110cda9, type: 3}
   _tell: {fileID: 0}
-  _strike: {fileID: 2368085748434159856, guid: 7d5515a0553cb8145aeb935a83e183de, type: 3}
+  _strike: {fileID: 2985304281393993502, guid: a873d3644010aa2c7af1dbbae7e3ffa5, type: 3}
   _flourish: {fileID: 0}
   _wake: {fileID: 0}
   _warning: {fileID: 0}
