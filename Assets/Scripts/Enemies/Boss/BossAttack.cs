@@ -7,5 +7,16 @@ namespace ALS.Enemies
         Stomp,
         Spit,
         Spawn,
+        Sweep,
+        Slam,
+        Dive,
+        Surge,
+        Emerge,
+        Pulse,
+        Lash,
+        Grab,
+        Blink,
+        Exposed,
+        Break,
     }
 }

@@ -108,8 +108,8 @@ namespace ALS.Game
         {
             _boss = boss.transform;
             boss.GetComponent<Footsteps>().Bind(_sfx);
-            boss.Stomped += () => _sfx.Play(SoundId.BossStomp, _boss.position);
-            boss.Spat += position => _sfx.Play(SoundId.BossSpit, position);
+            boss.Signals.Stomped += () => _sfx.Play(SoundId.BossStomp, _boss.position);
+            boss.Signals.Spat += position => _sfx.Play(SoundId.BossSpit, position);
         }
     }
 }

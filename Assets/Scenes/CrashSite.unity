@@ -9014,6 +9014,13 @@ MonoBehaviour:
   - HIVE WARDEN
   - HEART OF THE HIVE
   - THE REMEMBERER
+  _waveBossData:
+  - {fileID: 11400000, guid: e3ab69d8542ac734696223b5485eaafb, type: 2}
+  - {fileID: 11400000, guid: 1504ef6d9ad43c044890a14951f82af9, type: 2}
+  - {fileID: 11400000, guid: 672fb1158d933ba4087f5b1600e9ea0e, type: 2}
+  - {fileID: 11400000, guid: dc3d141135ce0294a93626366b48a27c, type: 2}
+  - {fileID: 11400000, guid: 8d40a0f2fda55e94a9458e4fe5712014, type: 2}
+  - {fileID: 11400000, guid: 798cab668c597024f9c0fc3e33134c7a, type: 2}
 --- !u!4 &2071056881
 Transform:
   m_ObjectHideFlags: 0

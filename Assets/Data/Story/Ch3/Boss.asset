@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: ALS.Enemies::ALS.Enemies.BossData
   _displayName: MycoMother
   _speed: 0.75
-  _turnSpeed: 120
+  _turnSpeed: 40
   _stopDistance: 3
   _roarSeconds: 1.5
   _attackInterval: 3
   _spawnSeconds: 0.8
   _summonCount: 12
-  _summonRadius: 4
+  _summonRadius: 10
   _hitFlashSeconds: 0.06
   _flashColor: {r: 4, g: 4, b: 4, a: 1}
   _corpseSeconds: 4
@@ -46,3 +46,206 @@ MonoBehaviour:
     _obstacleMask:
       serializedVersion: 2
       m_Bits: 512
+  _pattern:
+    _moves:
+    - _windUp: 5
+      _strike: 0
+      _shape: 2
+      _fromHealth: 1
+      _toHealth: 0.65
+      _range: 60
+      _telegraphSeconds: 1.2
+      _strikeSeconds: 0.3
+      _recoverySeconds: 0.8
+      _cooldownSeconds: 7
+      _chains: 0
+      _aimsAtTarget: 0
+      _reach: 30
+      _width: 3
+      _spread: 60
+      _count: 6
+      _speed: 0
+      _damage: 20
+      _exposeSeconds: 0
+      _exposesOnlyOnMiss: 0
+      _leavesPoison: 0
+      _summonKind: 0
+    - _windUp: 5
+      _strike: 0
+      _shape: 2
+      _fromHealth: 0.65
+      _toHealth: 0.3
+      _range: 60
+      _telegraphSeconds: 1.1
+      _strikeSeconds: 0.3
+      _recoverySeconds: 0.3
+      _cooldownSeconds: 8
+      _chains: 1
+      _aimsAtTarget: 0
+      _reach: 30
+      _width: 3
+      _spread: 60
+      _count: 6
+      _speed: 0
+      _damage: 20
+      _exposeSeconds: 0
+      _exposesOnlyOnMiss: 0
+      _leavesPoison: 0
+      _summonKind: 0
+    - _windUp: 5
+      _strike: 0
+      _shape: 2
+      _fromHealth: 0.65
+      _toHealth: 0.3
+      _range: 60
+      _telegraphSeconds: 0.8
+      _strikeSeconds: 0.3
+      _recoverySeconds: 0.8
+      _cooldownSeconds: 8
+      _chains: 0
+      _aimsAtTarget: 0
+      _reach: 30
+      _width: 3
+      _spread: 60
+      _count: 6
+      _speed: 0
+      _damage: 20
+      _exposeSeconds: 0
+      _exposesOnlyOnMiss: 0
+      _leavesPoison: 0
+      _summonKind: 0
+    - _windUp: 5
+      _strike: 0
+      _shape: 2
+      _fromHealth: 0.3
+      _toHealth: 0
+      _range: 60
+      _telegraphSeconds: 0.8
+      _strikeSeconds: 0.3
+      _recoverySeconds: 0.6
+      _cooldownSeconds: 8
+      _chains: 0
+      _aimsAtTarget: 0
+      _reach: 30
+      _width: 3
+      _spread: 60
+      _count: 6
+      _speed: 0
+      _damage: 20
+      _exposeSeconds: 5
+      _exposesOnlyOnMiss: 0
+      _leavesPoison: 0
+      _summonKind: 0
+    - _windUp: 10
+      _strike: 0
+      _shape: 3
+      _fromHealth: 1
+      _toHealth: 0
+      _range: 60
+      _telegraphSeconds: 1
+      _strikeSeconds: 0.3
+      _recoverySeconds: 0.6
+      _cooldownSeconds: 10
+      _chains: 0
+      _aimsAtTarget: 0
+      _reach: 40
+      _width: 2
+      _spread: 60
+      _count: 1
+      _speed: 12
+      _damage: 15
+      _exposeSeconds: 0
+      _exposesOnlyOnMiss: 0
+      _leavesPoison: 0
+      _summonKind: 0
+    - _windUp: 4
+      _strike: 0
+      _shape: 6
+      _fromHealth: 0.65
+      _toHealth: 0
+      _range: 60
+      _telegraphSeconds: 1
+      _strikeSeconds: 0.3
+      _recoverySeconds: 0.6
+      _cooldownSeconds: 16
+      _chains: 0
+      _aimsAtTarget: 0
+      _reach: 8
+      _width: 3
+      _spread: 60
+      _count: 8
+      _speed: 0
+      _damage: 20
+      _exposeSeconds: 0
+      _exposesOnlyOnMiss: 0
+      _leavesPoison: 0
+      _summonKind: 3
+    - _windUp: 4
+      _strike: 0
+      _shape: 6
+      _fromHealth: 0.65
+      _toHealth: 0.3
+      _range: 60
+      _telegraphSeconds: 1
+      _strikeSeconds: 0.3
+      _recoverySeconds: 0.6
+      _cooldownSeconds: 20
+      _chains: 0
+      _aimsAtTarget: 0
+      _reach: 8
+      _width: 3
+      _spread: 60
+      _count: 4
+      _speed: 0
+      _damage: 20
+      _exposeSeconds: 0
+      _exposesOnlyOnMiss: 0
+      _leavesPoison: 0
+      _summonKind: 0
+    - _windUp: 10
+      _strike: 0
+      _shape: 4
+      _fromHealth: 0.3
+      _toHealth: 0
+      _range: 60
+      _telegraphSeconds: 1.5
+      _strikeSeconds: 0.3
+      _recoverySeconds: 0.6
+      _cooldownSeconds: 9
+      _chains: 0
+      _aimsAtTarget: 0
+      _reach: 3.5
+      _width: 12
+      _spread: 60
+      _count: 5
+      _speed: 0
+      _damage: 10
+      _exposeSeconds: 0
+      _exposesOnlyOnMiss: 0
+      _leavesPoison: 1
+      _summonKind: 0
+    _openingSeconds: 1.5
+    _interval: 1.1
+    _phaseShares:
+    - 0.65
+    - 0.3
+    _phaseAttack: 1
+    _phaseSeconds: 1.5
+    _phaseExposeSeconds: 0
+    _phaseSpeedGain: 0
+    _markerRadius: 5
+    _weakSpot:
+      _closedScale: 1
+      _openScale: 2
+      _breatheInterval: 12
+      _breatheSeconds: 3
+      _hasArmor: 0
+      _armorBreaksAtPhase: 1
+      _armor:
+        _frontHalfAngle: 70
+        _frontScale: 0.15
+        _backHalfAngle: 60
+        _backScale: 2
+        _turnScale: 0.3
+    _warning: {fileID: 2100000, guid: 6114cc739a704b49977b629d8cd503e5, type: 2}
+    _exposed: {fileID: 2100000, guid: b653f30d260b4fc7b03bcf6e4d77344b, type: 2}

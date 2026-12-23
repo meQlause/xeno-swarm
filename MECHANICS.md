@@ -117,6 +117,29 @@ Rapid Fire raises shots per s but not heat per shot, so it overheats sooner (tra
 - Death: `BroodTitan_Gibs` + `VFX_BossDeath` + long hitstop.
 - Heavy feel (visual only on the `Armature` child, `BossPose` spring f 1.4 Hz, zeta 0.55, data `BossFeelData`; attack timings unchanged): during the 1.5 s roar the body rears up (pitch -22 degrees, lift 0.35 m); during the 0.8 s stomp telegraph it rises 0.5 m and leans back 12 degrees, the stomp slams it down (kick 9 degrees, 0.3 m). Every footstep (`Footsteps.Step` animation event) gives a camera impulse 0.12 (`FeedbackData.BossStepImpulse`).
 
+**Alien kinds** — data `EnemyData.Aliens` (`XenoCrawler.asset`), behaviours in `Enemies/Alien`, rules tested first
+- `CrawlerController` asks one `AlienBehaviour` per kind for an intent (move, strike, form, cue). `AlienWorld` holds what they share: noise, spore clouds, ambush tells.
+- Spitter: keeps firing, runs back when the player is within 5 m until it is 8 m away, then stands for 2 s.
+- Burrower: tunnels unseen and unhittable, dust tell for 1.5 s, erupts in 2.2 m, stays up 4 s, dives again.
+- Stalker: cloaked orbit at 6 m, shows itself 0.5 s before a 9 m lunge, visible until it recovers.
+- Carapace: front 70 degrees each side takes 15 percent, back 60 degrees each side takes double; turns at 30 percent speed.
+- Mimic: stands disguised until the player is within 10 m (or 12 s), takes x2.5 while it transforms, then lunges.
+- Hollow: hunts by noise only. Steps 10 m (walking slowly 2 m), pistol 30 m, heavy weapons 38 m, being hurt 16 m; touching it within 3 m also wakes it.
+- Sporeling: bursts on contact or death and leaves a 2.2 m cloud for 4 s, 6 damage per second.
+
+**Boss patterns** — data `BossData.Pattern` (`Assets/Data/Story/Ch*/Boss.asset`), code in `Enemies/Boss/Pattern`, rules tested first
+- A boss with moves in its pattern uses `PatternMind`; one without (Brood Titan) keeps `BossBrain`.
+- Each `BossMove` has a shape (circle, cone, lanes, ring, rain, volley, summon, dash, blink), a health window, timings and an optional exposed time. The longest-waiting ready move goes next.
+- Red ground marks show where a move will land; a green disc under the boss means its weak spot is open.
+- Myco Mother: 6 root lanes, spore ring, core open 3 s every 12 s (x2); Sporelings and Crawlers from 65 percent; poison rain and 5 s openings from 30 percent.
+- Dune Leviathan: 34 m dive at 17 m/s, head slam, glass spit; adds, quake ring and shard rain from 65 percent; +25 percent speed and a 3 s opening after each slam from 30 percent.
+- Hive Warden: armoured front (25 percent), claw sweep, acid lanes, slam, eggs; at 50 percent the armour breaks and it charges (a miss opens it for 3 s) and drops stalactites.
+- The Rememberer: lash and grab open it (x2.5) when they miss; whisper ring, teleport strikes, Mimic copies.
+- Heart of the Hive: does not move, takes half damage until open; 6 spokes, spore volley, wall roots then 5 s open from 66 percent, shock ring from 33 percent.
+
+**Leviathan chase** (Ch4) — data `PursuitTuning` on `ChapterPursuit`
+- Starts 55 m behind at 5.5 m/s, 7.5 m/s for 2 s after the player is hurt, 6.2 m/s beyond 85 m. Under 12 m it marks the ground for 0.6 s and lunges, then falls back to 20 m, once per 15 s. After 3 fails the base speed drops 10 percent.
+
 ## 5. Progression (`ALS.Progression`, plain C#, tested first) — data `ProgressionData`, `UpgradeData`
 - XP orbs (`VFX_XPOrb`): pulled in within 3 m at 15 m/s, `pickup_xp`. Cap 200 orbs on the ground (oldest merges).
 - XP for next level: `round(5 × level^1.3)`.

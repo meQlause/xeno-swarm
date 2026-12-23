@@ -99,14 +99,19 @@ namespace ALS.Editor.Campaign
             {
                 var clip = entries[index].Key;
                 var aliases = Aliases(clip.name);
-                var matching = source.FirstOrDefault(item =>
-                    aliases.Any(alias => item.name.Contains(alias, StringComparison.OrdinalIgnoreCase))
-                );
+                var matching = aliases
+                    .Select(alias => FindClip(source, alias))
+                    .FirstOrDefault(candidate => candidate != null);
                 entries[index] = new KeyValuePair<AnimationClip, AnimationClip>(clip, matching ?? source[0]);
             }
 
             controller.ApplyOverrides(entries);
             EditorUtility.SetDirty(controller);
+        }
+
+        private static AnimationClip FindClip(AnimationClip[] source, string alias)
+        {
+            return source.FirstOrDefault(item => item.name.Contains(alias, StringComparison.OrdinalIgnoreCase));
         }
 
         private static string[] Aliases(string name)

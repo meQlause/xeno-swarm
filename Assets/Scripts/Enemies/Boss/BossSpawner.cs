@@ -44,6 +44,9 @@ namespace ALS.Enemies
         [SerializeField]
         private string[] _waveBossNames;
 
+        [SerializeField]
+        private BossData[] _waveBossData;
+
         private WaveContext _waves;
         private BurrowSpawner _burrows;
         private BossContext _context;
@@ -51,9 +54,10 @@ namespace ALS.Enemies
         private BossController _boss;
         private BossEffects _effects;
         private AcidSpitter _chapterAcid;
-        private Vector3[] _ring;
+        private BossSummoner _summoner;
         private bool _isStoryBoss;
         private int _waveBossIndex;
+        private BossData _waveData;
 
         public event Action<string> Spawned;
         public event Action<BossController> Created;
@@ -63,6 +67,8 @@ namespace ALS.Enemies
         public event Action<Vector3, int> Died;
 
         public BossController Active => _boss;
+
+        private BossData CurrentData => _waveData != null && !_isStoryBoss ? _waveData : _data;
 
         public void Bind(WaveContext waves, BurrowSpawner burrows, PlayerTargets targets, ISpawner spawner)
         {
@@ -76,7 +82,7 @@ namespace ALS.Enemies
                 CreatePool(_acidHitPrefab)
             );
             _context = new BossContext(targets, _effects);
-            _ring = new Vector3[_data.SummonCount];
+            _summoner = new BossSummoner(burrows, _flow);
             burrows.BossEmerged += Emerge;
         }
 
@@ -96,7 +102,7 @@ namespace ALS.Enemies
         {
             if (_boss != null)
             {
-                _boss.gameObject.SetActive(false);
+                _boss.Dismiss();
             }
         }
 
@@ -132,6 +138,7 @@ namespace ALS.Enemies
         {
             _isStoryBoss = false;
             _waveBossIndex = WaveComposition.BossIndexForWave(wave);
+            _waveData = ElementAt(_waveBossData, _waveBossIndex);
             var customTitle = ElementAt(_waveBossNames, _waveBossIndex);
             var title = string.IsNullOrEmpty(customTitle) ? _data.DisplayName : customTitle;
             Activate(position, title, Mathf.RoundToInt(_waves.Rules.BossHp(wave)));
@@ -141,7 +148,7 @@ namespace ALS.Enemies
         {
             _boss ??= CreateBoss();
             ApplyAppearance();
-            _boss.Activate(position, health);
+            _boss.Activate(CurrentData, position, health);
             Spawned?.Invoke(title);
         }
 
@@ -160,26 +167,23 @@ namespace ALS.Enemies
         {
             var boss = _spawner.Spawn(_bossPrefab);
             boss.Initialize(_data, _context, _flow.BossLayer, _spawner);
-            boss.Summoned += SummonCrawlers;
+            boss.Signals.Summoned += Summon;
+            boss.Signals.Poisoned += center =>
+                _burrows.World.LeaveRemains(StoryEnemyKind.Sporeling, center, true);
             boss.Damaged += info => Damaged?.Invoke(info);
-            boss.Stomped += () => Stomped?.Invoke();
+            boss.Signals.Stomped += () => Stomped?.Invoke();
             boss.Died += OnDied;
             Created?.Invoke(boss);
             boss.Health.Changed += (current, max) => HealthChanged?.Invoke(current / (float)max);
             return boss;
         }
 
-        private void SummonCrawlers(Vector3 center)
+        private void Summon(Vector3 center, StoryEnemyKind kind, int count)
         {
-            if (!_isStoryBoss)
+            var spawned = _summoner.Summon(center, CurrentData.SummonRadius, (kind, count));
+            if (!_isStoryBoss && spawned > 0)
             {
-                _waves.Director.AddEnemies(_ring.Length);
-            }
-
-            SpawnRing.Fill(_ring, center, _data.SummonRadius);
-            for (var index = 0; index < _ring.Length; index++)
-            {
-                _burrows.SpawnAt(_ring[index]);
+                _waves.Director.AddEnemies(spawned);
             }
         }
 
@@ -190,7 +194,7 @@ namespace ALS.Enemies
                 _waves.Director.NotifyKilled();
             }
 
-            Died?.Invoke(position, _data.OrbCount);
+            Died?.Invoke(position, CurrentData.OrbCount);
         }
     }
 }

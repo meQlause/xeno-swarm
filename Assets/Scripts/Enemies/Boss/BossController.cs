@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using ALS.Combat;
 using ALS.Core;
 using ALS.Navigation;
@@ -9,6 +10,8 @@ namespace ALS.Enemies
     public class BossController : MonoBehaviour
     {
         private static readonly int _deathId = Animator.StringToHash("Death");
+        private readonly Dictionary<BossData, BossMind> _minds = new Dictionary<BossData, BossMind>();
+        private readonly BossSignals _signals = new BossSignals();
 
         [SerializeField]
         private HealthComponent _healthComponent;
@@ -35,26 +38,23 @@ namespace ALS.Enemies
         private AcidGlob _globPrefab;
 
         private BossData _data;
-        private BossContext _context;
-        private BossBrain _brain;
-        private AcidSpitter _spitter;
-        private FlowLayer _flow;
+        private BossRig _rig;
+        private BossMind _mind;
+        private ISpawner _spawner;
         private HitFlash _flash;
         private BossPose _pose;
-        private ArmatureRig _rig;
+        private ArmatureRig _armatureRig;
         private BossClips _clips;
         private BossAppearance _appearance;
         private float _corpseRemaining;
         private bool _isDead;
 
         public event Action<DamageInfo> Damaged;
-        public event Action<Vector3> Summoned;
-        public event Action Stomped;
-        public event Action<Vector3> Spat;
         public event Action<Vector3> Died;
 
+        public BossSignals Signals => _signals;
         public Health Health => _healthComponent.Health;
-        public BossAttack Attack => _brain.CurrentAttack;
+        public BossAttack Attack => _mind.Attack;
         public bool IsAlive => gameObject.activeInHierarchy && !_isDead;
         internal AcidGlob Projectile => _globPrefab;
 
@@ -70,31 +70,39 @@ namespace ALS.Enemies
 
         public void Initialize(BossData data, BossContext context, FlowLayer flow, ISpawner spawner)
         {
-            _data = data;
-            _context = context;
-            _flow = flow;
-            _spitter = new AcidSpitter(data.Spit, context, _globPrefab, spawner);
+            _spawner = spawner;
+            _rig = new BossRig(transform, _muzzle, _warningRing, _signals) { Context = context, Flow = flow };
             _flash = new HitFlash(_renderer, data.FlashColor, data.HitFlashSeconds);
-            _rig = new ArmatureRig(_armature);
+            _armatureRig = new ArmatureRig(_armature);
             _clips = new BossClips(_animator);
-            var diameter = data.Stomp.Radius * 2f;
-            _warningRing.localScale = new Vector3(diameter, 1f, diameter);
+            _signals.Stomped += () => _pose.Slam();
             Health.Damaged += OnDamaged;
             Health.Died += OnDied;
         }
 
-        public void Activate(Vector3 position, int hp)
+        public void Activate(BossData data, Vector3 position, int hp)
         {
+            _data = data;
             transform.position = position;
             gameObject.SetActive(true);
             _isDead = false;
-            _corpseRemaining = _data.CorpseSeconds;
-            _pose = new BossPose(_data.Feel);
+            _corpseRemaining = data.CorpseSeconds;
+            _pose = new BossPose(data.Feel);
             _flash.Clear();
             _warningRing.gameObject.SetActive(false);
             _body.enabled = true;
-            CreateBrain();
+            _mind?.Stop();
+            _mind = MindFor(data);
+            _mind.Begin();
+            _clips.Restart(_mind.Attack);
+            Health.SetGuard(_mind.Guard);
             _healthComponent.ResetHealth(hp);
+        }
+
+        public void Dismiss()
+        {
+            _mind.Stop();
+            gameObject.SetActive(false);
         }
 
         public void EnterGhostMode()
@@ -109,14 +117,18 @@ namespace ALS.Enemies
             StepPose(deltaTime, attack);
         }
 
-        private void CreateBrain()
+        private BossMind MindFor(BossData data)
         {
-            _brain = new BossBrain(_data.ToSettings());
-            _brain.StompTelegraphed += ShowWarning;
-            _brain.Stomped += Stomp;
-            _brain.Spat += Spit;
-            _brain.Spawned += () => Summoned?.Invoke(transform.position);
-            _clips.Restart(_brain.CurrentAttack);
+            if (!_minds.TryGetValue(data, out var mind))
+            {
+                var spitter = new AcidSpitter(data.Spit, _rig.Context, _globPrefab, _spawner);
+                mind = data.HasPattern
+                    ? new PatternMind(_rig, data.Pattern, spitter)
+                    : new TitanMind(_rig, data, spitter);
+                _minds.Add(data, mind);
+            }
+
+            return mind;
         }
 
         private void Update()
@@ -130,49 +142,35 @@ namespace ALS.Enemies
             }
 
             _flash.Tick(deltaTime);
-            if (!_context.Targets.TryGetNearest(transform.position, out var target))
+            if (_rig.Context.Targets.TryGetNearest(transform.position, out var target))
             {
-                return;
+                Hunt(target.Position, deltaTime);
             }
-
-            var toTarget = Vector3.ProjectOnPlane(target.Position - transform.position, Vector3.up);
-            _brain.Tick(deltaTime, toTarget.magnitude);
-            _clips.Follow(_brain.CurrentAttack);
-            if (_brain.IsMoving && toTarget.magnitude > _data.StopDistance)
-            {
-                var heading = _flow.Heading(transform.position, target.Position);
-                transform.position += heading * (_data.Speed * deltaTime);
-            }
-
-            HeadingTurn.Apply(transform, toTarget, _data.TurnSpeed * deltaTime);
         }
 
-        private void LateUpdate() => StepPose(Time.deltaTime, _brain.CurrentAttack);
+        private void Hunt(Vector3 target, float deltaTime)
+        {
+            _mind.Tick(deltaTime, target, Health.Current / (float)Health.Max);
+            _clips.Follow(_mind.Attack);
+            var toTarget = Vector3.ProjectOnPlane(target - transform.position, Vector3.up);
+            if (_mind.IsMoving && toTarget.magnitude > _data.StopDistance)
+            {
+                var heading = _rig.Flow.Heading(transform.position, target);
+                transform.position += heading * (_data.Speed * _mind.SpeedScale * deltaTime);
+            }
+
+            if (_mind.CanTurn)
+            {
+                HeadingTurn.Apply(transform, toTarget, _data.TurnSpeed * deltaTime);
+            }
+        }
+
+        private void LateUpdate() => StepPose(Time.deltaTime, _mind.Attack);
 
         private void StepPose(float deltaTime, BossAttack attack)
         {
             _pose.Step(deltaTime, attack);
-            _rig.Apply(Vector3.up * _pose.Lift, Vector3.right * _pose.Pitch, 1f);
-        }
-
-        private void ShowWarning() => _warningRing.gameObject.SetActive(true);
-
-        private void Stomp()
-        {
-            _pose.Slam();
-            _warningRing.gameObject.SetActive(false);
-            _context.Effects.Stomp.Play(transform.position, Quaternion.identity);
-            Stomped?.Invoke();
-            _context.StompAt(transform.position, _data.Stomp);
-        }
-
-        private void Spit()
-        {
-            Spat?.Invoke(_muzzle.position);
-            if (_context.TryAimFrom(_muzzle.position, out var aim))
-            {
-                _spitter.Fire(_muzzle.position, aim);
-            }
+            _armatureRig.Apply(Vector3.up * _pose.Lift, Vector3.right * _pose.Pitch, 1f);
         }
 
         private void OnDamaged(DamageInfo info)
@@ -184,13 +182,13 @@ namespace ALS.Enemies
         private void OnDied()
         {
             _isDead = true;
-            _brain.Stop();
+            _mind.Stop();
             _body.enabled = false;
             _warningRing.gameObject.SetActive(false);
             _flash.Clear();
             _animator.Play(_deathId, 0, 0f);
-            _context.Effects.Death.Play(transform.position, Quaternion.identity);
-            _context.Effects.Gibs.Play(transform.position, Quaternion.identity);
+            _rig.Context.Effects.Death.Play(transform.position, Quaternion.identity);
+            _rig.Context.Effects.Gibs.Play(transform.position, Quaternion.identity);
             Died?.Invoke(transform.position);
         }
     }

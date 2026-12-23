@@ -11,6 +11,17 @@ namespace ALS.Enemies
             Animator.StringToHash("Stomp"),
             Animator.StringToHash("Spit"),
             Animator.StringToHash("Spawn"),
+            Animator.StringToHash("Sweep"),
+            Animator.StringToHash("Slam"),
+            Animator.StringToHash("Dive"),
+            Animator.StringToHash("Surge"),
+            Animator.StringToHash("Emerge"),
+            Animator.StringToHash("Pulse"),
+            Animator.StringToHash("Lash"),
+            Animator.StringToHash("Grab"),
+            Animator.StringToHash("Blink"),
+            Animator.StringToHash("Exposed"),
+            Animator.StringToHash("Break"),
         };
 
         private Animator _animator;
@@ -26,7 +37,8 @@ namespace ALS.Enemies
         internal void Restart(BossAttack attack)
         {
             _last = attack;
-            _animator.Play(_clipIds[(int)attack], 0, 0f);
+            var stateId = _clipIds[(int)attack];
+            _animator.Play(_animator.HasState(0, stateId) ? stateId : _clipIds[0], 0, 0f);
         }
 
         internal void Follow(BossAttack attack)

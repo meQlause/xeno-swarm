@@ -1,3 +1,4 @@
+using System;
 using ALS.Editor.Campaign;
 using ALS.Enemies;
 using UnityEditor;
@@ -10,6 +11,7 @@ namespace ALS.Editor
     public static class WaveModeRosterSetup
     {
         private const string CrashSiteScenePath = "Assets/Scenes/CrashSite.unity";
+        private const string TitanDataPath = "Assets/Data/Enemies/BroodTitan.asset";
 
         private static readonly string[] _bossNames =
         {
@@ -67,6 +69,8 @@ namespace ALS.Editor
             using var serialized = new SerializedObject(bosses);
             CampaignSerialized.References(serialized, "_waveBossModels", models);
             CampaignSerialized.References(serialized, "_waveBossOverrides", overrides);
+            var data = Array.ConvertAll(_bossChapterOverrides, LoadBossData);
+            CampaignSerialized.References(serialized, "_waveBossData", data);
             CampaignSerialized.Texts(serialized, "_waveBossNames", _bossNames);
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
@@ -80,6 +84,13 @@ namespace ALS.Editor
 
             return AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Art/{modelName}.prefab")
                 ?? AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Models/{modelName}/{modelName}.fbx");
+        }
+
+        private static BossData LoadBossData(int chapter)
+        {
+            return AssetDatabase.LoadAssetAtPath<BossData>(
+                chapter <= 0 ? TitanDataPath : $"Assets/Data/Story/Ch{chapter}/Boss.asset"
+            );
         }
 
         private static RuntimeAnimatorController LoadBossOverride(int chapter)

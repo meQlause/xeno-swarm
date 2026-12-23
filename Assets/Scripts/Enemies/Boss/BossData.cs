@@ -55,6 +55,9 @@ namespace ALS.Enemies
         [SerializeField]
         private BossSpitData _spit;
 
+        [SerializeField]
+        private BossPatternData _pattern = new BossPatternData();
+
         public string DisplayName => _displayName;
 
         public float Speed => _speed;
@@ -82,6 +85,10 @@ namespace ALS.Enemies
         public BossStompData Stomp => _stomp;
 
         public BossSpitData Spit => _spit;
+
+        public BossPatternData Pattern => _pattern;
+
+        public bool HasPattern => _pattern.Moves.Length > 0;
 
         public BossSettings ToSettings()
         {
