@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using ALS.Core;
 using DG.Tweening;
 using UnityEngine;

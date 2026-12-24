@@ -121,7 +121,7 @@ namespace ALS.UI
 
         private static Color BeamShade(Vector2 spot)
         {
-            var turn = Mathf.Abs(Mathf.Atan2(spot.x, spot.y)) * Mathf.Rad2Deg;
+            var turn = Vector2.Angle(Vector2.up, spot);
             var side = Mathf.Clamp01((BeamHalfDegrees - turn) / BeamSoftDegrees);
             return new Color(1f, 1f, 1f, side * Mathf.Clamp01(1f - spot.magnitude) * BeamStrength);
         }

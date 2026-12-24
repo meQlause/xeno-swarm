@@ -76,6 +76,7 @@ namespace ALS.UI
         private void BuildSkip(Transform root)
         {
             var skip = SkinButton.Create(SkipText, root, HudSkin.Load(), _skipSize);
+            skip.name = "Skip";
             RuntimeUi.Place((RectTransform)skip.transform, Vector2.one, _skipSize, _skipPlace);
             skip.onClick.AddListener(() => Skipped?.Invoke());
         }
