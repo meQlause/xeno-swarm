@@ -26,6 +26,8 @@ SANDY = [(0, (0.86, 0.7, 0.48)), (1, (0.62, 0.49, 0.34))]
 SUNLIT = [(0, (1, 0.9, 0.68)), (0.5, (0.93, 0.76, 0.52)), (1, (0.7, 0.55, 0.38))]
 SPORE = [(0, (1, 0.84, 0.36)), (0.4, (0.86, 0.58, 0.15)), (1, (0.42, 0.27, 0.09))]
 SPORE_HOT = [(0, (1, 0.95, 0.6)), (1, (1, 0.6, 0.1))]
+SPORE_HAZE = [(0, (0.8, 0.66, 0.26)), (1, (0.46, 0.4, 0.16))]
+MOULD = [(0, (0.3, 0.26, 0.08)), (1, (0.16, 0.13, 0.05))]
 CRIMSON = [(0, (1, 0.55, 0.4)), (0.35, (0.95, 0.1, 0.1)), (1, (0.35, 0.01, 0.04))]
 BLOOD = [(0, (0.62, 0.03, 0.06)), (1, (0.24, 0.01, 0.03))]
 GORE = [(0, (0.17, 0.015, 0.025)), (1, (0.1, 0.01, 0.015))]
@@ -511,4 +513,22 @@ GLOBS = {
               grow=SHRINK, gravity=0.3),
         layer("Halo", "add", r=14, size=(1.3, 1.6), life=0.16, colors=CRIMSON, cells=GLOW, alphas=[(0, 0.4), (1, 0)], world=False),
     ]},
+}
+
+LINGER = [(0, 0), (0.08, 1), (0.7, 0.85), (1, 0)]
+
+
+def lingering(alpha):
+    return [(time, share * alpha) for time, share in LINGER]
+
+
+CLOUDS = {
+    "SporeCloud": [
+        stain("Mould", MOULD, 4.6, 4, INK, alphas=lingering(0.8), grow=[(0, 0.4), (0.08, 1), (1, 1.02)]),
+        front("Edge", SPORE_HOT, 4.5, 4, alphas=lingering(0.13), grow=[(0, 0.4), (0.08, 1), (1, 1)]),
+        layer("Haze", "alpha", n=12, size=(1.7, 2.5), life=(3.2, 4), speed=(0.05, 0.2), colors=SPORE_HAZE, cells=SPORES,
+              shape=("circle", 0, 1.3), shape_pitch=90, alphas=lingering(0.5), grow=SWELL, spin=(-14, 14), lift=0.45),
+        layer("Motes", "add", r=9, size=(0.07, 0.13), life=(0.7, 1.2), speed=(0.1, 0.4), colors=SPORE_HOT, cells=MOTE,
+              shape=("circle", 0, 1.8), shape_pitch=90, alphas=SOFT, gravity=-0.03, lift=0.25, length=2.8),
+    ],
 }

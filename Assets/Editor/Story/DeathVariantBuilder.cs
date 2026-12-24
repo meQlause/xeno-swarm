@@ -12,6 +12,8 @@ namespace ALS.Editor
         private const string OutputFolder = "Assets/Prefabs/VFX/DeathVariants/";
         private const string FeedbackAssetPath = "Assets/Data/Feedback/Feedback.asset";
         private const string DecalShaderName = "Universal Render Pipeline/Unlit";
+        private const string PuddleMaterialPath = OutputFolder + "AcidPuddle.mat";
+        private const string PuddleSourceMaterialName = "Glow_Green";
 
         private static readonly string[] _variantNames =
         {
@@ -73,6 +75,7 @@ namespace ALS.Editor
             StripComponents<Camera>(instance);
             StripComponents<Light>(instance);
             ApplyDecalMaterial(instance, variantName);
+            ApplyPuddleMaterial(instance);
             PrefabUtility.SaveAsPrefabAsset(instance, OutputFolder + variantName + ".prefab");
             Object.DestroyImmediate(instance);
         }
@@ -107,6 +110,19 @@ namespace ALS.Editor
             {
                 renderers[index].sharedMaterial = material;
                 renderers[index].shadowCastingMode = ShadowCastingMode.Off;
+            }
+        }
+
+        private static void ApplyPuddleMaterial(GameObject root)
+        {
+            var material = AssetDatabase.LoadAssetAtPath<Material>(PuddleMaterialPath);
+            var renderers = root.GetComponentsInChildren<MeshRenderer>(true);
+            for (var index = 0; index < renderers.Length; index++)
+            {
+                if (renderers[index].sharedMaterial.name == PuddleSourceMaterialName)
+                {
+                    renderers[index].sharedMaterial = material;
+                }
             }
         }
 

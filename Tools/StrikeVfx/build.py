@@ -313,6 +313,28 @@ def build_globs(template):
             new_glob(name, spec, template)
 
 
+def prefab_root(path, name):
+    parts = re.split(r"(?=^--- !u!)", read(path), flags=re.M)
+    found = [next(part for part in parts if part.startswith(f"--- !u!{kind} ") and f"  {mark}\n" in part)
+             for kind, mark in ((1, f"m_Name: {name}"), (4, "m_Father: {fileID: 0}"))]
+    return [int(re.search(r"&(\d+)", part).group(1)) for part in found]
+
+
+def build_clouds(template):
+    """Clouds that linger where a Sporeling burst. The root keeps its ids, because XenoCrawler.asset links to it."""
+    for name, layers in effects.CLOUDS.items():
+        path = f"{GLOBS}{name}.prefab"
+        owner, root = prefab_root(path, name)
+        children = [unity.file_id(path, layer["name"] + "tr") for layer in layers]
+        text = unity.document(1, owner, "GameObject", unity.game_object(name, [root]))
+        text += unity.document(4, root, "Transform", unity.transform(owner, 0, children))
+        for layer in layers:
+            bursts = {"burst": layer["n"]} if "n" in layer else {}
+            once = {**layer, **bursts, "cap": 16, "loops": False, "world": False}
+            text += "".join(layer_documents(path, template, once, root, True))
+        write(path, unity.HEADER + text)
+
+
 def look_fields(spec):
     fields = {"_" + field: stamp_ref(spec[field]) if spec.get(field) else unity.reference() for field in EFFECT_FIELDS}
     marking = spec.get("marking")
@@ -395,6 +417,7 @@ def main():
     build_meshes()
     build_effects(template)
     build_globs(template)
+    build_clouds(template)
     build_looks()
     link_sounds()
     link_aliens()

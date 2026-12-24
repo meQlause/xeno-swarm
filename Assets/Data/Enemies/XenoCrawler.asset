@@ -108,7 +108,7 @@ MonoBehaviour:
       _patrolPauseSeconds: 3
     _sporeling:
       _cloud: {fileID: 6113930923205721641, guid: 3baca68764764f709e8515225d36ed5b, type: 3}
-      _cloudScale: 5
+      _cloudScale: 1
       _radius: 2.2
       _seconds: 4
       _tickSeconds: 1
