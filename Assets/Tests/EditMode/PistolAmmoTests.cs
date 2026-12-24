@@ -130,9 +130,24 @@ namespace ALS.Tests.EditMode
             _loadout.SetPistolCapacity(8, 64);
             _inventory.PistolMagazine = magazine;
             _inventory.PistolReserve = reserve;
-            _loadout.SecurePistol(0.5f);
+            _loadout.Pistol.Secure(0.5f);
             Assert.AreEqual(expected, _loadout.Pistol.Magazine);
             Assert.AreEqual(kept, _loadout.Pistol.Reserve);
+        }
+
+        [Test]
+        public void AmmoChangedFiresOnlyWhenThePistolRoundsChange()
+        {
+            var changes = 0;
+            _loadout.SetPistolCapacity(8, 64);
+            _loadout.AmmoChanged += () => changes++;
+            _loadout.SetPistolCapacity(8, 64);
+            _loadout.ReloadPistol();
+            _loadout.Pistol.Secure(0.5f);
+            Assert.AreEqual(0, changes);
+            _loadout.TryConsumePistol(3);
+            _loadout.ReloadPistol();
+            Assert.AreEqual(2, changes);
         }
     }
 }

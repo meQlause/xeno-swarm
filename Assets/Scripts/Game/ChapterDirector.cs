@@ -43,7 +43,7 @@ namespace ALS.Game
         private ChapterArrival _arrival;
         private BannerView _banner;
         private ChapterSaver _saver;
-        private CheckpointSignals _signals;
+        private CheckpointWatch _watch;
         private Vector3 _startPosition;
         private ChapterEnvironment _environment;
 
@@ -69,10 +69,11 @@ namespace ALS.Game
             _arrival = new ChapterArrival(this, _player, flow);
             _arrival.BindStreaming(_streamer, _vegetation);
             LoadProgress();
-            _signals = new CheckpointSignals(feel, banner);
-            _signals.Light(_checkpoints, Track);
+            var signals = new CheckpointSignals(feel, banner);
+            _watch = new CheckpointWatch(_checkpoints, _saver, signals);
+            _watch.Reached += () => CheckpointReached?.Invoke();
             _encounters = new EncounterTracker(_spawner, Progress);
-            _encounters.HalfPassed += _signals.AnnounceHalfway;
+            _encounters.HalfPassed += signals.AnnounceHalfway;
             Respawned += () => _campaign.Arrive(true);
             _encounters.Spawned += _campaign.Spotted;
             _campaign.Bind(_saver, _zones);
@@ -83,11 +84,6 @@ namespace ALS.Game
             foreach (var zone in _zones)
             {
                 zone.Entered += OnZoneEntered;
-            }
-
-            foreach (var checkpoint in _checkpoints)
-            {
-                checkpoint.Reached += OnCheckpointReached;
             }
         }
 
@@ -164,26 +160,10 @@ namespace ALS.Game
                 zone.Tick(position, zone.CanEnter(Progress));
             }
 
-            foreach (var checkpoint in _checkpoints)
-            {
-                checkpoint.Tick(position);
-            }
-
+            _watch.Tick(position);
             _environment.Tick(position, Time.deltaTime);
             _encounters.Tick(Time.deltaTime);
             _campaign.Tick();
-        }
-
-        private void OnCheckpointReached(Checkpoint checkpoint)
-        {
-            if (!Track.TryReach(checkpoint.CheckpointId))
-            {
-                return;
-            }
-
-            _signals.Announce(checkpoint);
-            SaveProgress();
-            CheckpointReached?.Invoke();
         }
 
         private void OnZoneEntered(ChapterZone zone)

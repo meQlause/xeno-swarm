@@ -12,6 +12,8 @@ namespace ALS.Weapons
             _inventory = inventory;
         }
 
+        public event Action Changed;
+
         public int MagazineSize { get; private set; }
 
         public int MaxReserve { get; private set; }
@@ -29,7 +31,7 @@ namespace ALS.Weapons
         public int MissingRounds =>
             IsConfigured ? Math.Max(0, MagazineSize - Magazine) + Math.Max(0, MaxReserve - Reserve) : 0;
 
-        public bool SetCapacity(int magazineSize, int maxReserve)
+        public void SetCapacity(int magazineSize, int maxReserve)
         {
             var changed = magazineSize != MagazineSize || maxReserve != MaxReserve;
             MagazineSize = magazineSize;
@@ -46,7 +48,10 @@ namespace ALS.Weapons
                 changed = true;
             }
 
-            return changed;
+            if (changed)
+            {
+                Changed?.Invoke();
+            }
         }
 
         public bool TryConsume(int rounds)
@@ -57,25 +62,17 @@ namespace ALS.Weapons
             }
 
             _inventory.PistolMagazine -= rounds;
+            Changed?.Invoke();
             return true;
         }
 
-        public bool Reload()
+        public void Reload()
         {
-            if (!IsConfigured)
+            if (NeedsReload)
             {
-                return false;
+                Load();
+                Changed?.Invoke();
             }
-
-            var moved = Math.Min(MagazineSize - Magazine, Reserve);
-            if (moved <= 0)
-            {
-                return false;
-            }
-
-            _inventory.PistolMagazine += moved;
-            _inventory.PistolReserve -= moved;
-            return true;
         }
 
         public bool Refill()
@@ -87,21 +84,20 @@ namespace ALS.Weapons
 
             _inventory.PistolMagazine = MagazineSize;
             _inventory.PistolReserve = MaxReserve;
+            Changed?.Invoke();
             return true;
         }
 
-        public bool Secure(float share)
+        public void Secure(float share)
         {
             var target = (int)Math.Ceiling((MagazineSize + MaxReserve) * share);
             var missing = target - Magazine - Reserve;
-            if (!IsConfigured || missing <= 0)
+            if (IsConfigured && missing > 0)
             {
-                return false;
+                _inventory.PistolReserve += missing;
+                Load();
+                Changed?.Invoke();
             }
-
-            _inventory.PistolReserve += missing;
-            Reload();
-            return true;
         }
 
         public bool AddShare(float share)
@@ -113,7 +109,15 @@ namespace ALS.Weapons
 
             var added = (int)Math.Ceiling(Math.Round(MaxReserve * share, 4));
             _inventory.PistolReserve = Math.Min(MaxReserve, Reserve + added);
+            Changed?.Invoke();
             return true;
+        }
+
+        private void Load()
+        {
+            var moved = Math.Max(0, Math.Min(MagazineSize - Magazine, Reserve));
+            _inventory.PistolMagazine += moved;
+            _inventory.PistolReserve -= moved;
         }
     }
 }

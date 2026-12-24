@@ -12,6 +12,7 @@ namespace ALS.Weapons
         {
             _inventory = inventory;
             _pistol = new PistolAmmo(inventory);
+            _pistol.Changed += () => AmmoChanged?.Invoke();
         }
 
         public event Action ActiveChanged;
@@ -37,7 +38,7 @@ namespace ALS.Weapons
         public int MissingRounds => HasHeavy ? (MagazineSize - Magazine) + (MaxReserve - Reserve) : 0;
 
         public void SetPistolCapacity(int magazineSize, int maxReserve) =>
-            NotifyAmmo(_pistol.SetCapacity(magazineSize, maxReserve));
+            _pistol.SetCapacity(magazineSize, maxReserve);
 
         public void SetCapacity(int magazineSize, int maxReserve)
         {
@@ -143,7 +144,6 @@ namespace ALS.Weapons
                 return false;
             }
 
-            AmmoChanged?.Invoke();
             if (_pistol.IsEmpty && !IsHeavyActive && HasHeavy && !IsEmpty)
             {
                 ActiveSlot = LoadoutSlot.Heavy;
@@ -153,10 +153,9 @@ namespace ALS.Weapons
             return true;
         }
 
-        public void ReloadPistol() => NotifyAmmo(_pistol.Reload());
+        public void ReloadPistol() => _pistol.Reload();
 
-        public bool RefillPistol() => NotifyAmmo(_pistol.Refill());
-        public void SecurePistol(float share) => NotifyAmmo(_pistol.Secure(share));
+        public bool RefillPistol() => _pistol.Refill();
 
         public bool AddAmmoShare(float share)
         {
@@ -166,8 +165,8 @@ namespace ALS.Weapons
             }
 
             return IsHeavyActive
-                ? AddHeavyShare(share) || NotifyAmmo(_pistol.AddShare(share))
-                : NotifyAmmo(_pistol.AddShare(share)) || AddHeavyShare(share);
+                ? AddHeavyShare(share) || _pistol.AddShare(share)
+                : _pistol.AddShare(share) || AddHeavyShare(share);
         }
 
         private bool AddHeavyShare(float share)
@@ -179,16 +178,6 @@ namespace ALS.Weapons
 
             AddRounds((int)Math.Ceiling(MaxReserve * share));
             return true;
-        }
-
-        private bool NotifyAmmo(bool changed)
-        {
-            if (changed)
-            {
-                AmmoChanged?.Invoke();
-            }
-
-            return changed;
         }
 
         private void AddRounds(int rounds)
