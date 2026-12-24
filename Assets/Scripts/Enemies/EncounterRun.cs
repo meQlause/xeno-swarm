@@ -29,6 +29,20 @@ namespace ALS.Enemies
             return IsDone && aliveCount == 0 && _elapsed >= _duration;
         }
 
+        public bool HasPassed(float seconds)
+        {
+            return seconds > 0f && _elapsed >= seconds;
+        }
+
+        public void SkipTo(float seconds)
+        {
+            _elapsed = seconds;
+            while (_schedule != null && Spawned < _count && _schedule[Spawned] < seconds)
+            {
+                Spawned++;
+            }
+        }
+
         public int Advance(float deltaTime, int capacity = int.MaxValue)
         {
             _elapsed += deltaTime;

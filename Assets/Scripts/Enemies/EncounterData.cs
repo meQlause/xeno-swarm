@@ -18,6 +18,12 @@ namespace ALS.Enemies
         [SerializeField]
         private float _duration;
 
+        [SerializeField]
+        [Min(0f)]
+        private float _halfwaySeconds;
+
+        public float HalfwaySeconds => _halfwaySeconds;
+
         public EncounterRun CreateRun()
         {
             return new EncounterRun(_count, _intervalSeconds, _schedule, _duration);

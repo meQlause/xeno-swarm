@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
+using System.IO;
 using System.Linq;
+using ALS.Enemies;
 using ALS.Game;
 using ALS.Player;
 using ALS.Streaming;
@@ -13,6 +15,30 @@ namespace ALS.Tests.PlayMode
 {
     public class CampaignSceneTests
     {
+        private const float ArrivalSeconds = 3f;
+        private const float FadeSeconds = 0.3f;
+        private const string SaveFolderKey = "ALS_STORY_SAVE_DIRECTORY";
+        private string _previousFolder;
+        private string _folder;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _previousFolder = Environment.GetEnvironmentVariable(SaveFolderKey);
+            _folder = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
+            Environment.SetEnvironmentVariable(SaveFolderKey, _folder);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            Environment.SetEnvironmentVariable(SaveFolderKey, _previousFolder);
+            if (Directory.Exists(_folder))
+            {
+                Directory.Delete(_folder, true);
+            }
+        }
+
         [UnityTest]
         public IEnumerator AllChapterEntrancesLoadPlayerAndStreamTheirStartingArea()
         {
@@ -64,12 +90,6 @@ namespace ALS.Tests.PlayMode
         [UnityTest]
         public IEnumerator StoryExitOpensTheNextChapterWithTheSameInventory()
         {
-            var directory = Environment.GetEnvironmentVariable("ALS_STORY_SAVE_DIRECTORY");
-            if (string.IsNullOrEmpty(directory))
-            {
-                Assert.Ignore("Run the campaign suite with a dedicated save directory.");
-            }
-
             yield return SceneManager.LoadSceneAsync(GameModeRules.StoryScene);
             yield return WaitUntilReady(UnityEngine.Object.FindAnyObjectByType<ZoneStreamer>());
             var director = UnityEngine.Object.FindAnyObjectByType<ChapterDirector>();
@@ -87,6 +107,32 @@ namespace ALS.Tests.PlayMode
             var save = new StorySaveFile(StoryCampaign.SaveName).Load("ch2");
             Assert.That(save.Inventory.Scrap, Is.EqualTo(123));
             Assert.That(save.Completed, Does.Not.Contain("panel:ch1"));
+        }
+
+        [UnityTest]
+        public IEnumerator AFightWaitsUntilKaiStandsAtTheCheckpointAgain()
+        {
+            yield return SceneManager.LoadSceneAsync(StoryCampaign.SceneForChapter("ch2"));
+            yield return WaitUntilReady(UnityEngine.Object.FindAnyObjectByType<ZoneStreamer>());
+            var director = UnityEngine.Object.FindAnyObjectByType<ChapterDirector>();
+            var player = UnityEngine.Object.FindAnyObjectByType<PlayerController>();
+            var burrows = UnityEngine.Object.FindAnyObjectByType<BurrowSpawner>();
+            yield return new WaitForSecondsRealtime(ArrivalSeconds);
+            player.Teleport(director.Zones.Single(zone => zone.ZoneId == "E1").transform.position);
+            director.RespawnPlayer();
+            yield return new WaitForSecondsRealtime(FadeSeconds);
+            Assert.That(burrows.Live.Count, Is.Zero);
+        }
+
+        [UnityTest]
+        public IEnumerator DyingInTheChaseStartsItOver()
+        {
+            yield return SceneManager.LoadSceneAsync(StoryCampaign.SceneForChapter("ch4"));
+            yield return WaitUntilReady(UnityEngine.Object.FindAnyObjectByType<ZoneStreamer>());
+            var director = UnityEngine.Object.FindAnyObjectByType<ChapterDirector>();
+            director.Progress.Complete("ChaseStart");
+            director.RespawnPlayer();
+            Assert.That(director.Progress.IsCompleted("ChaseStart"), Is.False);
         }
 
         private static void TouchDevice(string name)

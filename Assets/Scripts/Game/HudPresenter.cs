@@ -35,6 +35,7 @@ namespace ALS.Game
             bosses.HealthChanged += _hud.Boss.SetHealth;
             bosses.Damaged += ShowDamage;
             bosses.Died += (_, _) => _hud.Boss.Hide();
+            bosses.Dismissed += _hud.Boss.Hide;
         }
 
         public void HideSurvival()

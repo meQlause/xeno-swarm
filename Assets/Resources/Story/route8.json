@@ -1,6 +1,34 @@
 {
   "_steps": [
     {
+      "_key": "SB3",
+      "_text": "Cari titik pandang",
+      "_worldX": -209,
+      "_worldZ": -30,
+      "_optional": true
+    },
+    {
+      "_key": "SB5",
+      "_text": "Cari menara suar",
+      "_worldX": -292,
+      "_worldZ": -306,
+      "_optional": true
+    },
+    {
+      "_key": "SB7",
+      "_text": "Cari jalan ke kapal",
+      "_worldX": -40,
+      "_worldZ": -367,
+      "_optional": true
+    },
+    {
+      "_key": "SB10",
+      "_text": "Naik ke bibir kawah",
+      "_worldX": 80,
+      "_worldZ": -28,
+      "_optional": true
+    },
+    {
       "_key": "reactor",
       "_text": "Datangi reaktor",
       "_worldX": 6,

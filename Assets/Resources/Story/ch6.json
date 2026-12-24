@@ -105,13 +105,23 @@
       "_effect": 5
     },
     {
-      "_zone": "SB11",
+      "_zone": "lyra:ch6",
       "_look": true,
-      "_worldX": 662,
-      "_worldZ": 768,
+      "_worldX": 670,
+      "_worldZ": 762,
       "_lines": [
         "Kamu nyata. Kamu benar-benar di sini.",
-        "...Lyra? Lepas. LEPASKAN AKU!"
+        "...Lyra?"
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "E9",
+      "_look": true,
+      "_worldX": 670,
+      "_worldZ": 762,
+      "_lines": [
+        "Lepas. LEPASKAN AKU!"
       ],
       "_effect": 7
     },

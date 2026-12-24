@@ -8,6 +8,13 @@
       "_optional": true
     },
     {
+      "_key": "SB3",
+      "_text": "Periksa drone yang jatuh",
+      "_worldX": -193,
+      "_worldZ": 357,
+      "_optional": true
+    },
+    {
       "_key": "PC1",
       "_text": "Cari sel daya pertama",
       "_worldX": -117,
@@ -27,6 +34,13 @@
       "_ghost": true
     },
     {
+      "_key": "SB7",
+      "_text": "Cari jalan menyeberang",
+      "_worldX": 231,
+      "_worldZ": 577,
+      "_optional": true
+    },
+    {
       "_key": "PY1",
       "_text": "Pasang sel daya di pylon",
       "_worldX": 51,
@@ -43,6 +57,13 @@
       "_text": "Turunkan jembatan",
       "_worldX": 40,
       "_worldZ": 752
+    },
+    {
+      "_key": "SB10",
+      "_text": "Ikuti jejak sepatu",
+      "_worldX": -72,
+      "_worldZ": 911,
+      "_optional": true
     },
     {
       "_key": "BOSS",

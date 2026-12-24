@@ -24,6 +24,9 @@ namespace ALS.Core
         [SerializeField]
         private bool _optional;
 
+        [SerializeField]
+        private bool _lure;
+
         public string Key => _key;
 
         public string Text => _text;
@@ -33,6 +36,8 @@ namespace ALS.Core
         public float WorldZ => _worldZ;
 
         public bool IsGhost => _ghost;
+
+        public bool IsLure => _lure;
 
         public bool IsPassable => _ghost || _optional;
     }

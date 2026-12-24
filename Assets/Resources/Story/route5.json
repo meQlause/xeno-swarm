@@ -13,6 +13,20 @@
       "_worldZ": -77
     },
     {
+      "_key": "SB3",
+      "_text": "Ikuti cahaya di dinding",
+      "_worldX": 296,
+      "_worldZ": -126,
+      "_optional": true
+    },
+    {
+      "_key": "SB4",
+      "_text": "Periksa kantong di dinding",
+      "_worldX": 447,
+      "_worldZ": -306,
+      "_optional": true
+    },
+    {
       "_key": "N2",
       "_text": "Cari sarang di terowongan",
       "_worldX": 304,
@@ -55,6 +69,20 @@
       "_worldZ": -521
     },
     {
+      "_key": "SB8",
+      "_text": "Periksa gundukan sarang",
+      "_worldX": -131,
+      "_worldZ": -606,
+      "_optional": true
+    },
+    {
+      "_key": "SB10",
+      "_text": "Seberangi jembatan tulang",
+      "_worldX": 69,
+      "_worldZ": -767,
+      "_optional": true
+    },
+    {
       "_key": "N6",
       "_text": "Hancurkan tiga sarang: pertama",
       "_worldX": 216,
@@ -77,6 +105,13 @@
       "_text": "Buka pintu keempat",
       "_worldX": 321,
       "_worldZ": -885
+    },
+    {
+      "_key": "SB12",
+      "_text": "Periksa kemah di depan",
+      "_worldX": 398,
+      "_worldZ": -921,
+      "_optional": true
     },
     {
       "_key": "E14",
