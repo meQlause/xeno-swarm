@@ -105,9 +105,9 @@ namespace ALS.Tests.EditMode
             Assert.IsTrue(mount.RequestReload());
             Assert.IsTrue(mount.IsReloading);
             Assert.AreEqual(1f, startedDuration, 0.001f);
-            Assert.AreEqual(1f, mount.ReloadDuration, 0.001f);
+            Assert.AreEqual(1f, mount.Reload.SecondsLeft, 0.001f);
             mount.AdvanceReload(0.5f);
-            Assert.AreEqual(0.5f, mount.ReloadProgress, 0.01f);
+            Assert.AreEqual(0.5f, mount.Reload.Progress, 0.01f);
             mount.AdvanceReload(0.5f);
             Assert.IsFalse(mount.IsReloading);
             Assert.AreEqual(12, loadout.Pistol.Magazine);

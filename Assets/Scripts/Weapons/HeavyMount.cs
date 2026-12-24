@@ -8,6 +8,7 @@ namespace ALS.Weapons
     {
         private readonly ChargeTimer _charge = new ChargeTimer();
         private readonly SpinUpTimer _spinUp = new SpinUpTimer();
+        private readonly ReloadClock _reload = new ReloadClock();
 
         [SerializeField]
         private WeaponCatalog _catalog;
@@ -37,7 +38,6 @@ namespace ALS.Weapons
         private HeavyWeaponData _data;
         private IHeavyFire _fire;
         private FireTimer _timer;
-        private float _reloadLeft;
         private bool _wasCharging;
         private bool _wasSpinning;
 
@@ -56,7 +56,7 @@ namespace ALS.Weapons
                 _effectPoolSize
             );
 
-        public bool IsReloadingNow => _reloadLeft > 0f;
+        public ReloadClock Reload => _reload;
 
         public float ReloadSeconds => _data != null ? _data.ReloadSeconds : 0f;
 
@@ -103,7 +103,7 @@ namespace ALS.Weapons
 
         private void SelectWeapon()
         {
-            _reloadLeft = 0f;
+            _reload.Cancel();
             _spinUp.Reset();
             NotifyState(false, false);
             _data = _catalog.Find(_loadout.HeavyId);
@@ -112,10 +112,9 @@ namespace ALS.Weapons
 
         private bool IsReloading(float deltaTime)
         {
-            if (_reloadLeft > 0f)
+            if (_reload.IsRunning)
             {
-                _reloadLeft -= deltaTime;
-                if (_reloadLeft <= 0f)
+                if (_reload.Advance(deltaTime))
                 {
                     _loadout.Reload();
                 }
@@ -128,9 +127,9 @@ namespace ALS.Weapons
                 return false;
             }
 
-            _reloadLeft = _loadout.NeedsReload ? _data.ReloadSeconds : 0f;
-            if (_reloadLeft > 0f)
+            if (_loadout.NeedsReload && _data.ReloadSeconds > 0f)
             {
+                _reload.Start(_data.ReloadSeconds);
                 ReloadStarted?.Invoke();
             }
 

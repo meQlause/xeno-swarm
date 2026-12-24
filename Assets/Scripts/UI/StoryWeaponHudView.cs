@@ -10,6 +10,7 @@ namespace ALS.UI
         private const float CardWidth = 280f;
         private const int LowDenominator = 4;
         private const int AmmoSegments = 8;
+        private const float MinimumFontSize = 7f;
 
         private static readonly Vector2 _topLeft = new Vector2(0f, 1f);
         private static readonly Color _pillColor = new Color32(20, 62, 78, 225);
@@ -122,6 +123,7 @@ namespace ALS.UI
             var label = RuntimeUi.Label(name, parent, string.Empty, size);
             label.fontStyle = FontStyles.Bold;
             label.color = color;
+            TextFit.OneLine(label, MinimumFontSize);
             return label;
         }
 
@@ -183,7 +185,6 @@ namespace ALS.UI
             _status.alignment = TextAlignmentOptions.MidlineRight;
             RuntimeUi.Place(_status.rectTransform, Vector2.one, new Vector2(108f, 22f), new Vector2(-12f, -54f));
             _ammoFill = BuildBar(parent, "AmmoGauge", 14f, 8f);
-            _ammoFill.color = _ammoCyanColor;
             RuntimeUi.AddSegments(_ammoFill.transform.parent, AmmoSegments, UiPalette.GlassDivider);
             _chargeFill = BuildBar(parent, "Charge", 25f, 5f);
             _chargeFill.color = UiPalette.Cooling;

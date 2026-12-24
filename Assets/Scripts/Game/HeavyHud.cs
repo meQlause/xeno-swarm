@@ -1,5 +1,7 @@
+using ALS.Player;
 using ALS.UI;
 using ALS.Weapons;
+using UnityEngine;
 
 namespace ALS.Game
 {
@@ -16,6 +18,7 @@ namespace ALS.Game
         private readonly WeaponLoadout _loadout;
         private WeaponMount _pistol;
         private HeavyMount _heavy;
+        private ReloadDial _dial;
         private int _status = -1;
         private bool _isChargeShown;
 
@@ -26,10 +29,14 @@ namespace ALS.Game
             _loadout = loadout;
         }
 
-        public void Bind(WeaponMount pistol, HeavyMount heavy)
+        private ReloadClock ActiveReload => _loadout.IsHeavyActive ? _heavy.Reload : _pistol.Reload;
+
+        public void Bind(WeaponMount pistol, HeavyMount heavy, PlayerController player)
         {
             _pistol = pistol;
             _heavy = heavy;
+            var dial = ReloadDialView.Create(_view.transform.parent, Camera.main, player.transform);
+            _dial = new ReloadDial(dial, player);
             _view.SwapPressed += OnSwapPressed;
             _view.ReloadPressed += OnReloadPressed;
             _loadout.ActiveChanged += Refresh;
@@ -49,7 +56,8 @@ namespace ALS.Game
         {
             UpdateStatus();
             UpdateCharge();
-            UpdateReload();
+            _view.SetReloadProgress(ActiveReload.Progress);
+            _dial.Tick(ActiveReload);
         }
 
         private void OnSwapPressed()
@@ -78,8 +86,7 @@ namespace ALS.Game
 
         private int ResolveStatus()
         {
-            var isReloading = _loadout.IsHeavyActive ? _heavy.IsReloadingNow : _pistol.IsReloading;
-            if (isReloading)
+            if (ActiveReload.IsRunning)
             {
                 return StatusReloading;
             }
@@ -119,12 +126,6 @@ namespace ALS.Game
             {
                 _view.SetCharge(_heavy.IsChargeShown ? _heavy.ChargeFraction : _heavy.SpinProgress);
             }
-        }
-
-        private void UpdateReload()
-        {
-            var progress = !_loadout.IsHeavyActive && _pistol.IsReloading ? _pistol.ReloadProgress : 0f;
-            _view.SetReloadProgress(progress);
         }
     }
 }
