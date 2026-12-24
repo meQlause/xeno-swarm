@@ -31,8 +31,12 @@
 - [x] Models, keycard doors, Lyra's room, open cages, cart and stains (Docs/Ch6_Props.md).
 - [x] 3432 single-mesh props in the Ch6 area scenes lay on their side; now upright, flat pieces follow the terrain.
 - [ ] Look at Ch6 in Unity after that change: snow mounds in A2 reach over the main path, dome edge touches it in A7.
-- [ ] Same yaw-only rotation in the Ch2, Ch3, Ch4, Ch5, Ch7 and Ch8 area scenes. CampaignAreas.Place now keeps the FBX root
-      rotation, so a rebuild would place them upright.
+- [x] Same yaw-only rotation in the Ch2, Ch3, Ch4 and Ch5 area scenes: 9671 props upright, 125 hanging pieces left lying, 197 props
+      moved off the player's sight line. Not opened in Unity yet.
+- [ ] Same yaw-only rotation in the Ch7 and Ch8 area scenes. CampaignAreas.Place now keeps the FBX root rotation, so a
+      rebuild would place them upright.
+- [ ] Hang Moss_Rope_Long, Moss_Veil_Hanging and Hive_Membrane_Drape from trees and ribs; they lie on the ground for now.
+- [ ] Fog_Volume_Card_Cluster (Ch3) has an opaque material and reads as a solid block.
 - [ ] Fence_Run_24m lines in A4 and A10, by hand on the terrain.
 - [ ] Specimen_Cage_Big, Bed_Single, Frozen_Snowcat, Keycard_Pickup and Terminal_Server_Rack show two or three states at once.
 
