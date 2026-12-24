@@ -7,23 +7,30 @@ namespace ALS.UI
 {
     public class MainMenuView : MonoBehaviour
     {
-        private const float PanelWidth = 680f;
-        private const float PanelHeight = 760f;
-        private const float ButtonWidth = 560f;
-        private const float ModeButtonHeight = 108f;
+        private const float Left = 110f;
+        private const float ColumnWidth = 780f;
+        private const float TitleSize = 104f;
+        private const float SubtitleSize = 46f;
+        private const float SubtitleSpacing = 42f;
+        private const float MinimumTitleSize = 60f;
+        private const float ButtonHeight = 138f;
+        private const float ButtonTop = 304f;
+        private const float ButtonStep = 156f;
+        private const float BestSize = 34f;
+        private const string Title = "XENO SWARM";
+        private const string Subtitle = "LAST LIGHT";
+        private const string WaveDetail = "Endless survival, new weapons and cards";
+        private const string CoopDetail = "Wave survival online for 2 players";
 
-        private static readonly Color _backdropColor = new Color(0.03f, 0.05f, 0.08f, 1f);
-        private static readonly Color _borderColor = new Color(0.18f, 0.34f, 0.42f, 0.95f);
-        private static readonly Color _cardColor = new Color(0.06f, 0.09f, 0.13f, 0.96f);
-        private static readonly Color _accentColor = new Color(0.24f, 0.96f, 1f, 0.95f);
-        private static readonly Color _storyButtonColor = new Color(0.11f, 0.28f, 0.34f, 1f);
-        private static readonly Color _waveButtonColor = new Color(0.28f, 0.18f, 0.11f, 1f);
-        private static readonly Color _coopButtonColor = new Color(0.11f, 0.3f, 0.2f, 1f);
-        private static readonly Color _quitButtonColor = new Color(0.16f, 0.19f, 0.23f, 1f);
-        private static readonly Color _mutedColor = new Color(0.68f, 0.8f, 0.85f, 1f);
-        private static readonly Color _bestWaveColor = new Color(1f, 0.7f, 0.1f, 1f);
+        private static readonly Vector2 _topLeft = new Vector2(0f, 1f);
+        private static readonly Vector2 _quitSize = new Vector2(240f, 92f);
+        private static readonly Color _mutedColor = new Color(0.72f, 0.86f, 0.9f, 1f);
+        private static readonly Color _warmColor = new Color(1f, 0.7f, 0.36f, 1f);
 
+        private HudSkin _skin;
+        private Transform _content;
         private TMP_Text _bestWave;
+        private TMP_Text _storyDetail;
 
         public event Action SinglePlayerPressed;
         public event Action WavePressed;
@@ -39,122 +46,67 @@ namespace ALS.UI
             return view;
         }
 
-        public void SetBestWave(string label)
-        {
-            _bestWave.text = label;
-        }
+        public void SetBestWave(string label) => _bestWave.text = label;
 
-        private static void PositionModeButton(Button button, float posY)
-        {
-            RuntimeUi.Place(
-                button.GetComponent<RectTransform>(),
-                new Vector2(0.5f, 1f),
-                new Vector2(ButtonWidth, ModeButtonHeight),
-                new Vector2(0f, posY)
-            );
-        }
-
-        private static Button AddModeButton(Transform parent, string heading, string detail, Color color)
-        {
-            var button = RuntimeUi.Button(heading, parent, color, string.Empty);
-            var title = RuntimeUi.Label("Heading", button.transform, heading, 30f);
-            title.fontStyle = FontStyles.Bold;
-            title.alignment = TextAlignmentOptions.Center;
-            title.color = UiPalette.Normal;
-            RuntimeUi.Place(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(520f, 40f), new Vector2(0f, -18f));
-            var desc = RuntimeUi.Label("Detail", button.transform, detail, 17f);
-            desc.alignment = TextAlignmentOptions.Center;
-            desc.color = _mutedColor;
-            RuntimeUi.Place(desc.rectTransform, new Vector2(0.5f, 1f), new Vector2(520f, 28f), new Vector2(0f, -64f));
-            return button;
-        }
-
-        private static void BuildHeader(Transform parent)
-        {
-            var title = RuntimeUi.Label("Title", parent, "XENO SWARM: LAST LIGHT", 44f);
-            title.fontStyle = FontStyles.Bold;
-            title.alignment = TextAlignmentOptions.Center;
-            title.color = UiPalette.Normal;
-            RuntimeUi.Place(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(620f, 60f), new Vector2(0f, -34f));
-            var bar = RuntimeUi.Panel("Accent", parent, _accentColor);
-            RuntimeUi.Place(bar.rectTransform, new Vector2(0.5f, 1f), new Vector2(280f, 3f), new Vector2(0f, -98f));
-            var subtitle = RuntimeUi.Label("Subtitle", parent, "SELECT DEPLOYMENT MODE", 20f);
-            subtitle.alignment = TextAlignmentOptions.Center;
-            subtitle.color = _mutedColor;
-            RuntimeUi.Place(
-                subtitle.rectTransform,
-                new Vector2(0.5f, 1f),
-                new Vector2(560f, 30f),
-                new Vector2(0f, -114f)
-            );
-        }
+        public void SetStoryDetail(string detail) => _storyDetail.text = detail;
 
         private void Build()
         {
-            var backdrop = RuntimeUi.Panel("Backdrop", transform, _backdropColor);
-            RuntimeUi.Stretch(backdrop.rectTransform);
-            var border = RuntimeUi.Panel("Border", transform, _borderColor);
-            RuntimeUi.Place(
-                border.rectTransform,
-                new Vector2(0.5f, 0.5f),
-                new Vector2(PanelWidth, PanelHeight),
-                Vector2.zero
-            );
-            var card = RuntimeUi.Panel("Card", border.transform, _cardColor);
-            RuntimeUi.Stretch(card.rectTransform, 2f, 2f);
-            BuildHeader(card.transform);
-            BuildButtons(card.transform);
+            _skin = HudSkin.Load();
+            PlanetBackdrop.Create(transform);
+            var content = RuntimeUi.Rect("Content", transform);
+            RuntimeUi.Stretch(content);
+            content.gameObject.AddComponent<SafeArea>();
+            _content = content;
+            BuildHeader();
+            _storyDetail = AddMode("SINGLE PLAYER", 0, () => SinglePlayerPressed?.Invoke());
+            AddMode("WAVE MODE", 1, () => WavePressed?.Invoke()).text = WaveDetail;
+            AddMode("CO-OP", 2, () => CoopPressed?.Invoke()).text = CoopDetail;
+            BuildFooter();
         }
 
-        private void BuildButtons(Transform parent)
+        private void BuildHeader()
         {
-            var single = AddModeButton(
-                parent,
-                "SINGLE PLAYER",
-                "STORY CAMPAIGN  |  PISTOL & AMMO  |  UPGRADES",
-                _storyButtonColor
-            );
-            PositionModeButton(single, -176f);
-            single.onClick.AddListener(() => SinglePlayerPressed?.Invoke());
-            var wave = AddModeButton(
-                parent,
-                "WAVE MODE",
-                "ENDLESS SURVIVAL  |  OVERHEAT BLASTER  |  CARDS",
-                _waveButtonColor
-            );
-            PositionModeButton(wave, -306f);
-            wave.onClick.AddListener(() => WavePressed?.Invoke());
-            var coop = AddModeButton(
-                parent,
-                "CO-OP",
-                "ONLINE WAVE SURVIVAL  |  2 PLAYERS  |  JOIN BY IP",
-                _coopButtonColor
-            );
-            PositionModeButton(coop, -436f);
-            coop.onClick.AddListener(() => CoopPressed?.Invoke());
-            BuildFooter(parent);
+            var title = Line("Title", TitleSize, new Rect(Left, -56f, ColumnWidth, 124f));
+            _skin.AsTitle(title);
+            title.text = Title;
+            TextFit.OneLine(title, MinimumTitleSize);
+            var subtitle = Line("Subtitle", SubtitleSize, new Rect(Left + 6f, -186f, ColumnWidth, 64f));
+            _skin.AsTitle(subtitle);
+            subtitle.text = Subtitle;
+            subtitle.color = _warmColor;
+            subtitle.characterSpacing = SubtitleSpacing;
+            TextFit.OneLine(subtitle, SubtitleSize * 0.5f);
         }
 
-        private void BuildFooter(Transform parent)
+        private TMP_Text AddMode(string heading, int row, Action pressed)
         {
-            _bestWave = RuntimeUi.Label("BestWave", parent, string.Empty, 22f);
-            _bestWave.fontStyle = FontStyles.Bold;
-            _bestWave.alignment = TextAlignmentOptions.Center;
-            _bestWave.color = _bestWaveColor;
-            RuntimeUi.Place(
-                _bestWave.rectTransform,
-                new Vector2(0.5f, 1f),
-                new Vector2(560f, 34f),
-                new Vector2(0f, -572f)
-            );
-            var quit = RuntimeUi.Button("Quit", parent, _quitButtonColor, "QUIT");
-            RuntimeUi.Place(
-                quit.GetComponent<RectTransform>(),
-                new Vector2(0.5f, 1f),
-                new Vector2(260f, 56f),
-                new Vector2(0f, -634f)
-            );
+            var size = new Vector2(ColumnWidth, ButtonHeight);
+            var button = SkinButton.Create(heading, _content, _skin, size);
+            var place = new Vector2(Left, -ButtonTop - (row * ButtonStep));
+            RuntimeUi.Place((RectTransform)button.transform, _topLeft, size, place);
+            button.onClick.AddListener(() => pressed());
+            return SkinButton.AddDetail(button, _skin, _mutedColor);
+        }
+
+        private void BuildFooter()
+        {
+            var bottom = -ButtonTop - (3f * ButtonStep) - 8f;
+            _bestWave = Line("BestWave", BestSize, new Rect(Left + 6f, bottom, ColumnWidth - 260f, 92f));
+            _bestWave.color = _warmColor;
+            TextFit.OneLine(_bestWave, BestSize * 0.6f);
+            var quit = SkinButton.Create("QUIT", _content, _skin, _quitSize);
+            var place = new Vector2(Left + ColumnWidth - _quitSize.x, bottom);
+            RuntimeUi.Place((RectTransform)quit.transform, _topLeft, _quitSize, place);
             quit.onClick.AddListener(() => QuitPressed?.Invoke());
+        }
+
+        private TMP_Text Line(string label, float size, Rect area)
+        {
+            var text = SkinParts.Text(label, _content, _skin, size);
+            text.alignment = TextAlignmentOptions.MidlineLeft;
+            RuntimeUi.Place(text.rectTransform, _topLeft, area.size, area.position);
+            return text;
         }
     }
 }

@@ -6,15 +6,17 @@ namespace ALS.UI
 {
     public class TeammateHudView : MonoBehaviour
     {
-        private const float PanelWidth = 220f;
-        private const float PanelHeight = 30f;
-        private const float NameWidth = 56f;
-        private const float NameFontSize = 22f;
-        private const float BarInset = 4f;
+        private const float PanelWidth = 330f;
+        private const float PanelHeight = 46f;
+        private const float NameWidth = 70f;
+        private const float NameFontSize = 28f;
+        private const float BarInset = 12f;
         private const float DeadAlpha = 0.45f;
+        private const float PlateDensity = 1.5f;
 
+        private static readonly Color _plateColor = new Color(1f, 1f, 1f, 0.6f);
         private static readonly Vector2 _topLeft = new Vector2(0f, 1f);
-        private static readonly Vector2 _position = new Vector2(24f, -130f);
+        private static readonly Vector2 _position = new Vector2(116f, -92f);
 
         private Image _fill;
         private TMP_Text _name;
@@ -45,11 +47,13 @@ namespace ALS.UI
         private void Build(RectTransform root)
         {
             _group = root.gameObject.AddComponent<CanvasGroup>();
-            var backdrop = RuntimeUi.Panel("Backdrop", root, UiPalette.GlassCard);
-            RuntimeUi.Stretch(backdrop.rectTransform);
-            _name = RuntimeUi.Label("Name", root, string.Empty, NameFontSize);
-            _name.color = UiPalette.Normal;
-            _name.fontStyle = FontStyles.Bold;
+            var skin = HudSkin.Load();
+            var plate = RuntimeUi.Panel("Plate", root, _plateColor);
+            plate.sprite = skin.Plate;
+            plate.type = Image.Type.Sliced;
+            plate.pixelsPerUnitMultiplier = PlateDensity;
+            RuntimeUi.Stretch(plate.rectTransform);
+            _name = SkinParts.Text("Name", root, skin, NameFontSize);
             _name.alignment = TextAlignmentOptions.MidlineLeft;
             RuntimeUi.Place(
                 _name.rectTransform,

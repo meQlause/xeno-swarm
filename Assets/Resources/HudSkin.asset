@@ -19,4 +19,4 @@ MonoBehaviour:
   _panel: {fileID: 21300000, guid: 1ca80ae640d9e9a429999f7e07f10266, type: 3}
   _plate: {fileID: 21300000, guid: f74ec5a6b712512478cc5858b8e10e69, type: 3}
   _button: {fileID: 21300000, guid: c7840f7e1b68a6e439ff6ec7f96942df, type: 3}
-  _shine: {fileID: 21300000, guid: fdf787786ea533c459cea75831083f40, type: 3}
+  _buttonPressed: {fileID: 21300000, guid: 776a41ae2c4fdb84b98e3ecef5593a8b, type: 3}

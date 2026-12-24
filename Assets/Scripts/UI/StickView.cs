@@ -17,6 +17,10 @@ namespace ALS.UI
         private bool _isHeld;
         private bool _isFresh;
 
+        public RectTransform Base => _baseRect;
+
+        public bool IsAim => _arrow != null;
+
         public void OnPointerDown(PointerEventData eventData)
         {
             _isHeld = true;

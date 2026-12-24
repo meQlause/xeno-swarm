@@ -8,6 +8,11 @@ namespace ALS.UI
     {
         private const float ShadowDrop = 6f;
 
+        private const float PlateDensity = 1.5f;
+        private const float ChipPadding = 12f;
+        private const float SmallestShare = 0.64f;
+
+        private static readonly Color _plateColor = new Color(1f, 1f, 1f, 0.6f);
         private static readonly Color _shadowColor = new Color(0f, 0f, 0f, 0.55f);
 
         public static RectTransform Frame(string name, Transform parent, Sprite sprite)
@@ -26,6 +31,17 @@ namespace ALS.UI
             var label = RuntimeUi.Label(name, parent, string.Empty, size);
             skin.AsBody(label);
             label.color = UiPalette.Normal;
+            return label;
+        }
+
+        public static TMP_Text Chip(string name, Transform parent, HudSkin skin, float size)
+        {
+            var plate = Sliced(name, parent, skin.Plate, _plateColor);
+            plate.pixelsPerUnitMultiplier = PlateDensity;
+            var label = Text("Text", plate.transform, skin, size);
+            label.alignment = TextAlignmentOptions.Center;
+            RuntimeUi.Stretch(label.rectTransform, ChipPadding);
+            TextFit.OneLine(label, size * SmallestShare);
             return label;
         }
 

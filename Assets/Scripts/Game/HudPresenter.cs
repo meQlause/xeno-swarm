@@ -16,6 +16,7 @@ namespace ALS.Game
         {
             _hud = hud;
             _data = data;
+            ControlHints.AttachControls(hud);
         }
 
         public void Bind(Health playerHealth, WaveDirector director, BurrowSpawner spawner, BossSpawner bosses)
@@ -42,7 +43,6 @@ namespace ALS.Game
             _isStory = true;
             _hud.Wave.gameObject.SetActive(false);
             _hud.Experience.Hide();
-            _hud.Health.gameObject.SetActive(false);
             _hud.Weapons.gameObject.SetActive(false);
             _hud.Overheat.gameObject.SetActive(false);
         }

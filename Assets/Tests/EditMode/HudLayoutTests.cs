@@ -85,13 +85,15 @@ namespace ALS.Tests.EditMode
         public void TopLeftVitalsAndBuffsStackCleanlyWithoutOverlap()
         {
             var root = CreateRoot();
-            var vitals = StoryVitalsView.Create(root);
+            var hud = Load(HudPrefabPath).transform;
+            var shield = ShieldBarView.Create(root);
             var extras = ExtrasHudView.Create(root);
             extras.SetBuff(BuffKind.Overdrive, 5f);
             Assert.AreEqual(new Vector2(0f, 1f), ((RectTransform)extras.transform.Find("Buff0")).pivot);
             var targets = new[]
             {
-                (RectTransform)vitals.transform,
+                (RectTransform)hud.Find("SafeArea/HpBar"),
+                (RectTransform)shield.transform,
                 (RectTransform)extras.transform.Find("Buff0"),
                 (RectTransform)extras.transform.Find("Buff1"),
                 (RectTransform)extras.transform.Find("Buff2"),

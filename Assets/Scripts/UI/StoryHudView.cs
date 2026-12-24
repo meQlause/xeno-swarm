@@ -11,6 +11,8 @@ namespace ALS.UI
         private const string EmptyText = "EMPTY";
         private const string HealthyText = "FULL";
 
+        private static readonly Color _plateColor = new Color(1f, 1f, 1f, 0.6f);
+
         [SerializeField]
         private TMP_Text _scrap;
 
@@ -97,11 +99,20 @@ namespace ALS.UI
 
         private void Awake()
         {
+            CurrencyIcon.AddScrap(_scrap);
+            CurrencyIcon.AddEmber(_ember);
+            var plate = _scrap.transform.parent.GetComponent<Image>();
+            plate.sprite = HudSkin.Load().Plate;
+            plate.color = _plateColor;
+            PressFeel.Attach(_interact, HudSkin.Load());
+            ControlHints.Beside(_active, "SKILL");
+            ControlHints.Beside(_medkit, "HEAL");
             _interact.onClick.AddListener(() => InteractPressed?.Invoke());
             _active.onClick.AddListener(() => ActivePressed?.Invoke());
             _medkit.onClick.AddListener(() => MedkitPressed?.Invoke());
             if (_melee != null)
             {
+                ControlHints.Below(_melee, "MELEE");
                 _melee.onClick.AddListener(() => MeleePressed?.Invoke());
             }
         }

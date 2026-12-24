@@ -19,6 +19,7 @@ namespace ALS.Game
         private RadarPin _workbench;
         private RadarPin _goal;
         private RadarPin _boss;
+        private GoalLineView _goalLine;
 
         public static void Attach(Transform hudParent, SkillWorld world, Transform player, FlowFieldService navigation)
         {
@@ -34,6 +35,7 @@ namespace ALS.Game
             radar._cameraTransform = mainCamera != null ? mainCamera.transform : null;
             radar._workbench = view.AddPin(MapIconKind.Workbench);
             radar._goal = view.AddPin(MapIconKind.Goal);
+            radar._goalLine = GoalLineView.Create(hudParent);
             radar._boss = view.AddPin(MapIconKind.Boss);
             if (navigation != null)
             {
@@ -52,6 +54,7 @@ namespace ALS.Game
             _goal.Set(isBoss ? RadarSample.None : sample);
             _boss.Set(isBoss ? sample : RadarSample.None);
             _view.ShowDistance(sample);
+            _goalLine.Set(_chapter.Route.Goal);
             var hasBench = WorkbenchCompass.TryFindNearest(_chapter.Checkpoints, lens.Center, out var bench);
             _workbench.Set(hasBench ? lens.Project(bench) : RadarSample.None);
         }

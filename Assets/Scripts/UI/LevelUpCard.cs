@@ -9,6 +9,8 @@ namespace ALS.UI
 {
     public class LevelUpCard : MonoBehaviour
     {
+        private const float MinimumTitleSize = 20f;
+
         [SerializeField]
         private Button _button;
 
@@ -80,6 +82,7 @@ namespace ALS.UI
         {
             _rect = (RectTransform)transform;
             _restPosition = _rect.anchoredPosition;
+            TextFit.OneLine(_title, MinimumTitleSize);
             _button.onClick.AddListener(() => Clicked?.Invoke());
         }
 

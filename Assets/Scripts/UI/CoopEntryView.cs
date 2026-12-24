@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace ALS.UI
 {
@@ -10,16 +11,12 @@ namespace ALS.UI
         private const float CardHeight = 640f;
         private const float RowWidth = 560f;
         private const float FieldHeight = 68f;
-        private const float ButtonHeight = 76f;
+        private const float ButtonHeight = 88f;
         private const int AddressLimit = 15;
         private const int PortLimit = 5;
 
-        private static readonly Color _backdropColor = new Color(0.03f, 0.05f, 0.08f, 1f);
-        private static readonly Color _cardColor = new Color(0.06f, 0.09f, 0.13f, 0.96f);
         private static readonly Color _mutedColor = new Color(0.68f, 0.8f, 0.85f, 1f);
         private static readonly Color _errorColor = new Color(1f, 0.45f, 0.35f, 1f);
-        private static readonly Color _connectColor = new Color(0.11f, 0.34f, 0.2f, 1f);
-        private static readonly Color _backColor = new Color(0.16f, 0.19f, 0.23f, 1f);
 
         private TMP_InputField _address;
         private TMP_InputField _port;
@@ -34,6 +31,7 @@ namespace ALS.UI
             RuntimeUi.Stretch(root);
             var view = root.gameObject.AddComponent<CoopEntryView>();
             view.Build();
+            BackKey.Attach(root.gameObject, () => true, () => view.BackPressed?.Invoke());
             root.gameObject.SetActive(false);
             return view;
         }
@@ -69,19 +67,20 @@ namespace ALS.UI
 
         private void Build()
         {
-            var backdrop = RuntimeUi.Panel("Backdrop", transform, _backdropColor);
-            backdrop.raycastTarget = true;
-            RuntimeUi.Stretch(backdrop.rectTransform);
-            var card = RuntimeUi.Panel("Card", transform, _cardColor);
+            var skin = HudSkin.Load();
+            PlanetBackdrop.Create(transform);
+            var card = RuntimeUi.Panel("Card", transform, Color.white);
+            card.sprite = skin.Panel;
+            card.type = Image.Type.Sliced;
             var center = new Vector2(0.5f, 0.5f);
             RuntimeUi.Place(card.rectTransform, center, new Vector2(CardWidth, CardHeight), Vector2.zero);
-            var title = RuntimeUi.Label("Title", card.transform, "CO-OP", 44f);
+            var title = SkinParts.Text("Title", card.transform, skin, 44f);
+            title.text = "CO-OP";
             title.alignment = TextAlignmentOptions.Center;
-            title.fontStyle = FontStyles.Bold;
-            title.color = UiPalette.Normal;
+            title.color = UiPalette.Cooling;
             Place(title.rectTransform, 60f, -30f);
             BuildFields(card.transform);
-            BuildButtons(card.transform);
+            BuildButtons(card.transform, skin);
         }
 
         private void BuildFields(Transform parent)
@@ -102,13 +101,14 @@ namespace ALS.UI
             Place(_status.rectTransform, 40f, -362f);
         }
 
-        private void BuildButtons(Transform parent)
+        private void BuildButtons(Transform parent, HudSkin skin)
         {
-            var connect = RuntimeUi.Button("Connect", parent, _connectColor, "CONNECT");
-            Place(connect.GetComponent<RectTransform>(), ButtonHeight, -430f);
+            var size = new Vector2(RowWidth, ButtonHeight);
+            var connect = SkinButton.Create("CONNECT", parent, skin, size);
+            Place(connect.GetComponent<RectTransform>(), ButtonHeight, -418f);
             connect.onClick.AddListener(() => ConnectPressed?.Invoke(_address.text, _port.text));
-            var back = RuntimeUi.Button("Back", parent, _backColor, "BACK");
-            Place(back.GetComponent<RectTransform>(), ButtonHeight, -524f);
+            var back = SkinButton.Create("BACK", parent, skin, size);
+            Place(back.GetComponent<RectTransform>(), ButtonHeight, -518f);
             back.onClick.AddListener(() => BackPressed?.Invoke());
         }
     }

@@ -74,6 +74,9 @@ namespace ALS.Game
 
         public void WatchGhosts(GhostField ghosts) => _sight.Ghosts = ghosts;
 
+        private static RadarSample Project(Vector3? place, RadarLens lens) =>
+            place.HasValue ? lens.Project(place.Value) : RadarSample.None;
+
         private void LateUpdate()
         {
             var cameraYaw = _cameraTransform != null ? _cameraTransform.eulerAngles.y : 0f;
@@ -86,9 +89,6 @@ namespace ALS.Game
             _teammatePin.Set(Teammate != null ? lens.Project(Teammate.position) : RadarSample.None);
             ShowChip(TryPickTarget(pod, boss, out var target) ? lens.Project(target) : RadarSample.None);
         }
-
-        private static RadarSample Project(Vector3? place, RadarLens lens) =>
-            place.HasValue ? lens.Project(place.Value) : RadarSample.None;
 
         private void ShowChip(RadarSample target)
         {

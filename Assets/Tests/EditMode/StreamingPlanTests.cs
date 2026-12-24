@@ -17,6 +17,18 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
+        public void PendingWorkCountsAreasToLoadAndToUnload()
+        {
+            var plan = new StreamingPlan(1, 1);
+            var loaded = Loaded(0, 2);
+            Assert.AreEqual(3, plan.CountPending(2, loaded));
+            loaded[0] = false;
+            loaded[1] = true;
+            loaded[3] = true;
+            Assert.AreEqual(0, plan.CountPending(2, loaded));
+        }
+
+        [Test]
         public void LoadsTheCurrentAreaFirst()
         {
             var plan = new StreamingPlan(1, 1);

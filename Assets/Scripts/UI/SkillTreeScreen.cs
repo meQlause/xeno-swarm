@@ -7,6 +7,12 @@ namespace ALS.UI
 {
     public class SkillTreeScreen : MonoBehaviour
     {
+        private static readonly ConfirmText _respecText = new ConfirmText(
+            "RESET SKILLS?",
+            "All spent Ember comes back, and you can choose again.",
+            "YES, RESET"
+        );
+
         [SerializeField]
         private PopPanel _popup;
 
@@ -43,6 +49,7 @@ namespace ALS.UI
         [SerializeField]
         private string _walletFormat = "EMBER {0}   SCRAP {1}";
 
+        private ConfirmDialog _confirm;
         private SkillNodeData[] _nodes;
         private int _ember;
 
@@ -70,7 +77,7 @@ namespace ALS.UI
         {
             _popup.Show();
             ShowSkills(true);
-            _graph.Recenter();
+            _graph.ShowStart();
         }
 
         public void ShowActivePicker(bool isVisible, int selected)
@@ -108,6 +115,17 @@ namespace ALS.UI
             _upgrades.gameObject.SetActive(!isSkills);
         }
 
+        private void OnBack()
+        {
+            if (_confirm.IsOpen)
+            {
+                _confirm.Close();
+                return;
+            }
+
+            Closed?.Invoke();
+        }
+
         private void OnUnlock()
         {
             UnlockRequested?.Invoke(_nodes[_graph.SelectedIndex].NodeId);
@@ -115,6 +133,8 @@ namespace ALS.UI
 
         private void Awake()
         {
+            _confirm = ConfirmDialog.Create(transform);
+            BackKey.Attach(gameObject, () => true, OnBack);
             _graph.Selected += ShowDetail;
             _detail.UnlockPressed += OnUnlock;
             _upgrades.BuyPressed += trackId => UpgradeRequested?.Invoke(trackId);
@@ -123,7 +143,7 @@ namespace ALS.UI
             _skillsTab.onClick.AddListener(() => ShowSkills(true));
             _weaponTab.onClick.AddListener(() => ShowSkills(false));
             _activePicker.Picked += index => ActivePicked?.Invoke(index);
-            _respec.onClick.AddListener(() => RespecRequested?.Invoke());
+            _respec.onClick.AddListener(() => _confirm.Ask(_respecText, () => RespecRequested?.Invoke()));
             _close.onClick.AddListener(() => Closed?.Invoke());
         }
     }

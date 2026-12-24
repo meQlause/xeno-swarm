@@ -3,7 +3,6 @@ using ALS.Core;
 using ALS.Enemies;
 using ALS.UI;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace ALS.Game
 {
@@ -144,7 +143,7 @@ namespace ALS.Game
             {
                 file.Write(StoryCampaign.Advance(progress, next));
                 _transitioning = true;
-                SceneManager.LoadSceneAsync(destination);
+                SceneTravel.Go(destination);
             }
         }
     }

@@ -8,12 +8,12 @@ namespace ALS.UI
 {
     public class ExtrasHudView : MonoBehaviour
     {
-        private const float BuffLeft = 24f;
-        private const float BuffStartY = -132f;
-        private const float BuffStepY = 32f;
-        private const float BuffWidth = 280f;
-        private const float BuffHeight = 30f;
-        private const float BuffFontSize = 24f;
+        private const float BuffLeft = 116f;
+        private const float BuffStartY = -138f;
+        private const float BuffStepY = 46f;
+        private const float BuffWidth = 250f;
+        private const float BuffHeight = 40f;
+        private const float BuffFontSize = 26f;
         private const float GrenadeSize = 92f;
         private const float GrenadePosX = -116f;
         private const float GrenadePosY = 530f;
@@ -28,10 +28,10 @@ namespace ALS.UI
             new Color(0.4f, 1f, 0.9f, 1f),
         };
 
-        private static readonly string[] _buffNames = { "OVERDRIVE", "SHIELD", "PIERCING" };
+        private static readonly string[] _buffFormats = { "OVERDRIVE {0}s", "SHIELD {0}s", "PIERCING {0}s" };
 
-        private readonly TMP_Text[] _buffTexts = new TMP_Text[_buffNames.Length];
-        private readonly int[] _shownSeconds = new int[_buffNames.Length];
+        private readonly TMP_Text[] _buffTexts = new TMP_Text[_buffFormats.Length];
+        private readonly int[] _shownSeconds = new int[_buffFormats.Length];
         private Button _grenade;
         private ActionButton _grenadeFace;
         private bool _hasCarried;
@@ -63,22 +63,22 @@ namespace ALS.UI
 
             _shownSeconds[(int)kind] = seconds;
             var text = _buffTexts[(int)kind];
-            text.gameObject.SetActive(seconds > 0);
-            text.text = _buffNames[(int)kind] + " " + seconds;
+            text.transform.parent.gameObject.SetActive(seconds > 0);
+            text.SetText(_buffFormats[(int)kind], seconds);
         }
 
         private void Build()
         {
             RuntimeUi.Stretch((RectTransform)transform);
+            var skin = HudSkin.Load();
             for (var index = 0; index < _buffTexts.Length; index++)
             {
-                var pos = new Vector2(BuffLeft, BuffStartY - (index * BuffStepY));
-                var text = MakeText("Buff" + index, new Vector2(0f, 1f), pos, new Vector2(BuffWidth, BuffHeight));
-                text.fontSize = BuffFontSize;
-                text.fontStyle = FontStyles.Bold;
-                text.alignment = TextAlignmentOptions.MidlineLeft;
+                var text = SkinParts.Chip("Buff" + index, transform, skin, BuffFontSize);
                 text.color = _buffColors[index];
-                text.gameObject.SetActive(false);
+                var plate = (RectTransform)text.transform.parent;
+                var place = new Vector2(BuffLeft, BuffStartY - (index * BuffStepY));
+                RuntimeUi.Place(plate, new Vector2(0f, 1f), new Vector2(BuffWidth, BuffHeight), place);
+                plate.gameObject.SetActive(false);
                 _buffTexts[index] = text;
             }
 
@@ -98,13 +98,6 @@ namespace ALS.UI
             var look = new ButtonLook(ButtonGlyph.Grenade, _grenadeColor);
             _grenadeFace = ActionButton.Create(rect, look);
             image.gameObject.SetActive(false);
-        }
-
-        private TMP_Text MakeText(string label, Vector2 anchor, Vector2 position, Vector2 size)
-        {
-            var text = RuntimeUi.Label(label, transform, string.Empty, BuffFontSize);
-            RuntimeUi.Place(text.rectTransform, anchor, size, position);
-            return text;
         }
     }
 }

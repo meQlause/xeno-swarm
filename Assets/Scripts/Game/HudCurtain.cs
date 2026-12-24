@@ -22,6 +22,7 @@ namespace ALS.Game
             {
                 group.alpha = isHidden ? 0f : 1f;
                 group.blocksRaycasts = !isHidden;
+                group.interactable = !isHidden;
             }
         }
 

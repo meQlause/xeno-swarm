@@ -107,6 +107,7 @@ namespace ALS.UI
             BuildBoard(panel);
             _legend = new MapLegend(_content, skin, _marks.Icons, ColumnWidth);
             BuildClose(panel);
+            BackKey.Attach(gameObject, () => true, () => Closed?.Invoke());
         }
 
         private void BuildBoard(Transform panel)

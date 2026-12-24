@@ -29,7 +29,7 @@ namespace ALS.UI
         private Sprite _button;
 
         [SerializeField]
-        private Sprite _shine;
+        private Sprite _buttonPressed;
 
         public Sprite Panel => _panel;
 
@@ -37,7 +37,7 @@ namespace ALS.UI
 
         public Sprite Button => _button;
 
-        public Sprite Shine => _shine;
+        public Sprite ButtonPressed => _buttonPressed;
 
         public static HudSkin Load() => Resources.Load<HudSkin>(ResourceName);
 

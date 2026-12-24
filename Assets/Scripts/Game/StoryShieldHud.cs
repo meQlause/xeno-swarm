@@ -3,12 +3,12 @@ using ALS.UI;
 
 namespace ALS.Game
 {
-    public class StoryVitalsHud
+    public class StoryShieldHud
     {
-        private readonly StoryVitalsView _view;
+        private readonly ShieldBarView _view;
         private readonly Health _health;
 
-        public StoryVitalsHud(StoryVitalsView view, Health health)
+        public StoryShieldHud(ShieldBarView view, Health health)
         {
             _view = view;
             _health = health;
@@ -27,7 +27,7 @@ namespace ALS.Game
 
         private void OnHealthChanged(int current, int max)
         {
-            _view.SetVitals(current, max, _health.Shield);
+            _view.Set(_health.Shield, max);
         }
     }
 }
