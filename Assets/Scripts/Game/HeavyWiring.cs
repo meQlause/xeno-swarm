@@ -14,7 +14,7 @@ namespace ALS.Game
                 look.ShowActive(loadout);
             };
             pistol.Fired += () => look.PlayShot(WeaponIds.Pistol);
-            pistol.ReloadStarted += () => look.PlayReload(WeaponIds.Pistol);
+            pistol.ReloadStartedWithDuration += seconds => look.PlayReload(WeaponIds.Pistol, seconds);
             if (pistol.Heat != null)
             {
                 pistol.Heat.Overheated += () => look.SetOverheated(true);
@@ -22,7 +22,7 @@ namespace ALS.Game
             }
 
             heavy.Fired += () => look.PlayShot(loadout.HeavyId);
-            heavy.ReloadStarted += () => look.PlayReload(loadout.HeavyId);
+            heavy.ReloadStarted += () => look.PlayReload(loadout.HeavyId, heavy.ReloadSeconds);
             heavy.StateChanged += look.SetWeaponState;
             pistol.IsSuppressed = loadout.IsHeavyActive;
             look.ShowActive(loadout);

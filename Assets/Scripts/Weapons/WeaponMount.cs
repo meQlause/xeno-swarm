@@ -9,6 +9,7 @@ namespace ALS.Weapons
     {
         private const float PistolChargeSeconds = 0.8f;
         private readonly ChargeTimer _charge = new ChargeTimer();
+        private readonly ReloadClock _reload = new ReloadClock();
 
         [SerializeField]
         private WeaponData _data;
@@ -34,11 +35,9 @@ namespace ALS.Weapons
         private EffectPool _hitEffects;
         private WeaponLoadout _loadout;
         private float _reloadSeconds;
-        private float _reloadLeft;
         private bool _hasChargedShot;
 
         public event Action Fired;
-        public event Action ReloadStarted;
         public event Action<float> ReloadStartedWithDuration;
         public event Action ReloadCompleted;
         public event Action<Vector3, float, DamageKind> Blasted;
@@ -46,10 +45,8 @@ namespace ALS.Weapons
         public HeatGauge Heat => _heat;
         public Transform Muzzle => _muzzle;
         public bool IsSuppressed { get; set; }
-        public bool IsReloading => _reloadLeft > 0f;
-        public float ReloadDuration => _reloadSeconds;
-        public float ReloadProgress =>
-            _reloadLeft > 0f && _reloadSeconds > 0f ? 1f - (_reloadLeft / _reloadSeconds) : 0f;
+        public ReloadClock Reload => _reload;
+        public bool IsReloading => _reload.IsRunning;
         public bool IsEmpty => _loadout != null && _loadout.Pistol.IsEmpty;
         public bool IsOutOfAmmo => IsEmpty;
         private bool HasChargedMod => _services.Stats.HasSignature((int)SignatureMod.ChargedShot);
@@ -73,15 +70,13 @@ namespace ALS.Weapons
 
         public bool AdvanceReload(float deltaTime)
         {
-            if (_reloadLeft <= 0f)
+            if (!_reload.IsRunning)
             {
                 return false;
             }
 
-            _reloadLeft -= deltaTime;
-            if (_reloadLeft <= 0f)
+            if (_reload.Advance(deltaTime))
             {
-                _reloadLeft = 0f;
                 _loadout.ReloadPistol();
                 ReloadCompleted?.Invoke();
             }
@@ -137,7 +132,7 @@ namespace ALS.Weapons
 
             if (IsSuppressed)
             {
-                _reloadLeft = 0f;
+                _reload.Cancel();
                 return false;
             }
 
@@ -156,8 +151,7 @@ namespace ALS.Weapons
                 return false;
             }
 
-            _reloadLeft = _reloadSeconds;
-            ReloadStarted?.Invoke();
+            _reload.Start(_reloadSeconds);
             ReloadStartedWithDuration?.Invoke(_reloadSeconds);
             return true;
         }

@@ -52,11 +52,11 @@ namespace ALS.Game
             }
         }
 
-        public void PlayReload(string weaponId)
+        public void PlayReload(string weaponId, float seconds)
         {
             if (_models != null && _models.ActiveAnimator != null)
             {
-                _models.ActiveAnimator.PlayReload();
+                _models.ActiveAnimator.PlayReload(seconds);
             }
 
             var entry = _feel != null ? _feel.Find(weaponId) : null;

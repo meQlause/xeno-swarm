@@ -10,6 +10,7 @@ namespace ALS.UI
         private const float CardWidth = 280f;
         private const int LowDenominator = 4;
         private const int AmmoSegments = 8;
+        private const float MinimumFontSize = 7f;
 
         private static readonly Vector2 _topLeft = new Vector2(0f, 1f);
         private static readonly Color _pillColor = new Color32(20, 62, 78, 225);
@@ -122,6 +123,7 @@ namespace ALS.UI
             var label = RuntimeUi.Label(name, parent, string.Empty, size);
             label.fontStyle = FontStyles.Bold;
             label.color = color;
+            TextFit.OneLine(label, MinimumFontSize);
             return label;
         }
 
