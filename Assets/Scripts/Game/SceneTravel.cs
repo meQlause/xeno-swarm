@@ -1,4 +1,5 @@
 using ALS.Core;
+using ALS.Streaming;
 using ALS.UI;
 using DG.Tweening;
 using UnityEngine;
@@ -17,8 +18,18 @@ namespace ALS.Game
                 return;
             }
 
+            PauseStreaming();
             Time.timeScale = 0f;
             LoadingScreen.Follow(operation, SceneTitles.For(scene), () => Time.timeScale = 1f);
+        }
+
+        private static void PauseStreaming()
+        {
+            var streamer = Object.FindAnyObjectByType<ZoneStreamer>();
+            if (streamer != null)
+            {
+                streamer.enabled = false;
+            }
         }
     }
 }
