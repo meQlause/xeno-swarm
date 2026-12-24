@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using ALS.Enemies;
 using ALS.Game;
+using ALS.Navigation;
 using ALS.Player;
 using ALS.Streaming;
 using NUnit.Framework;
@@ -44,7 +45,8 @@ namespace ALS.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator KaiAndTheBossKeepTheirFloorWhenTheBossRisesOnTopOfKai(
-            [ValueSource(nameof(_chapters))] string chapter
+            [ValueSource(nameof(_chapters))] string chapter,
+            [Values(true, false)] bool isGridInTheArena
         )
         {
             yield return SceneManager.LoadSceneAsync(StoryCampaign.SceneForChapter(chapter));
@@ -58,6 +60,11 @@ namespace ALS.Tests.PlayMode
             var bosses = UnityEngine.Object.FindAnyObjectByType<BossSpawner>();
             var arena = director.Zones.Single(zone => zone.BossHealth > 0);
             var spot = arena.BossSpawnPosition;
+            if (isGridInTheArena)
+            {
+                UnityEngine.Object.FindAnyObjectByType<FlowFieldService>().Recentre(arena.transform.position);
+            }
+
             player.Teleport(spot);
             bosses.StartStoryBoss(spot, arena.Title, arena.BossHealth);
             yield return new WaitForSecondsRealtime(BuriedSeconds);
