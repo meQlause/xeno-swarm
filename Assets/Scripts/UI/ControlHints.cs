@@ -27,11 +27,9 @@ namespace ALS.UI
             }
         }
 
-        public static void Below(Component button, string text) =>
-            Attach(button, text, new Vector2(0f, -ButtonDrop));
+        public static void Below(Component button, string text) => Attach(button, text, new Vector2(0f, -ButtonDrop));
 
-        public static void Beside(Component button, string text) =>
-            Attach(button, text, new Vector2(-ButtonShift, 0f));
+        public static void Beside(Component button, string text) => Attach(button, text, new Vector2(-ButtonShift, 0f));
 
         private static void Attach(Component button, string text, Vector2 place) =>
             ControlHint.Attach(button.gameObject, (RectTransform)button.transform, text, new Rect(place, _buttonSize));

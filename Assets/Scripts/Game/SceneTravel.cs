@@ -9,7 +9,7 @@ namespace ALS.Game
 {
     public static class SceneTravel
     {
-        public static void Go(string scene)
+        public static void Load(string scene)
         {
             DOTween.KillAll();
             var operation = SceneManager.LoadSceneAsync(scene);

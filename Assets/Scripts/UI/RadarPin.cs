@@ -23,7 +23,7 @@ namespace ALS.UI
             _pointer = pointer.rectTransform;
             RuntimeUi.Place(_pointer, _middle, Vector2.one * PointerSize, Vector2.zero);
             var icon = RuntimeUi.Panel(kind + "Pin", parent, MapIcons.ColorOf(kind));
-            icon.sprite = icons.Of(kind);
+            icon.sprite = icons.SpriteOf(kind);
             _icon = icon.rectTransform;
             RuntimeUi.Place(_icon, _middle, Vector2.one * IconSize, Vector2.zero);
             Set(RadarSample.None);

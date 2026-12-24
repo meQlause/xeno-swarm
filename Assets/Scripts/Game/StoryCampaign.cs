@@ -44,7 +44,7 @@ namespace ALS.Game
         {
             var saved = new StorySaveFile(SaveName).Load();
             var destination = SceneForChapter(saved?.ChapterId);
-            SceneTravel.Go(Application.CanStreamedLevelBeLoaded(destination) ? destination : _scenes[0]);
+            SceneTravel.Load(Application.CanStreamedLevelBeLoaded(destination) ? destination : _scenes[0]);
         }
 
         public static string ContinueLabel()

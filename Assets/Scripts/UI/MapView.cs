@@ -68,8 +68,7 @@ namespace ALS.UI
             gameObject.SetActive(false);
         }
 
-        public void Mark(MapIconKind kind, Vector3 world, bool isBright) =>
-            _marks.Place(kind, SpotOf(world), isBright);
+        public void Mark(MapIconKind kind, Vector3 world, bool isBright) => _marks.Place(kind, SpotOf(world), isBright);
 
         public void MarkGoal(MapIconKind kind, Vector3 world, int meters) =>
             _marks.PlaceGoal(kind, SpotOf(world), meters);

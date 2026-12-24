@@ -66,7 +66,7 @@ namespace ALS.UI
         private void BuildRow(MapIcons icons, (MapIconKind Kind, string Text) row, float top)
         {
             var icon = RuntimeUi.Panel(row.Kind.ToString(), _root, Color.white);
-            icon.sprite = icons.Of(row.Kind);
+            icon.sprite = icons.SpriteOf(row.Kind);
             RuntimeUi.Place(icon.rectTransform, _topLeft, Vector2.one * IconSize, new Vector2(Left - 8f, top));
             var text = Line("Text", RowSize, new Rect(IconSize + 8f, top, _width - IconSize - 8f, IconSize));
             text.text = row.Text;

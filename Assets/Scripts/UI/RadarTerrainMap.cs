@@ -105,15 +105,12 @@ namespace ALS.UI
 
         private bool NeedsBake(Vector3 center, float cameraYaw)
         {
-            if (!_hasBaked)
-            {
-                return true;
-            }
-
             var deltaX = center.x - _lastCenter.x;
             var deltaZ = center.z - _lastCenter.z;
             var movedSq = (deltaX * deltaX) + (deltaZ * deltaZ);
-            return movedSq > MoveThresholdSq || Mathf.Abs(Mathf.DeltaAngle(cameraYaw, _lastYaw)) > YawThresholdDegrees;
+            return !_hasBaked
+                || movedSq > MoveThresholdSq
+                || Mathf.Abs(Mathf.DeltaAngle(cameraYaw, _lastYaw)) > YawThresholdDegrees;
         }
 
         private void SampleGrid(SampleBasis basis, Func<Vector3, bool> isWalkable)

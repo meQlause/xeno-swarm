@@ -19,6 +19,7 @@ namespace ALS.UI
         private Texture _picture;
         private Vector4 _look;
         private float _margin;
+        private VertexHelper _vertices;
 
         public override Texture mainTexture => _picture != null ? _picture : base.mainTexture;
 
@@ -67,9 +68,23 @@ namespace ALS.UI
             canvas.rootCanvas.additionalShaderChannels |= AdditionalCanvasShaderChannels.TexCoord1;
         }
 
-        protected override void OnPopulateMesh(VertexHelper vh)
+        protected override void OnDestroy()
         {
-            vh.Clear();
+            _vertices?.Dispose();
+            base.OnDestroy();
+        }
+
+        protected override void UpdateGeometry()
+        {
+            _vertices ??= new VertexHelper();
+            Fill(_vertices);
+            _vertices.FillMesh(workerMesh);
+            canvasRenderer.SetMesh(workerMesh);
+        }
+
+        private void Fill(VertexHelper mesh)
+        {
+            mesh.Clear();
             var rect = rectTransform.rect;
             var half = rect.size * 0.5f;
             var reach = half + new Vector2(_margin, _margin);
@@ -81,11 +96,11 @@ namespace ALS.UI
                 var offset = Vector2.Scale(_corners[index], reach);
                 vertex.position = rect.center + offset;
                 vertex.uv0 = new Vector4(offset.x, offset.y, half.x, half.y) * PixelsPerUnit;
-                vh.AddVert(vertex);
+                mesh.AddVert(vertex);
             }
 
-            vh.AddTriangle(0, 1, 2);
-            vh.AddTriangle(2, 3, 0);
+            mesh.AddTriangle(0, 1, 2);
+            mesh.AddTriangle(2, 3, 0);
         }
     }
 }

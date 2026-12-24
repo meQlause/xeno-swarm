@@ -51,7 +51,7 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
-        public void WaveSpawnsAllCrawlersThenClearsOnKills()
+        public void WaveSpawnsAllCrawlersClearsOnKillsAndStartsTheNextAfterBreak()
         {
             Create(150, 5);
             Run(30f);
@@ -60,14 +60,6 @@ namespace ALS.Tests.EditMode
             KillAll(12);
             Assert.AreEqual(new[] { 1 }, _cleared);
             Assert.AreEqual(WaveState.Break, _director.State);
-        }
-
-        [Test]
-        public void NextWaveStartsAfterBreak()
-        {
-            Create(150, 5);
-            Run(30f);
-            KillAll(12);
             Run(3f);
             Assert.AreEqual(2, _started);
             Assert.AreEqual(2, _director.Wave);

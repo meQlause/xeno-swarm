@@ -19,12 +19,6 @@ namespace ALS.UI
         [SerializeField]
         private TMP_Text _status;
 
-        [SerializeField]
-        private GameObject _chargeRoot;
-
-        [SerializeField]
-        private Image _charge;
-
         public event Action SwapPressed;
 
         public void SetVisible(bool isVisible)
@@ -40,16 +34,6 @@ namespace ALS.UI
         public void SetStatus(string text)
         {
             _status.text = text;
-        }
-
-        public void ShowCharge(bool isVisible)
-        {
-            _chargeRoot.SetActive(isVisible);
-        }
-
-        public void SetCharge(float fill)
-        {
-            _charge.fillAmount = fill;
         }
 
         private void Awake()

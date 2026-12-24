@@ -58,8 +58,7 @@ namespace ALS.Tests.PlayMode
                 return !player.IsLocked;
             });
 
-        private static float Opacity(Canvas hud) =>
-            hud.TryGetComponent<CanvasGroup>(out var group) ? group.alpha : 1f;
+        private static float Opacity(Canvas hud) => hud.TryGetComponent<CanvasGroup>(out var group) ? group.alpha : 1f;
 
         private static string Caption(NarrationView view)
         {

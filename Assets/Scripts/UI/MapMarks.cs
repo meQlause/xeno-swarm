@@ -42,12 +42,12 @@ namespace ALS.UI
         }
 
         public void Place(MapIconKind kind, Vector2 spot, bool isBright) =>
-            Add(kind.ToString(), Icons.Of(kind), spot, IconSize).color = isBright ? Color.white : _dimColor;
+            Add(kind.ToString(), Icons.SpriteOf(kind), spot, IconSize).color = isBright ? Color.white : _dimColor;
 
         public void PlaceGoal(MapIconKind kind, Vector2 spot, int meters)
         {
             Pulse(spot, MapIcons.ColorOf(kind));
-            var icon = Add(kind.ToString(), Icons.Of(kind), spot, GoalSize);
+            var icon = Add(kind.ToString(), Icons.SpriteOf(kind), spot, GoalSize);
             new RadarChip("Distance", icon.transform, _skin, _goalChip).Show(
                 MetresFormat,
                 meters,

@@ -28,7 +28,7 @@ namespace ALS.UI
 
         public static Color ColorOf(MapIconKind kind) => _colors[(int)kind];
 
-        public Sprite Of(MapIconKind kind)
+        public Sprite SpriteOf(MapIconKind kind)
         {
             var index = (int)kind;
             if (_sprites[index] == null)

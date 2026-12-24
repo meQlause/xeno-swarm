@@ -162,7 +162,7 @@ namespace ALS.Game
             {
                 _saver.Leave(next);
                 _transitioning = true;
-                SceneTravel.Go(destination);
+                SceneTravel.Load(destination);
             }
         }
     }

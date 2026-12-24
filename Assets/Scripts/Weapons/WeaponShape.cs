@@ -18,12 +18,16 @@ namespace ALS.Weapons
         public WeaponShape(GameObject model)
         {
             var toPortrait = BarrelToTheRight() * model.transform.worldToLocalMatrix;
-            foreach (var part in model.GetComponentsInChildren<Renderer>(true))
+            var renderers = new List<Renderer>();
+            var materials = new List<Material>();
+            model.GetComponentsInChildren(true, renderers);
+            foreach (var part in renderers)
             {
                 var mesh = MeshOf(part);
                 if (mesh != null)
                 {
-                    AddParts(mesh, part.sharedMaterials, toPortrait * part.transform.localToWorldMatrix);
+                    part.GetSharedMaterials(materials);
+                    AddParts(mesh, materials, toPortrait * part.transform.localToWorldMatrix);
                 }
             }
         }
@@ -63,9 +67,9 @@ namespace ALS.Weapons
             return look;
         }
 
-        private void AddParts(Mesh mesh, Material[] materials, Matrix4x4 place)
+        private void AddParts(Mesh mesh, List<Material> materials, Matrix4x4 place)
         {
-            var count = Mathf.Min(mesh.subMeshCount, materials.Length);
+            var count = Mathf.Min(mesh.subMeshCount, materials.Count);
             for (var index = 0; index < count; index++)
             {
                 _parts.Add(new WeaponPart(mesh, index, place, LookOf(materials[index])));
