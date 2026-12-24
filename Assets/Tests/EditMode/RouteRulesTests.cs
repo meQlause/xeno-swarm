@@ -39,6 +39,25 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
+        public void LeadsToTheFigureInTheDomeAfterTheRedCard()
+        {
+            var steps = Load(6);
+            var lure = Array.Find(steps, step => step.IsLure);
+            Assert.AreEqual("lyra:ch6", lure.Key);
+            Assert.IsTrue(lure.IsGhost);
+            var next = RouteRules.Current(steps, key => key is "BLUE" or "D3" or "RED" or "SB10");
+            Assert.AreEqual(lure.Key, steps[next].Key);
+        }
+
+        [Test]
+        public void KeepsOptionalStoryStepsFromBlockingTheWay()
+        {
+            var steps = Load(6);
+            var next = RouteRules.Current(steps, key => key is "BLUE" or "D3" or "RED" or "D13");
+            Assert.AreEqual("D16", steps[next].Key);
+        }
+
+        [Test]
         public void EveryRouteStandsOnOpenGround()
         {
             for (var chapter = 1; chapter <= 8; chapter++)

@@ -15,6 +15,20 @@
       "_ghost": true
     },
     {
+      "_key": "SB5",
+      "_text": "Naik ke teras kaca",
+      "_worldX": 299,
+      "_worldZ": -350,
+      "_optional": true
+    },
+    {
+      "_key": "SB7",
+      "_text": "Turun ke dataran retak",
+      "_worldX": 216,
+      "_worldZ": -528,
+      "_optional": true
+    },
+    {
       "_key": "ChaseStart",
       "_text": "Cari titik awal jalur",
       "_worldX": 130,
@@ -25,6 +39,13 @@
       "_text": "Lari sampai ujung jalur",
       "_worldX": -315,
       "_worldZ": -650
+    },
+    {
+      "_key": "SB11",
+      "_text": "Periksa bangkai kapal tua",
+      "_worldX": -376,
+      "_worldZ": -372,
+      "_optional": true
     },
     {
       "_key": "E14",

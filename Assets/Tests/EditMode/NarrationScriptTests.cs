@@ -1,3 +1,4 @@
+using System;
 using ALS.Core;
 using NUnit.Framework;
 using UnityEngine;
@@ -32,6 +33,32 @@ namespace ALS.Tests.EditMode
                     aftermath
                 );
                 Assert.IsTrue(beat.IsDelayed, aftermath);
+            }
+        }
+
+        [TestCase("lyra:ch6")]
+        [TestCase("E9")]
+        public void TheEmbraceNarratesBothHalves(string beatKey)
+        {
+            var asset = Resources.Load<TextAsset>("Story/ch6");
+            Assert.IsTrue(NarrationScript.FromJson(asset.text).TryFind(beatKey, out var beat), beatKey);
+            Assert.IsNotEmpty(beat.Lines);
+        }
+
+        [Test]
+        public void EveryStoryStopOnTheRouteHasNarration()
+        {
+            for (var chapter = 2; chapter <= 8; chapter++)
+            {
+                var script = NarrationScript.FromJson(Resources.Load<TextAsset>("Story/ch" + chapter).text);
+                var steps = RouteScript.FromJson(Resources.Load<TextAsset>("Story/route" + chapter).text).Steps;
+                var stops = Array.FindAll(steps, step => step.Key.StartsWith("SB", StringComparison.Ordinal));
+                Assert.IsNotEmpty(stops);
+                foreach (var stop in stops)
+                {
+                    Assert.IsTrue(script.TryFind(stop.Key, out _), $"ch{chapter} {stop.Key}");
+                    Assert.IsTrue(stop.IsPassable, $"ch{chapter} {stop.Key}");
+                }
             }
         }
 

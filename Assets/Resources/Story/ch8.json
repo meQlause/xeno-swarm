@@ -172,13 +172,6 @@
       "_effect": 8
     },
     {
-      "_zone": "seen:Hollow",
-      "_lines": [
-        "Matanya kosong... dulu itu manusia?"
-      ],
-      "_effect": 6
-    },
-    {
       "_zone": "seen:Mimic",
       "_lines": [
         "Dia menirukan bentuk barang di sini.",

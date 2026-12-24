@@ -22,6 +22,7 @@ namespace ALS.Game
         private int _current = -1;
         private int _announced = -1;
         private float _wait;
+        private bool _hasMet;
 
         public string Goal => _current < 0 ? string.Empty : _steps[_current].Text;
 
@@ -87,14 +88,43 @@ namespace ALS.Game
                 Appear(spot);
             }
 
-            var away = spot - _player.position;
-            var isNear = away.sqrMagnitude <= _data.GhostReach * _data.GhostReach;
-            if (isNear && !_cutscenes.IsBusy)
+            var step = _steps[_current];
+            if (!_cutscenes.IsBusy && (_hasMet || IsBeside(spot, step)))
             {
-                var key = _steps[_current].Key;
-                Vanish();
-                _progress.Complete(key);
-                _cutscenes.TryNarrate(key);
+                Meet(step);
+            }
+        }
+
+        private bool IsBeside(Vector3 spot, RouteStep step)
+        {
+            var reach = step.IsLure ? _data.LureReach : _data.GhostReach;
+            return (spot - _player.position).sqrMagnitude <= reach * reach;
+        }
+
+        private void Meet(RouteStep step)
+        {
+            if (step.IsLure && !_hasMet)
+            {
+                _hasMet = true;
+                TurnToPlayer();
+                _cutscenes.TryNarrate(step.Key);
+                return;
+            }
+
+            Vanish();
+            _progress.Complete(step.Key);
+            if (!step.IsLure)
+            {
+                _cutscenes.TryNarrate(step.Key);
+            }
+        }
+
+        private void TurnToPlayer()
+        {
+            if (_ghost != null)
+            {
+                var away = Vector3.ProjectOnPlane(_player.position - _ghost.transform.position, Vector3.up);
+                _ghost.transform.rotation = Quaternion.LookRotation(away);
             }
         }
 
@@ -107,7 +137,7 @@ namespace ALS.Game
                 var facing = Quaternion.LookRotation(Vector3.ProjectOnPlane(_player.position - spot, Vector3.up));
                 _ghost = Instantiate(_data.Ghost, hit.point, facing);
                 var glow = _ghost.AddComponent<Light>();
-                glow.color = _data.GhostColor;
+                glow.color = _steps[_current].IsLure ? _data.LureColor : _data.GhostColor;
                 glow.range = _data.GhostReach * 2f;
                 glow.intensity = _data.GhostGlow;
                 _cutscenes.TryNarrate(SightPrefix + _steps[_current].Key, hit.point);
@@ -116,6 +146,7 @@ namespace ALS.Game
 
         private void Vanish()
         {
+            _hasMet = false;
             if (_ghost != null)
             {
                 Destroy(_ghost);

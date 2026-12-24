@@ -131,7 +131,8 @@ def props(area, models, kit, points, path_distance, rng):
     placement = []
     missing = []
     protected = ("checkpoint", "workbench", "ember", "power_cell", "keycard", "secre", "memory",
-                 "door", "broken_end", "bridge_metal", "ramps", "floor_tile", "water_plane", "ceiling")
+                 "door", "broken_end", "bridge_metal", "ramps", "floor_tile", "water_plane", "ceiling",
+                 "kai_body", "lyra_npc", "lyra_photo", "rescue_", "withered", "searchlight_beam", "floodlight_rig")
     for name, count in area["dressing"].items():
         key = name.casefold()
         if not isinstance(count, int) or count < 1 or any(marker in key for marker in protected):
@@ -234,10 +235,14 @@ def zone(encounter, chapter):
             name for wave in encounter["waves"] for name, count in wave["mix"].items()
             if isinstance(count, int) for _ in range(count)
         ]
+    elif all("enemy" in spawn for spawn in encounter.get("spawns", [])):
+        result["enemyKinds"] = [
+            spawn["enemy"] for spawn in encounter.get("spawns", [])
+            for _ in range(spawn.get("count", 1) if isinstance(spawn.get("count", 1), int) else 1)
+        ]
     else:
         result["enemyKinds"] = [
-            spawn.get("enemy", "Crawler") for spawn in encounter.get("spawns", [])
-            for _ in range(spawn.get("count", 1) if isinstance(spawn.get("count", 1), int) else 1)
+            name for name, count in encounter["mix"].items() if isinstance(count, int) for _ in range(count)
         ]
     return result
 
