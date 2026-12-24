@@ -185,7 +185,6 @@ namespace ALS.UI
             _status.alignment = TextAlignmentOptions.MidlineRight;
             RuntimeUi.Place(_status.rectTransform, Vector2.one, new Vector2(108f, 22f), new Vector2(-12f, -54f));
             _ammoFill = BuildBar(parent, "AmmoGauge", 14f, 8f);
-            _ammoFill.color = _ammoCyanColor;
             RuntimeUi.AddSegments(_ammoFill.transform.parent, AmmoSegments, UiPalette.GlassDivider);
             _chargeFill = BuildBar(parent, "Charge", 25f, 5f);
             _chargeFill.color = UiPalette.Cooling;

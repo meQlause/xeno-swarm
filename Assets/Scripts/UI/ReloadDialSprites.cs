@@ -85,7 +85,8 @@ namespace ALS.UI
 
         private static float SegmentEdge(Vector2 offset, float gapShare)
         {
-            var degrees = Mathf.Repeat(Mathf.Atan2(-offset.x, -offset.y) * Mathf.Rad2Deg, FullTurn);
+            var fromBottom = new Vector2(-offset.y, -offset.x);
+            var degrees = Mathf.Repeat(Mathf.Atan2(fromBottom.y, fromBottom.x) * Mathf.Rad2Deg, FullTurn);
             var arc = degrees - (GapDegrees * 0.5f);
             var span = FullTurn - GapDegrees;
             var pixelsPerDegree = offset.magnitude * Mathf.Deg2Rad;
