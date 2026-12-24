@@ -319,7 +319,9 @@ pistol tracks below stay as they were. No pickup sound or collect VFX yet.
 
 **Workbench and weapon upgrades.** `Workbench` prefab = art + `Checkpoint` (save point, heals 30% of max HP on first reach (see 9e), must
 also be added to `ChapterDirector._checkpoints` with a unique id) + `Workbench` (presence check against the
-checkpoint radius). Standing inside shows the WORKBENCH button (`StoryHudView`); tapping it enters
+checkpoint radius). `RespawnGate` is the same `Checkpoint` without a bench.
+`CheckpointLamp` lights every checkpoint (breathing amber = not reached, steady teal = saved), `CheckpointSignals` flashes it and
+shows the banner, `SoundId.CheckpointSaved` plays; all values are in `CheckpointFeel` (Assets/Data/Game). Standing inside shows the WORKBENCH button (`StoryHudView`); tapping it enters
 `GameState.Workbench` (time scale 0, `TimeScaleSource.Workbench`), opens `SkillTreeScreen` and `WorkbenchFlow` saves on
 close. The screen (ALS.UI, `StoryUi` prefab inside `StoryKit`) has a SKILLS tab (scrollable graph of `SkillNodeButton`s;
 colour = branch, dimmed = available/locked, cost under the name; tap a node for the detail panel with UNLOCK), a WEAPON
@@ -333,7 +335,9 @@ Rebuild the prefabs after changing the UI code: menu `ALS/Story/Build Progressio
 **Health.** No regeneration in story. First reach of a checkpoint heals +30% of max HP (`_checkpointHealFraction`, capped;
 `HealthWiring`). Respawn gives full HP, the medkit count saved at the checkpoint (`StoryProgress.MedkitsAtSave`) and at least half of the
 pistol rounds (`StoryEconomyData.RespawnAmmoFraction`). Zones, devices and the pursuit stand still until Kai is placed
-(`ChapterArrival.IsPending`); an unfinished pursuit starts over at its trigger.
+(`ChapterArrival.IsPending`); an unfinished pursuit starts over at its trigger, or
+right behind Kai when the current checkpoint is one of `ChapterPursuit._gates`. An encounter with `_halfwaySeconds` (E12, the Ch8
+stand) saves `<zone id>-half` once and resumes from that second after a death or a quit.
 **Medkits** (`MedkitStock`, `StoryEconomyData`): carry max 2, price 25 Scrap, heal 40% of max HP, 3 s cooldown; HUD button
 with count and cooldown ring (disabled at full HP or 0 kits, `MedkitKit`); bought as the 4th row of the workbench WEAPON tab.
 Saved in `StoryInventory._medkits` (old saves load 0). Small medkit pickup (`HealPickupData`, `HealPickupField`) heals 15%.

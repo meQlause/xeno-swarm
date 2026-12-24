@@ -164,7 +164,7 @@ namespace ALS.Game
             presenter.HideSurvival();
             var scene = new SkillScene(_player, _dodge, _playerHealth, _weapon);
             var world = new SkillWorld(_burrows, _bosses, _chapter, _scale);
-            _chapter.Bind(world, _navigation, _hud.Banner, _data.CheckpointBanner);
+            _chapter.Bind(world, _navigation, _hud.Banner, _data.CheckpointFeel);
             var outputs = new SkillOutputs(_sfx, _shaker, _hud.Banner, _visuals.Bodies);
             new StoryWiring(_storyKit, Flow, services, states).Bind(scene, world, outputs);
             StoryRadar.Attach(_hud.PauseButton.transform.parent, world, _player.transform, _navigation);

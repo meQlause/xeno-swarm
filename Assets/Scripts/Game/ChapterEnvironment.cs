@@ -24,16 +24,17 @@ namespace ALS.Game
             _pursuits = map.GetComponentsInChildren<ChapterPursuit>(true);
         }
 
-        public void Bind(StoryProgress progress, BannerView banner)
+        public void Bind(ChapterSaver saver, BannerView banner)
         {
             foreach (var pursuit in _pursuits)
             {
-                pursuit.Bind(progress);
+                pursuit.Bind(saver.Progress, saver.Track);
+                pursuit.Resumed += banner.Show;
             }
 
             foreach (var device in _devices)
             {
-                device.Bind(progress, banner);
+                device.Bind(saver.Progress, banner);
             }
         }
 

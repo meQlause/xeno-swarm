@@ -43,7 +43,7 @@ namespace ALS.Game
         private ChapterArrival _arrival;
         private BannerView _banner;
         private ChapterSaver _saver;
-        private string _bannerText;
+        private CheckpointSignals _signals;
         private Vector3 _startPosition;
         private ChapterEnvironment _environment;
 
@@ -59,24 +59,26 @@ namespace ALS.Game
         public Checkpoint[] Checkpoints => _checkpoints;
         private Vector3 RespawnPoint => ChapterCampaignFlow.RespawnPoint(_checkpoints, Track.Current, _startPosition);
 
-        public void Bind(SkillWorld world, FlowFieldService flow, BannerView banner, string bannerText)
+        public void Bind(SkillWorld world, FlowFieldService flow, BannerView banner, CheckpointFeel feel)
         {
             _flow = flow;
             _spawner = world.Burrows;
-            _encounters = new EncounterTracker(_spawner, zone => Progress.Complete(zone.ZoneId));
             _campaign = new ChapterCampaignFlow(_chapterId, banner, world, _player.gameObject);
             _banner = banner;
-            _bannerText = bannerText;
             _startPosition = _player.transform.position;
             _arrival = new ChapterArrival(this, _player, flow);
             _arrival.BindStreaming(_streamer, _vegetation);
             LoadProgress();
+            _signals = new CheckpointSignals(feel, banner);
+            _signals.Light(_checkpoints, Track);
+            _encounters = new EncounterTracker(_spawner, Progress);
+            _encounters.HalfPassed += _signals.AnnounceHalfway;
             Respawned += () => _campaign.Arrive(true);
             _encounters.Spawned += _campaign.Spotted;
             _campaign.Bind(_saver, _zones);
             _campaign.Arrive(!_arrival.IsStreamed);
             _environment = new ChapterEnvironment(transform.parent, _player.GetComponent<PlayerController>());
-            _environment.Bind(Progress, banner);
+            _environment.Bind(_saver, banner);
 
             foreach (var zone in _zones)
             {
@@ -179,7 +181,7 @@ namespace ALS.Game
                 return;
             }
 
-            _banner.Show(_bannerText);
+            _signals.Announce(checkpoint);
             SaveProgress();
             CheckpointReached?.Invoke();
         }
