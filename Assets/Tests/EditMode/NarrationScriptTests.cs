@@ -2,6 +2,7 @@ using System;
 using ALS.Core;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Video;
 
 namespace ALS.Tests.EditMode
 {
@@ -43,6 +44,25 @@ namespace ALS.Tests.EditMode
             var asset = Resources.Load<TextAsset>("Story/ch6");
             Assert.IsTrue(NarrationScript.FromJson(asset.text).TryFind(beatKey, out var beat), beatKey);
             Assert.IsNotEmpty(beat.Lines);
+        }
+
+        [Test]
+        public void TheLastBossOpensTheEndingFilmBeforeTheFarewell()
+        {
+            var script = NarrationScript.FromJson(Resources.Load<TextAsset>("Story/ch8").text);
+            Assert.IsTrue(script.TryFind("after:E14", out var beat));
+            Assert.IsTrue(beat.HasFilm);
+            Assert.IsNotNull(Resources.Load<VideoClip>("Story/" + beat.Film), beat.Film);
+            Assert.IsNotNull(Resources.Load<TextAsset>("Story/" + beat.Film.ToLowerInvariant()), beat.Film);
+            Assert.IsNotEmpty(beat.Lines);
+        }
+
+        [Test]
+        public void ABeatWithoutAFilmHasNone()
+        {
+            var script = NarrationScript.FromJson("{\"_beats\":[{\"_zone\":\"SB1\",\"_lines\":[\"Hello\"]}]}");
+            Assert.IsTrue(script.TryFind("SB1", out var beat));
+            Assert.IsFalse(beat.HasFilm);
         }
 
         [Test]

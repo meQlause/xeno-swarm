@@ -114,6 +114,12 @@ namespace ALS.Game
                 yield return new WaitForSeconds(_data.AftermathSeconds);
             }
 
+            if (beat.HasFilm)
+            {
+                Begin(false);
+                yield return StoryFilm.Play(beat.Film, _view, _scale, () => _isSkipped);
+            }
+
             Begin(true);
             var spot = beat.HasFocus ? _camera.Focus(beat.FocusX, beat.FocusZ) : _stage.Actor.position;
             _stage.Face(spot);

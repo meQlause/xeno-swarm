@@ -25,6 +25,9 @@ namespace ALS.Core
         private NarrationEffect _effect;
 
         [SerializeField]
+        private string _film;
+
+        [SerializeField]
         private string[] _lines;
 
         public string Zone => _zone;
@@ -38,6 +41,10 @@ namespace ALS.Core
         public bool IsDelayed => _wait;
 
         public NarrationEffect Effect => _effect;
+
+        public string Film => _film;
+
+        public bool HasFilm => !string.IsNullOrEmpty(_film);
 
         public string[] Lines => _lines ?? Array.Empty<string>();
 
