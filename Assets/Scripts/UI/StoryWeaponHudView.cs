@@ -7,193 +7,138 @@ namespace ALS.UI
 {
     public class StoryWeaponHudView : MonoBehaviour
     {
-        private const float CardWidth = 280f;
         private const int LowDenominator = 4;
-        private const int AmmoSegments = 8;
-        private const float MinimumFontSize = 7f;
+        private const float GaugeCells = 12f;
+        private const float GaugeMargin = 7f;
+        private const float CardCut = 20.4f;
+        private const float CardMargin = 25f;
+        private const float CardBody = 0.34f;
+        private const float PictureWidth = 92f;
+        private const float ShadowBlur = 3f;
+        private const float PictureDepth = 24f;
+        private const float SweepSeconds = 0.4f;
+        private const float ArrivalTurn = 4f;
+        private const float ArrivalDrop = 2.5f;
+        private const float WaitingAlpha = 0.3f;
+        private const float WaitingAt = 0.3f;
+        private const float WaitingSeconds = 0.2f;
+        private const string AmmoFormat = "{0}<size=62%><color=#BFD9E3> / {1}";
+        private const string EmptyText = "EMPTY";
 
-        private static readonly Vector2 _topLeft = new Vector2(0f, 1f);
-        private static readonly Color _pillColor = new Color32(20, 62, 78, 225);
-        private static readonly Color _buttonColor = new Color32(18, 48, 62, 235);
-        private static readonly Color _ammoCyanColor = new Color32(62, 224, 248, 255);
-        private static readonly Color _ammoAmberColor = new Color32(255, 178, 26, 255);
-        private static readonly Color _categoryColor = new Color32(138, 240, 255, 255);
+        private static readonly Vector2 _middle = new Vector2(0.5f, 0.5f);
+        private static readonly Vector2 _bottomRight = new Vector2(1f, 0f);
+        private static readonly Vector2 _size = new Vector2(236f, 86f);
+        private static readonly Vector2 _position = new Vector2(-560f, 24f);
+        private static readonly Vector2 _shadowShift = new Vector2(2.5f, -5f);
+        private static readonly Vector3 _tilt = new Vector3(5f, -7f, 0f);
+        private static readonly Color _busyColor = new Color32(255, 196, 64, 255);
 
-        private GameObject _categoryPill;
-        private TMP_Text _category;
+        private RectTransform _face;
+        private HudShape _glass;
+        private HudShape _gauge;
+        private WeaponPicture _picture;
+        private RectTransform _slot;
         private TMP_Text _title;
         private TMP_Text _ammo;
-        private TMP_Text _status;
-        private Button _swap;
-        private Image _ammoFill;
-        private GameObject _chargeRoot;
-        private Image _chargeFill;
-        private GameObject _reloadRoot;
-        private Image _reloadFill;
-        private string _lastCategory;
-        private string _lastTitle;
-        private int _lastMagazine = -1;
-        private int _lastReserve = -1;
-        private int _lastMagazineSize = -1;
+        private string _shownTitle;
+        private int _magazine = -1;
+        private int _reserve = -1;
+        private int _magazineSize = -1;
 
-        public event Action SwapPressed;
         public event Action ReloadPressed;
+
+        public Transform Slot => _slot;
+
+        private bool IsLow => _magazine * LowDenominator <= _magazineSize;
 
         public static StoryWeaponHudView Create(Transform parent)
         {
             var root = RuntimeUi.Rect("StoryWeaponHud", parent);
-            RuntimeUi.Place(root, new Vector2(1f, 0f), new Vector2(CardWidth, 110f), new Vector2(-560f, 24f));
+            RuntimeUi.Place(root, _bottomRight, _size, _position);
             var view = root.gameObject.AddComponent<StoryWeaponHudView>();
-            view.Build();
+            view.Build(WeaponHudStyle.Load());
+            view.Render(new WeaponSwapMotion());
             return view;
         }
 
-        public void SetCategory(string category)
-        {
-            var next = string.IsNullOrEmpty(category) ? string.Empty : category.ToUpperInvariant();
-            if (next == _lastCategory)
-            {
-                return;
-            }
+        public void SetPicture(Texture picture) => _picture.SetPicture(picture);
 
-            _lastCategory = next;
-            _category.text = next;
-            var hasText = next.Length > 0;
-            _category.gameObject.SetActive(hasText);
-            _categoryPill.SetActive(hasText);
-        }
-
-        public void SetWeapon(string title, bool hasHeavy)
+        public void SetWeapon(string title)
         {
-            if (title != _lastTitle)
+            if (title != _shownTitle)
             {
-                _lastTitle = title;
+                _shownTitle = title;
                 _title.text = title.ToUpperInvariant();
             }
-
-            _swap.gameObject.SetActive(hasHeavy);
         }
 
         public void SetAmmo(int magazine, int reserve, int magazineSize)
         {
-            if (magazine == _lastMagazine && reserve == _lastReserve && magazineSize == _lastMagazineSize)
+            if (magazine == _magazine && reserve == _reserve && magazineSize == _magazineSize)
             {
                 return;
             }
 
-            _lastMagazine = magazine;
-            _lastReserve = reserve;
-            _lastMagazineSize = magazineSize;
-            _ammo.text = magazine + " <size=60%><color=#7CA2B4>/ " + reserve + "</color></size>";
-            ApplyAmmoGauge(magazine, magazineSize);
-        }
-
-        public void SetStatus(string text, bool isAlert)
-        {
-            _status.text = text;
-            _status.color = isAlert ? UiPalette.Overheat : UiPalette.Cooling;
-        }
-
-        public void SetReloadProgress(float progress)
-        {
-            var clamped = Mathf.Clamp01(progress);
-            _reloadRoot.SetActive(clamped > 0f);
-            if (clamped > 0f)
+            _magazine = magazine;
+            _reserve = reserve;
+            _magazineSize = magazineSize;
+            _ammo.color = IsLow ? UiPalette.Overheat : UiPalette.Normal;
+            if (magazine + reserve <= 0)
             {
-                UiFill.Set(_reloadFill, clamped);
+                _ammo.SetText(EmptyText);
+                return;
             }
+
+            _ammo.SetText(AmmoFormat, magazine, reserve);
         }
 
-        public void ShowCharge(bool isVisible) => _chargeRoot.SetActive(isVisible);
-
-        public void SetCharge(float fill) => UiFill.Set(_chargeFill, fill);
-
-        private static Image BuildBar(Transform parent, string name, float posY, float height)
+        public void ShowRounds()
         {
-            var track = RuntimeUi.Panel(name, parent, UiPalette.GlassTrack);
-            var size = new Vector2(CardWidth - 24f, height);
-            RuntimeUi.Place(track.rectTransform, Vector2.zero, size, new Vector2(12f, posY));
-            var fill = RuntimeUi.Panel("Fill", track.transform, Color.white);
-            RuntimeUi.Stretch(fill.rectTransform);
-            return fill;
+            _gauge.color = IsLow ? UiPalette.Overheat : UiPalette.Cooling;
+            SetGauge(_magazineSize > 0 ? (float)_magazine / _magazineSize : 0f);
         }
 
-        private static TMP_Text MakeLabel(Transform parent, string name, float size, Color color)
+        public void ShowBusy(float progress)
         {
-            var label = RuntimeUi.Label(name, parent, string.Empty, size);
-            label.fontStyle = FontStyles.Bold;
-            label.color = color;
-            TextFit.OneLine(label, MinimumFontSize);
-            return label;
+            _gauge.color = _busyColor;
+            SetGauge(progress);
         }
 
-        private void ApplyAmmoGauge(int magazine, int magazineSize)
+        public void Render(WeaponSwapMotion motion)
         {
-            var isEmpty = magazine <= 0;
-            var isLow = !isEmpty && magazineSize > 0 && magazine * LowDenominator <= magazineSize;
-            _ammo.color = isEmpty || isLow ? UiPalette.Overheat : UiPalette.Normal;
-            var gaugeColor = isLow ? _ammoAmberColor : _ammoCyanColor;
-            _ammoFill.color = isEmpty ? UiPalette.Overheat : gaugeColor;
-            UiFill.Set(_ammoFill, magazineSize > 0 ? Mathf.Clamp01((float)magazine / magazineSize) : 0f);
+            var arrival = motion.Arrival;
+            var sweep = arrival > 0f ? Mathf.Clamp01(motion.SinceDocked / SweepSeconds) : 0f;
+            _glass.SetLook(new Vector4(CardCut, sweep, arrival, CardBody));
+            _face.localRotation = Quaternion.Euler(_tilt.x, _tilt.y + (ArrivalTurn * arrival), _tilt.z);
+            _face.anchoredPosition = new Vector2(0f, -ArrivalDrop * arrival);
+            var waiting = WaitingAlpha * Mathf.Clamp01((motion.Age - WaitingAt) / WaitingSeconds);
+            _picture.SetAlpha(motion.SinceDocked >= 0f ? 1f : waiting);
         }
 
-        private void Build()
+        private void SetGauge(float fill) => _gauge.SetLook(new Vector4(Mathf.Clamp01(fill), GaugeCells, 0f, 0f));
+
+        private void Build(WeaponHudStyle style)
         {
-            var border = RuntimeUi.Panel("Border", transform, UiPalette.GlassBorder);
-            RuntimeUi.Stretch(border.rectTransform);
-            var card = RuntimeUi.Panel("Card", border.transform, UiPalette.GlassCard);
-            RuntimeUi.Stretch(card.rectTransform, 1f, 1f);
-            card.raycastTarget = true;
-            var tap = card.gameObject.AddComponent<Button>();
+            _face = RuntimeUi.Rect("Face", transform);
+            RuntimeUi.Place(_face, _middle, _size, Vector2.zero);
+            _glass = HudShape.Create("Glass", _face, style.Glass, CardMargin);
+            _glass.color = UiPalette.Cooling;
+            _glass.raycastTarget = true;
+            RuntimeUi.Stretch(_glass.rectTransform);
+            var tap = gameObject.AddComponent<Button>();
             tap.transition = Selectable.Transition.None;
-            tap.targetGraphic = card;
+            tap.targetGraphic = _glass;
             tap.onClick.AddListener(() => ReloadPressed?.Invoke());
-            RuntimeUi.AddTopTrim(card.transform, 2f, UiPalette.GlassTrim);
-            RuntimeUi.AddSideTrim(card.transform, true, 2f, UiPalette.GlassTrim);
-            BuildHeader(card.transform);
-            BuildAmmoAndBars(card.transform);
-        }
-
-        private void BuildHeader(Transform parent)
-        {
-            var pill = RuntimeUi.Panel("CategoryPill", parent, _pillColor);
-            RuntimeUi.Place(pill.rectTransform, _topLeft, new Vector2(104f, 18f), new Vector2(12f, -8f));
-            _categoryPill = pill.gameObject;
-            _categoryPill.SetActive(false);
-            _category = MakeLabel(parent, "Category", 11f, _categoryColor);
-            _category.alignment = TextAlignmentOptions.Center;
-            RuntimeUi.Place(_category.rectTransform, _topLeft, new Vector2(104f, 18f), new Vector2(12f, -8f));
-            _category.gameObject.SetActive(false);
-            _title = MakeLabel(parent, "Title", 16f, UiPalette.Normal);
-            RuntimeUi.Place(_title.rectTransform, _topLeft, new Vector2(168f, 22f), new Vector2(12f, -27f));
-            _swap = RuntimeUi.Button("Swap", parent, _buttonColor, "SWAP");
-            var swapRect = (RectTransform)_swap.transform;
-            RuntimeUi.Place(swapRect, Vector2.one, new Vector2(74f, 28f), new Vector2(-10f, -10f));
-            RuntimeUi.AddTopTrim(_swap.transform, 1.5f, UiPalette.GlassTrim);
-            var swapText = _swap.GetComponentInChildren<TMP_Text>();
-            swapText.fontSize = 13f;
-            swapText.color = UiPalette.Normal;
-            _swap.onClick.AddListener(() => SwapPressed?.Invoke());
-            _swap.gameObject.SetActive(false);
-        }
-
-        private void BuildAmmoAndBars(Transform parent)
-        {
-            _ammo = MakeLabel(parent, "Ammo", 28f, UiPalette.Normal);
-            RuntimeUi.Place(_ammo.rectTransform, _topLeft, new Vector2(156f, 34f), new Vector2(12f, -49f));
-            _status = MakeLabel(parent, "Status", 13f, UiPalette.Cooling);
-            _status.alignment = TextAlignmentOptions.MidlineRight;
-            RuntimeUi.Place(_status.rectTransform, Vector2.one, new Vector2(108f, 22f), new Vector2(-12f, -54f));
-            _ammoFill = BuildBar(parent, "AmmoGauge", 14f, 8f);
-            RuntimeUi.AddSegments(_ammoFill.transform.parent, AmmoSegments, UiPalette.GlassDivider);
-            _chargeFill = BuildBar(parent, "Charge", 25f, 5f);
-            _chargeFill.color = UiPalette.Cooling;
-            _chargeRoot = _chargeFill.transform.parent.gameObject;
-            _chargeRoot.SetActive(false);
-            _reloadFill = BuildBar(parent, "Reload", 3f, 4f);
-            _reloadFill.color = UiPalette.Cooling;
-            _reloadRoot = _reloadFill.transform.parent.gameObject;
-            _reloadRoot.SetActive(false);
+            _slot = RuntimeUi.Rect("Slot", _face);
+            RuntimeUi.Place(_slot, _middle, new Vector2(PictureWidth, 0f), new Vector2(-64f, 5f));
+            _picture = new WeaponPicture(_slot, style, PictureWidth, ShadowBlur);
+            _picture.Lift(PictureDepth, _shadowShift);
+            _title = style.AddTitle("Title", _face, 14f, new Rect(50f, 22f, 116f, 26f));
+            TextFit.InsideBox(_title, 8f);
+            _ammo = style.AddTitle("Ammo", _face, 30f, new Rect(51f, -6f, 118f, 34f));
+            TextFit.OneLine(_ammo, 14f);
+            _gauge = HudShape.Create("Gauge", _face, style.Gauge, GaugeMargin);
+            RuntimeUi.Place(_gauge.rectTransform, _middle, new Vector2(110f, 7f), new Vector2(46f, -28f));
         }
     }
 }

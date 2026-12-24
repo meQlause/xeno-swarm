@@ -65,6 +65,7 @@ namespace ALS.Tests.EditMode
             var story = Load(StoryUiPrefabPath).transform;
             var root = CreateRoot();
             var weapon = StoryWeaponHudView.Create(root);
+            var swap = WeaponSwapView.Create(root, null);
             var extras = ExtrasHudView.Create(root);
             var targets = new[]
             {
@@ -76,6 +77,7 @@ namespace ALS.Tests.EditMode
                 (RectTransform)story.Find("Hud/MeleeButton"),
                 (RectTransform)extras.transform.Find("GrenadeButton"),
                 (RectTransform)weapon.transform,
+                (RectTransform)swap.transform,
             };
             AssertClear(new Rect(0f, 0f, 1920f, 1080f), targets);
             AssertClear(new Rect(120f, 40f, 2160f, 1020f), targets);
@@ -100,37 +102,6 @@ namespace ALS.Tests.EditMode
             };
             AssertClear(new Rect(0f, 0f, 1920f, 1080f), targets);
             AssertClear(new Rect(120f, 40f, 2160f, 1020f), targets);
-        }
-
-        [Test]
-        public void StoryWeaponHudViewUpdatesCategoryReloadProgressAndEvents()
-        {
-            var view = StoryWeaponHudView.Create(CreateRoot());
-            var category = view.transform.Find("Border/Card/Category").GetComponent<TMP_Text>();
-            var reloadRoot = view.transform.Find("Border/Card/Reload").gameObject;
-            var reloadFill = reloadRoot.transform.Find("Fill").GetComponent<Image>();
-            var cardButton = view.transform.Find("Border/Card").GetComponent<Button>();
-            var swapButton = view.transform.Find("Border/Card/Swap").GetComponent<Button>();
-            var reloadCount = 0;
-            var swapCount = 0;
-            view.ReloadPressed += () => reloadCount++;
-            view.SwapPressed += () => swapCount++;
-
-            view.SetCategory("Heavy");
-            Assert.IsTrue(category.gameObject.activeSelf);
-            Assert.AreEqual("HEAVY", category.text);
-            Assert.AreEqual(TextWrappingModes.NoWrap, category.textWrappingMode);
-            view.SetCategory(string.Empty);
-            Assert.IsFalse(category.gameObject.activeSelf);
-            view.SetReloadProgress(0.6f);
-            Assert.IsTrue(reloadRoot.activeSelf);
-            Assert.AreEqual(0.6f, reloadFill.rectTransform.anchorMax.x, 0.001f);
-            view.SetReloadProgress(0f);
-            Assert.IsFalse(reloadRoot.activeSelf);
-            cardButton.onClick.Invoke();
-            swapButton.onClick.Invoke();
-            Assert.AreEqual(1, reloadCount);
-            Assert.AreEqual(1, swapCount);
         }
 
         [Test]

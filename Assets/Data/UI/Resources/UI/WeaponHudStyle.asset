@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce6f4afb022daee8283ec7913e7d5120, type: 3}
+  m_Name: WeaponHudStyle
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.WeaponHudStyle
+  _glass: {fileID: 2100000, guid: bcb599ef6d7b907cb91d807451b9de89, type: 2}
+  _gauge: {fileID: 2100000, guid: 639f623413c4977f2e1b6bfc1086242e, type: 2}
+  _picture: {fileID: 2100000, guid: 874241c6c8606027d6a7dd15ca664eb1, type: 2}
+  _shadow: {fileID: 2100000, guid: 9915ba5c70f73bab11b1ece79b349720, type: 2}
+  _titleFont: {fileID: 11400000, guid: af0591666727f8d4aac1b01ce7826649, type: 2}
+  _titleInk: {fileID: 2100000, guid: 11758b40a3da523ae85a7a573a7cf291, type: 2}
+  _bodyFont: {fileID: 11400000, guid: ee1a5d60e2b77e54c82f3abc2862cb38, type: 2}
+  _bodyInk: {fileID: 2100000, guid: 28d6a5d8d6a643979c59eda31997a9a7, type: 2}
