@@ -4,11 +4,9 @@ using UnityEngine.UI;
 
 namespace ALS.UI
 {
-    [DefaultExecutionOrder(1000)]
     public class ReloadDialView : MonoBehaviour
     {
         private const float DialSize = 200f;
-        private const float BodyHeight = 0.9f;
         private const float ChipDrop = -88f;
         private const float CountFontSize = 52f;
         private const float MinimumFontSize = 24f;
@@ -25,8 +23,6 @@ namespace ALS.UI
         private static readonly Color _readyColor = new Color32(140, 255, 122, 255);
 
         private ReloadDialSprites _sprites;
-        private Camera _camera;
-        private Transform _target;
         private CanvasGroup _group;
         private Image _arc;
         private Image _tip;
@@ -38,9 +34,8 @@ namespace ALS.UI
             var root = RuntimeUi.Rect("ReloadDial", parent);
             RuntimeUi.Place(root, _middle, new Vector2(DialSize, DialSize), Vector2.zero);
             root.SetAsFirstSibling();
+            root.gameObject.AddComponent<ScreenFollower>().Follow(camera, target);
             var view = root.gameObject.AddComponent<ReloadDialView>();
-            view._camera = camera;
-            view._target = target;
             view.Build();
             root.gameObject.SetActive(false);
             return view;
@@ -85,12 +80,6 @@ namespace ALS.UI
             }
 
             _count.SetText(CountFormat, tenths * SecondsPerTenth);
-        }
-
-        private void LateUpdate()
-        {
-            var screen = _camera.WorldToScreenPoint(_target.position + (Vector3.up * BodyHeight));
-            transform.position = new Vector3(screen.x, screen.y, 0f);
         }
 
         private void Build()

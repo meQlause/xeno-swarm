@@ -22,6 +22,19 @@ namespace ALS.Weapons
 
         public WeaponRecoilRig Recoil => _recoil;
 
+        public GameObject Find(string weaponId)
+        {
+            foreach (var entry in _models)
+            {
+                if (entry.WeaponId == weaponId)
+                {
+                    return entry.Model;
+                }
+            }
+
+            return null;
+        }
+
         public void Show(string weaponId)
         {
             EnsureCached();
