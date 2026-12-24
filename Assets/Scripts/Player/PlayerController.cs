@@ -78,13 +78,12 @@ namespace ALS.Player
             Float();
         }
 
-        public void Float() => _body.excludeLayers = _enemyMask;
+        public void Float() => _pushOut.Float();
 
         public void Land()
         {
             _isLeaping = false;
-            _body.excludeLayers = 0;
-            _pushOut.Apply(_data.LandingPushOut);
+            _pushOut.Land(_data.LandingPushOut);
         }
 
         public void Knock(Vector3 direction)
@@ -153,6 +152,7 @@ namespace ALS.Player
 
         private void Move(float deltaTime)
         {
+            _pushOut.Step(_data.BuriedPushSpeed * deltaTime);
             _worldStick = MoveRules.ToWorld(Read(_moveInput), _data.ViewYaw);
             var scale = MoveRules.SpeedScale(_stats.MoveSpeedBonus, IsAiming, _feel.FiringSpeedScale);
             scale *= _stats.Stance.MoveScale * EnvironmentSpeed;

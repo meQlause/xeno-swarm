@@ -52,6 +52,9 @@ namespace ALS.Player
         [SerializeField]
         private float _landingPushOut = 0.6f;
 
+        [SerializeField]
+        private float _buriedPushSpeed = 8f;
+
         public int MaxHealth => _maxHealth;
 
         public float MaxSpeed => _maxSpeed;
@@ -83,5 +86,7 @@ namespace ALS.Player
         public float ArenaRadius => _arenaRadius;
 
         public float LandingPushOut => _landingPushOut;
+
+        public float BuriedPushSpeed => _buriedPushSpeed;
     }
 }

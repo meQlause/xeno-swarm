@@ -156,7 +156,8 @@ namespace ALS.Enemies
             if (_mind.IsMoving && toTarget.magnitude > _data.StopDistance)
             {
                 var heading = _rig.Flow.Heading(transform.position, target);
-                transform.position += heading * (_data.Speed * _mind.SpeedScale * deltaTime);
+                var stride = heading * (_data.Speed * _mind.SpeedScale * deltaTime);
+                transform.position = _rig.Flow.Grounded(transform.position + stride, 0f);
             }
 
             if (_mind.CanTurn)
