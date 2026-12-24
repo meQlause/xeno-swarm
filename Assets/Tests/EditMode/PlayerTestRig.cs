@@ -53,8 +53,8 @@ namespace ALS.Tests.EditMode
             }
         }
 
-        private static T Track<T>(T asset, ICollection<Object> created)
-            where T : Object
+        private static TAsset Track<TAsset>(TAsset asset, ICollection<Object> created)
+            where TAsset : Object
         {
             created.Add(asset);
             return asset;

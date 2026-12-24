@@ -16,11 +16,11 @@ namespace ALS.Enemies
         {
             _mesh = GroundShapes.Ring(_vertices);
             _mesh.MarkDynamic();
-            var host = new GameObject("RingFront");
-            _renderer = host.AddComponent<MeshRenderer>();
+            var host = new GameObject("RingFront", typeof(MeshFilter), typeof(MeshRenderer));
+            _renderer = host.GetComponent<MeshRenderer>();
             _renderer.shadowCastingMode = ShadowCastingMode.Off;
             _renderer.receiveShadows = false;
-            host.AddComponent<MeshFilter>().sharedMesh = _mesh;
+            host.GetComponent<MeshFilter>().sharedMesh = _mesh;
             Hide();
         }
 

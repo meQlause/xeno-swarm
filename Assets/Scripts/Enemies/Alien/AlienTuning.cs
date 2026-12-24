@@ -54,7 +54,6 @@ namespace ALS.Enemies
             };
         }
 
-        public StrikeLook StrikeOf(StoryEnemyKind kind) =>
-            (int)kind < _strikes.Length ? _strikes[(int)kind] : null;
+        public StrikeLook StrikeOf(StoryEnemyKind kind) => (int)kind < _strikes.Length ? _strikes[(int)kind] : null;
     }
 }

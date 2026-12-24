@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ALS.Core;
 using UnityEngine;
@@ -9,13 +10,11 @@ namespace ALS.Weapons
         private readonly Dictionary<ParticleSystem, EffectPool> _byPrefab =
             new Dictionary<ParticleSystem, EffectPool>();
         private readonly List<EffectPool> _pools = new List<EffectPool>();
-        private readonly int _poolSize;
-        private readonly ISpawner _spawner;
+        private readonly Func<ParticleSystem, EffectPool> _create;
 
         public EffectLibrary(int poolSize, ISpawner spawner)
         {
-            _poolSize = poolSize;
-            _spawner = spawner;
+            _create = prefab => new EffectPool(prefab, poolSize, spawner);
         }
 
         public EffectPool For(ParticleSystem prefab)
@@ -25,7 +24,7 @@ namespace ALS.Weapons
                 return pool;
             }
 
-            pool = new EffectPool(prefab, _poolSize, _spawner);
+            pool = _create(prefab);
             _byPrefab[prefab] = pool;
             _pools.Add(pool);
             return pool;

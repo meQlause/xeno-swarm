@@ -51,8 +51,7 @@ namespace ALS.Weapons
             _look ??= new BoltLook(_visual, _trail);
         }
 
-        public void ApplyStyle(string weaponId, Material trail) =>
-            _look?.Apply(BoltStyleCatalog.For(weaponId), trail);
+        public void ApplyStyle(string weaponId, Material trail) => _look?.Apply(BoltStyleCatalog.For(weaponId), trail);
 
         public void SetSignature(SignatureMod mod, bool isCharged)
         {

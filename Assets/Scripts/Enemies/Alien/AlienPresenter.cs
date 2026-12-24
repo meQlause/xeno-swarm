@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ALS.Enemies
@@ -38,7 +39,7 @@ namespace ALS.Enemies
 
             Dress(_original);
             _renderers = renderers;
-            _original = Array.ConvertAll(renderers, body => body.sharedMaterials);
+            _original = Array.ConvertAll(renderers, OutfitOf);
             _cloaked = Array.ConvertAll(_original, CloakFor);
         }
 
@@ -76,6 +77,13 @@ namespace ALS.Enemies
             var goal = _form == AlienForm.Buried ? _tuning.Burrower.Depth : 0f;
             IsShifting = !Mathf.Approximately(_sink, goal);
             _sink = Mathf.MoveTowards(_sink, goal, _tuning.Burrower.SinkSpeed * deltaTime);
+        }
+
+        private static Material[] OutfitOf(Renderer body)
+        {
+            var materials = new List<Material>();
+            body.GetSharedMaterials(materials);
+            return materials.ToArray();
         }
 
         private Material[] CloakFor(Material[] materials)

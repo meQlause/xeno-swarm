@@ -47,10 +47,12 @@ namespace ALS.Tests.EditMode
         public void ARolledAwayPlayerIsMissed()
         {
             Launch(Vector3.forward * 7f);
-            for (var time = 0f; _cycle.Phase == LungePhase.Dash; time += Step)
+            var time = 0f;
+            while (_cycle.Phase == LungePhase.Dash)
             {
                 Assert.IsFalse(_cycle.Tick(Step, Vector3.right * 4f));
                 Assert.Less(time, 1f);
+                time += Step;
             }
         }
 

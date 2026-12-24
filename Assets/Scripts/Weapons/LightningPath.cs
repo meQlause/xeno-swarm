@@ -29,7 +29,7 @@ namespace ALS.Weapons
 
         private static Vector3 SideOf(Vector3 travel)
         {
-            var side = new Vector3(travel.z, 0f, -travel.x);
+            var side = Vector3.Cross(Vector3.up, travel);
             return side.sqrMagnitude > Mathf.Epsilon ? side.normalized : Vector3.right;
         }
     }

@@ -27,8 +27,8 @@ namespace ALS.Enemies
             _disguise.Tick(sense.DeltaTime, sense.Distance, TakeAlarm());
             return _disguise.Phase switch
             {
-                DisguisePhase.Hidden => AlienIntent.Wait.As(AlienForm.Disguised, AlienCue.Disguised),
-                DisguisePhase.Transforming => AlienIntent.Wait.As(AlienForm.Plain, AlienCue.Transform),
+                DisguisePhase.Hidden => AlienIntent.Wait.Showing(AlienForm.Disguised, AlienCue.Disguised),
+                DisguisePhase.Transforming => AlienIntent.Wait.Showing(AlienForm.Plain, AlienCue.Transform),
                 _ => Hunt(sense),
             };
         }

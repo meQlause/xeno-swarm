@@ -16,7 +16,7 @@ namespace ALS.Enemies
 
             var strike = hasStruck ? AlienStrike.Now : AlienStrike.None;
             var dash = new AlienIntent(AlienMove.Dash, 1f, strike, cycle.Velocity);
-            return dash.As(AlienForm.Plain, AlienCue.Lunge).During(AttackPhase.Strike);
+            return dash.Showing(AlienForm.Plain, AlienCue.Lunge).During(AttackPhase.Strike);
         }
     }
 }

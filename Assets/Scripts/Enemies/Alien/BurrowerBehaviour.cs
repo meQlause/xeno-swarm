@@ -25,27 +25,27 @@ namespace ALS.Enemies
             if (_cycle.Tick(sense.DeltaTime, sense.Distance))
             {
                 var eruption = new AlienIntent(AlienMove.Hold, 1f, AlienStrike.Now, default);
-                return eruption.As(AlienForm.Plain, AlienCue.Emerge).During(AttackPhase.Strike);
+                return eruption.Showing(AlienForm.Plain, AlienCue.Emerge).During(AttackPhase.Strike);
             }
 
             return _cycle.Phase switch
             {
                 BurrowPhase.Tunnel => Tunnel(),
                 BurrowPhase.Tell => Tell(),
-                BurrowPhase.Dive => AlienIntent.Wait.As(AlienForm.Plain, AlienCue.Submerge),
-                _ => AlienIntent.Attack.As(AlienForm.Plain, AlienCue.Emerge),
+                BurrowPhase.Dive => AlienIntent.Wait.Showing(AlienForm.Plain, AlienCue.Submerge),
+                _ => AlienIntent.Attack.Showing(AlienForm.Plain, AlienCue.Emerge),
             };
         }
 
         private static AlienIntent Tell()
         {
-            return AlienIntent.Wait.As(AlienForm.Buried, AlienCue.Submerge).During(AttackPhase.WindUp);
+            return AlienIntent.Wait.Showing(AlienForm.Buried, AlienCue.Submerge).During(AttackPhase.WindUp);
         }
 
         private AlienIntent Tunnel()
         {
             var move = new AlienIntent(AlienMove.Chase, _tuning.TunnelSpeedScale, AlienStrike.None, default);
-            return move.As(AlienForm.Buried, AlienCue.Submerge);
+            return move.Showing(AlienForm.Buried, AlienCue.Submerge);
         }
     }
 }

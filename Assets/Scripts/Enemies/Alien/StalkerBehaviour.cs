@@ -34,7 +34,7 @@ namespace ALS.Enemies
             var isFar = sense.Distance > _tuning.Lunge.Range;
             var heading = OrbitRule.Heading(sense.ToTarget, _tuning.OrbitRadius, _side);
             var move = isFar ? AlienMove.Chase : AlienMove.GoTo;
-            return new AlienIntent(move, 1f, AlienStrike.None, sense.Position + heading).As(form, AlienCue.Prowl);
+            return new AlienIntent(move, 1f, AlienStrike.None, sense.Position + heading).Showing(form, AlienCue.Prowl);
         }
     }
 }

@@ -21,7 +21,7 @@ namespace ALS.Enemies
             }
 
             var retreat = new AlienIntent(AlienMove.Retreat, _tuning.SpeedScale, AlienStrike.None, default);
-            return retreat.As(AlienForm.Plain, AlienCue.Retreat);
+            return retreat.Showing(AlienForm.Plain, AlienCue.Retreat);
         }
     }
 }

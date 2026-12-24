@@ -73,7 +73,7 @@ namespace ALS.Enemies
             var isNear = sense.Distance <= _tuning.TouchDistance;
             var strike = isNear ? AlienStrike.Standard : AlienStrike.None;
             var move = new AlienIntent(AlienMove.GoTo, _tuning.HuntScale, strike, _hunt.Goal);
-            return move.As(AlienForm.Plain, AlienCue.Scream);
+            return move.Showing(AlienForm.Plain, AlienCue.Scream);
         }
 
         private AlienIntent Patrol(AlienSense sense) => Wander(sense, _home);

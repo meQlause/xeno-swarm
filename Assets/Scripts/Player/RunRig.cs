@@ -89,9 +89,7 @@ namespace ALS.Player
             var held = lead.Position + (lead.Rotation * _handRest * grip.Support);
             var elbow = Vector3.Lerp(support.Elbow, _chest.position + (torso * _leftElbow), _pose.Carry);
             _rightArm.Reach(lead);
-            _leftArm.Reach(
-                new HandPose(Vector3.Lerp(follow.Position, held, _pose.Support), follow.Rotation, elbow)
-            );
+            _leftArm.Reach(new HandPose(Vector3.Lerp(follow.Position, held, _pose.Support), follow.Rotation, elbow));
         }
 
         private HandPose Carried(CarryGrip grip, Quaternion torso)

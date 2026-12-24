@@ -58,7 +58,7 @@ namespace ALS.Weapons
 
         private LineRenderer CreateLine(Color color)
         {
-            var line = new GameObject("Strand").AddComponent<LineRenderer>();
+            var line = new GameObject("Strand", typeof(LineRenderer)).GetComponent<LineRenderer>();
             line.transform.SetParent(transform, false);
             line.sharedMaterial = _material;
             line.shadowCastingMode = ShadowCastingMode.Off;

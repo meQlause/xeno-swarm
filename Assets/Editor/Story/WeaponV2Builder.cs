@@ -28,8 +28,6 @@ namespace ALS.Editor
             { "drone", V2Folder + "Drone/CompanionDrone.fbx" },
         };
 
-        public static Quaternion SocketTurn => _socketTurn;
-
         private static readonly Dictionary<string, string> _legacyArt = new Dictionary<string, string>
         {
             { "rifle", "LaserRifle" },
@@ -38,6 +36,8 @@ namespace ALS.Editor
             { "railgun", "Railgun" },
             { "flamer", "Flamer" },
         };
+
+        public static Quaternion SocketTurn => _socketTurn;
 
         public static GameObject LoadWeaponModel(string weaponId)
         {

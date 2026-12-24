@@ -146,24 +146,28 @@ namespace ALS.Game
             var presenter = new HudPresenter(_hud, _data);
             presenter.Bind(_playerHealth.Health, _director, _burrows, _bosses);
             presenter.BindHeat(_weapon.Heat);
-            BindProgression(states, presenter, services);
-            BindStory(presenter, services, states);
+            if (_chapter != null)
+            {
+                BindStory(presenter, services, states);
+            }
+            else
+            {
+                BindProgression(states, presenter, services);
+            }
         }
 
         private void OnDestroy() => _livingWorld?.Release();
 
         private void BindStory(HudPresenter presenter, SessionServices services, GameStateMachine states)
         {
-            if (_chapter != null)
-            {
-                presenter.HideSurvival();
-                var scene = new SkillScene(_player, _dodge, _playerHealth, _weapon);
-                var world = new SkillWorld(_burrows, _bosses, _chapter, _scale);
-                _chapter.Bind(world, _navigation, _hud.Banner, _data.CheckpointBanner);
-                var outputs = new SkillOutputs(_sfx, _shaker, _hud.Banner, _visuals.Bodies);
-                new StoryWiring(_storyKit, Flow, services, states).Bind(scene, world, outputs);
-                StoryRadar.Attach(_hud.PauseButton.transform.parent, world, _player.transform, _navigation);
-            }
+            _orbs.enabled = false;
+            presenter.HideSurvival();
+            var scene = new SkillScene(_player, _dodge, _playerHealth, _weapon);
+            var world = new SkillWorld(_burrows, _bosses, _chapter, _scale);
+            _chapter.Bind(world, _navigation, _hud.Banner, _data.CheckpointBanner);
+            var outputs = new SkillOutputs(_sfx, _shaker, _hud.Banner, _visuals.Bodies);
+            new StoryWiring(_storyKit, Flow, services, states).Bind(scene, world, outputs);
+            StoryRadar.Attach(_hud.PauseButton.transform.parent, world, _player.transform, _navigation);
         }
 
         private void BindAudio(GameStateMachine states, IRandomSource random)
@@ -178,12 +182,6 @@ namespace ALS.Game
 
         private void BindProgression(GameStateMachine states, HudPresenter presenter, SessionServices services)
         {
-            if (_chapter != null)
-            {
-                _orbs.enabled = false;
-                return;
-            }
-
             _livingWorld = LivingWorldWiring.BindWave(_player.transform);
             var wiring = new WaveProgressionWiring(_progression, _hud, _orbs, Targets);
             Progress = wiring.Bind(states, services, _playerHealth.Health, presenter);

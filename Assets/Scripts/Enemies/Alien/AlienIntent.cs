@@ -42,12 +42,12 @@ namespace ALS.Enemies
 
         internal AttackPhase Phase { get; }
 
-        internal AlienIntent As(AlienForm form, AlienCue cue) => new AlienIntent(this, form, cue, Phase);
+        internal AlienIntent Showing(AlienForm form, AlienCue cue) => new AlienIntent(this, form, cue, Phase);
 
         internal AlienIntent Toward(Vector3 point)
         {
             return Move == AlienMove.Chase
-                ? new AlienIntent(Move, SpeedScale, Strike, point).As(Form, Cue).During(Phase)
+                ? new AlienIntent(Move, SpeedScale, Strike, point).Showing(Form, Cue).During(Phase)
                 : this;
         }
 

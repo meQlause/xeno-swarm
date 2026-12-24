@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ALS.Core;
 using UnityEngine;
@@ -9,6 +10,8 @@ namespace ALS.Enemies
     {
         private const float FullTurn = 360f;
 
+        private readonly Func<GameObject> _createSlot = CreateSlot;
+        private readonly Func<float, Mesh> _buildCone = GroundShapes.Sector;
         private readonly float _lift;
         private readonly List<MeshRenderer> _slots = new List<MeshRenderer>();
         private readonly List<MeshFilter> _shapes = new List<MeshFilter>();
@@ -39,6 +42,15 @@ namespace ALS.Enemies
         }
 
         internal void Clear() => HideFrom(0);
+
+        private static GameObject CreateSlot()
+        {
+            var slot = new GameObject("BossMarker", typeof(MeshFilter), typeof(MeshRenderer));
+            var renderer = slot.GetComponent<MeshRenderer>();
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            return slot;
+        }
 
         private void Place(int index, BossArea area, Material material, float share)
         {
@@ -81,7 +93,7 @@ namespace ALS.Enemies
         {
             if (!_cones.TryGetValue(degrees, out var cone))
             {
-                cone = GroundShapes.Sector(degrees);
+                cone = _buildCone(degrees);
                 _cones.Add(degrees, cone);
             }
 
@@ -90,12 +102,9 @@ namespace ALS.Enemies
 
         private void AddSlot()
         {
-            var slot = new GameObject("BossMarker");
-            var renderer = slot.AddComponent<MeshRenderer>();
-            renderer.shadowCastingMode = ShadowCastingMode.Off;
-            renderer.receiveShadows = false;
-            _slots.Add(renderer);
-            _shapes.Add(slot.AddComponent<MeshFilter>());
+            var slot = _createSlot();
+            _slots.Add(slot.GetComponent<MeshRenderer>());
+            _shapes.Add(slot.GetComponent<MeshFilter>());
         }
     }
 }

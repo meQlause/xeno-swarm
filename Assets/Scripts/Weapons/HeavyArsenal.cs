@@ -8,11 +8,7 @@ namespace ALS.Weapons
         private readonly Dictionary<string, IHeavyFire> _fires = new Dictionary<string, IHeavyFire>();
         private readonly List<IHeavyTicker> _tickers = new List<IHeavyTicker>();
 
-        public HeavyArsenal(
-            WeaponCatalog catalog,
-            Func<HeavyWeaponData, FireContext> contextFor,
-            HeavyPrefabs prefabs
-        )
+        public HeavyArsenal(WeaponCatalog catalog, Func<HeavyWeaponData, FireContext> contextFor, HeavyPrefabs prefabs)
         {
             foreach (var data in catalog.Heavies)
             {

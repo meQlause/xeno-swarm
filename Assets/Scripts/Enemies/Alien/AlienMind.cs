@@ -49,7 +49,7 @@ namespace ALS.Enemies
         {
             if (isStopped)
             {
-                return AlienIntent.Wait.As(_last.Form, _last.Cue);
+                return AlienIntent.Wait.Showing(_last.Form, _last.Cue);
             }
 
             _last = _current.Think(sense);
