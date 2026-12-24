@@ -22,7 +22,11 @@ namespace ALS.Navigation
 
         public Vector3 Grounded(Vector3 position, float offset)
         {
-            position.y = Grid.GroundHeight(position) + offset;
+            if (Grid.Contains(position))
+            {
+                position.y = Grid.GroundHeight(position) + offset;
+            }
+
             return position;
         }
 

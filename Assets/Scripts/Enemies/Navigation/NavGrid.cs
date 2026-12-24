@@ -89,6 +89,13 @@ namespace ALS.Navigation
             _blocked[cell] = isBlocked;
         }
 
+        public bool Contains(Vector3 world)
+        {
+            var offsetX = (world.x - _originX) / CellSize;
+            var offsetZ = (world.z - _originZ) / CellSize;
+            return offsetX >= 0f && offsetX < Width && offsetZ >= 0f && offsetZ < Height;
+        }
+
         public bool IsWalkable(int cellX, int cellZ)
         {
             return cellX >= 0 && cellX < Width && cellZ >= 0 && cellZ < Height && !_blocked[(cellZ * Width) + cellX];
