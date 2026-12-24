@@ -1,10 +1,24 @@
 {
   "_steps": [
     {
+      "_key": "SB3",
+      "_text": "Ikuti suara itu",
+      "_worldX": 213,
+      "_worldZ": 151,
+      "_optional": true
+    },
+    {
       "_key": "SB5",
       "_text": "Ikuti arah ke rawa",
       "_worldX": 279,
       "_worldZ": 442,
+      "_optional": true
+    },
+    {
+      "_key": "SB7",
+      "_text": "Naik ke tunggul raksasa",
+      "_worldX": 291,
+      "_worldZ": 741,
       "_optional": true
     },
     {
@@ -25,6 +39,34 @@
       "_text": "Buka jalan yang tertutup",
       "_worldX": 129,
       "_worldZ": 1008
+    },
+    {
+      "_key": "SB12",
+      "_text": "Cari tempat tinggi",
+      "_worldX": -43,
+      "_worldZ": 1051,
+      "_optional": true
+    },
+    {
+      "_key": "SB13",
+      "_text": "Cek kilau di antara jamur",
+      "_worldX": -106,
+      "_worldZ": 1110,
+      "_optional": true
+    },
+    {
+      "_key": "SB14",
+      "_text": "Masuki hutan tenggelam",
+      "_worldX": -252,
+      "_worldZ": 874,
+      "_optional": true
+    },
+    {
+      "_key": "SB15",
+      "_text": "Cari dermaga feri",
+      "_worldX": -176,
+      "_worldZ": 792,
+      "_optional": true
     },
     {
       "_key": "BOSS",

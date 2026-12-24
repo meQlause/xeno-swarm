@@ -145,6 +145,13 @@
         "Aku jalan terus. Ke kawah."
       ],
       "_effect": 5
+    },
+    {
+      "_zone": "seen:Hollow",
+      "_lines": [
+        "Matanya kosong... dulu itu manusia?"
+      ],
+      "_effect": 6
     }
   ]
 }

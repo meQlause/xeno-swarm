@@ -285,7 +285,7 @@ MonoBehaviour:
   - {fileID: 627275421}
   - {fileID: 1730479986}
   - {fileID: 1781442520}
-  _enemyKinds: 000000000000000000000000000000000000000000000000000000000000000000000000i
+  _enemyKinds: 000000000000000000000000000000000000000000000000000000000000000004000000i
   _nests: []
   _isExit: 0
   _recentresFlow: 1
@@ -862,7 +862,7 @@ MonoBehaviour:
   _spawnPoints:
   - {fileID: 424376817}
   - {fileID: 1247345625}
-  _enemyKinds: 0000000000000000i
+  _enemyKinds: 0500000005000000i
   _nests: []
   _isExit: 0
   _recentresFlow: 1
@@ -1209,7 +1209,7 @@ MonoBehaviour:
   - {fileID: 1822103523}
   - {fileID: 1391615159}
   - {fileID: 497274621}
-  _enemyKinds: 0000000000000000000000000000000000000000000000000000000000000000i
+  _enemyKinds: 0000000000000000000000000000000000000000000000000100000001000000i
   _nests: []
   _isExit: 0
   _recentresFlow: 1
@@ -4864,12 +4864,13 @@ MonoBehaviour:
   _encounter: {fileID: 11400000, guid: 8c104a81ac24166479533336f2a4568c, type: 2}
   _spawnPoints:
   - {fileID: 1194699813}
-  _enemyKinds: 00000000i
+  _enemyKinds: 07000000i
   _nests: []
   _isExit: 0
   _recentresFlow: 1
   _title: The Embrace
-  _prerequisites: []
+  _prerequisites:
+  - lyra:ch6
   _exitRequirement: 
   _exitCheckpoint: 
   _bossHealth: 0
@@ -4892,7 +4893,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 16, y: 4, z: 16}
+  m_Size: {x: 44, y: 4, z: 44}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &679776814
 GameObject:
@@ -5843,7 +5844,7 @@ MonoBehaviour:
   - {fileID: 1306383084}
   - {fileID: 2100935596}
   - {fileID: 1064831233}
-  _enemyKinds: 00000000000000000000000000000000000000000000000000000000i
+  _enemyKinds: 05000000050000000500000000000000000000000000000000000000i
   _nests: []
   _isExit: 0
   _recentresFlow: 1
@@ -6191,7 +6192,7 @@ MonoBehaviour:
   - {fileID: 2143866678}
   - {fileID: 1272509868}
   - {fileID: 185536401}
-  _enemyKinds: 000000000000000000000000i
+  _enemyKinds: 020000000200000002000000i
   _nests: []
   _isExit: 0
   _recentresFlow: 1
@@ -6466,7 +6467,7 @@ MonoBehaviour:
   - {fileID: 84119698}
   - {fileID: 1874675151}
   - {fileID: 718310566}
-  _enemyKinds: 00000000000000000000000000000000000000000000000000000000i
+  _enemyKinds: 02000000020000000200000000000000000000000000000000000000i
   _nests: []
   _isExit: 0
   _recentresFlow: 1
@@ -6782,12 +6783,13 @@ MonoBehaviour:
   - {fileID: 1092195543}
   - {fileID: 1651525882}
   - {fileID: 1378108918}
-  _enemyKinds: 00000000000000000000000000000000000000000000000000000000i
+  _enemyKinds: 07000000000000000000000000000000000000000000000000000000i
   _nests: []
   _isExit: 0
   _recentresFlow: 1
   _title: The Chase
-  _prerequisites: []
+  _prerequisites:
+  - lyra:ch6
   _exitRequirement: 
   _exitCheckpoint: 
   _bossHealth: 0
@@ -6930,7 +6932,8 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'The chase: the lamps die one by one, the door unlocks; Kai runs; reaches the Quarters and slams D10; the claws scratch the door and stop.'
-  _prerequisites: []
+  _prerequisites:
+  - lyra:ch6
   _exitRequirement: 
   _exitCheckpoint: 
   _bossHealth: 0
@@ -11344,7 +11347,7 @@ MonoBehaviour:
   - {fileID: 14195402}
   - {fileID: 432412281}
   - {fileID: 483439386}
-  _enemyKinds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000i
+  _enemyKinds: 00000000000000000000000000000000000000000000000000000000000000000000000000000000010000000100000004000000i
   _nests: []
   _isExit: 0
   _recentresFlow: 1
@@ -12869,7 +12872,7 @@ MonoBehaviour:
   - {fileID: 1664362227}
   - {fileID: 794806500}
   - {fileID: 1642427276}
-  _enemyKinds: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000i
+  _enemyKinds: 0700000000000000000000000000000000000000000000000000000000000000000000000400000004000000i
   _nests: []
   _isExit: 0
   _recentresFlow: 1

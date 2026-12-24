@@ -1,6 +1,13 @@
 {
   "_steps": [
     {
+      "_key": "SB3",
+      "_text": "Cari ruang pompa",
+      "_worldX": 198,
+      "_worldZ": 95,
+      "_optional": true
+    },
+    {
       "_key": "V1",
       "_text": "Cari katup pertama",
       "_worldX": 381,
@@ -17,6 +24,34 @@
       "_text": "Cari katup ketiga",
       "_worldX": 403,
       "_worldZ": 324
+    },
+    {
+      "_key": "SB6",
+      "_text": "Lewati ladang tabung",
+      "_worldX": 362,
+      "_worldZ": 463,
+      "_optional": true
+    },
+    {
+      "_key": "SB8",
+      "_text": "Cari ruang keamanan",
+      "_worldX": 196,
+      "_worldZ": 661,
+      "_optional": true
+    },
+    {
+      "_key": "SB10",
+      "_text": "Lewati galeri spesimen",
+      "_worldX": 76,
+      "_worldZ": 776,
+      "_optional": true
+    },
+    {
+      "_key": "SB11",
+      "_text": "Cari aula pembuangan",
+      "_worldX": 239,
+      "_worldZ": 934,
+      "_optional": true
     },
     {
       "_key": "G5",

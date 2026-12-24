@@ -38,6 +38,7 @@ namespace ALS.Editor.Campaign
             {
                 (5, "E14") => plan.Features.Where(feature => feature.Kind == "gate").Select(item => item.Key).ToArray(),
                 (6, "exit") => new[] { "GREEN" },
+                (6, "E9" or "E10" or "SB12") => new[] { "lyra:ch6" },
                 (7, "E12") => new[] { "G5" },
                 _ => Array.Empty<string>(),
             };
