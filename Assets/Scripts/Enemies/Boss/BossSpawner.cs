@@ -59,6 +59,7 @@ namespace ALS.Enemies
         public event Action Stomped;
         public event Action<DamageInfo> Damaged;
         public event Action<Vector3, int> Died;
+        public event Action Dismissed;
 
         public BossController Active => _boss;
 
@@ -92,6 +93,7 @@ namespace ALS.Enemies
             if (_boss != null)
             {
                 _boss.Dismiss();
+                Dismissed?.Invoke();
             }
         }
 

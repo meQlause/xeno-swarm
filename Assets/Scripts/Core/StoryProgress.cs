@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace ALS.Core
@@ -9,7 +10,7 @@ namespace ALS.Core
         public StoryProgress(StorySave save)
         {
             Inventory = save?.Inventory ?? new StoryInventory();
-            MedkitsAtSave = Inventory.Medkits;
+            Inventory.Medkits = Inventory.CheckpointMedkits;
             UpgradeIdMigration.Apply(Inventory);
             if (save == null)
             {
@@ -22,9 +23,11 @@ namespace ALS.Core
             }
         }
 
+        public event Action<string> Completed;
+
         public StoryInventory Inventory { get; }
 
-        public int MedkitsAtSave { get; private set; }
+        public int MedkitsAtSave => Inventory.CheckpointMedkits;
 
         public bool IsCompleted(string id)
         {
@@ -33,12 +36,28 @@ namespace ALS.Core
 
         public void Complete(string id)
         {
-            _completed.Add(id);
+            if (_completed.Add(id))
+            {
+                Completed?.Invoke(id);
+            }
+        }
+
+        public void ReopenUnfinished(string begin, string finish)
+        {
+            if (!_completed.Contains(finish))
+            {
+                _completed.Remove(begin);
+            }
         }
 
         public StorySave ToSave(string chapterId, string checkpointId)
         {
-            MedkitsAtSave = Inventory.Medkits;
+            Inventory.CheckpointMedkits = Inventory.Medkits;
+            return ToAutosave(chapterId, checkpointId);
+        }
+
+        public StorySave ToAutosave(string chapterId, string checkpointId)
+        {
             return new StorySave(chapterId, checkpointId, _completed, Inventory);
         }
     }

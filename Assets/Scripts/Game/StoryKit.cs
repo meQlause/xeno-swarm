@@ -143,6 +143,7 @@ namespace ALS.Game
         {
             var health = scene.Health.Health;
             HealthWiring.Bind(world.Chapter, health, _ledgers.Medkits, _economy);
+            world.Chapter.Respawned += () => _ledgers.Loadout.SecurePistol(_economy.RespawnAmmoFraction);
             _medkits = new MedkitKit(_ledgers.Medkits, health, _ui.Hud, _economy);
             _medkits.Used += () => outputs.Sfx.Play(SoundId.BraceReady);
             _medkits.Bind();

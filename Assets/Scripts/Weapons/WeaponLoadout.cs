@@ -156,6 +156,7 @@ namespace ALS.Weapons
         public void ReloadPistol() => NotifyAmmo(_pistol.Reload());
 
         public bool RefillPistol() => NotifyAmmo(_pistol.Refill());
+        public void SecurePistol(float share) => NotifyAmmo(_pistol.Secure(share));
 
         public bool AddAmmoShare(float share)
         {

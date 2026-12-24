@@ -90,6 +90,20 @@ namespace ALS.Weapons
             return true;
         }
 
+        public bool Secure(float share)
+        {
+            var target = (int)Math.Ceiling((MagazineSize + MaxReserve) * share);
+            var missing = target - Magazine - Reserve;
+            if (!IsConfigured || missing <= 0)
+            {
+                return false;
+            }
+
+            _inventory.PistolReserve += missing;
+            Reload();
+            return true;
+        }
+
         public bool AddShare(float share)
         {
             if (!IsConfigured || Reserve >= MaxReserve || share <= 0f)

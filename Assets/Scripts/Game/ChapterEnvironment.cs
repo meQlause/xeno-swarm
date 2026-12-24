@@ -26,14 +26,14 @@ namespace ALS.Game
 
         public void Bind(StoryProgress progress, BannerView banner)
         {
-            foreach (var device in _devices)
-            {
-                device.Bind(progress, banner);
-            }
-
             foreach (var pursuit in _pursuits)
             {
                 pursuit.Bind(progress);
+            }
+
+            foreach (var device in _devices)
+            {
+                device.Bind(progress, banner);
             }
         }
 

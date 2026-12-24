@@ -37,6 +37,7 @@ namespace ALS.Game
         public void Bind(StoryProgress progress)
         {
             _progress = progress;
+            _progress.ReopenUnfinished(_begin, _finish);
             _origin = _hunter.position;
             _pace = new PursuitPace(_tuning);
             _lunge = new PursuitLunge(_tuning);
@@ -52,6 +53,7 @@ namespace ALS.Game
             }
 
             Retire();
+            _progress.ReopenUnfinished(_begin, _finish);
         }
 
         public void Tick(Vector3 target, float time, IDamageable victim)
