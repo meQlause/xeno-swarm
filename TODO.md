@@ -32,7 +32,7 @@
 - [x] 3432 single-mesh props in the Ch6 area scenes lay on their side; now upright, flat pieces follow the terrain.
 - [ ] Look at Ch6 in Unity after that change: snow mounds in A2 reach over the main path, dome edge touches it in A7.
 - [x] Same yaw-only rotation in the Ch2, Ch3, Ch4, Ch5, Ch7 and Ch8 area scenes: 15310 props upright, 276 hanging pieces left
-      lying, 324 props moved off the player's sight line. Not opened in Unity yet.
+      lying, 325 props moved off the player's sight line. Not opened in Unity yet.
 - [ ] Hang Moss_Rope_Long, Moss_Veil_Hanging, Hive_Membrane_Drape, Hanging_Cable_Loop, Light_Hall_Fluorescent and Drip_Source
       from something; they lie on the ground for now.
 - [ ] Ch8_LastLight_C2: 13 Root_Lane_Telegraph_Decal sit under the ground, since static ones read as a boss attack. Remove them.
