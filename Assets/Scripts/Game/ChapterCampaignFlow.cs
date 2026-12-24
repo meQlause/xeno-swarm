@@ -3,7 +3,6 @@ using ALS.Core;
 using ALS.Enemies;
 using ALS.UI;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace ALS.Game
 {
@@ -171,7 +170,7 @@ namespace ALS.Game
             {
                 _saver.Leave(next);
                 _transitioning = true;
-                SceneManager.LoadSceneAsync(destination);
+                SceneTravel.Load(destination);
             }
         }
     }

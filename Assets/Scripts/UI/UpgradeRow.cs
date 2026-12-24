@@ -7,6 +7,8 @@ namespace ALS.UI
 {
     public class UpgradeRow : MonoBehaviour
     {
+        private const string PriceSuffix = " SCRAP";
+
         [SerializeField]
         private TMP_Text _title;
 
@@ -32,7 +34,7 @@ namespace ALS.UI
             _title.text = data.Title;
             _tier.text = data.Tier + "/" + data.TierCount;
             var isMaxed = data.Tier >= data.TierCount;
-            _price.text = isMaxed ? _maxedText : data.NextCost.ToString();
+            _price.text = isMaxed ? _maxedText : data.NextCost + PriceSuffix;
             _buy.interactable = !isMaxed && scrap >= data.NextCost;
         }
 

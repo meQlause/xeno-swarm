@@ -21,10 +21,5 @@ namespace ALS.Player
         {
             return height > reachHeight;
         }
-
-        public static float Refill(float cooldownFill)
-        {
-            return 1f - cooldownFill;
-        }
     }
 }

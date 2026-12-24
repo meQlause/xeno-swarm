@@ -49,7 +49,6 @@ namespace ALS.Weapons
         public ReloadClock Reload => _reload;
         public bool IsReloading => _reload.IsRunning;
         public bool IsEmpty => _loadout != null && _loadout.Pistol.IsEmpty;
-        public bool IsOutOfAmmo => IsEmpty;
         private bool HasChargedMod => _services.Stats.HasSignature((int)SignatureMod.ChargedShot);
 
         public void BindAmmo(WeaponLoadout loadout, float reloadSeconds)

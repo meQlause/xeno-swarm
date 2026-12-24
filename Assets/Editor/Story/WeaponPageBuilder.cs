@@ -8,9 +8,9 @@ namespace ALS.Editor
     {
         public const float SelectorHeight = 90f;
         private const int OptionCount = 6;
-        private const float PanelTop = 560f;
+        private const float PanelTop = 506f;
         private static readonly Vector2 _optionSize = new Vector2(250f, 80f);
-        private static readonly Vector2 _panelSize = new Vector2(1500f, 280f);
+        private static readonly Vector2 _panelSize = new Vector2(1500f, 244f);
 
         public static void Add(UpgradePage page, Transform root)
         {
@@ -48,7 +48,7 @@ namespace ALS.Editor
             var panel = UiFactory.Panel("WeaponPanel", root, new Color(0.08f, 0.14f, 0.16f, 1f)).rectTransform;
             UiFactory.Place(panel, new Vector2(0.5f, 1f), _panelSize, new Vector2(0f, -PanelTop));
             var info = UiFactory.Label("Info", panel, "INFO", 34f);
-            UiFactory.Place(info.rectTransform, new Vector2(0f, 0.5f), new Vector2(1100f, 250f), new Vector2(20f, 0f));
+            UiFactory.Place(info.rectTransform, new Vector2(0f, 0.5f), new Vector2(1080f, 216f), new Vector2(34f, 0f));
             info.alignment = TextAlignmentOptions.TopLeft;
             var action = UiFactory.Button("Action", panel, "BUY", new Vector2(320f, 100f));
             UiFactory.Place(

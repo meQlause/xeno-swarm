@@ -10,7 +10,7 @@ namespace ALS.Tests.EditMode
         {
             var cooldown = new Cooldown();
             Assert.IsTrue(cooldown.IsReady);
-            Assert.AreEqual(0f, cooldown.Fill);
+            Assert.AreEqual(0f, cooldown.Charge.Sweep);
         }
 
         [Test]
@@ -20,10 +20,10 @@ namespace ALS.Tests.EditMode
             cooldown.Start(4f);
             cooldown.Tick(1f);
             Assert.IsFalse(cooldown.IsReady);
-            Assert.AreEqual(0.75f, cooldown.Fill, 0.0001f);
+            Assert.AreEqual(0.75f, cooldown.Charge.Sweep, 0.0001f);
             cooldown.Tick(3f);
             Assert.IsTrue(cooldown.IsReady);
-            Assert.AreEqual(0f, cooldown.Fill);
+            Assert.AreEqual(0f, cooldown.Charge.Sweep);
         }
 
         [Test]
@@ -32,7 +32,7 @@ namespace ALS.Tests.EditMode
             var cooldown = new Cooldown();
             cooldown.Start(4f);
             cooldown.Reduce(1f);
-            Assert.AreEqual(0.75f, cooldown.Fill, 0.0001f);
+            Assert.AreEqual(0.75f, cooldown.Charge.Sweep, 0.0001f);
             cooldown.Reduce(10f);
             Assert.IsTrue(cooldown.IsReady);
         }

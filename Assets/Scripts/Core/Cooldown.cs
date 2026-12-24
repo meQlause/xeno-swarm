@@ -9,7 +9,7 @@ namespace ALS.Core
 
         public bool IsReady => _remaining <= 0f;
 
-        public float Fill => _total <= 0f ? 0f : Math.Clamp(_remaining / _total, 0f, 1f);
+        public AbilityCharge Charge => new AbilityCharge(_remaining, _total, 0);
 
         public void Start(float seconds)
         {

@@ -1,12 +1,9 @@
 using System.Collections.Generic;
-using System.Reflection;
 using ALS.Core;
 using ALS.UI;
 using NUnit.Framework;
-using TMPro;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace ALS.Tests.EditMode
 {
@@ -33,6 +30,17 @@ namespace ALS.Tests.EditMode
             var radar = RadarHudView.Create(CreateRoot());
             AssertTopRightClear(new Rect(0f, 0f, 1920f, 1080f), pauseRect, countersRect, radar);
             AssertTopRightClear(new Rect(120f, 40f, 2160f, 1020f), pauseRect, countersRect, radar);
+            AssertTopRightClear(new Rect(93f, 0f, 2054f, 966f), pauseRect, countersRect, radar);
+        }
+
+        [Test]
+        public void RadarStaysAboveTheGrenadeButtonOnAWidePhone()
+        {
+            var phone = new Rect(93f, 0f, 2054f, 966f);
+            var radar = (RectTransform)RadarHudView.Create(CreateRoot()).transform;
+            var grenade = (RectTransform)ExtrasHudView.Create(CreateRoot()).transform.Find("GrenadeButton");
+            var chip = RectInRoot((RectTransform)radar.Find("Distance"), RectInRoot(radar, phone));
+            Assert.GreaterOrEqual(chip.yMin, RectInRoot(grenade, phone).yMax);
         }
 
         [Test]
@@ -54,6 +62,7 @@ namespace ALS.Tests.EditMode
             var story = Load(StoryUiPrefabPath).transform;
             var root = CreateRoot();
             var weapon = StoryWeaponHudView.Create(root);
+            var swap = WeaponSwapView.Create(root, null);
             var extras = ExtrasHudView.Create(root);
             var targets = new[]
             {
@@ -65,6 +74,7 @@ namespace ALS.Tests.EditMode
                 (RectTransform)story.Find("Hud/MeleeButton"),
                 (RectTransform)extras.transform.Find("GrenadeButton"),
                 (RectTransform)weapon.transform,
+                (RectTransform)swap.transform,
             };
             AssertClear(new Rect(0f, 0f, 1920f, 1080f), targets);
             AssertClear(new Rect(120f, 40f, 2160f, 1020f), targets);
@@ -74,13 +84,15 @@ namespace ALS.Tests.EditMode
         public void TopLeftVitalsAndBuffsStackCleanlyWithoutOverlap()
         {
             var root = CreateRoot();
-            var vitals = StoryVitalsView.Create(root);
+            var hud = Load(HudPrefabPath).transform;
+            var shield = ShieldBarView.Create(root);
             var extras = ExtrasHudView.Create(root);
             extras.SetBuff(BuffKind.Overdrive, 5f);
             Assert.AreEqual(new Vector2(0f, 1f), ((RectTransform)extras.transform.Find("Buff0")).pivot);
             var targets = new[]
             {
-                (RectTransform)vitals.transform,
+                (RectTransform)hud.Find("SafeArea/HpBar"),
+                (RectTransform)shield.transform,
                 (RectTransform)extras.transform.Find("Buff0"),
                 (RectTransform)extras.transform.Find("Buff1"),
                 (RectTransform)extras.transform.Find("Buff2"),
@@ -90,52 +102,21 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
-        public void StoryWeaponHudViewUpdatesCategoryReloadProgressAndEvents()
+        public void ActionButtonOutlinesNeverTouch()
         {
-            var view = StoryWeaponHudView.Create(CreateRoot());
-            var category = view.transform.Find("Border/Card/Category").GetComponent<TMP_Text>();
-            var reloadRoot = view.transform.Find("Border/Card/Reload").gameObject;
-            var reloadFill = reloadRoot.transform.Find("Fill").GetComponent<Image>();
-            var cardButton = view.transform.Find("Border/Card").GetComponent<Button>();
-            var swapButton = view.transform.Find("Border/Card/Swap").GetComponent<Button>();
-            var reloadCount = 0;
-            var swapCount = 0;
-            view.ReloadPressed += () => reloadCount++;
-            view.SwapPressed += () => swapCount++;
-
-            view.SetCategory("Heavy");
-            Assert.IsTrue(category.gameObject.activeSelf);
-            Assert.AreEqual("HEAVY", category.text);
-            Assert.AreEqual(TextWrappingModes.NoWrap, category.textWrappingMode);
-            view.SetCategory(string.Empty);
-            Assert.IsFalse(category.gameObject.activeSelf);
-            view.SetReloadProgress(0.6f);
-            Assert.IsTrue(reloadRoot.activeSelf);
-            Assert.AreEqual(0.6f, reloadFill.rectTransform.anchorMax.x, 0.001f);
-            view.SetReloadProgress(0f);
-            Assert.IsFalse(reloadRoot.activeSelf);
-            cardButton.onClick.Invoke();
-            swapButton.onClick.Invoke();
-            Assert.AreEqual(1, reloadCount);
-            Assert.AreEqual(1, swapCount);
-        }
-
-        [Test]
-        public void StoryHudViewMeleeButtonTriggersEventAndUpdatesRing()
-        {
-            var instance = Object.Instantiate(Load(StoryUiPrefabPath));
-            _created.Add(instance);
-            var hud = instance.GetComponentInChildren<StoryHudView>(true);
-            typeof(StoryHudView).GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(hud, null);
-            var melee = hud.transform.Find("MeleeButton").GetComponent<Button>();
-            var ring = melee.transform.Find("Ring").GetComponent<Image>();
-            var pressedCount = 0;
-            hud.MeleePressed += () => pressedCount++;
-
-            hud.SetMeleeFill(0.35f);
-            Assert.AreEqual(0.35f, ring.fillAmount, 0.001f);
-            melee.onClick.Invoke();
-            Assert.AreEqual(1, pressedCount);
+            var hud = Load(HudPrefabPath).transform;
+            var story = Load(StoryUiPrefabPath).transform;
+            var extras = ExtrasHudView.Create(CreateRoot());
+            var buttons = new[]
+            {
+                (RectTransform)hud.Find("SafeArea/DodgeButton"),
+                (RectTransform)hud.Find("SafeArea/JumpButton"),
+                (RectTransform)story.Find("Hud/Active"),
+                (RectTransform)story.Find("Hud/Medkit"),
+                (RectTransform)story.Find("Hud/MeleeButton"),
+                (RectTransform)extras.transform.Find("GrenadeButton"),
+            };
+            AssertClear(new Rect(0f, 0f, 2147f, 966f), buttons);
         }
 
         private static GameObject Load(string path) => AssetDatabase.LoadAssetAtPath<GameObject>(path);

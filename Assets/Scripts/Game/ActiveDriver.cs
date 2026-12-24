@@ -45,7 +45,7 @@ namespace ALS.Game
                 _hud.SetActiveIcon(equipped);
             }
 
-            _hud.SetActiveFill(_slot.Cooldown.Fill);
+            _hud.SetActiveCharge(_slot.Cooldown.Charge);
         }
 
         private ActiveKind Equipped()

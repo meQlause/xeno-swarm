@@ -8,12 +8,10 @@ namespace ALS.Editor
 {
     public static class HudLayoutBuilder
     {
-        public const string CircleFramePath = "Assets/UI/Sprites/Frames/UI_WeaponSlot_Normal.png";
-        public const string CooldownRingPath = "Assets/UI/Sprites/Frames/UI_WeaponSlot_CooldownRing.png";
         private const string HudPrefabPath = "Assets/UI/Prefabs/HUD.prefab";
         private const string JoysticksPrefabPath = "Assets/UI/Prefabs/Joysticks.prefab";
         private const string StoryUiPrefabPath = StoryUiBuilder.Folder + "/StoryUi.prefab";
-        private static readonly Color _ringColor = new Color(1f, 0.478f, 0.102f, 1f);
+        private static readonly Color _meleeColor = new Color(1f, 0.4f, 0.26f, 1f);
         private static readonly Vector2 _pausePos = new Vector2(-100f, -65f);
         private static readonly Vector2 _countersPos = new Vector2(-160f, -37f);
         private static readonly Vector2 _moveStickPos = new Vector2(-740f, -328f);
@@ -38,21 +36,25 @@ namespace ALS.Editor
             AssetDatabase.SaveAssets();
         }
 
-        public static ActionButton ConfigureCircleButton(Button button, Vector2 size, Vector2 position)
+        public static ActionButton ConfigureCircleButton(Button button, Rect area, ButtonGlyph glyph, Color accent)
         {
-            var image = button.GetComponent<Image>();
-            image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(CircleFramePath);
-            image.type = Image.Type.Simple;
-            image.color = Color.white;
-            PlaceCorner((RectTransform)button.transform, new Vector2(1f, 0f), position, size);
-            var ring = EnsureRing(button.transform);
+            button.GetComponent<Image>().color = Color.clear;
+            PlaceCorner((RectTransform)button.transform, new Vector2(1f, 0f), area.position, area.size);
+            for (var index = button.transform.childCount - 1; index >= 0; index--)
+            {
+                Object.DestroyImmediate(button.transform.GetChild(index).gameObject);
+            }
+
             var action = button.GetComponent<ActionButton>();
             if (action == null)
             {
                 action = button.gameObject.AddComponent<ActionButton>();
             }
 
-            UiFactory.Wire(action, "_ring", ring);
+            var target = new SerializedObject(action);
+            target.FindProperty("_look._glyph").enumValueIndex = (int)glyph;
+            target.FindProperty("_look._accent").colorValue = accent;
+            target.ApplyModifiedPropertiesWithoutUndo();
             return action;
         }
 
@@ -62,13 +64,9 @@ namespace ALS.Editor
             var button =
                 existing != null
                     ? existing.GetComponent<Button>()
-                    : UiFactory.Button("MeleeButton", hud.transform, "MELEE", _meleeSize);
-            var label = button.GetComponentInChildren<TMP_Text>(true);
-            label.text = "MELEE";
-            label.fontSize = 20f;
-            label.fontStyle = FontStyles.Bold;
-            label.color = UiPalette.Normal;
-            var action = ConfigureCircleButton(button, _meleeSize, _meleePos);
+                    : UiFactory.Button("MeleeButton", hud.transform, string.Empty, _meleeSize);
+            var area = new Rect(_meleePos, _meleeSize);
+            var action = ConfigureCircleButton(button, area, ButtonGlyph.Melee, _meleeColor);
             UiFactory.Wire(hud, "_melee", button);
             UiFactory.Wire(hud, "_meleeRing", action);
         }
@@ -95,8 +93,9 @@ namespace ALS.Editor
         {
             var root = PrefabUtility.LoadPrefabContents(HudPrefabPath);
             PlaceCorner((RectTransform)root.transform.Find("SafeArea/PauseButton"), Vector2.one, _pausePos);
-            ResizeActionButton(root.transform.Find("SafeArea/DodgeButton"), _dodgePos, _dodgeSize, 56f);
-            ResizeActionButton(root.transform.Find("SafeArea/JumpButton"), _jumpPos, _jumpSize, 54f);
+            var corner = new Vector2(1f, 0f);
+            PlaceCorner((RectTransform)root.transform.Find("SafeArea/DodgeButton"), corner, _dodgePos, _dodgeSize);
+            PlaceCorner((RectTransform)root.transform.Find("SafeArea/JumpButton"), corner, _jumpPos, _jumpSize);
             SavePrefab(root, HudPrefabPath);
         }
 
@@ -124,7 +123,7 @@ namespace ALS.Editor
                 active = (Button)new SerializedObject(hud).FindProperty("_active").objectReferenceValue;
             }
 
-            ConfigureCircleButton(active, _activeSize, _activePos);
+            PlaceCorner((RectTransform)active.transform, new Vector2(1f, 0f), _activePos, _activeSize);
             var medkit = (Button)hudObject.FindProperty("_medkit").objectReferenceValue;
             if (medkit == null)
             {
@@ -132,34 +131,8 @@ namespace ALS.Editor
                 medkit = (Button)new SerializedObject(hud).FindProperty("_medkit").objectReferenceValue;
             }
 
-            ConfigureCircleButton(medkit, _medkitSize, _medkitPos);
-            MedkitButtonBuilder.ApplyStyle(medkit);
+            PlaceCorner((RectTransform)medkit.transform, new Vector2(1f, 0f), _medkitPos, _medkitSize);
             EnsureMeleeButton(hud);
-        }
-
-        private static void ResizeActionButton(Transform target, Vector2 position, Vector2 size, float iconSize)
-        {
-            var rect = (RectTransform)target;
-            PlaceCorner(rect, new Vector2(1f, 0f), position, size);
-            var ring = (RectTransform)target.Find("Ring");
-            ring.sizeDelta = size;
-            var icon = (RectTransform)target.Find("Icon");
-            icon.sizeDelta = new Vector2(iconSize, iconSize);
-        }
-
-        private static Image EnsureRing(Transform parent)
-        {
-            var existing = parent.Find("Ring");
-            var ring = existing != null ? existing.GetComponent<Image>() : UiFactory.Flat("Ring", parent, _ringColor);
-            ring.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(CooldownRingPath);
-            ring.color = _ringColor;
-            ring.type = Image.Type.Filled;
-            ring.fillMethod = Image.FillMethod.Radial360;
-            ring.fillOrigin = (int)Image.Origin360.Top;
-            ring.fillClockwise = true;
-            ring.raycastTarget = false;
-            UiFactory.Stretch(ring.rectTransform, Vector2.zero, Vector2.zero);
-            return ring;
         }
 
         private static void UpdateCounter(Transform target, float offset)

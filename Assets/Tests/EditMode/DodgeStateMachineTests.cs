@@ -17,7 +17,7 @@ namespace ALS.Tests.EditMode
         public void StartsReady()
         {
             Assert.AreEqual(DodgePhase.Ready, _machine.Phase);
-            Assert.AreEqual(0f, _machine.CooldownFill);
+            Assert.IsTrue(_machine.Charge.IsReady);
         }
 
         [Test]
@@ -55,14 +55,6 @@ namespace ALS.Tests.EditMode
             _machine.Tick(0.04f + 0.225f);
             Assert.AreEqual(DodgePhase.Airborne, _machine.Phase);
             Assert.AreEqual(0.5f, _machine.Progress, 0.01f);
-        }
-
-        [Test]
-        public void CooldownFillDrainsAfterLanding()
-        {
-            _machine.TryStart();
-            _machine.Tick(0.04f + 0.45f + 0.12f + 1f);
-            Assert.AreEqual(0.5f, _machine.CooldownFill, 0.01f);
         }
 
         [Test]

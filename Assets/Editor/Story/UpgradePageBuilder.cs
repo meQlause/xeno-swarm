@@ -47,7 +47,7 @@ namespace ALS.Editor
             var row = panel.gameObject.AddComponent<UpgradeRow>();
             UiFactory.Wire(row, "_title", Cell(rect, "Title", new Vector2(0f, 0.5f), 60f));
             UiFactory.Wire(row, "_tier", Cell(rect, "Tier", new Vector2(0.5f, 0.5f), -100f));
-            UiFactory.Wire(row, "_price", Cell(rect, "Price", new Vector2(1f, 0.5f), -520f));
+            UiFactory.Wire(row, "_price", Cell(rect, "Price", new Vector2(1f, 0.5f), -400f));
             var buy = UiFactory.Button("Buy", rect, "BUY", new Vector2(300f, ButtonHeight));
             UiFactory.Place(
                 buy.GetComponent<RectTransform>(),

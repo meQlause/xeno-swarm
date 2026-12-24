@@ -10,12 +10,11 @@ namespace ALS.UI
         private const float ReadyScale = 1.18f;
         private const float ReadyHoldShare = 0.5f;
         private const float CancelSeconds = 0.12f;
-        private const float FreezeGraceSeconds = 0.16f;
         private const float CountSteps = 10f;
         private const float CountRounding = 0.001f;
 
+        private readonly FreezeWatch _freeze = new FreezeWatch();
         private float _age;
-        private float _frozenSeconds;
 
         public ReloadDialPhase Phase { get; private set; }
 
@@ -23,7 +22,7 @@ namespace ALS.UI
 
         public int TenthsLeft { get; private set; }
 
-        public float Alpha => _frozenSeconds > FreezeGraceSeconds ? 0f : PhaseAlpha();
+        public float Alpha => _freeze.IsFrozen ? 0f : PhaseAlpha();
 
         public float Scale
         {
@@ -67,7 +66,7 @@ namespace ALS.UI
 
         public void Step(float deltaTime, float unscaledDeltaTime)
         {
-            _frozenSeconds = deltaTime > 0f ? 0f : _frozenSeconds + unscaledDeltaTime;
+            _freeze.Step(deltaTime, unscaledDeltaTime);
             _age += deltaTime;
             var isReadyOver = Phase == ReloadDialPhase.Ready && _age >= ReadySeconds;
             var isCancelOver = Phase == ReloadDialPhase.Cancelled && _age >= CancelSeconds;

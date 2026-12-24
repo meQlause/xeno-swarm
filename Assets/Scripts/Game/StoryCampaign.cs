@@ -1,13 +1,15 @@
 using System;
 using ALS.Core;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace ALS.Game
 {
     public static class StoryCampaign
     {
         public const string SaveName = "story_save.json";
+
+        private const string NewStoryLabel = "Start the story";
+        private const string ContinuePrefix = "Continue ";
 
         private static readonly string[] _scenes =
         {
@@ -42,7 +44,15 @@ namespace ALS.Game
         {
             var saved = new StorySaveFile(SaveName).Load();
             var destination = SceneForChapter(saved?.ChapterId);
-            SceneManager.LoadScene(Application.CanStreamedLevelBeLoaded(destination) ? destination : _scenes[0]);
+            SceneTravel.Load(Application.CanStreamedLevelBeLoaded(destination) ? destination : _scenes[0]);
+        }
+
+        public static string ContinueLabel()
+        {
+            var chapter = new StorySaveFile(SaveName).Load()?.ChapterId;
+            return string.IsNullOrEmpty(chapter)
+                ? NewStoryLabel
+                : ContinuePrefix + SceneTitles.For(SceneForChapter(chapter));
         }
 
         private static string ChapterOf(string scene)

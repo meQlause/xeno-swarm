@@ -33,8 +33,9 @@ namespace ALS.Game
             var view = MainMenuView.Create(transform);
             var key = _data != null ? _data.BestWaveKey : DefaultBestWaveKey;
             view.SetBestWave(GameModeRules.BestWaveLabel(PlayerPrefs.GetInt(key, 0)));
+            view.SetStoryDetail(StoryCampaign.ContinueLabel());
             view.SinglePlayerPressed += StoryCampaign.Continue;
-            view.WavePressed += () => SceneManager.LoadScene(GameModeRules.SceneFor(GameModeKind.Wave));
+            view.WavePressed += () => SceneTravel.Load(GameModeRules.SceneFor(GameModeKind.Wave));
             view.QuitPressed += Application.Quit;
             view.CoopPressed += OpenCoop;
             _coop = CoopEntryView.Create(transform);
@@ -59,7 +60,7 @@ namespace ALS.Game
 
             NetLaunchPrefs.QueueClient(entry.Address, entry.Port);
             _coop.SetStatus(JoiningStatus, false);
-            SceneManager.LoadScene(GameModeRules.SceneFor(GameModeKind.Wave));
+            SceneTravel.Load(GameModeRules.SceneFor(GameModeKind.Wave));
         }
     }
 }

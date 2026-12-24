@@ -134,11 +134,9 @@ namespace ALS.Game
             _connect = new NetConnectScreen(_session.Manager, parent, _session.Launch);
             var spectate = new NetSpectate(_camera);
             _lifeClient = new NetLifeClient(_bootstrap.Targets, _scenePlayer, spectate, (note, _data.SpectateNote));
-            _teammates = new NetTeammateHud(
-                TeammateHudView.Create(parent),
-                _hud.GetComponentInChildren<WaveRadar>(true),
-                _data
-            );
+            var radar = _hud.GetComponentInChildren<WaveRadar>(true);
+            radar.WatchGhosts(_ghosts);
+            _teammates = new NetTeammateHud(TeammateHudView.Create(parent), radar, _data);
             _relay.GameOverReceived += _bootstrap.Flow.EndNetRun;
             _relay.RestartReceived += OnRestartReceived;
         }

@@ -211,7 +211,12 @@ Solid scenery (boulders, crashed ship, ship debris, damaged barricades) has box 
 | Boss spawned / hit / died | `BossBar.Show` / `SetHealth` / `Hide` |
 | Weapon selected / locked / cooldown | `WeaponBar.Select` / `SetLocked` / `SetCooldown` |
 | Enemy damaged | `DamageNumbers.Show(point, amount, isCrit)` |
-| Pause pressed | `PauseMenu.Show`; Resumed / RestartRequested / QuitRequested |
+| Pause pressed (button, Android back, app sent to the background outside co-op) | `PauseMenu.Show`; Resumed / RestartRequested / QuitRequested; the last two fire only after a yes in `ConfirmDialog` (texts in `PauseTexts`) |
+| Banner text "KIND: TITLE" or "Ch2 Place" | `BannerMessage` puts the kind above the title; `BannerQueue` shows up to 3 waiting messages in turn, repeats once |
+| Scene change, restart, quit | `SceneTravel.Go` with `LoadingScreen`: real `AsyncOperation` progress in a ring |
+| Story arrival and respawn | `ScreenFade.ShowProgress`: share of the areas around the checkpoint that `ZoneStreamer` has loaded or unloaded |
+| Game over | wave, kills, time, best wave, RETRY and MENU; co-op shows the seconds until the next run instead of RETRY |
+| First use of a control | `ControlHint` names it until it is pressed once (PlayerPrefs `ControlHint.*`) |
 | Player died | `GameOverScreen.Show(wave, kills, seconds)`; RetryRequested → reload |
 Game state: Playing → Paused / LevelUp → Playing → GameOver.
 
@@ -478,7 +483,7 @@ Reuses 9e (Breakable, DropTable, LootWiring, `brk:<id>` keys) and 9c (pickups). 
   grenade red-orange, lore white.
 - Buffs (`BuffLedger`, pure; `BuffTuning` SO): Overdrive +30% fire rate 15 s; Shield absorbs 25% of max HP, 20 s (`Health` shield
   pool, spent before HP, expires with the timer); Piercing +2 bolt pierce 12 s. Re-collecting refreshes the timer (no stacking).
-  HUD: one icon + seconds row per active buff, top left under the health bar.
+  HUD: one name + seconds chip per active buff, top left under the health and shield bars.
 - Grenade: 1-3 charges per pickup, carry max 6 (`StoryInventory._grenades`), HUD button with count. Thrown 7 m along aim, fuse
   0.6 s, blast radius 4, 70 to enemies, 0 to Kai, also breaks crates and chains barrels (blast code of `Barrel`).
 - Lore (`StoryInventory._lore`, list of ids, deduped): crew log, Lyra photo, dog tag. Collected ones never drop again (a repeat

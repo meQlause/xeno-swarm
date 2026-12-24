@@ -9,15 +9,14 @@ namespace ALS.UI
     {
         private const int SortingOrder = 1110;
         private const float SubtitleSize = 44f;
-        private const float SkipSize = 34f;
         private const float SubtitleMargin = 0.1f;
         private const float SubtitleBottom = 0.04f;
         private const float SubtitleTop = 0.2f;
-        private const float SkipLeft = 0.86f;
-        private const float SkipBottom = 0.88f;
-        private const float SkipRight = 0.98f;
-        private const float SkipTop = 0.97f;
-        private const float SkipShade = 0.55f;
+
+        private const string SkipText = "LEWATI";
+
+        private static readonly Vector2 _skipSize = new Vector2(280f, 96f);
+        private static readonly Vector2 _skipPlace = new Vector2(-48f, -36f);
 
         private TMP_Text _subtitle;
         private DialogueBox _dialogue;
@@ -69,18 +68,17 @@ namespace ALS.UI
             var min = new Vector2(SubtitleMargin, SubtitleBottom);
             var area = OverlayParts.Box(root, "Subtitle", min, new Vector2(1f - SubtitleMargin, SubtitleTop));
             _subtitle = OverlayParts.Label(area, SubtitleSize);
+            HudSkin.Load().AsBody(_subtitle);
             _dialogue = DialogueBox.Create(root, charactersPerSecond);
             BuildSkip(root);
         }
 
         private void BuildSkip(Transform root)
         {
-            var min = new Vector2(SkipLeft, SkipBottom);
-            var corner = OverlayParts.Box(root, "Skip", min, new Vector2(SkipRight, SkipTop));
-            OverlayParts.Fill(corner, new Color(0f, 0f, 0f, SkipShade));
-            corner.gameObject.AddComponent<Button>().onClick.AddListener(() => Skipped?.Invoke());
-            var text = OverlayParts.Box(corner, "Text", Vector2.zero, Vector2.one);
-            OverlayParts.Label(text, SkipSize).text = "LEWATI";
+            var skip = SkinButton.Create(SkipText, root, HudSkin.Load(), _skipSize);
+            skip.name = "Skip";
+            RuntimeUi.Place((RectTransform)skip.transform, Vector2.one, _skipSize, _skipPlace);
+            skip.onClick.AddListener(() => Skipped?.Invoke());
         }
     }
 }

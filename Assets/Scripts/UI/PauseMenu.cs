@@ -21,6 +21,10 @@ namespace ALS.UI
         [SerializeField]
         private UiSound _sound;
 
+        private ConfirmDialog _confirm;
+        private ConfirmText _restartText;
+        private ConfirmText _quitText;
+
         public event Action Resumed;
         public event Action RestartRequested;
         public event Action QuitRequested;
@@ -36,10 +40,18 @@ namespace ALS.UI
             _popup.Hide();
         }
 
+        public void Describe(ConfirmText restart, ConfirmText quit)
+        {
+            _restartText = restart;
+            _quitText = quit;
+        }
+
         public void HideRestart() => _restart.gameObject.SetActive(false);
 
         private void Awake()
         {
+            _confirm = ConfirmDialog.Create(transform);
+            BackKey.Attach(gameObject, () => true, OnBack);
             _resume.onClick.AddListener(OnResume);
             _restart.onClick.AddListener(OnRestart);
             _quit.onClick.AddListener(OnQuit);
@@ -52,16 +64,27 @@ namespace ALS.UI
             Resumed?.Invoke();
         }
 
+        private void OnBack()
+        {
+            if (_confirm.IsOpen)
+            {
+                _confirm.Close();
+                return;
+            }
+
+            OnResume();
+        }
+
         private void OnRestart()
         {
             _sound.Confirm();
-            RestartRequested?.Invoke();
+            _confirm.Ask(_restartText, () => RestartRequested?.Invoke());
         }
 
         private void OnQuit()
         {
             _sound.Back();
-            QuitRequested?.Invoke();
+            _confirm.Ask(_quitText, () => QuitRequested?.Invoke());
         }
     }
 }

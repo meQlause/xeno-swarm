@@ -96,6 +96,17 @@ namespace ALS.Enemies
             }
         }
 
+        public void CollectInSight(List<Vector3> places)
+        {
+            foreach (var ghost in _active)
+            {
+                if (ghost.IsInSight)
+                {
+                    places.Add(ghost.Position);
+                }
+            }
+        }
+
         public void ClearAll()
         {
             for (var index = _active.Count - 1; index >= 0; index--)
@@ -106,10 +117,7 @@ namespace ALS.Enemies
             _boss?.Hide();
         }
 
-        public void ShowBossCue(BossCue cue)
-        {
-            _boss?.Show(cue);
-        }
+        public void ShowBossCue(BossCue cue) => _boss?.Show(cue);
 
         public void MirrorBossHealth(int current) => _boss?.MirrorHealth(current);
 

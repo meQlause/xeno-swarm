@@ -31,7 +31,7 @@ namespace ALS.Player
         private bool _wasPlanted;
         private Vector3 _direction;
         private StatModifiers _stats;
-        private float _lastFill;
+        private AbilityCharge _lastCharge;
 
         public event Action Launched;
 
@@ -39,7 +39,7 @@ namespace ALS.Player
 
         public event Action<DodgePhase> PhaseChanged;
 
-        public event Action<float> CooldownChanged;
+        public event Action<AbilityCharge> ChargeChanged;
 
         public event Action<bool> PlantChanged;
 
@@ -109,7 +109,7 @@ namespace ALS.Player
             _machine.SetCooldownReduction(_stats.RollCooldownReduction);
             _machine.SetCharges(_stats.IsActive(UpgradeEffect.FlickerRoll) ? _data.FlickerCharges : 1);
             _machine.Tick(deltaTime);
-            RaiseCooldown();
+            RaiseCharge();
             var canPlant = _stats.IsActive(UpgradeEffect.Siege) && !IsBusy && !_jump.IsBusy;
             _plant.Tick(deltaTime, _rollInput.IsPressed(), canPlant);
             RaisePlant();
@@ -124,12 +124,13 @@ namespace ALS.Player
             }
         }
 
-        private void RaiseCooldown()
+        private void RaiseCharge()
         {
-            if (!Mathf.Approximately(_lastFill, _machine.CooldownFill))
+            var charge = _machine.Charge;
+            if (!charge.IsSameAs(_lastCharge))
             {
-                _lastFill = _machine.CooldownFill;
-                CooldownChanged?.Invoke(_lastFill);
+                _lastCharge = charge;
+                ChargeChanged?.Invoke(charge);
             }
         }
 

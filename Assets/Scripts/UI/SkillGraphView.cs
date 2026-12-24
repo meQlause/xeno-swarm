@@ -1,4 +1,5 @@
 using System;
+using ALS.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -51,10 +52,18 @@ namespace ALS.UI
             BuildNodes(bounds.min);
         }
 
-        public void Recenter()
+        public void ShowStart()
         {
+            if (_selected < 0)
+            {
+                Select(Mathf.Max(0, Array.FindIndex(_nodes, node => node.State == SkillState.Available)));
+            }
+
             Canvas.ForceUpdateCanvases();
-            _scroll.normalizedPosition = new Vector2(0.5f, 0.5f);
+            var view = _scroll.viewport.rect.size;
+            var spot = ((RectTransform)_buttons[_selected].transform).anchoredPosition - (view * 0.5f);
+            var room = _content.rect.size - view;
+            _scroll.normalizedPosition = new Vector2(Share(spot.x, room.x), Share(spot.y, room.y));
         }
 
         public void Refresh(int ember)
@@ -71,6 +80,8 @@ namespace ALS.UI
             _selected = index;
             Selected?.Invoke(index);
         }
+
+        private static float Share(float spot, float room) => room <= 0f ? 0.5f : Mathf.Clamp01(spot / room);
 
         private Vector2 ToLocal(Vector2 position, Vector2 origin)
         {

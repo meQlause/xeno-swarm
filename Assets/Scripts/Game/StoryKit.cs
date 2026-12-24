@@ -84,7 +84,7 @@ namespace ALS.Game
         private LootWiring _loot;
         private HazardWiring _hazards;
         private ItemKit _items;
-        private StoryVitalsHud _vitals;
+        private StoryShieldHud _shield;
         private LivingWorldWiring _livingWorld;
 
         public HeavyMount Heavy => _heavy;
@@ -173,15 +173,15 @@ namespace ALS.Game
             _loot?.Release();
             _hazards?.Release();
             _heavyKit?.Release();
-            _vitals?.Release();
+            _shield?.Release();
             _livingWorld?.Release();
         }
 
         private void BindHeavy(SkillScene scene, SkillOutputs outputs)
         {
             _ui.Hud.Heavy.SetVisible(false);
-            _vitals = new StoryVitalsHud(StoryVitalsView.Create(_ui.Hud.transform), scene.Health.Health);
-            _vitals.Bind();
+            _shield = new StoryShieldHud(ShieldBarView.Create(_ui.Hud.transform), scene.Health.Health);
+            _shield.Bind();
             var hud = new HeavyHud(StoryWeaponHudView.Create(_ui.Hud.transform), _defs.Catalog, _ledgers.Loadout);
             var assets = new HeavyAssets(_heavy, _dropPrefab, _ammoPrefab, _heavyFeel);
             _heavyKit = new HeavyKit(assets, _defs, _ledgers, hud);

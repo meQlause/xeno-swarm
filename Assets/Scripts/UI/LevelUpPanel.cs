@@ -22,10 +22,10 @@ namespace ALS.UI
 
         [SerializeField]
         [Range(0.2f, 1f)]
-        private float _compactScale = 0.45f;
+        private float _compactScale = 0.6f;
 
         [SerializeField]
-        private Vector2 _compactOffset = new Vector2(0f, -300f);
+        private Vector2 _compactOffset = new Vector2(-150f, -262f);
 
         [SerializeField]
         private LevelUpCard[] _cards;

@@ -41,6 +41,10 @@ namespace ALS.Enemies
 
         public int Wave { get; private set; }
 
+        public int Remaining => _remaining;
+
+        public float BreakLeft => State == WaveState.Break ? _limits.BreakSeconds - _breakTimer : 0f;
+
         public void Tick(float deltaTime)
         {
             if (State == WaveState.Break)

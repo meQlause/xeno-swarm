@@ -35,13 +35,13 @@ namespace ALS.Weapons
         private IAimSource _aim;
         private WeaponMount _weapon;
         private Func<Vector3, Vector3, bool> _remoteProbe;
-        private float _lastFill;
+        private AbilityCharge _lastCharge;
 
         public event Action Struck;
         public event Action<Vector3, Vector3> StruckAt;
-        public event Action<float> CooldownChanged;
+        public event Action<AbilityCharge> ChargeChanged;
 
-        public float CooldownFill => _cooldown.Fill;
+        public AbilityCharge Charge => _cooldown.Charge;
         public bool IsReady => _cooldown.IsReady;
         public int Damage => _damage;
         public float Knockback => _knockback;
@@ -60,7 +60,7 @@ namespace ALS.Weapons
         public void Tick(float deltaTime)
         {
             _cooldown.Tick(deltaTime);
-            RaiseCooldown();
+            RaiseCharge();
         }
 
         public void UseRemoteTargets(Func<Vector3, Vector3, bool> probe) => _remoteProbe = probe;
@@ -116,7 +116,7 @@ namespace ALS.Weapons
             }
 
             _cooldown.Start(_cooldownSeconds);
-            RaiseCooldown();
+            RaiseCharge();
             var direction = MeleeArc.FlatForward(forward, transform.forward);
             Strike(origin, direction);
             Struck?.Invoke();
@@ -166,12 +166,13 @@ namespace ALS.Weapons
             }
         }
 
-        private void RaiseCooldown()
+        private void RaiseCharge()
         {
-            if (!Mathf.Approximately(_lastFill, _cooldown.Fill))
+            var charge = Charge;
+            if (!charge.IsSameAs(_lastCharge))
             {
-                _lastFill = _cooldown.Fill;
-                CooldownChanged?.Invoke(_lastFill);
+                _lastCharge = charge;
+                ChargeChanged?.Invoke(charge);
             }
         }
     }

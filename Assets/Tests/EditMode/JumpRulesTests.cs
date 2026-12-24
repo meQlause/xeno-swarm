@@ -33,13 +33,5 @@ namespace ALS.Tests.EditMode
             Assert.IsFalse(JumpRules.IsOutOfReach(0.5f, 0.5f));
             Assert.IsTrue(JumpRules.IsOutOfReach(0.51f, 0.5f));
         }
-
-        [Test]
-        public void RefillIsTheInverseOfTheCooldownFill()
-        {
-            Assert.AreEqual(1f, JumpRules.Refill(0f), 0.0001f);
-            Assert.AreEqual(0.25f, JumpRules.Refill(0.75f), 0.0001f);
-            Assert.AreEqual(0f, JumpRules.Refill(1f), 0.0001f);
-        }
     }
 }

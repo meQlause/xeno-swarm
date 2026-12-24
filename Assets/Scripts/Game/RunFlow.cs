@@ -16,6 +16,7 @@ namespace ALS.Game
         private TimeScaleController _scale;
         private float _deathCountdown;
         private bool _isDying;
+        private bool _isCoop;
 
         public RunFlow(GameStateMachine states, SessionStats stats, HudRoot hud, GameData data)
         {
@@ -28,6 +29,8 @@ namespace ALS.Game
             hud.PauseMenu.RestartRequested += OnRestartRequested;
             hud.PauseMenu.QuitRequested += OnQuitRequested;
             hud.GameOver.RetryRequested += SceneRestart.Reload;
+            hud.GameOver.MenuRequested += SceneRestart.LoadMenu;
+            hud.PauseMenu.Describe(PauseTexts.WaveRestart, PauseTexts.WaveQuit);
         }
 
         public SessionStats Stats => _stats;
@@ -44,6 +47,7 @@ namespace ALS.Game
         {
             _story = story;
             _scale = scale;
+            _hud.PauseMenu.Describe(PauseTexts.StoryRestart, PauseTexts.StoryQuit);
         }
 
         public void Tick(float deltaTime)
@@ -74,7 +78,9 @@ namespace ALS.Game
 
         public void EnterCoop()
         {
-            _hud.GameOver.HideRetry();
+            _isCoop = true;
+            _hud.PauseButton.EnterCoop();
+            _hud.PauseMenu.Describe(PauseTexts.WaveRestart, PauseTexts.CoopQuit);
             _hud.PauseMenu.HideRestart();
         }
 
@@ -91,10 +97,16 @@ namespace ALS.Game
         {
             _isDying = false;
             _states.TryEnter(GameState.GameOver);
-            var best = _stats.BestWave(PlayerPrefs.GetInt(_data.BestWaveKey, 0));
+            var saved = PlayerPrefs.GetInt(_data.BestWaveKey, 0);
+            var best = _stats.BestWave(saved);
             PlayerPrefs.SetInt(_data.BestWaveKey, best);
             PlayerPrefs.Save();
             _hud.GameOver.Show(_stats.Wave, _stats.Kills, _stats.Seconds);
+            _hud.GameOver.ShowBest(best, best > saved);
+            if (_isCoop)
+            {
+                _hud.GameOver.CountDown(_data.SessionResetDelaySeconds);
+            }
         }
 
         private void OnPausePressed()

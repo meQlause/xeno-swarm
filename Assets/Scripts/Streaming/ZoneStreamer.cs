@@ -19,6 +19,7 @@ namespace ALS.Streaming
         private int _current = -1;
         private bool _isPinned;
         private RetryBackoff _backoff;
+        private int _workTotal;
 
         public event Action<int> AreaLoaded;
 
@@ -27,6 +28,20 @@ namespace ALS.Streaming
         public ChapterLayout Layout => _layout;
 
         public WaitUntil Settled => _settled;
+
+        public float Progress
+        {
+            get
+            {
+                if (_backoff.IsGivenUp)
+                {
+                    return 1f;
+                }
+
+                var current = _operation != null ? _operation.progress : 0f;
+                return WorkProgress.Done(_workTotal, _plan.CountPending(_current, _loaded), current);
+            }
+        }
 
         public bool IsSettled =>
             _plan != null
@@ -51,6 +66,7 @@ namespace ALS.Streaming
             var area = _layout.AreaOfCheckpoint(checkpointId);
             _current = area >= 0 ? area : _layout.AreaAt(fallbackPosition, _current);
             _isPinned = true;
+            _workTotal = _plan.CountPending(_current, _loaded);
         }
 
         public void Follow()

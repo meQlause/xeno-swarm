@@ -36,13 +36,13 @@ namespace ALS.Tests.PlayMode
             var hud = UnityEngine.Object.FindAnyObjectByType<HudRoot>().GetComponentInParent<Canvas>().rootCanvas;
             Assert.That(Time.timeScale, Is.EqualTo(1f));
             Assert.That(player.IsLocked, Is.True);
-            Assert.That(hud.enabled, Is.False);
+            Assert.That(Opacity(hud), Is.EqualTo(0f));
             Assert.That(GameObject.Find("CutsceneShot").GetComponent<CinemachineCamera>(), Is.Not.Null);
             yield return WaitFor(() => Caption(view).Length > 0);
             Assert.That(Caption(view), Does.StartWith("Berapa lama"));
 
             yield return SkipNarration(view, player);
-            Assert.That(hud.enabled, Is.True);
+            Assert.That(Opacity(hud), Is.EqualTo(1f));
             Assert.That(view.gameObject.activeSelf, Is.False);
             Assert.That(GameObject.Find("CutsceneShot"), Is.Null);
         }
@@ -58,9 +58,11 @@ namespace ALS.Tests.PlayMode
                 return !player.IsLocked;
             });
 
+        private static float Opacity(Canvas hud) => hud.TryGetComponent<CanvasGroup>(out var group) ? group.alpha : 1f;
+
         private static string Caption(NarrationView view)
         {
-            var line = view.transform.Find("Dialogue/Body/Fill/Line");
+            var line = view.transform.Find("Dialogue/Body/Line");
             return line == null ? string.Empty : line.GetComponent<TMP_Text>().text;
         }
 
