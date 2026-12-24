@@ -54,22 +54,5 @@ namespace ALS.Tests.EditMode
             Assert.IsFalse(clock.HasFinished);
             Assert.AreEqual(0f, clock.Progress, Tolerance);
         }
-
-        [TestCase(2.25f, 3.2f, 0.703f)]
-        [TestCase(2f, 1.6f, 1.25f)]
-        [TestCase(0f, 2f, 1f)]
-        [TestCase(2f, 0f, 1f)]
-        public void WeaponClipStretchesToTheReload(float clipSeconds, float reloadSeconds, float expected)
-        {
-            Assert.AreEqual(expected, ReloadClipRules.Speed(clipSeconds, reloadSeconds), Tolerance);
-        }
-
-        [TestCase("Armature|Reload", true)]
-        [TestCase("Reload", true)]
-        [TestCase("Armature|Fire", false)]
-        public void ReloadClipIsFoundByItsName(string clipName, bool expected)
-        {
-            Assert.AreEqual(expected, ReloadClipRules.IsReloadClip(clipName));
-        }
     }
 }

@@ -18,22 +18,19 @@ namespace ALS.Weapons
         private bool _hasCharging;
         private bool _hasSpinning;
         private bool _hasOverheated;
-        private float _reloadClipSeconds;
 
         public void PlayFire()
         {
             if (IsReady(_hasFire))
             {
-                _animator.speed = 1f;
                 _animator.SetTrigger(_fireHash);
             }
         }
 
-        public void PlayReload(float seconds)
+        public void PlayReload()
         {
             if (IsReady(_hasReload))
             {
-                _animator.speed = ReloadClipRules.Speed(_reloadClipSeconds, seconds);
                 _animator.SetTrigger(_reloadHash);
             }
         }
@@ -42,7 +39,6 @@ namespace ALS.Weapons
         {
             if (IsReady(_hasCharging))
             {
-                _animator.speed = isCharging ? 1f : _animator.speed;
                 _animator.SetBool(_isChargingHash, isCharging);
             }
         }
@@ -51,7 +47,6 @@ namespace ALS.Weapons
         {
             if (IsReady(_hasSpinning))
             {
-                _animator.speed = isSpinning ? 1f : _animator.speed;
                 _animator.SetBool(_isSpinningHash, isSpinning);
             }
         }
@@ -91,8 +86,6 @@ namespace ALS.Weapons
             {
                 MarkParameter(_animator.GetParameter(index).nameHash);
             }
-
-            _reloadClipSeconds = ReloadClipRules.FindSeconds(_animator.runtimeAnimatorController.animationClips);
         }
 
         private void MarkParameter(int nameHash)

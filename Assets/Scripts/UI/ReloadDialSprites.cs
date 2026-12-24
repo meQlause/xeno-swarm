@@ -6,6 +6,7 @@ namespace ALS.UI
     {
         private const float GapDegrees = 76f;
         private const float FullTurn = 360f;
+        private const float BottomDegrees = -90f;
         private const int RingResolution = 256;
         private const int ChipWidth = 192;
         private const int ChipHeight = 96;
@@ -85,8 +86,7 @@ namespace ALS.UI
 
         private static float SegmentEdge(Vector2 offset, float gapShare)
         {
-            var fromBottom = new Vector2(-offset.y, -offset.x);
-            var degrees = Mathf.Repeat(Mathf.Atan2(fromBottom.y, fromBottom.x) * Mathf.Rad2Deg, FullTurn);
+            var degrees = Mathf.Repeat(BottomDegrees - (Mathf.Atan2(offset.y, offset.x) * Mathf.Rad2Deg), FullTurn);
             var arc = degrees - (GapDegrees * 0.5f);
             var span = FullTurn - GapDegrees;
             var pixelsPerDegree = offset.magnitude * Mathf.Deg2Rad;

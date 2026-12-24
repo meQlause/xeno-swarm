@@ -69,7 +69,7 @@ namespace ALS.Tests.EditMode
             Assert.DoesNotThrow(() =>
             {
                 anim.PlayFire();
-                anim.PlayReload(1f);
+                anim.PlayReload();
                 anim.SetCharging(true);
                 anim.SetSpinning(true);
                 anim.SetOverheated(true);

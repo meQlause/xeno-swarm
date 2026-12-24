@@ -38,6 +38,7 @@ namespace ALS.Weapons
         private bool _hasChargedShot;
 
         public event Action Fired;
+        public event Action ReloadStarted;
         public event Action<float> ReloadStartedWithDuration;
         public event Action ReloadCompleted;
         public event Action<Vector3, float, DamageKind> Blasted;
@@ -152,6 +153,7 @@ namespace ALS.Weapons
             }
 
             _reload.Start(_reloadSeconds);
+            ReloadStarted?.Invoke();
             ReloadStartedWithDuration?.Invoke(_reloadSeconds);
             return true;
         }
