@@ -74,8 +74,8 @@
     {
       "_zone": "SB8",
       "_look": true,
-      "_worldX": 196,
-      "_worldZ": 675,
+      "_worldX": 232,
+      "_worldZ": 688,
       "_lines": [
         "Tim penyelamat di bangkai kapal... mengangkat kantong jenazah...",
         "Apa itu salah satu timnya? Tolong, jangan dia."
@@ -116,8 +116,8 @@
     {
       "_zone": "SB12",
       "_look": true,
-      "_worldX": 430,
-      "_worldZ": 975,
+      "_worldX": 345,
+      "_worldZ": 913,
       "_lines": [
         "Ada yang berdiri di dalam tangki..."
       ],
@@ -126,8 +126,8 @@
     {
       "_zone": "SB13",
       "_look": true,
-      "_worldX": 520,
-      "_worldZ": 1045,
+      "_worldX": 550,
+      "_worldZ": 1035,
       "_lines": [
         "Wajah itu... jangan pakai wajahnya."
       ],

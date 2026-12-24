@@ -14,8 +14,8 @@
     {
       "_zone": "SB2",
       "_look": true,
-      "_worldX": 113,
-      "_worldZ": 40,
+      "_worldX": 156,
+      "_worldZ": 73,
       "_lines": [
         "Kendaraan salju timnya. Dia pernah di sini."
       ],
@@ -45,8 +45,8 @@
     {
       "_zone": "SB5",
       "_look": true,
-      "_worldX": 485,
-      "_worldZ": 330,
+      "_worldX": 514,
+      "_worldZ": 359,
       "_lines": [
         "Gerbang macet, turet mati, pemindai beku. Tidak ada yang beres di sini."
       ],
@@ -65,8 +65,8 @@
     {
       "_zone": "SB7",
       "_look": true,
-      "_worldX": 528,
-      "_worldZ": 460,
+      "_worldX": 532,
+      "_worldZ": 452,
       "_lines": [
         "Personel nol, suhu minus 999... pemindai rongsokan."
       ],
@@ -148,8 +148,8 @@
     {
       "_zone": "SB14",
       "_look": true,
-      "_worldX": 510,
-      "_worldZ": 790,
+      "_worldX": 525,
+      "_worldZ": 766,
       "_lines": [
         "Jurnalnya: ada kapal jatuh di kawah, dia kenal kapal itu, dan akan membawanya pulang.",
         "Dia tahu aku di sini. Dia datang menjemputku."
@@ -159,8 +159,8 @@
     {
       "_zone": "SB15",
       "_look": true,
-      "_worldX": 361,
-      "_worldZ": 770,
+      "_worldX": 353,
+      "_worldZ": 765,
       "_lines": [
         "Tim penyelamat dikirim ke sektor kawah.",
         "Personel 412, lalu minus 3... yang penting dia sudah minta bantuan."
@@ -170,8 +170,8 @@
     {
       "_zone": "SB16",
       "_look": true,
-      "_worldX": 278,
-      "_worldZ": 780,
+      "_worldX": 295,
+      "_worldZ": 752,
       "_lines": [
         "Kawah. Semuanya mengarah ke kawah."
       ],

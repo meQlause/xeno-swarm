@@ -87,8 +87,8 @@
     {
       "_zone": "SB9",
       "_look": true,
-      "_worldX": 160,
-      "_worldZ": 960,
+      "_worldX": 183,
+      "_worldZ": 992,
       "_lines": [
         "Menurut log perahu ini, dermaganya tenggelam. Aku bisa menaikkannya dari suar di pulau."
       ],
@@ -97,8 +97,8 @@
     {
       "_zone": "SB10",
       "_look": true,
-      "_worldX": 140,
-      "_worldZ": 1035,
+      "_worldX": 183,
+      "_worldZ": 992,
       "_lines": [
         "Masih ada daya. Sedikit."
       ],
@@ -127,8 +127,8 @@
     {
       "_zone": "SB13",
       "_look": true,
-      "_worldX": -106,
-      "_worldZ": 1125,
+      "_worldX": -95,
+      "_worldZ": 1077,
       "_lines": [
         "Ini cincinnya. Dia tidak pernah melepasnya.",
         "...Suara-suara itu berhenti."

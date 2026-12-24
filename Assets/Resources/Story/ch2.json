@@ -24,8 +24,8 @@
     {
       "_zone": "SB3",
       "_look": true,
-      "_worldX": -193,
-      "_worldZ": 370,
+      "_worldX": -207,
+      "_worldZ": 351,
       "_lines": [
         "Catatan drone ini bilang spesimen melucuti bangkai kapal. Logam, bahan bakar, apa pun di dalamnya.",
         "Makhluk rakus. Kapalku tidak akan bertahan lama."
@@ -35,8 +35,8 @@
     {
       "_zone": "SB4",
       "_look": true,
-      "_worldX": -107,
-      "_worldZ": 385,
+      "_worldX": -117,
+      "_worldZ": 373,
       "_lines": [
         "Selnya masih hangat. Ada yang ingin benda ini tetap berfungsi.",
         "Aku butuh dua sel untuk jembatan itu."
@@ -56,8 +56,8 @@
     {
       "_zone": "SB6",
       "_look": true,
-      "_worldX": 135,
-      "_worldZ": 410,
+      "_worldX": 119,
+      "_worldZ": 473,
       "_lines": [
         "Drone ini mencatat sel kedua ada di sarang. Jangan lewat selatan setelah gelap... baik."
       ],
@@ -76,8 +76,8 @@
     {
       "_zone": "SB8",
       "_look": true,
-      "_worldX": 66,
-      "_worldZ": 740,
+      "_worldX": 51,
+      "_worldZ": 718,
       "_lines": [
         "Dua sel terpasang. Aku harus bertahan sampai jembatannya tersambung."
       ],
@@ -86,8 +86,8 @@
     {
       "_zone": "SB9",
       "_look": true,
-      "_worldX": 40,
-      "_worldZ": 815,
+      "_worldX": 47,
+      "_worldZ": 808,
       "_lines": [
         "Jejak baru. Sepatu kecil...",
         "Lyra. Ini pasti kamu."
@@ -129,8 +129,8 @@
     {
       "_zone": "SB13",
       "_look": true,
-      "_worldX": 134,
-      "_worldZ": 1310,
+      "_worldX": 161,
+      "_worldZ": 1317,
       "_lines": [
         "Dindingnya bergerak!"
       ],

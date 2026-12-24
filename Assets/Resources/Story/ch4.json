@@ -34,8 +34,8 @@
     {
       "_zone": "SB4",
       "_look": true,
-      "_worldX": 290,
-      "_worldZ": -140,
+      "_worldX": 306,
+      "_worldZ": -91,
       "_lines": [
         "Rasanya semua yang ada di planet ini dibuat untuk menatapku."
       ],
@@ -104,8 +104,8 @@
     {
       "_zone": "SB11",
       "_look": true,
-      "_worldX": -376,
-      "_worldZ": -385,
+      "_worldX": -361,
+      "_worldZ": -398,
       "_lines": [
         "Pilotnya masih terikat di kursi.",
         "Kasihan kamu. Tidak pernah sempat keluar."
@@ -115,8 +115,8 @@
     {
       "_zone": "SB12",
       "_look": true,
-      "_worldX": -300,
-      "_worldZ": -310,
+      "_worldX": -287,
+      "_worldZ": -282,
       "_lines": [
         "Pelat-pelatnya berdengung. Dia datang."
       ],
