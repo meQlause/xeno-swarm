@@ -15,6 +15,7 @@ namespace ALS.Tests.PlayMode
         private const float LandingPush = 0.6f;
         private const float BossRadius = 2.4f;
         private const float FloorSize = 60f;
+        private static readonly Vector3 _rig = new Vector3(0f, 1000f, 0f);
         private TerrainData _floorData;
         private GameObject _floor;
         private GameObject _boss;
@@ -25,12 +26,13 @@ namespace ALS.Tests.PlayMode
         {
             _floorData = new TerrainData { size = new Vector3(FloorSize, 1f, FloorSize) };
             _floor = Terrain.CreateTerrainGameObject(_floorData);
-            _floor.transform.position = new Vector3(FloorSize * -0.5f, 0f, FloorSize * -0.5f);
+            _floor.transform.position = _rig + new Vector3(FloorSize * -0.5f, 0f, FloorSize * -0.5f);
             _boss = new GameObject("Boss") { layer = EnemyLayer };
             var bossBody = _boss.AddComponent<CapsuleCollider>();
             (bossBody.radius, bossBody.height, bossBody.center) = (BossRadius, 3.8f, new Vector3(0f, 1.8f, 0f));
             _kai = new GameObject("Kai").AddComponent<CharacterController>();
             (_kai.radius, _kai.height, _kai.center) = (0.4f, 1.8f, new Vector3(0f, 0.9f, 0f));
+            _kai.transform.position = _rig;
         }
 
         [TearDown]
@@ -50,7 +52,7 @@ namespace ALS.Tests.PlayMode
         {
             var pushOut = new EnemyPushOut(_kai, 1 << EnemyLayer, 4);
             pushOut.Float();
-            _boss.transform.position = new Vector3(offset, 0f, 0f);
+            _boss.transform.position = _rig + new Vector3(offset, 0f, 0f);
             Physics.SyncTransforms();
             yield return new WaitForFixedUpdate();
             if (isLanding)
@@ -66,7 +68,7 @@ namespace ALS.Tests.PlayMode
             {
                 pushOut.Step(PushSpeed * FrameSeconds);
                 _kai.Move(Physics.gravity * FrameSeconds);
-                Assert.That(_kai.transform.position.y, Is.GreaterThan(-0.2f), $"frame {frame}");
+                Assert.That(_kai.transform.position.y, Is.GreaterThan(_rig.y - 0.2f), $"frame {frame}");
                 yield return null;
             }
 

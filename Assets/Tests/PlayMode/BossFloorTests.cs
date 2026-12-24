@@ -21,6 +21,7 @@ namespace ALS.Tests.PlayMode
         private const float ArrivalSeconds = 3f;
         private const float BuriedSeconds = 2f;
         private const float FloorReach = 2f;
+        private const float FlingReach = 10f;
         private static readonly string[] _chapters = { "ch2", "ch3", "ch4", "ch5", "ch7", "ch8" };
         private string _previousFolder;
         private string _folder;
@@ -69,6 +70,8 @@ namespace ALS.Tests.PlayMode
             bosses.StartStoryBoss(spot, arena.Title, arena.BossHealth);
             yield return new WaitForSecondsRealtime(BuriedSeconds);
 
+            var slid = Vector3.ProjectOnPlane(player.transform.position - spot, Vector3.up);
+            Assert.That(slid.magnitude, Is.LessThan(FlingReach), "Kai was flung away from the boss");
             AssertOnFloor(player.transform.position, "Kai");
             Assert.That(bosses.TryGetActivePosition(out var stand), Is.True);
             AssertOnFloor(stand, arena.Title);

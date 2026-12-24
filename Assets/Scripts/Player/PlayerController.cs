@@ -160,7 +160,8 @@ namespace ALS.Player
             var start = transform.position;
             var end = MoveRules.ClampToArena(start + (_velocity * deltaTime), _data.ArenaCenter, _data.ArenaRadius);
             _body.Move(end - start + (Physics.gravity * deltaTime));
-            _velocity = Vector3.ProjectOnPlane(transform.position - start, Vector3.up) / deltaTime;
+            var moved = Vector3.ProjectOnPlane(transform.position - start, Vector3.up) / deltaTime;
+            _velocity = Vector3.ClampMagnitude(moved, _velocity.magnitude);
             ApplyKnockback(deltaTime);
         }
 
