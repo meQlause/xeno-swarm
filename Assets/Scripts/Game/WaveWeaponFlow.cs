@@ -102,7 +102,7 @@ namespace ALS.Game
             }
 
             var radar = WaveRadar.Attach(_hud.PauseButton.transform.parent, _player.transform, nav);
-            radar.BindTargets(_pod, bosses);
+            radar.BindTargets(_pod, bosses, burrows);
         }
 
         public void Tick()

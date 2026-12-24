@@ -5,16 +5,22 @@ namespace ALS.UI
 {
     public sealed class RadarTerrainMap
     {
-        public const int Resolution = 64;
+        public const int Resolution = 96;
 
         private const float DiscRadius = ((Resolution - 1) * 0.5f) - 0.5f;
+        private const float MaskShare = 0.93f;
+        private const float EdgeSoftness = 5f;
+        private const float SampleMargin = 3f;
         private const float HalfIndex = (Resolution - 1) * 0.5f;
-        private const float MoveThresholdSq = 1.0f;
+        private const float MoveThresholdSq = 2.25f;
         private const float YawThresholdDegrees = 2.0f;
 
-        private static readonly Color32 _walkableColor = new Color32(22, 58, 66, 155);
-        private static readonly Color32 _boundaryColor = new Color32(110, 220, 235, 220);
-        private static readonly Color32 _blockedColor = new Color32(6, 14, 18, 175);
+        private static readonly Color32 _groundColor = new Color32(70, 170, 178, 84);
+        private static readonly Color32 _shadowColor = new Color32(6, 26, 32, 130);
+        private static readonly Color32 _softShadowColor = new Color32(30, 90, 98, 104);
+        private static readonly Color32 _litEdgeColor = new Color32(168, 244, 248, 235);
+        private static readonly Color32 _cliffColor = new Color32(10, 20, 27, 190);
+        private static readonly Color32 _wallColor = new Color32(4, 9, 13, 205);
         private static readonly Color32 _outsideColor = new Color32(0, 0, 0, 0);
 
         private readonly Color32[] _pixels = new Color32[Resolution * Resolution];
@@ -28,6 +34,8 @@ namespace ALS.UI
         public Color32[] Pixels => _pixels;
 
         public bool HasSource => _isWalkable != null;
+
+        public Vector3 BakedCenter => _lastCenter;
 
         public static Texture2D CreateTexture()
         {
@@ -44,24 +52,24 @@ namespace ALS.UI
             _hasBaked = false;
         }
 
-        public void TryBakeTo(Texture2D texture, Vector3 center, float cameraYaw, float range)
+        public void TryBakeTo(Texture2D texture, RadarLens lens)
         {
-            if (_isWalkable == null || !NeedsBake(center, cameraYaw))
+            if (_isWalkable == null || !NeedsBake(lens.Center, lens.CameraYaw))
             {
                 return;
             }
 
             _hasBaked = true;
-            _lastCenter = center;
-            _lastYaw = cameraYaw;
-            Bake(center, cameraYaw, range, _isWalkable);
+            _lastCenter = lens.Center;
+            _lastYaw = lens.CameraYaw;
+            Bake(lens, _isWalkable);
             ApplyTo(texture);
         }
 
-        public void Bake(Vector3 center, float cameraYaw, float range, Func<Vector3, bool> isWalkable)
+        public void Bake(RadarLens lens, Func<Vector3, bool> isWalkable)
         {
-            var radians = cameraYaw * Mathf.Deg2Rad;
-            var basis = new SampleBasis(center, range, Mathf.Cos(radians), Mathf.Sin(radians));
+            var radians = lens.CameraYaw * Mathf.Deg2Rad;
+            var basis = new SampleBasis(lens.Center, lens.Range, Mathf.Cos(radians), Mathf.Sin(radians));
             SampleGrid(basis, isWalkable);
             ShadeGrid();
         }
@@ -72,18 +80,13 @@ namespace ALS.UI
             texture.Apply(false);
         }
 
-        private static Color32 WithEdgeAlpha(Color32 color, float distancePx)
-        {
-            var edgeAlpha = Mathf.Clamp01(DiscRadius - distancePx + 0.5f);
-            var alpha = (byte)Mathf.RoundToInt(color.a * edgeAlpha);
-            return new Color32(color.r, color.g, color.b, alpha);
-        }
+        private static float EdgeInside(int col, int row) =>
+            Relief.OctagonInside(new Vector2(col - HalfIndex, row - HalfIndex), DiscRadius * MaskShare);
 
-        private static float DistanceFromCenter(int col, int row)
+        private static Color32 WithEdgeAlpha(Color32 color, float inside)
         {
-            var deltaX = col - HalfIndex;
-            var deltaY = row - HalfIndex;
-            return Mathf.Sqrt((deltaX * deltaX) + (deltaY * deltaY));
+            var alpha = (byte)Mathf.RoundToInt(color.a * Mathf.Clamp01(inside / EdgeSoftness));
+            return new Color32(color.r, color.g, color.b, alpha);
         }
 
         private static bool SamplePoint(int col, int row, SampleBasis basis, Func<Vector3, bool> isWalkable)
@@ -115,13 +118,12 @@ namespace ALS.UI
 
         private void SampleGrid(SampleBasis basis, Func<Vector3, bool> isWalkable)
         {
-            var maxRadius = DiscRadius + 0.5f;
             for (var row = 0; row < Resolution; row++)
             {
                 for (var col = 0; col < Resolution; col++)
                 {
                     var index = (row * Resolution) + col;
-                    var inside = DistanceFromCenter(col, row) <= maxRadius;
+                    var inside = EdgeInside(col, row) > -SampleMargin;
                     _inDisc[index] = inside;
                     _walkable[index] = inside && SamplePoint(col, row, basis, isWalkable);
                 }
@@ -147,28 +149,36 @@ namespace ALS.UI
                 return _outsideColor;
             }
 
-            var openColor = HasBlockedNeighbor(col, row) ? _boundaryColor : _walkableColor;
-            var baseColor = _walkable[index] ? openColor : _blockedColor;
-            return WithEdgeAlpha(baseColor, DistanceFromCenter(col, row));
+            var color = _walkable[index] ? GroundColor(col, row) : RockColor(col, row);
+            return WithEdgeAlpha(color, EdgeInside(col, row));
         }
 
-        private bool HasBlockedNeighbor(int col, int row)
+        private Color32 GroundColor(int col, int row)
         {
-            return IsBlockedInside(col - 1, row)
-                || IsBlockedInside(col + 1, row)
-                || IsBlockedInside(col, row - 1)
-                || IsBlockedInside(col, row + 1);
-        }
-
-        private bool IsBlockedInside(int col, int row)
-        {
-            if (col < 0 || col >= Resolution || row < 0 || row >= Resolution)
+            if (IsRock(col - 1, row + 1))
             {
-                return false;
+                return _shadowColor;
             }
 
-            var index = (row * Resolution) + col;
-            return _inDisc[index] && !_walkable[index];
+            return IsRock(col - 2, row + 2) ? _softShadowColor : _groundColor;
+        }
+
+        private Color32 RockColor(int col, int row)
+        {
+            if (!IsRock(col - 1, row + 1))
+            {
+                return _litEdgeColor;
+            }
+
+            return IsRock(col + 1, row - 1) ? _cliffColor : _wallColor;
+        }
+
+        private bool IsRock(int col, int row)
+        {
+            var clampedCol = Mathf.Clamp(col, 0, Resolution - 1);
+            var clampedRow = Mathf.Clamp(row, 0, Resolution - 1);
+            var index = (clampedRow * Resolution) + clampedCol;
+            return !_inDisc[index] || !_walkable[index];
         }
 
         private readonly struct SampleBasis

@@ -24,7 +24,7 @@ namespace ALS.Player
         private InputAction _jumpInput;
         private DodgeStateMachine _machine;
         private DodgePhase _lastPhase;
-        private float _lastRefill = 1f;
+        private AbilityCharge _lastCharge;
         private bool _hasThrustEnded;
 
         public event Action Launched;
@@ -35,7 +35,7 @@ namespace ALS.Player
 
         public event Action<DodgePhase> PhaseChanged;
 
-        public event Action<float> RefillChanged;
+        public event Action<AbilityCharge> ChargeChanged;
 
         public event Action Refilled;
 
@@ -88,7 +88,7 @@ namespace ALS.Player
 
             _machine.Tick(deltaTime);
             RaiseThrustEnd();
-            RaiseRefill();
+            RaiseCharge();
         }
 
         private void RaiseThrustEnd()
@@ -103,13 +103,13 @@ namespace ALS.Player
             _hasThrustEnded = hasRisen;
         }
 
-        private void RaiseRefill()
+        private void RaiseCharge()
         {
-            var refill = JumpRules.Refill(_machine.CooldownFill);
-            if (!Mathf.Approximately(_lastRefill, refill))
+            var charge = _machine.Charge;
+            if (!charge.IsSameAs(_lastCharge))
             {
-                _lastRefill = refill;
-                RefillChanged?.Invoke(refill);
+                _lastCharge = charge;
+                ChargeChanged?.Invoke(charge);
             }
         }
 

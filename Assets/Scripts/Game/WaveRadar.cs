@@ -8,20 +8,22 @@ namespace ALS.Game
 {
     public class WaveRadar : MonoBehaviour
     {
-        private static readonly Color _teammateColor = new Color32(120, 255, 150, 255);
+        private const string AliensLeftFormat = "{0} LEFT";
+        private const string NextWaveFormat = "NEXT {0}";
 
         [SerializeField]
-        private float _radarRange = 45f;
-
-        [SerializeField]
-        private float _terrainRange = 36f;
+        private float _range = 22f;
 
         private RadarHudView _view;
         private SupplyDropPod _pod;
         private BossSpawner _bosses;
         private Transform _player;
         private Transform _cameraTransform;
-        private RadarMarker _teammateMarker;
+        private AlienSight _sight;
+        private WaveDirector _director;
+        private RadarPin _supplyPin;
+        private RadarPin _bossPin;
+        private RadarPin _teammatePin;
 
         public Transform Teammate { get; set; }
 
@@ -31,7 +33,9 @@ namespace ALS.Game
             var radar = view.gameObject.AddComponent<WaveRadar>();
             var mainCamera = Camera.main;
             radar._view = view;
-            radar._teammateMarker = view.CreateMarker(_teammateColor);
+            radar._supplyPin = view.AddPin(MapIconKind.Supply);
+            radar._teammatePin = view.AddPin(MapIconKind.Teammate);
+            radar._bossPin = view.AddPin(MapIconKind.Boss);
             radar._player = player;
             radar._cameraTransform = mainCamera != null ? mainCamera.transform : null;
             if (navigation != null)
@@ -60,38 +64,47 @@ namespace ALS.Game
             return false;
         }
 
-        public void BindTargets(SupplyDropPod pod, BossSpawner bosses)
+        public void BindTargets(SupplyDropPod pod, BossSpawner bosses, BurrowSpawner burrows)
         {
             _pod = pod;
             _bosses = bosses;
+            _sight = new AlienSight(burrows);
+            _director = burrows.Director;
         }
 
-        private RadarSample ProjectTeammate(Vector3 playerPosition, float cameraYaw)
-        {
-            return Teammate == null
-                ? RadarSample.None
-                : RadarMath.Project(playerPosition, Teammate.position, cameraYaw, _radarRange);
-        }
+        public void WatchGhosts(GhostField ghosts) => _sight.Ghosts = ghosts;
 
         private void LateUpdate()
         {
-            if (_view == null || _player == null)
+            var cameraYaw = _cameraTransform != null ? _cameraTransform.eulerAngles.y : 0f;
+            var lens = new RadarLens(_player.position, cameraYaw, _range);
+            _view.Render(lens, _player.eulerAngles.y, _sight.Look());
+            Vector3? pod = _pod != null && _pod.IsAvailable ? _pod.LandingPosition : null;
+            Vector3? boss = _bosses.TryGetActivePosition(out var place) ? place : null;
+            _supplyPin.Set(Project(pod, lens));
+            _bossPin.Set(Project(boss, lens));
+            _teammatePin.Set(Teammate != null ? lens.Project(Teammate.position) : RadarSample.None);
+            ShowChip(TryPickTarget(pod, boss, out var target) ? lens.Project(target) : RadarSample.None);
+        }
+
+        private static RadarSample Project(Vector3? place, RadarLens lens) =>
+            place.HasValue ? lens.Project(place.Value) : RadarSample.None;
+
+        private void ShowChip(RadarSample target)
+        {
+            if (!target.HasTarget && _director.State == WaveState.Break)
             {
+                _view.ShowCount(NextWaveFormat, Mathf.CeilToInt(_director.BreakLeft));
                 return;
             }
 
-            var playerPosition = _player.position;
-            var cameraYaw = _cameraTransform != null ? _cameraTransform.eulerAngles.y : 0f;
-            var playerAngle = RadarMath.PlayerArrowAngle(_player.eulerAngles.y, cameraYaw);
-            Vector3? podPos = _pod != null && _pod.IsAvailable ? _pod.LandingPosition : null;
-            Vector3? bossPos = _bosses != null && _bosses.TryGetActivePosition(out var boss) ? boss : null;
-            var hasTarget = TryPickTarget(podPos, bossPos, out var targetPosition);
-            var sample = hasTarget
-                ? RadarMath.Project(playerPosition, targetPosition, cameraYaw, _radarRange)
-                : RadarSample.None;
-            _view.UpdateTerrain(playerPosition, cameraYaw, _terrainRange);
-            _teammateMarker.Set(ProjectTeammate(playerPosition, cameraYaw));
-            _view.SetState(playerAngle, sample);
+            if (!target.HasTarget && _director.Remaining > 0)
+            {
+                _view.ShowCount(AliensLeftFormat, _director.Remaining);
+                return;
+            }
+
+            _view.ShowDistance(target);
         }
     }
 }

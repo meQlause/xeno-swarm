@@ -139,6 +139,20 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
+        public void ReportsTheBreakCountdownAndTheAliensLeft()
+        {
+            Create(150, 5);
+            Assert.AreEqual(3f, _director.BreakLeft, 0.001f);
+            Run(1f);
+            Assert.AreEqual(2f, _director.BreakLeft, 0.001f);
+            Run(2f);
+            Assert.AreEqual(0f, _director.BreakLeft);
+            Assert.AreEqual(12, _director.Remaining);
+            _director.NotifyKilled();
+            Assert.AreEqual(11, _director.Remaining);
+        }
+
+        [Test]
         public void KillsDuringBreakAreIgnored()
         {
             Create(150, 5);

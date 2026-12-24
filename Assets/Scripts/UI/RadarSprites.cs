@@ -4,46 +4,61 @@ namespace ALS.UI
 {
     public sealed class RadarSprites
     {
-        private const int CircleResolution = 64;
-        private const int RingResolution = 128;
-        private const int ArrowResolution = 32;
-        private const float RingWidth = 2.5f;
-        private const float InnerRingScale = 0.5f;
-        private const float InnerRingWidth = 1.2f;
-        private const float InnerRingAlpha = 0.28f;
-        private const float ArrowTipY = 0.82f;
-        private const float ArrowWingX = 0.62f;
-        private const float ArrowHeight = 1.5f;
-        private const float ArrowNotchY = -0.32f;
-        private const float ArrowNotchSlope = 0.36f;
+        private const int DialResolution = 256;
+        private const int MarkerResolution = 96;
+        private const float LineReach = 0.82f;
+        private const float LineHalfWidth = 0.013f;
+        private const float InnerLineReach = 0.755f;
+        private const float InnerLineHalfWidth = 0.004f;
+        private const float InnerLineStrength = 0.45f;
+        private const float HaloWidth = 0.1f;
+        private const float HaloStrength = 0.55f;
+        private const float TickHalfWidth = 0.011f;
+        private const float TickReach = 0.05f;
+        private const float DropDistance = 0.03f;
+        private const float DropStrength = 0.55f;
+        private const float InnerShadowWidth = 0.22f;
+        private const float RangeRingHalfWidth = 0.007f;
+        private const float RangeRingReach = 0.41f;
+        private const float ArrowOutline = 0.13f;
+        private const float BeamHalfDegrees = 34f;
+        private const float BeamSoftDegrees = 8f;
+        private const float BeamStrength = 0.55f;
+        private const float PulseReach = 0.86f;
+        private const float PulseWidth = 0.12f;
+        private const float PulseStrength = 0.7f;
+        private const float BeadReach = 0.62f;
 
-        private readonly Texture2D[] _textures;
-        private readonly Sprite[] _sprites;
+        private static readonly Color _glow = new Color32(62, 246, 255, 255);
+        private static readonly Color _ink = new Color32(4, 9, 13, 255);
 
-        private RadarSprites(Texture2D[] textures, Sprite[] sprites)
+        private static readonly Vector2 _arrowTip = new Vector2(0f, 0.86f);
+        private static readonly Vector2 _arrowWing = new Vector2(0.68f, -0.72f);
+        private static readonly Vector2 _arrowNotch = new Vector2(0f, -0.36f);
+
+        private RadarSprites()
         {
-            _textures = textures;
-            _sprites = sprites;
+            Line = SpritePainter.PaintUnit(DialResolution, LineShade);
+            Glass = SpritePainter.PaintUnit(DialResolution, GlassShade);
+            Beam = SpritePainter.PaintUnit(DialResolution, BeamShade);
+            Arrow = SpritePainter.PaintUnit(MarkerResolution, ArrowShade);
+            Pulse = SpritePainter.PaintUnit(MarkerResolution, PulseShade);
+            Bead = SpritePainter.PaintUnit(MarkerResolution, BeadShade);
         }
 
-        public Sprite Circle => _sprites[0];
+        public Sprite Line { get; }
 
-        public Sprite Ring => _sprites[1];
+        public Sprite Glass { get; }
 
-        public Sprite Arrow => _sprites[2];
+        public Sprite Beam { get; }
 
-        public Sprite OuterRing => _sprites[3];
+        public Sprite Arrow { get; }
 
-        public static RadarSprites Create()
-        {
-            var circleTex = CreateCircleTexture(CircleResolution);
-            var ringTex = CreateRingTexture(RingResolution, InnerRingAlpha);
-            var arrowTex = CreateArrowTexture(ArrowResolution);
-            var outerTex = CreateRingTexture(RingResolution, 0f);
-            var textures = new[] { circleTex, ringTex, arrowTex, outerTex };
-            var sprites = new[] { ToSprite(circleTex), ToSprite(ringTex), ToSprite(arrowTex), ToSprite(outerTex) };
-            return new RadarSprites(textures, sprites);
-        }
+        public Sprite Bead { get; }
+
+        public Sprite Pulse { get; }
+
+        public static RadarSprites Create() => new RadarSprites();
 
         public static void DestroyAsset(Object asset)
         {
@@ -61,100 +76,86 @@ namespace ALS.UI
             Object.DestroyImmediate(asset);
         }
 
-        public void Dispose()
+        public void Release()
         {
-            foreach (var sprite in _sprites)
+            SpritePainter.Release(Line);
+            SpritePainter.Release(Glass);
+            SpritePainter.Release(Beam);
+            SpritePainter.Release(Arrow);
+            SpritePainter.Release(Bead);
+            SpritePainter.Release(Pulse);
+        }
+
+        private static float DialCover(float inside) => Mathf.Clamp01((inside * DialResolution * 0.5f) + 0.5f);
+
+        private static float MarkerCover(float inside) => Mathf.Clamp01((inside * MarkerResolution * 0.5f) + 0.5f);
+
+        private static Color LineShade(Vector2 spot)
+        {
+            var distance = Mathf.Abs(Relief.OctagonInside(spot, LineReach));
+            var drop = Mathf.Abs(Relief.OctagonInside(spot + (Vector2.up * DropDistance), LineReach));
+            var shadow = new Color(0f, 0f, 0f, Mathf.Clamp01(1f - (drop / HaloWidth)) * DropStrength);
+            var halo = Mathf.Clamp01(1f - (distance / HaloWidth));
+            var fromAxis = Mathf.Min(Mathf.Abs(spot.x), Mathf.Abs(spot.y));
+            var tick = Mathf.Min(TickReach - distance, TickHalfWidth - fromAxis);
+            var inner = InnerLineHalfWidth - Mathf.Abs(Relief.OctagonInside(spot, InnerLineReach));
+            var soft = Mathf.Max(halo * halo * HaloStrength, DialCover(inner) * InnerLineStrength);
+            var solid = DialCover(Mathf.Max(LineHalfWidth - distance, tick));
+            var bright = Mathf.Max(0f, Relief.Facing(Relief.OctagonOutward(spot))) * solid;
+            return Relief.Over(shadow, Color.Lerp(_glow, Color.white, bright * 0.6f), Mathf.Max(solid, soft));
+        }
+
+        private static Color GlassShade(Vector2 spot)
+        {
+            var glass = Relief.OctagonInside(spot, LineReach);
+            if (glass < 0f)
             {
-                DestroyAsset(sprite);
+                return Color.clear;
             }
 
-            foreach (var texture in _textures)
-            {
-                DestroyAsset(texture);
-            }
+            var ringEdge = RangeRingHalfWidth - Mathf.Abs(spot.magnitude - RangeRingReach);
+            var lines = new Color(_glow.r, _glow.g, _glow.b, 0.35f * DialCover(ringEdge));
+            var fade = Mathf.Clamp01(1f - (glass / InnerShadowWidth));
+            return Relief.Over(lines, new Color(0f, 0f, 0f, fade * fade * 0.5f), 1f);
         }
 
-        private static Sprite ToSprite(Texture2D texture)
+        private static Color BeamShade(Vector2 spot)
         {
-            return Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f));
+            var turn = Mathf.Abs(Mathf.Atan2(spot.x, spot.y)) * Mathf.Rad2Deg;
+            var side = Mathf.Clamp01((BeamHalfDegrees - turn) / BeamSoftDegrees);
+            return new Color(1f, 1f, 1f, side * Mathf.Clamp01(1f - spot.magnitude) * BeamStrength);
         }
 
-        private static Texture2D CreateCircleTexture(int size)
+        private static Color ArrowShade(Vector2 spot)
         {
-            var texture = NewTexture(size);
-            var half = (size - 1) * 0.5f;
-            var radius = half - 1f;
-            for (var row = 0; row < size; row++)
-            {
-                for (var col = 0; col < size; col++)
-                {
-                    var dist = Distance(col, row, half);
-                    var alpha = Mathf.Clamp01(radius - dist + 0.5f);
-                    texture.SetPixel(col, row, new Color(1f, 1f, 1f, alpha));
-                }
-            }
-
-            texture.Apply();
-            return texture;
+            var point = new Vector2(Mathf.Abs(spot.x), spot.y);
+            var side = EdgeInside(point, _arrowTip, _arrowWing);
+            var inside = Mathf.Min(side, EdgeInside(point, _arrowWing, _arrowNotch));
+            var facet = spot.x < 0f ? Color.white : new Color(0.52f, 0.52f, 0.52f, 1f);
+            var color = Color.Lerp(_ink, facet, MarkerCover(inside - ArrowOutline));
+            color.a = MarkerCover(inside);
+            return color;
         }
 
-        private static Texture2D CreateRingTexture(int size, float innerAlpha)
+        private static float EdgeInside(Vector2 point, Vector2 from, Vector2 toward)
         {
-            var texture = NewTexture(size);
-            var half = (size - 1) * 0.5f;
-            var outerRadius = half - 1.5f;
-            var innerRadius = outerRadius * InnerRingScale;
-            for (var row = 0; row < size; row++)
-            {
-                for (var col = 0; col < size; col++)
-                {
-                    var dist = Distance(col, row, half);
-                    var outer = Mathf.Clamp01(1f - (Mathf.Abs(dist - outerRadius) / RingWidth));
-                    var inner = Mathf.Clamp01(1f - (Mathf.Abs(dist - innerRadius) / InnerRingWidth)) * innerAlpha;
-                    texture.SetPixel(col, row, new Color(1f, 1f, 1f, Mathf.Max(outer, inner)));
-                }
-            }
-
-            texture.Apply();
-            return texture;
+            var edge = (toward - from).normalized;
+            var offset = point - from;
+            return (edge.y * offset.x) - (edge.x * offset.y);
         }
 
-        private static Texture2D CreateArrowTexture(int size)
+        private static Color PulseShade(Vector2 spot)
         {
-            var texture = NewTexture(size);
-            var half = (size - 1) * 0.5f;
-            for (var row = 0; row < size; row++)
-            {
-                var normY = (row - half) / half;
-                for (var col = 0; col < size; col++)
-                {
-                    var absX = Mathf.Abs((col - half) / half);
-                    var topWidth = ArrowWingX * (ArrowTipY - normY) / ArrowHeight;
-                    var notchY = ArrowNotchY - (ArrowNotchSlope * absX / ArrowWingX);
-                    var edge = Mathf.Min(Mathf.Min(topWidth - absX, normY - notchY), ArrowTipY - normY);
-                    var alpha = Mathf.Clamp01((edge * half) + 0.5f);
-                    texture.SetPixel(col, row, new Color(1f, 1f, 1f, alpha));
-                }
-            }
-
-            texture.Apply();
-            return texture;
+            var fade = Mathf.Clamp01(1f - (Mathf.Abs(spot.magnitude - PulseReach) / PulseWidth));
+            return new Color(1f, 1f, 1f, fade * PulseStrength);
         }
 
-        private static Texture2D NewTexture(int size)
+        private static Color BeadShade(Vector2 spot)
         {
-            return new Texture2D(size, size, TextureFormat.RGBA32, false)
-            {
-                filterMode = FilterMode.Bilinear,
-                wrapMode = TextureWrapMode.Clamp,
-            };
-        }
-
-        private static float Distance(int col, int row, float half)
-        {
-            var deltaX = col - half;
-            var deltaY = row - half;
-            return Mathf.Sqrt((deltaX * deltaX) + (deltaY * deltaY));
+            var drop = Mathf.Clamp01((0.95f - (spot + new Vector2(-0.08f, 0.2f)).magnitude) / 0.45f);
+            var shine = Mathf.Clamp01(1f - ((spot - new Vector2(-0.2f, 0.26f)).magnitude / 0.8f));
+            var ball = Color.Lerp(new Color(0.45f, 0.45f, 0.45f, 1f), Color.white, shine * 1.4f);
+            return Relief.Over(new Color(0f, 0f, 0f, drop * 0.75f), ball, MarkerCover(BeadReach - spot.magnitude));
         }
     }
 }

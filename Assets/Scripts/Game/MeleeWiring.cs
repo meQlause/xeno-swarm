@@ -41,8 +41,7 @@ namespace ALS.Game
             var melee = Bind(scene.Player, scene.Weapon, outputs.Shaker);
             var playerTransform = scene.Player.transform;
             storyHud.MeleePressed += () => melee.TryStrike(playerTransform.position, playerTransform.forward);
-            melee.CooldownChanged += storyHud.SetMeleeFill;
-            storyHud.SetMeleeFill(1f);
+            melee.ChargeChanged += storyHud.SetMeleeCharge;
         }
     }
 }

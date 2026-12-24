@@ -43,6 +43,8 @@ namespace ALS.Enemies
             };
         }
 
+        public static bool IsInSight(GhostState state) => state != GhostState.Dying && state != GhostState.Hidden;
+
         public static AttackPhase PhaseOf(GhostState state)
         {
             return state switch

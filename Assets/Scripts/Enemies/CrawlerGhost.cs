@@ -33,6 +33,8 @@ namespace ALS.Enemies
 
         internal Vector3 Position => _crawler.transform.position;
 
+        internal bool IsInSight => GhostRules.IsInSight(_state);
+
         internal void PlayHit(bool isCrit)
         {
             if (_state != GhostState.Dying)

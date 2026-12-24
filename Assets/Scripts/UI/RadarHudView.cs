@@ -1,5 +1,5 @@
 using System;
-using TMPro;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,38 +7,29 @@ namespace ALS.UI
 {
     public class RadarHudView : MonoBehaviour
     {
-        private const float Diameter = 112f;
-        private const float CenterX = -102f;
-        private const float CenterY = -182f;
-        private const float TerrainInset = 2f;
-        private const float CrosshairSpan = Diameter - 20f;
-        private const float PlayerGlowSize = 26f;
-        private const float PlayerSize = 20f;
-        private const float DotSize = 14f;
-        private const float RimArrowSize = 18f;
-        private const float InnerRadius = 42f;
-        private const float RimRadius = 52f;
-        private const float LabelOffsetY = -72f;
+        private const float Diameter = 216f;
+        private const float CenterX = -126f;
+        private const float CenterY = -228f;
+        private const float DialSize = 240f;
+        private const float PlayerSize = 46f;
+        private const string MapText = "MAP";
+        private const string MetresFormat = "{0} m";
 
         private static readonly Vector2 _center = new Vector2(0.5f, 0.5f);
-        private static readonly Color _ringColor = new Color32(68, 198, 222, 220);
-        private static readonly Color _crosshairColor = new Color32(110, 220, 235, 36);
-        private static readonly Color _playerGlowColor = new Color32(62, 246, 255, 64);
-        private static readonly Color _objectiveColor = new Color(1f, 0.78f, 0.16f, 1f);
-        private static readonly Color _badgeColor = new Color32(8, 16, 22, 200);
+        private static readonly Rect _chipArea = new Rect(0f, -116f, 124f, 40f);
+        private static readonly Rect _mapArea = new Rect(0f, 108f, 96f, 34f);
 
         private RadarSprites _sprites;
+        private MapIcons _icons;
+        private HudSkin _skin;
         private RadarTerrainMap _terrainMap;
         private Texture2D _terrainTexture;
         private RawImage _terrainImage;
-        private RectTransform _playerArrow;
-        private RectTransform _playerGlow;
-        private RectTransform _targetDot;
-        private RectTransform _rimArrow;
-        private GameObject _distanceBadge;
-        private TMP_Text _distanceLabel;
-        private int _lastMeters = -1;
-        private bool _hasShownTarget;
+        private RectTransform _player;
+        private RectTransform _beam;
+        private RectTransform _pins;
+        private RadarDots _aliens;
+        private RadarChip _chip;
 
         public static RadarHudView Create(Transform parent)
         {
@@ -48,149 +39,90 @@ namespace ALS.UI
             root.pivot = _center;
             root.sizeDelta = new Vector2(Diameter, Diameter);
             root.anchoredPosition = new Vector2(CenterX, CenterY);
+            root.gameObject.AddComponent<Canvas>();
+            root.gameObject.AddComponent<GraphicRaycaster>();
             var view = root.gameObject.AddComponent<RadarHudView>();
             view.Build();
             return view;
         }
 
-        public RadarMarker CreateMarker(Color color) => new RadarMarker(transform, _sprites, color);
+        public RadarPin AddPin(MapIconKind kind) => new RadarPin(_pins, _sprites, _icons, kind);
+
+        public void AddMapOpener(Action open)
+        {
+            var area = RuntimeUi.Panel("Opener", transform, Color.clear);
+            area.raycastTarget = true;
+            RuntimeUi.Stretch(area.rectTransform);
+            area.gameObject.AddComponent<Button>().onClick.AddListener(() => open());
+            new RadarChip("MapHint", transform, _skin, _mapArea).Show(MapText, 0, UiPalette.Cooling);
+        }
 
         public void SetTerrainSource(Func<Vector3, bool> isWalkable)
         {
             _terrainMap.SetSource(isWalkable);
-            if (_terrainImage != null)
-            {
-                _terrainImage.gameObject.SetActive(_terrainMap.HasSource);
-            }
+            _terrainImage.gameObject.SetActive(_terrainMap.HasSource);
         }
 
-        public void UpdateTerrain(Vector3 playerPosition, float cameraYaw, float range)
+        public void Render(RadarLens lens, float playerYaw, IReadOnlyList<Vector3> aliens)
         {
-            _terrainMap.TryBakeTo(_terrainTexture, playerPosition, cameraYaw, range);
+            _terrainMap.TryBakeTo(_terrainTexture, lens);
+            _terrainImage.rectTransform.anchoredPosition =
+                lens.Project(_terrainMap.BakedCenter).NormalizedOffset * RadarPin.DiscRadius;
+            var turn = Quaternion.Euler(0f, 0f, RadarMath.PlayerArrowAngle(playerYaw, lens.CameraYaw));
+            _player.localRotation = turn;
+            _beam.localRotation = turn;
+            _aliens.Render(aliens, lens);
         }
 
-        public void SetState(float playerArrowAngle, RadarSample sample)
+        public void ShowDistance(RadarSample sample)
         {
-            var rotation = Quaternion.Euler(0f, 0f, playerArrowAngle);
-            _playerArrow.localRotation = rotation;
-            _playerGlow.localRotation = rotation;
             if (!sample.HasTarget)
             {
-                HideTarget();
+                _chip.Hide();
                 return;
             }
 
-            UpdateMarkers(sample);
-            UpdateDistance(RadarMath.DisplayMeters(sample.DistanceMeters));
+            var color = MapIcons.ColorOf(MapIconKind.Goal);
+            _chip.Show(MetresFormat, RadarMath.DisplayMeters(sample.DistanceMeters), color);
         }
 
-        private static void CenterRect(RectTransform rect, Vector2 size, Vector2 position)
-        {
-            rect.anchorMin = _center;
-            rect.anchorMax = _center;
-            rect.pivot = _center;
-            rect.sizeDelta = size;
-            rect.anchoredPosition = position;
-        }
+        public void ShowCount(string format, int number) => _chip.Show(format, number, UiPalette.Normal);
 
-        private RectTransform MakeElement(string name, Sprite sprite, Color color, Vector2 size)
+        private RectTransform Layer(string label, Sprite sprite, Color color, float size)
         {
-            var image = RuntimeUi.Panel(name, transform, color);
-            if (sprite != null)
-            {
-                image.sprite = sprite;
-            }
-
-            CenterRect(image.rectTransform, size, Vector2.zero);
+            var image = RuntimeUi.Panel(label, transform, color);
+            image.sprite = sprite;
+            RuntimeUi.Place(image.rectTransform, _center, new Vector2(size, size), Vector2.zero);
             return image.rectTransform;
         }
 
         private void Build()
         {
             _sprites = RadarSprites.Create();
+            _icons = new MapIcons();
+            _skin = HudSkin.Load();
             _terrainMap = new RadarTerrainMap();
             _terrainTexture = RadarTerrainMap.CreateTexture();
-            var backdrop = RuntimeUi.Panel("Backdrop", transform, UiPalette.GlassCard);
-            backdrop.sprite = _sprites.Circle;
-            RuntimeUi.Stretch(backdrop.rectTransform);
-            var terrainRect = RuntimeUi.Rect("Terrain", transform);
-            RuntimeUi.Stretch(terrainRect, TerrainInset, TerrainInset);
-            _terrainImage = terrainRect.gameObject.AddComponent<RawImage>();
+            var disc = RadarPin.DiscRadius * 2f;
+            var terrain = RuntimeUi.Rect("Terrain", transform);
+            RuntimeUi.Place(terrain, _center, new Vector2(disc, disc), Vector2.zero);
+            _terrainImage = terrain.gameObject.AddComponent<RawImage>();
             _terrainImage.texture = _terrainTexture;
             _terrainImage.raycastTarget = false;
             _terrainImage.gameObject.SetActive(false);
-            MakeElement("CrosshairH", null, _crosshairColor, new Vector2(CrosshairSpan, 1f));
-            MakeElement("CrosshairV", null, _crosshairColor, new Vector2(1f, CrosshairSpan));
-            var ring = RuntimeUi.Panel("Ring", transform, _ringColor);
-            ring.sprite = _sprites.Ring;
-            RuntimeUi.Stretch(ring.rectTransform);
-            _playerGlow = MakeElement("PlayerGlow", _sprites.Circle, _playerGlowColor, Vector2.one * PlayerGlowSize);
-            _playerArrow = MakeElement("PlayerArrow", _sprites.Arrow, UiPalette.Cooling, Vector2.one * PlayerSize);
-            _targetDot = MakeElement("TargetDot", _sprites.Circle, _objectiveColor, Vector2.one * DotSize);
-            _rimArrow = MakeElement("RimArrow", _sprites.Arrow, _objectiveColor, Vector2.one * RimArrowSize);
-            BuildLabel();
-            HideTarget();
-        }
-
-        private void BuildLabel()
-        {
-            var pos = new Vector2(0f, LabelOffsetY);
-            var badge = RuntimeUi.Panel("DistanceBadge", transform, _badgeColor);
-            CenterRect(badge.rectTransform, new Vector2(74f, 22f), pos);
-            _distanceBadge = badge.gameObject;
-            _distanceLabel = RuntimeUi.Label("Distance", transform, string.Empty, 17f);
-            _distanceLabel.fontStyle = FontStyles.Bold;
-            _distanceLabel.alignment = TextAlignmentOptions.Center;
-            _distanceLabel.color = UiPalette.Normal;
-            CenterRect(_distanceLabel.rectTransform, new Vector2(110f, 26f), pos);
-        }
-
-        private void UpdateMarkers(RadarSample sample)
-        {
-            _hasShownTarget = true;
-            _targetDot.gameObject.SetActive(sample.IsInRange);
-            _rimArrow.gameObject.SetActive(!sample.IsInRange);
-            if (sample.IsInRange)
-            {
-                _targetDot.anchoredPosition = sample.NormalizedOffset * InnerRadius;
-                return;
-            }
-
-            _rimArrow.anchoredPosition = sample.NormalizedOffset * RimRadius;
-            _rimArrow.localRotation = Quaternion.Euler(0f, 0f, sample.RimAngleDegrees);
-        }
-
-        private void UpdateDistance(int meters)
-        {
-            _distanceBadge.SetActive(true);
-            _distanceLabel.gameObject.SetActive(true);
-            if (meters == _lastMeters)
-            {
-                return;
-            }
-
-            _lastMeters = meters;
-            _distanceLabel.SetText("{0}m", meters);
-        }
-
-        private void HideTarget()
-        {
-            if (!_hasShownTarget && !_distanceLabel.gameObject.activeSelf)
-            {
-                return;
-            }
-
-            _hasShownTarget = false;
-            _lastMeters = -1;
-            _targetDot.gameObject.SetActive(false);
-            _rimArrow.gameObject.SetActive(false);
-            _distanceBadge.SetActive(false);
-            _distanceLabel.gameObject.SetActive(false);
+            _beam = Layer("Beam", _sprites.Beam, UiPalette.Cooling, disc);
+            _aliens = new RadarDots(RuntimeUi.Rect("Aliens", transform), _sprites.Bead);
+            Layer("Glass", _sprites.Glass, Color.white, DialSize);
+            Layer("Line", _sprites.Line, Color.white, DialSize);
+            _player = Layer("Player", _sprites.Arrow, UiPalette.Cooling, PlayerSize);
+            _pins = RuntimeUi.Rect("Pins", transform);
+            _chip = new RadarChip("Distance", transform, _skin, _chipArea);
         }
 
         private void OnDestroy()
         {
-            _sprites?.Dispose();
+            _sprites?.Release();
+            _icons?.Release();
             RadarSprites.DestroyAsset(_terrainTexture);
         }
     }

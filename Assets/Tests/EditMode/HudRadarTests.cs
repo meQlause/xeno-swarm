@@ -1,4 +1,5 @@
 using ALS.Core;
+using ALS.Enemies;
 using ALS.Game;
 using ALS.Navigation;
 using ALS.UI;
@@ -105,28 +106,15 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
-        public void TerrainMapMarksWalkableBoundaryBlockedAndOutsidePixels()
+        public void TerrainMapShadesGroundRockAndTheOutside()
         {
             var map = new RadarTerrainMap();
-            map.Bake(Vector3.zero, 0f, 36f, world => world.x < 4f);
-            var pixels = map.Pixels;
-            var corner = pixels[0];
-            var walkable = pixels[(32 * RadarTerrainMap.Resolution) + 28];
-            var blocked = pixels[(32 * RadarTerrainMap.Resolution) + 40];
-            var hasBoundary = false;
-            for (var col = 30; col < 38; col++)
-            {
-                var sample = pixels[(32 * RadarTerrainMap.Resolution) + col];
-                if (sample.r == 110 && sample.g == 220 && sample.b == 235)
-                {
-                    hasBoundary = true;
-                }
-            }
-
-            Assert.AreEqual(0, corner.a);
-            Assert.AreEqual(new Color32(22, 58, 66, 155), walkable);
-            Assert.AreEqual(new Color32(6, 14, 18, 175), blocked);
-            Assert.IsTrue(hasBoundary);
+            map.Bake(new RadarLens(Vector3.zero, 0f, 36f), world => world.x < 4f);
+            var ground = PixelAt(map, -10f, 0f);
+            var rock = PixelAt(map, 20f, 0f);
+            Assert.AreEqual(0, map.Pixels[0].a);
+            Assert.Greater(ground.g, rock.g);
+            Assert.Greater(rock.a, ground.a);
         }
 
         [Test]
@@ -139,11 +127,56 @@ namespace ALS.Tests.EditMode
             Assert.IsFalse(grid.IsWalkableAt(new Vector3(40f, 0f, 0f)));
 
             var map = new RadarTerrainMap();
-            map.Bake(Vector3.zero, 90f, 36f, world => world.x < 4f);
-            var upPixel = map.Pixels[(44 * RadarTerrainMap.Resolution) + 32];
-            var downPixel = map.Pixels[(20 * RadarTerrainMap.Resolution) + 32];
-            Assert.AreEqual(new Color32(6, 14, 18, 175), upPixel);
-            Assert.AreEqual(new Color32(22, 58, 66, 155), downPixel);
+            map.Bake(new RadarLens(Vector3.zero, 90f, 36f), world => world.x < 4f);
+            Assert.Greater(PixelAt(map, 0f, -12f).g, PixelAt(map, 0f, 12f).g);
+        }
+
+        [Test]
+        public void FindsTheNearestWorkbenchOnTheGround()
+        {
+            var near = new GameObject("Near").AddComponent<Checkpoint>();
+            var far = new GameObject("Far").AddComponent<Checkpoint>();
+            near.transform.position = new Vector3(6f, 50f, 0f);
+            far.transform.position = new Vector3(20f, 0f, 0f);
+            Assert.IsTrue(WorkbenchCompass.TryFindNearest(new[] { far, near }, Vector3.zero, out var place));
+            Assert.AreEqual(near.transform.position, place);
+            Assert.IsFalse(WorkbenchCompass.TryFindNearest(new Checkpoint[0], Vector3.zero, out _));
+            Object.DestroyImmediate(near.gameObject);
+            Object.DestroyImmediate(far.gameObject);
+        }
+
+        [TestCase(GhostState.Moving, true)]
+        [TestCase(GhostState.Telling, true)]
+        [TestCase(GhostState.Hidden, false)]
+        [TestCase(GhostState.Dying, false)]
+        public void RadarNeverGivesAwayHiddenAliens(GhostState state, bool expected)
+        {
+            Assert.AreEqual(expected, GhostRules.IsInSight(state));
+        }
+
+        [Test]
+        public void SeaFloodLeavesEnclosedRocksAlone()
+        {
+            var ground = new bool[25];
+            foreach (var index in new[] { 6, 7, 8, 11, 13, 16, 17, 18 })
+            {
+                ground[index] = true;
+            }
+
+            var sea = MapSea.Flood(ground, 5);
+            Assert.IsTrue(sea[0]);
+            Assert.IsTrue(sea[24]);
+            Assert.IsFalse(sea[12]);
+            Assert.IsFalse(sea[6]);
+        }
+
+        private static Color32 PixelAt(RadarTerrainMap map, float right, float forward)
+        {
+            var middle = RadarTerrainMap.Resolution / 2;
+            var step = middle / 36f;
+            var column = middle + Mathf.RoundToInt(right * step);
+            var row = middle + Mathf.RoundToInt(forward * step);
+            return map.Pixels[(row * RadarTerrainMap.Resolution) + column];
         }
     }
 }

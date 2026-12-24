@@ -22,10 +22,6 @@ namespace ALS.Editor
             {
                 ActiveButtonBuilder.Add(hud);
             }
-            else if (hudObject.FindProperty("_activeIcon").objectReferenceValue == null)
-            {
-                ActiveButtonBuilder.AddIcon(hud, activeButton);
-            }
 
             var screen = ui.GetComponentInChildren<SkillTreeScreen>(true);
             if (new SerializedObject(screen).FindProperty("_activePicker").objectReferenceValue == null)

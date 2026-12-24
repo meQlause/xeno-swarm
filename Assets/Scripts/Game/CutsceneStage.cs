@@ -9,14 +9,14 @@ namespace ALS.Game
     {
         private readonly PlayerController _player;
         private readonly HealthComponent _health;
-        private readonly Canvas _hud;
+        private readonly HudCurtain _curtain;
         private CrawlOut _crawl;
 
         public CutsceneStage(GameObject player, Canvas hud)
         {
             _player = player.GetComponent<PlayerController>();
             _health = player.GetComponent<HealthComponent>();
-            _hud = hud;
+            _curtain = new HudCurtain(hud);
         }
 
         public Transform Actor => _player.transform;
@@ -42,7 +42,7 @@ namespace ALS.Game
         private void SetHeld(bool isHeld)
         {
             _player.IsLocked = isHeld;
-            _hud.enabled = !isHeld;
+            _curtain.Set(isHeld);
         }
     }
 }

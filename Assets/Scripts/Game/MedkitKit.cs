@@ -35,7 +35,7 @@ namespace ALS.Game
         public void Tick(float deltaTime)
         {
             _cooldown.Tick(deltaTime);
-            _hud.SetMedkitFill(_cooldown.Fill);
+            _hud.SetMedkitCharge(_cooldown.Charge);
         }
 
         private bool CanUse()

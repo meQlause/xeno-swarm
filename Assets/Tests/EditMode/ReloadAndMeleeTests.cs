@@ -80,7 +80,7 @@ namespace ALS.Tests.EditMode
             Assert.AreEqual(1, struck);
             Assert.AreEqual(melee.Damage, 100 - enemy.GetComponent<HealthComponent>().Health.Current);
             Assert.AreEqual(melee.Knockback, enemy.GetComponent<FakeActor>().LastImpulse.Push.magnitude, 0.01f);
-            Assert.AreEqual(1f, melee.CooldownFill, 0.01f);
+            Assert.AreEqual(1f, melee.Charge.Sweep, 0.01f);
             Assert.IsFalse(melee.TryStrike(Vector3.zero, Vector3.forward));
             melee.Tick(0.65f);
             Assert.IsTrue(melee.IsReady);

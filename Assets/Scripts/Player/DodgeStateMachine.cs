@@ -1,4 +1,5 @@
 using System;
+using ALS.Core;
 using UnityEngine;
 
 namespace ALS.Player
@@ -26,16 +27,18 @@ namespace ALS.Player
 
         public float Progress => Phase == DodgePhase.Airborne ? Mathf.Clamp01(_elapsed / _timing.Airborne) : 0f;
 
-        public float CooldownFill
+        public AbilityCharge Charge
         {
             get
             {
-                return Phase switch
+                var total = _timing.Anticipation + _timing.Airborne + _timing.Landing + CooldownSeconds;
+                if (Phase == DodgePhase.Ready)
                 {
-                    DodgePhase.Ready => 0f,
-                    DodgePhase.Cooldown => 1f - Mathf.Clamp01(_elapsed / CooldownSeconds),
-                    _ => 1f,
-                };
+                    return new AbilityCharge(0f, total, _charges);
+                }
+
+                var usesLeft = Phase == DodgePhase.Cooldown ? Math.Max(0, _charges - _used) : 0;
+                return new AbilityCharge(SecondsUntilReady(), total, usesLeft);
             }
         }
 
@@ -99,6 +102,17 @@ namespace ALS.Player
                 _elapsed -= DurationOf(Phase);
                 Enter(Phase == DodgePhase.Cooldown ? DodgePhase.Ready : Phase + 1);
             }
+        }
+
+        private float SecondsUntilReady()
+        {
+            var seconds = -_elapsed;
+            for (var phase = Phase; phase != DodgePhase.Cooldown; phase++)
+            {
+                seconds += DurationOf(phase);
+            }
+
+            return seconds + CooldownSeconds;
         }
 
         private float DurationOf(DodgePhase phase)

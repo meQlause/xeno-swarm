@@ -34,9 +34,9 @@ namespace ALS.Game
             visuals.HoldMuzzle(weapon.Muzzle);
             dodge.PhaseChanged += visuals.OnPhase;
             dodge.PlantChanged += visuals.OnPlant;
-            dodge.CooldownChanged += _hud.Dodge.SetFill;
+            dodge.ChargeChanged += _hud.Dodge.SetCharge;
             jump.PhaseChanged += visuals.OnPhase;
-            jump.RefillChanged += _hud.Jump.SetFill;
+            jump.ChargeChanged += _hud.Jump.SetCharge;
         }
     }
 }

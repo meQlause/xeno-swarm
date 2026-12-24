@@ -8,6 +8,9 @@ namespace ALS.UI
 {
     public class StoryHudView : MonoBehaviour
     {
+        private const string EmptyText = "EMPTY";
+        private const string HealthyText = "FULL";
+
         [SerializeField]
         private TMP_Text _scrap;
 
@@ -24,9 +27,6 @@ namespace ALS.UI
         private ActionButton _activeRing;
 
         [SerializeField]
-        private Image _activeIcon;
-
-        [SerializeField]
         private Sprite _shockwaveIcon;
 
         [SerializeField]
@@ -37,9 +37,6 @@ namespace ALS.UI
 
         [SerializeField]
         private ActionButton _medkitRing;
-
-        [SerializeField]
-        private TMP_Text _medkitCount;
 
         [SerializeField]
         private Button _melee;
@@ -77,32 +74,21 @@ namespace ALS.UI
 
         public void SetActiveIcon(ActiveKind kind)
         {
-            _activeIcon.sprite = kind == ActiveKind.Echo ? _echoIcon : _shockwaveIcon;
+            _activeRing.SetIcon(kind == ActiveKind.Echo ? _echoIcon : _shockwaveIcon);
         }
 
-        public void SetActiveFill(float fill)
-        {
-            _activeRing.SetFill(fill);
-        }
+        public void SetActiveCharge(AbilityCharge charge) => _activeRing.SetCharge(charge);
 
         public void SetMedkits(int count, bool canHeal)
         {
-            _medkitCount.text = count.ToString();
+            var reason = canHeal ? string.Empty : HealthyText;
+            _medkitRing.SetStock(count, count > 0 ? reason : EmptyText);
             _medkit.interactable = count > 0 && canHeal;
         }
 
-        public void SetMedkitFill(float fill)
-        {
-            _medkitRing.SetFill(fill);
-        }
+        public void SetMedkitCharge(AbilityCharge charge) => _medkitRing.SetCharge(charge);
 
-        public void SetMeleeFill(float fill)
-        {
-            if (_meleeRing != null)
-            {
-                _meleeRing.SetFill(fill);
-            }
-        }
+        public void SetMeleeCharge(AbilityCharge charge) => _meleeRing.SetCharge(charge);
 
         public void ShowInteract(bool isVisible)
         {

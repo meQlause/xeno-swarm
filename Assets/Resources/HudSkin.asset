@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0874c31ca67b41298c296c7a2751eb5c, type: 3}
+  m_Name: HudSkin
+  m_EditorClassIdentifier: ALS.UI::ALS.UI.HudSkin
+  _titleFont: {fileID: 11400000, guid: af0591666727f8d4aac1b01ce7826649, type: 2}
+  _titleMaterial: {fileID: 2100000, guid: d459197d4bfb4732af1162b6d9390886, type: 2}
+  _bodyFont: {fileID: 11400000, guid: ca10b1cd5a4765a4395582863b712907, type: 2}
+  _bodyMaterial: {fileID: 2100000, guid: 14ddd8033f1845fd8d4d9f64c0091a6b, type: 2}
+  _panel: {fileID: 21300000, guid: 1ca80ae640d9e9a429999f7e07f10266, type: 3}
+  _plate: {fileID: 21300000, guid: f74ec5a6b712512478cc5858b8e10e69, type: 3}
+  _button: {fileID: 21300000, guid: c7840f7e1b68a6e439ff6ec7f96942df, type: 3}
+  _shine: {fileID: 21300000, guid: fdf787786ea533c459cea75831083f40, type: 3}

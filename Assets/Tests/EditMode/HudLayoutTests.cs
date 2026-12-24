@@ -33,6 +33,17 @@ namespace ALS.Tests.EditMode
             var radar = RadarHudView.Create(CreateRoot());
             AssertTopRightClear(new Rect(0f, 0f, 1920f, 1080f), pauseRect, countersRect, radar);
             AssertTopRightClear(new Rect(120f, 40f, 2160f, 1020f), pauseRect, countersRect, radar);
+            AssertTopRightClear(new Rect(93f, 0f, 2054f, 966f), pauseRect, countersRect, radar);
+        }
+
+        [Test]
+        public void RadarStaysAboveTheGrenadeButtonOnAWidePhone()
+        {
+            var phone = new Rect(93f, 0f, 2054f, 966f);
+            var radar = (RectTransform)RadarHudView.Create(CreateRoot()).transform;
+            var grenade = (RectTransform)ExtrasHudView.Create(CreateRoot()).transform.Find("GrenadeButton");
+            var chip = RectInRoot((RectTransform)radar.Find("Distance"), RectInRoot(radar, phone));
+            Assert.GreaterOrEqual(chip.yMin, RectInRoot(grenade, phone).yMax);
         }
 
         [Test]
@@ -121,21 +132,60 @@ namespace ALS.Tests.EditMode
         }
 
         [Test]
-        public void StoryHudViewMeleeButtonTriggersEventAndUpdatesRing()
+        public void StoryHudViewMeleeButtonTriggersEventAndShowsItsCharge()
         {
             var instance = Object.Instantiate(Load(StoryUiPrefabPath));
             _created.Add(instance);
             var hud = instance.GetComponentInChildren<StoryHudView>(true);
             typeof(StoryHudView).GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(hud, null);
             var melee = hud.transform.Find("MeleeButton").GetComponent<Button>();
-            var ring = melee.transform.Find("Ring").GetComponent<Image>();
             var pressedCount = 0;
             hud.MeleePressed += () => pressedCount++;
 
-            hud.SetMeleeFill(0.35f);
-            Assert.AreEqual(0.35f, ring.fillAmount, 0.001f);
+            hud.SetMeleeCharge(new AbilityCharge(0.26f, 0.65f, 0));
+            Assert.AreEqual(0.6f, melee.transform.Find("Body/Rim").GetComponent<Image>().fillAmount, 0.001f);
+            Assert.AreEqual(0.4f, melee.transform.Find("Body/Shade").GetComponent<Image>().fillAmount, 0.001f);
             melee.onClick.Invoke();
             Assert.AreEqual(1, pressedCount);
+        }
+
+        [Test]
+        public void ActionButtonCountsSecondsAndExplainsAnEmptyStock()
+        {
+            var area = RuntimeUi.Rect("Button", CreateRoot());
+            area.sizeDelta = new Vector2(100f, 100f);
+            var button = ActionButton.Create(area, new ButtonLook(ButtonGlyph.Medkit, Color.green));
+            var count = area.Find("Body/Count").GetComponent<TMP_Text>();
+            var badge = area.Find("Body/Badge").GetComponent<TMP_Text>();
+            var reason = area.Find("Body/Reason").GetComponent<TMP_Text>();
+            Assert.IsFalse(count.enabled);
+            button.SetCharge(new AbilityCharge(6.41f, 10f, 0));
+            Assert.IsTrue(count.enabled);
+            Assert.AreEqual("6.5", count.text);
+            button.SetCharge(new AbilityCharge(0f, 10f, 0));
+            Assert.IsFalse(count.enabled);
+            button.SetStock(0, "EMPTY");
+            Assert.AreEqual("EMPTY", reason.text);
+            Assert.AreEqual("0", badge.text);
+            Assert.IsTrue(badge.enabled);
+        }
+
+        [Test]
+        public void ActionButtonOutlinesNeverTouch()
+        {
+            var hud = Load(HudPrefabPath).transform;
+            var story = Load(StoryUiPrefabPath).transform;
+            var extras = ExtrasHudView.Create(CreateRoot());
+            var buttons = new[]
+            {
+                (RectTransform)hud.Find("SafeArea/DodgeButton"),
+                (RectTransform)hud.Find("SafeArea/JumpButton"),
+                (RectTransform)story.Find("Hud/Active"),
+                (RectTransform)story.Find("Hud/Medkit"),
+                (RectTransform)story.Find("Hud/MeleeButton"),
+                (RectTransform)extras.transform.Find("GrenadeButton"),
+            };
+            AssertClear(new Rect(0f, 0f, 2147f, 966f), buttons);
         }
 
         private static GameObject Load(string path) => AssetDatabase.LoadAssetAtPath<GameObject>(path);
