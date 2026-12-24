@@ -72,7 +72,7 @@ namespace ALS.Editor.Campaign
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(asset, root);
             instance.transform.SetPositionAndRotation(
                 CampaignTerrain.Ground(terrain, prop.Position),
-                Quaternion.Euler(0f, prop.Yaw, 0f)
+                Quaternion.Euler(0f, prop.Yaw, 0f) * asset.transform.rotation
             );
             instance.transform.localScale = Vector3.one * prop.Scale;
             GameObjectUtility.SetStaticEditorFlags(instance, StaticEditorFlags.BatchingStatic);

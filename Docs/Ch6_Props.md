@@ -23,7 +23,7 @@ position 0, rotation 0.
 | D18 | `Door_Keycard_Green` | green, three bars |
 
 ## Lyra's room (area A8)
-Drag `Lyra_Room_Set` under `Module_Lyra_Quarters` and set position 0, rotation 0, scale 1. It holds the rug, bed, desk, photo
+Drag `Lyra_Room_Set` under `Module_Lyra_Quarters` and set position (0, 0.065, 0), rotation 0, scale 1. The offset keeps the rug above the terrain. It holds the rug, bed, desk, photo
 board, bookshelf, armchair, lamp, folding screen, packed bag and broken window, already arranged along the west wall. Move
 random dressing that overlaps it. Each piece is also a separate `Lyra_*` model.
 

@@ -27,10 +27,14 @@
       apply to environment materials (and the vegetation sway shader).
 - [ ] Ground detail: decals/patches (cracks, stains, scorch, sand drifts) scattered irregularly.
 
-## Ch6 IceKit leftovers (fix when Ch6 is built in Unity)
-- [ ] Vehicle orange still saturated (fade/frost material), fence lines need visible wobble in placement.
-- [ ] Interior storytelling props: dark stains, broken window with creeping frost, open cage door, overturned cart;
-      orange cable strips read like hazard tape; Red vs Green keycard doors look identical; Lyra's room still sparse.
+## Ch6 IceKit leftovers
+- [x] Models, keycard doors, Lyra's room, open cages, cart and stains (Docs/Ch6_Props.md).
+- [x] 3432 single-mesh props in the Ch6 area scenes lay on their side; now upright, flat pieces follow the terrain.
+- [ ] Look at Ch6 in Unity after that change: snow mounds in A2 reach over the main path, dome edge touches it in A7.
+- [ ] Same yaw-only rotation in the Ch2, Ch3, Ch4, Ch5, Ch7 and Ch8 area scenes. CampaignAreas.Place now keeps the FBX root
+      rotation, so a rebuild would place them upright.
+- [ ] Fence_Run_24m lines in A4 and A10, by hand on the terrain.
+- [ ] Specimen_Cage_Big, Bed_Single, Frozen_Snowcat, Keycard_Pickup and Terminal_Server_Rack show two or three states at once.
 
 ## Zone streaming (user 2026-12-04: implement now, right after the instanced vegetation)
 - [ ] Ch1: each area A1-A7 as an additive scene (dressing, vegetation data, lights, critters, encounters' local
