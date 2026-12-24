@@ -12,7 +12,7 @@ namespace ALS.UI
         private const float ButtonShift = 112f;
         private const float StickLift = 140f;
 
-        private static readonly Vector2 _buttonSize = new Vector2(104f, 38f);
+        private static readonly Vector2 _buttonSize = new Vector2(92f, 38f);
         private static readonly Vector2 _stickSize = new Vector2(210f, 44f);
 
         public static void AttachControls(HudRoot hud)

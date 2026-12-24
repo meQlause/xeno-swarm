@@ -106,7 +106,7 @@ namespace ALS.UI
             plate.color = _plateColor;
             PressFeel.Attach(_interact, HudSkin.Load());
             ControlHints.Beside(_active, "SKILL");
-            ControlHints.Beside(_medkit, "HEAL");
+            ControlHints.Below(_medkit, "HEAL");
             _interact.onClick.AddListener(() => InteractPressed?.Invoke());
             _active.onClick.AddListener(() => ActivePressed?.Invoke());
             _medkit.onClick.AddListener(() => MedkitPressed?.Invoke());
