@@ -290,7 +290,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 1
   _title: Fence Breach
-  _storyMessage: 
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -586,68 +585,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 958718344815566490, guid: 70e417d1e07d8574bb1bfa2dd44dd82f, type: 3}
---- !u!1001 &74526637
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 747031386}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_Name
-      value: Door_Keycard_Locked
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
---- !u!4 &74526638 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-  m_PrefabInstance: {fileID: 74526637}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &76214570
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -817,7 +754,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'Server Core: GREEN keycard; the main screen shows a map with the crater sector circled.'
-  _storyMessage: 'Server Core: GREEN keycard; the main screen shows a map with the crater sector circled.'
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -931,7 +867,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 1
   _title: Cryo Stalkers
-  _storyMessage: 
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -1279,7 +1214,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 1
   _title: Frozen Convoy
-  _storyMessage: 
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -1528,7 +1462,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'Kai exits the Hive Tunnels onto the ice; comms HUD shows jammed (cover for the silent radio); far in the north-east the red blink of the outpost''s antenna. Kai: ''That''s her base.'''
-  _storyMessage: 'Kai exits the Hive Tunnels onto the ice; comms HUD shows jammed (cover for the silent radio); far in the north-east the red blink of the outpost''s antenna. Kai: ''That''s her base.'''
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -1781,7 +1714,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 1
   _title: Specimen Cages
-  _storyMessage: 
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -1874,7 +1806,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1776907391}
+  - {fileID: 400526165}
   m_Father: {fileID: 2000862480}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &228091383
@@ -2443,7 +2375,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'Gate House: BLUE keycard and the Rocket launcher crate; log of the last day (storm, evacuation order, comms cut); CP1 workbench: Scrap upgrade.'
-  _storyMessage: 'Gate House: BLUE keycard and the Rocket launcher crate; log of the last day (storm, evacuation order, comms cut); CP1 workbench: Scrap upgrade.'
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -2856,7 +2787,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'Vantage above the convoy: a woman''s silhouette stands on the Gate House roof, turns, and steps behind it (the Mimic''s lure; the gate yard later turns out to be empty).'
-  _storyMessage: 'Vantage above the convoy: a woman''s silhouette stands on the Gate House roof, turns, and steps behind it (the Mimic''s lure; the gate yard later turns out to be empty).'
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -2967,6 +2897,68 @@ MonoBehaviour:
   _id: S12
   _data: {fileID: 11400000, guid: 4f9c5fa1b7b23a246b9321e2985a03d2, type: 2}
   _amount: 20
+--- !u!1001 &400526164
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 228091382}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 651790fad56842b6b63f769aacec75e8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 651790fad56842b6b63f769aacec75e8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 651790fad56842b6b63f769aacec75e8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 651790fad56842b6b63f769aacec75e8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 651790fad56842b6b63f769aacec75e8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 651790fad56842b6b63f769aacec75e8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 651790fad56842b6b63f769aacec75e8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 651790fad56842b6b63f769aacec75e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 651790fad56842b6b63f769aacec75e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 651790fad56842b6b63f769aacec75e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 651790fad56842b6b63f769aacec75e8, type: 3}
+      propertyPath: m_Name
+      value: Door_Keycard_Green
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 651790fad56842b6b63f769aacec75e8, type: 3}
+--- !u!4 &400526165 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 651790fad56842b6b63f769aacec75e8, type: 3}
+  m_PrefabInstance: {fileID: 400526164}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &407290307
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3703,7 +3695,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1649673780}
+  - {fileID: 515906138}
   m_Father: {fileID: 57456606}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &484831028
@@ -3973,6 +3965,68 @@ Transform:
   m_Children: []
   m_Father: {fileID: 148436058}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &515906137
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 484831027}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 55ec874bf0db441a86e293dce982aae9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 55ec874bf0db441a86e293dce982aae9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 55ec874bf0db441a86e293dce982aae9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 55ec874bf0db441a86e293dce982aae9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 55ec874bf0db441a86e293dce982aae9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 55ec874bf0db441a86e293dce982aae9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 55ec874bf0db441a86e293dce982aae9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 55ec874bf0db441a86e293dce982aae9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 55ec874bf0db441a86e293dce982aae9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 55ec874bf0db441a86e293dce982aae9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 55ec874bf0db441a86e293dce982aae9, type: 3}
+      propertyPath: m_Name
+      value: Door_Keycard_Blue
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 55ec874bf0db441a86e293dce982aae9, type: 3}
+--- !u!4 &515906138 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 55ec874bf0db441a86e293dce982aae9, type: 3}
+  m_PrefabInstance: {fileID: 515906137}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &516674654
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4323,7 +4377,6 @@ MonoBehaviour:
   _isExit: 1
   _recentresFlow: 0
   _title: 
-  _storyMessage: 
   _prerequisites:
   - GREEN
   _exitRequirement: 
@@ -4816,7 +4869,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 1
   _title: The Embrace
-  _storyMessage: 
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -4985,7 +5037,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'Quiet stretch (300-420): walk the crevasse bridges, aurora overhead, antenna blink grows, wind. No enemies.'
-  _storyMessage: 'Quiet stretch (300-420): walk the crevasse bridges, aurora overhead, antenna blink grows, wind. No enemies.'
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -5237,7 +5288,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1244617521}
+  - {fileID: 2100334504}
   m_Father: {fileID: 1660927295}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &714022600
@@ -5322,7 +5373,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 74526638}
+  - {fileID: 1566219902}
   m_Father: {fileID: 1322168580}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &747031387
@@ -5399,7 +5450,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'Server Control Room: the computer reboots: ''RESCUE TEAM DISPATCHED: CRATER SECTOR'' (timestamp 3 days ago). A second scanner prints ''PERSONNEL: 412'' and another ''PERSONNEL: -3'' so the ''0'' reads as one more malfunction. Kai: ''She sent a team. They''re out there.'''
-  _storyMessage: 'Server Control Room: the computer reboots: ''RESCUE TEAM DISPATCHED: CRATER SECTOR'' (timestamp 3 days ago). A second scanner prints ''PERSONNEL: 412'' and another ''PERSONNEL: -3'' so the ''0'' reads as one more malfunction. Kai: ''She sent a team. They''re out there.'''
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -5714,7 +5764,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'THE EMBRACE: Kai runs to her and holds her; she is real, warm, familiar; then the arms tighten and she turns into the Mimic (the lowest point). Kai is thrown back, HP at 40%, the dome west door slams and locks.'
-  _storyMessage: 'THE EMBRACE: Kai runs to her and holds her; she is real, warm, familiar; then the arms tighten and she turns into the Mimic (the lowest point). Kai is thrown back, HP at 40%, the dome west door slams and locks.'
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -5799,7 +5848,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 1
   _title: Dark Aisles
-  _storyMessage: 
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -6148,7 +6196,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 1
   _title: Crevasse Burrowers
-  _storyMessage: 
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -6424,7 +6471,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 1
   _title: Snow Erupts
-  _storyMessage: 
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -6741,7 +6787,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 1
   _title: The Chase
-  _storyMessage: 
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -6885,7 +6930,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'The chase: the lamps die one by one, the door unlocks; Kai runs; reaches the Quarters and slams D10; the claws scratch the door and stop.'
-  _storyMessage: 'The chase: the lamps die one by one, the door unlocks; Kai runs; reaches the Quarters and slams D10; the claws scratch the door and stop.'
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -7155,7 +7199,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'Lab Hall: Lyra''s bench with her handwriting, notes about the hive ''copying'' what it eats, the keypad code 0714 (''our day''); the Cryo lab; the Director''s log says ''we stayed after the evacuation order because Lyra found the signal'' (does not mention Kai).'
-  _storyMessage: 'Lab Hall: Lyra''s bench with her handwriting, notes about the hive ''copying'' what it eats, the keypad code 0714 (''our day''); the Cryo lab; the Director''s log says ''we stayed after the evacuation order because Lyra found the signal'' (does not mention Kai).'
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -8841,68 +8884,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ef1fc6c267ead7a4a9d81f6d80375993, type: 3}
   m_PrefabInstance: {fileID: 1218098599}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1244617520
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 714022599}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_Name
-      value: Door_Keycard_Locked
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
---- !u!4 &1244617521 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-  m_PrefabInstance: {fileID: 1244617520}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1247345624
 GameObject:
   m_ObjectHideFlags: 0
@@ -9574,7 +9555,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'Antenna gantry vantage: the Dome far south-west lights up, lamp by lamp; a figure stands inside. Kai: ''Lyra...'''
-  _storyMessage: 'Antenna gantry vantage: the Dome far south-west lights up, lamp by lamp; a figure stands inside. Kai: ''Lyra...'''
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -11023,7 +11003,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'Lab entrance: the door scanner logs ''PERSONNEL: 0'' mid-way through a glitching log (also ''TEMP -999 C'', ''DOOR 3: OPEN/CLOSED''); the screen flickers and Kai hits it: ''Piece of junk.'' (the 0 personnel clue).'
-  _storyMessage: 'Lab entrance: the door scanner logs ''PERSONNEL: 0'' mid-way through a glitching log (also ''TEMP -999 C'', ''DOOR 3: OPEN/CLOSED''); the screen flickers and Kai hits it: ''Piece of junk.'' (the 0 personnel clue).'
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -11102,7 +11081,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'Frozen Snowcat with Lyra''s team logo, half buried; sled tracks lead toward the compound. Kai: ''She was here.'' Nothing else to read: the radio only hisses.'
-  _storyMessage: 'Frozen Snowcat with Lyra''s team logo, half buried; sled tracks lead toward the compound. Kai: ''She was here.'' Nothing else to read: the radio only hisses.'
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -11181,6 +11159,68 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.6097512, y: 1.1345869, z: 0.9876249}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1001 &1566219901
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 747031386}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_Name
+      value: Door_Keycard_Red
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+--- !u!4 &1566219902 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+  m_PrefabInstance: {fileID: 1566219901}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1584226509
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11309,7 +11349,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 1
   _title: Antenna Gantry
-  _storyMessage: 
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -11388,7 +11427,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'Lyra''s quarters: bed, photos, the journal. Last entry: ''A ship came down in the crater. I know that ship. I''m going to bring him home.'' Kai reads it as hope: she knows he is there and is coming. A beat of quiet; rocket ammo and CP-free rest.'
-  _storyMessage: 'Lyra''s quarters: bed, photos, the journal. Last entry: ''A ship came down in the crater. I know that ship. I''m going to bring him home.'' Kai reads it as hope: she knows he is there and is coming. A beat of quiet; rocket ammo and CP-free rest.'
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -11467,7 +11505,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'Hangar: the Mimic returns in Lyra''s silhouette from the skiff''s shadow; Kai: ''You are not her.'' The stand (E12).'
-  _storyMessage: 'Hangar: the Mimic returns in Lyra''s silhouette from the skiff''s shadow; Kai: ''You are not her.'' The stand (E12).'
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -11524,68 +11561,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1857150182}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1649673779
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 484831027}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_Name
-      value: Door_Keycard_Locked
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
---- !u!4 &1649673780 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-  m_PrefabInstance: {fileID: 1649673779}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1651525881
 GameObject:
   m_ObjectHideFlags: 0
@@ -12055,7 +12030,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: Dome east gate opens by itself; warm teal light, a lullaby hummed; the woman stands with her back turned at the Fountain Plaza (60 m walk, no enemies).
-  _storyMessage: Dome east gate opens by itself; warm teal light, a lullaby hummed; the woman stands with her back turned at the Fountain Plaza (60 m walk, no enemies).
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -12351,68 +12325,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.1736448, y: 0.81458104, z: 1.1891031}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1001 &1776907390
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 228091382}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-      propertyPath: m_Name
-      value: Door_Keycard_Locked
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
---- !u!4 &1776907391 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c72f6e833870e14eb18753e1fb4f201, type: 3}
-  m_PrefabInstance: {fileID: 1776907390}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1781442519
 GameObject:
   m_ObjectHideFlags: 0
@@ -12497,7 +12409,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: Kai sits in the dark mess hall, alone, silent for a beat (no dialogue); then the west lounge.
-  _storyMessage: Kai sits in the dark mess hall, alone, silent for a beat (no dialogue); then the west lounge.
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -12963,7 +12874,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 1
   _title: Hangar Stand
-  _storyMessage: 
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -13299,7 +13209,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'Exit: snowcat tracks lead off toward the crater sector; dawn light on the horizon. Kai: ''Hold on. I''m coming.'' (Level end, next: Ch7 Sunken Lab).'
-  _storyMessage: 'Exit: snowcat tracks lead off toward the crater sector; dawn light on the horizon. Kai: ''Hold on. I''m coming.'' (Level end, next: Ch7 Sunken Lab).'
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -14042,7 +13951,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 1
   _title: Drifting Shapes
-  _storyMessage: 
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -14822,15 +14730,14 @@ MonoBehaviour:
   _data: {fileID: 11400000, guid: e3ab69d8542ac734696223b5485eaafb, type: 2}
   _flow: {fileID: 1718943367}
   _bossPrefab: {fileID: 3152298730511335336, guid: 850b169658775dd499dfcac2c6a36632, type: 3}
-  _stompPrefab: {fileID: 3850968880605972524, guid: f289b847e9411254f8e8f3cd6e2e775a, type: 3}
   _deathPrefab: {fileID: 4933372144465505813, guid: a6c04fb935c93b24889f027187ce7e64, type: 3}
   _gibsPrefab: {fileID: 7406295022883412117, guid: 5d5d1c6b19275a94fb92c6343d03f32c, type: 3}
-  _acidHitPrefab: {fileID: 4167977505935544872, guid: c954f25571ef3ad47a9237b580a04eb3, type: 3}
   _storyModel: {fileID: 0}
   _storyAnimator: {fileID: 0}
   _waveBossModels: []
   _waveBossOverrides: []
   _waveBossNames: []
+  _waveBossData: []
 --- !u!4 &2071056881
 Transform:
   m_ObjectHideFlags: 0
@@ -15387,7 +15294,6 @@ MonoBehaviour:
   _isExit: 0
   _recentresFlow: 0
   _title: 'Broken systems montage (cover for the scanner): the gate stuck half open, idle Sentry_Turret pointing at the sky, floodlights buzzing out, Gate House scanner ''SENSOR FROZEN''. All shown before the lab.'
-  _storyMessage: 'Broken systems montage (cover for the scanner): the gate stuck half open, idle Sentry_Turret pointing at the sky, floodlights buzzing out, Gate House scanner ''SENSOR FROZEN''. All shown before the lab.'
   _prerequisites: []
   _exitRequirement: 
   _exitCheckpoint: 
@@ -15413,6 +15319,68 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 24, y: 4, z: 24}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1001 &2100334503
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 714022599}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+      propertyPath: m_Name
+      value: Door_Keycard_Red
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+--- !u!4 &2100334504 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d7287e57f3b543e8b9148abc17c2971f, type: 3}
+  m_PrefabInstance: {fileID: 2100334503}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2100935595
 GameObject:
   m_ObjectHideFlags: 0
