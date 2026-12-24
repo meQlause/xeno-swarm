@@ -22,7 +22,7 @@ namespace ALS.Game
         private float _storyDeathTimeScale = 0.35f;
 
         [SerializeField]
-        private string _checkpointBanner = "CHECKPOINT";
+        private CheckpointFeel _checkpointFeel;
 
         [SerializeField]
         private string _spectateNote = "SPECTATING - RESPAWN NEXT WAVE";
@@ -59,7 +59,7 @@ namespace ALS.Game
 
         public float StoryDeathTimeScale => _storyDeathTimeScale;
 
-        public string CheckpointBanner => _checkpointBanner;
+        public CheckpointFeel CheckpointFeel => _checkpointFeel;
 
         public string TeamPickNote => _teamPickNote;
 

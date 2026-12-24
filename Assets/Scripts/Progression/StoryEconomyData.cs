@@ -41,6 +41,10 @@ namespace ALS.Progression
         [Range(0f, 1f)]
         private float _checkpointHealFraction = 0.3f;
 
+        [SerializeField]
+        [Range(0f, 1f)]
+        private float _respawnAmmoFraction = 0.5f;
+
         public float ScrapDropChance => _scrapDropChance;
 
         public int ScrapDropMinimum => _scrapDropMinimum;
@@ -58,5 +62,7 @@ namespace ALS.Progression
         public float MedkitCooldownSeconds => _medkitCooldownSeconds;
 
         public float CheckpointHealFraction => _checkpointHealFraction;
+
+        public float RespawnAmmoFraction => _respawnAmmoFraction;
     }
 }

@@ -26,6 +26,9 @@ namespace ALS.Core
         private int _medkits;
 
         [SerializeField]
+        private int _checkpointMedkits = -1;
+
+        [SerializeField]
         private List<string> _weapons = new List<string>();
 
         [SerializeField]
@@ -61,6 +64,12 @@ namespace ALS.Core
         {
             get => _medkits;
             set => _medkits = value;
+        }
+
+        public int CheckpointMedkits
+        {
+            get => _checkpointMedkits < 0 ? _medkits : _checkpointMedkits;
+            set => _checkpointMedkits = value;
         }
 
         public ActiveKind ActiveSkill

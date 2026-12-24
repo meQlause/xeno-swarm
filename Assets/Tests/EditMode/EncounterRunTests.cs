@@ -40,5 +40,28 @@ namespace ALS.Tests.EditMode
             Assert.IsFalse(run.IsCleared(1));
             Assert.IsTrue(run.IsCleared(0));
         }
+
+        [Test]
+        public void HalfwayPassesOnlyWhenItsTimeIsSetAndReached()
+        {
+            var run = new EncounterRun(1, 1f);
+            run.Advance(5f);
+            Assert.IsFalse(run.HasPassed(0f));
+            Assert.IsFalse(run.HasPassed(6f));
+            Assert.IsTrue(run.HasPassed(5f));
+        }
+
+        [Test]
+        public void SkippingLeavesOnlyTheLaterSpawns()
+        {
+            var run = new EncounterRun(0, 1f, new[] { 0f, 2f, 4f, 6f }, 8f);
+            run.SkipTo(4f);
+            Assert.AreEqual(2, run.Spawned);
+            Assert.AreEqual(1, run.Advance(0f));
+            Assert.AreEqual(1, run.Advance(2f));
+            Assert.IsFalse(run.IsCleared(0));
+            run.Advance(2f);
+            Assert.IsTrue(run.IsCleared(0));
+        }
     }
 }

@@ -233,8 +233,10 @@ referenced by `GameBootstrap._storyKit`; Survival leaves it empty.
 **Currencies.** `Wallet` (pure) wraps a `StoryInventory` (Core, serializable): Scrap and Ember balances, `Add`, `TrySpend`
 (never negative, ignores non-positive adds), `Changed(currency, balance)`. `StorySave` has a new `_inventory` field
 (scrap, ember, owned skill ids, bought weapon tiers); old saves without it load as an empty inventory (tested).
-`StoryProgress` owns the inventory, `ChapterDirector.SaveProgress()` writes it (at a checkpoint reached and when the
-workbench screen closes). Money earned since the last save is lost on quit, like all progress.
+`StoryProgress` owns the inventory, `ChapterSaver` writes it. Checkpoint save: a checkpoint reached and the workbench
+screen closed. Autosave (same respawn point, medkits stay as at the checkpoint): a fight cleared, a device or story beat
+done, a placed pickup taken, a boss defeated, the app sent to the background, RESTART and QUIT. Nothing is written during a
+cutscene, so a film or beat that was cut short plays again. Crates, barrels and ammo wait for the next save.
 
 **Pickups.** `PickupField` (one per currency, pooled via `OrbLedger` slots like `XpOrbField`) magnet-pulls drops to the
 player (`PickupData`: prefab, cap, height, pull radius/speed, contact distance; Scavenger widens the radius through the
@@ -317,7 +319,9 @@ pistol tracks below stay as they were. No pickup sound or collect VFX yet.
 
 **Workbench and weapon upgrades.** `Workbench` prefab = art + `Checkpoint` (save point, heals 30% of max HP on first reach (see 9e), must
 also be added to `ChapterDirector._checkpoints` with a unique id) + `Workbench` (presence check against the
-checkpoint radius). Standing inside shows the WORKBENCH button (`StoryHudView`); tapping it enters
+checkpoint radius). `RespawnGate` is the same `Checkpoint` without a bench.
+`CheckpointLamp` lights every checkpoint (breathing amber = not reached, steady teal = saved), `CheckpointSignals` flashes it and
+shows the banner, `SoundId.CheckpointSaved` plays; all values are in `CheckpointFeel` (Assets/Data/Game). Standing inside shows the WORKBENCH button (`StoryHudView`); tapping it enters
 `GameState.Workbench` (time scale 0, `TimeScaleSource.Workbench`), opens `SkillTreeScreen` and `WorkbenchFlow` saves on
 close. The screen (ALS.UI, `StoryUi` prefab inside `StoryKit`) has a SKILLS tab (scrollable graph of `SkillNodeButton`s;
 colour = branch, dimmed = available/locked, cost under the name; tap a node for the detail panel with UNLOCK), a WEAPON
@@ -329,7 +333,11 @@ Rebuild the prefabs after changing the UI code: menu `ALS/Story/Build Progressio
 (`StoryPrefabBuilder`); the SO assets under `Assets/Data/Progression/Story/` are authored directly.
 ## 9e. Loot, breakables and healing (`ALS.Map`, `ALS.Progression`, `ALS.Game`) - story mode only, Survival unchanged
 **Health.** No regeneration in story. First reach of a checkpoint heals +30% of max HP (`_checkpointHealFraction`, capped;
-`HealthWiring`). Respawn gives full HP and the medkit count saved at the checkpoint (`StoryProgress.MedkitsAtSave`).
+`HealthWiring`). Respawn gives full HP, the medkit count saved at the checkpoint (`StoryProgress.MedkitsAtSave`) and at least half of the
+pistol rounds (`StoryEconomyData.RespawnAmmoFraction`). Zones, devices and the pursuit stand still until Kai is placed
+(`ChapterArrival.IsPending`); an unfinished pursuit starts over at its trigger, or
+right behind Kai when the current checkpoint is one of `ChapterPursuit._gates`. An encounter with `_halfwaySeconds` (E12, the Ch8
+stand) saves `<zone id>-half` once and resumes from that second after a death or a quit.
 **Medkits** (`MedkitStock`, `StoryEconomyData`): carry max 2, price 25 Scrap, heal 40% of max HP, 3 s cooldown; HUD button
 with count and cooldown ring (disabled at full HP or 0 kits, `MedkitKit`); bought as the 4th row of the workbench WEAPON tab.
 Saved in `StoryInventory._medkits` (old saves load 0). Small medkit pickup (`HealPickupData`, `HealPickupField`) heals 15%.
