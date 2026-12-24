@@ -1,15 +1,13 @@
+using System;
 using ALS.Combat;
 using ALS.Core;
-using ALS.Enemies;
 using UnityEngine;
 
 namespace ALS.Game
 {
     public sealed class ChapterPursuit : MonoBehaviour
     {
-        private const float ProbeHeight = 45f;
         private const float MarkerLift = 0.1f;
-        private const float FullTurn = 360f;
 
         [SerializeField]
         private Transform _hunter;
@@ -19,6 +17,12 @@ namespace ALS.Game
 
         [SerializeField]
         private string _finish;
+
+        [SerializeField]
+        private string[] _gates = Array.Empty<string>();
+
+        [SerializeField]
+        private string _cue = "Leviathan! Keep moving.";
 
         [SerializeField]
         private Material _warning;
@@ -33,14 +37,20 @@ namespace ALS.Game
         private Vector3 _origin;
         private float _biteCooldown;
         private int _lastHealth;
+        private CheckpointTrack _track;
+        private bool _isResumed;
 
-        public void Bind(StoryProgress progress)
+        public event Action<string> Resumed;
+
+        public void Bind(StoryProgress progress, CheckpointTrack track)
         {
             _progress = progress;
+            _track = track;
+            Rewind();
             _origin = _hunter.position;
             _pace = new PursuitPace(_tuning);
             _lunge = new PursuitLunge(_tuning);
-            _marker = CreateMarker();
+            _marker = PursuitMarker.Create(transform, _tuning.LungeRadius, _warning);
             _hunter.gameObject.SetActive(false);
         }
 
@@ -52,6 +62,7 @@ namespace ALS.Game
             }
 
             Retire();
+            Rewind();
         }
 
         public void Tick(Vector3 target, float time, IDamageable victim)
@@ -76,16 +87,13 @@ namespace ALS.Game
             return victim is HealthComponent body ? body.Health.Current : 0;
         }
 
-        private static Vector3 Grounded(Vector3 position)
+        private void Rewind()
         {
-            var layer = 1 << LayerMask.NameToLayer("Ground");
-            var probe = position + (Vector3.up * ProbeHeight);
-            if (Physics.Raycast(probe, Vector3.down, out var ground, ProbeHeight * 2f, layer))
+            _isResumed = Array.IndexOf(_gates, _track.Current) >= 0;
+            if (!_isResumed)
             {
-                position.y = ground.point.y;
+                _progress.ReopenUnfinished(_begin, _finish);
             }
-
-            return position;
         }
 
         private void Retire()
@@ -102,13 +110,18 @@ namespace ALS.Game
             FallBack(target, _tuning.StartGap);
             _hunter.gameObject.SetActive(true);
             _lastHealth = health;
+            if (_isResumed)
+            {
+                _isResumed = false;
+                Resumed?.Invoke(_cue);
+            }
         }
 
         private void FallBack(Vector3 target, float gap)
         {
             var away = Vector3.ProjectOnPlane(_hunter.position - target, Vector3.up);
             var heading = away.sqrMagnitude > Mathf.Epsilon ? away.normalized : -_hunter.forward;
-            _hunter.position = Grounded(target + (heading * gap));
+            _hunter.position = GroundProbe.Settle(target + (heading * gap));
         }
 
         private void Advance(Vector3 target, float time, IDamageable victim)
@@ -134,7 +147,7 @@ namespace ALS.Game
             }
 
             var step = Mathf.Min(_pace.Speed(path.magnitude) * time, path.magnitude);
-            var position = Grounded(_hunter.position + (path.normalized * step));
+            var position = GroundProbe.Settle(_hunter.position + (path.normalized * step));
             _hunter.SetPositionAndRotation(position, Quaternion.LookRotation(path));
         }
 
@@ -178,17 +191,6 @@ namespace ALS.Game
         private void Hurt(Vector3 target, IDamageable victim)
         {
             victim.ReceiveDamage(new DamageInfo(_tuning.Damage, false, target, _hunter.forward));
-        }
-
-        private Transform CreateMarker()
-        {
-            var marker = new GameObject("LungeMarker");
-            marker.transform.SetParent(transform, false);
-            marker.transform.localScale = new Vector3(_tuning.LungeRadius, 1f, _tuning.LungeRadius);
-            marker.AddComponent<MeshFilter>().sharedMesh = GroundShapes.Sector(FullTurn);
-            marker.AddComponent<MeshRenderer>().sharedMaterial = _warning;
-            marker.SetActive(false);
-            return marker.transform;
         }
     }
 }

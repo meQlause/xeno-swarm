@@ -34,6 +34,8 @@ namespace ALS.Player
             _health.ResetHealth(_health.Health.Max);
         }
 
+        public void Face(Vector3 point) => _controller.Face(point);
+
         public void Respawn(Vector3 position)
         {
             _body.enabled = false;

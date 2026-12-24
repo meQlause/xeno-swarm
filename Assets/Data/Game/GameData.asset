@@ -17,7 +17,7 @@ MonoBehaviour:
   _deathDelaySeconds: 1.5
   _storyDeathSeconds: 0.5
   _storyDeathTimeScale: 0.35
-  _checkpointBanner: CHECKPOINT
+  _checkpointFeel: {fileID: 11400000, guid: db0fbcc62ad747af9e831e90744440ba, type: 2}
   _spectateNote: SPECTATING - RESPAWN NEXT WAVE
   _teammateLabelFormat: P{0}
   _respawnGraceSeconds: 2

@@ -100,5 +100,6 @@ namespace ALS.Audio
         BloodSpit,
         VeinLash,
         Heartbeat,
+        CheckpointSaved,
     }
 }

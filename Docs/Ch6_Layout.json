@@ -2617,7 +2617,7 @@
     660.0,
     762.5
    ],
-   "triggerRadius": 8,
+   "triggerRadius": 22,
    "enemy": "Mimic (scripted)",
    "mix": {
     "Mimic": 1

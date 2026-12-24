@@ -122,13 +122,23 @@ namespace ALS.Game
         private void OnRestartRequested()
         {
             _states.TryEnter(GameState.Playing);
+            AutosaveStory();
             SceneRestart.Reload();
         }
 
         private void OnQuitRequested()
         {
             _states.TryEnter(GameState.Playing);
+            AutosaveStory();
             SceneRestart.LoadMenu();
+        }
+
+        private void AutosaveStory()
+        {
+            if (_story != null)
+            {
+                _story.Autosave();
+            }
         }
 
         private void OnPlayerDied()

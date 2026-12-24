@@ -108,3 +108,5 @@ MonoBehaviour:
   _ghostReach: 4
   _ghostColor: {r: 0.55, g: 0.85, b: 1, a: 1}
   _ghostGlow: 6
+  _lureReach: 1.8
+  _lureColor: {r: 1, g: 0.78, b: 0.55, a: 1}

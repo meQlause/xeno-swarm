@@ -58,6 +58,12 @@ namespace ALS.Game
         [SerializeField]
         private float _ghostGlow = 6f;
 
+        [SerializeField]
+        private float _lureReach = 1.8f;
+
+        [SerializeField]
+        private Color _lureColor = new Color(1f, 0.78f, 0.55f);
+
         public GameObject Ghost => _ghost;
 
         public float GhostReach => _ghostReach;
@@ -65,6 +71,10 @@ namespace ALS.Game
         public Color GhostColor => _ghostColor;
 
         public float GhostGlow => _ghostGlow;
+
+        public float LureReach => _lureReach;
+
+        public Color LureColor => _lureColor;
 
         public float PushInSpeed => _pushInSpeed;
 

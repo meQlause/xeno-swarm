@@ -40,57 +40,56 @@ namespace ALS.Game
         private BurrowSpawner _spawner;
         private EncounterTracker _encounters;
         private ChapterCampaignFlow _campaign;
-        private StreamedArrival _arrival;
+        private ChapterArrival _arrival;
         private BannerView _banner;
-        private StorySaveFile _file;
-        private StoryProgress _progress;
-        private CheckpointTrack _track;
-        private string _bannerText;
+        private ChapterSaver _saver;
+        private CheckpointWatch _watch;
         private Vector3 _startPosition;
         private ChapterEnvironment _environment;
 
         public event Action Respawned;
         public event Action CheckpointReached;
 
-        public StoryProgress Progress => _progress;
+        public StoryProgress Progress => _saver?.Progress;
 
         public StoryRoute Route => _campaign?.Route;
-        public CheckpointTrack Track => _track;
+        public CheckpointTrack Track => _saver.Track;
         public ChapterZone[] Zones => _zones;
         public string ChapterId => _chapterId;
         public Checkpoint[] Checkpoints => _checkpoints;
-        private Vector3 RespawnPoint => ChapterCampaignFlow.RespawnPoint(_checkpoints, _track.Current, _startPosition);
+        private Vector3 RespawnPoint => ChapterCampaignFlow.RespawnPoint(_checkpoints, Track.Current, _startPosition);
 
-        public void Bind(SkillWorld world, FlowFieldService flow, BannerView banner, string bannerText)
+        public void Bind(SkillWorld world, FlowFieldService flow, BannerView banner, CheckpointFeel feel)
         {
             _flow = flow;
             _spawner = world.Burrows;
-            _encounters = new EncounterTracker(_spawner, zone => _progress.Complete(zone.ZoneId));
             _campaign = new ChapterCampaignFlow(_chapterId, banner, world, _player.gameObject);
             _banner = banner;
-            _bannerText = bannerText;
             _startPosition = _player.transform.position;
-            BindStreaming();
+            _arrival = new ChapterArrival(this, _player, flow);
+            _arrival.BindStreaming(_streamer, _vegetation);
             LoadProgress();
+            var signals = new CheckpointSignals(feel, banner);
+            _watch = new CheckpointWatch(_checkpoints, _saver, signals);
+            _watch.Reached += () => CheckpointReached?.Invoke();
+            _encounters = new EncounterTracker(_spawner, Progress);
+            _encounters.HalfPassed += signals.AnnounceHalfway;
             Respawned += () => _campaign.Arrive(true);
             _encounters.Spawned += _campaign.Spotted;
-            _campaign.Bind(_progress, _zones, _file.Load(_chapterId) == null);
-            _campaign.Arrive(_arrival == null);
+            _campaign.Bind(_saver, _zones);
+            _campaign.Arrive(!_arrival.IsStreamed);
             _environment = new ChapterEnvironment(transform.parent, _player.GetComponent<PlayerController>());
-            _environment.Bind(_progress, banner);
+            _environment.Bind(_saver, banner);
 
             foreach (var zone in _zones)
             {
                 zone.Entered += OnZoneEntered;
             }
-
-            foreach (var checkpoint in _checkpoints)
-            {
-                checkpoint.Reached += OnCheckpointReached;
-            }
         }
 
-        public void SaveProgress() => _file.Write(_progress.ToSave(_chapterId, _track.Current));
+        public void SaveProgress() => _saver.SaveCheckpoint();
+
+        public void Autosave() => _campaign?.Autosave();
 
         public void RespawnPlayer()
         {
@@ -98,57 +97,33 @@ namespace ALS.Game
             _encounters.Clear();
             _campaign.ResetEncounter();
             _environment.Reset();
-            ChapterCampaignFlow.Restore(_zones, _progress);
+            ChapterCampaignFlow.Restore(_zones, Progress);
             Arrive();
         }
 
-        private void BindStreaming()
-        {
-            if (_streamer != null)
-            {
-                new StreamingWiring(_streamer, _vegetation).Bind(_player.transform);
-                _arrival = new StreamedArrival(_streamer, ScreenFade.Create());
-            }
-        }
-
-        private void Arrive()
-        {
-            if (_arrival == null)
-            {
-                PlacePlayer();
-                return;
-            }
-
-            StartCoroutine(_arrival.Run(_track.Current, RespawnPoint, PlacePlayer));
-        }
+        private void Arrive() => _arrival.Begin(Track.Current, RespawnPoint, AnnounceArrival);
 
         [ContextMenu("Clear story save")]
         private void ClearSave() => new StorySaveFile(_saveFileName).Delete();
 
         private void LoadProgress()
         {
-            _file = new StorySaveFile(_saveFileName);
-            var save = _file.Load(_chapterId);
-            _progress = new StoryProgress(save);
-            _track = new CheckpointTrack(Array.ConvertAll(_checkpoints, checkpoint => checkpoint.CheckpointId));
-            if (save != null)
-            {
-                _track.Restore(save.CheckpointId);
-            }
-
-            ChapterCampaignFlow.Restore(_zones, _progress);
-            if (_arrival != null || _track.Current != null)
+            var ids = Array.ConvertAll(_checkpoints, checkpoint => checkpoint.CheckpointId);
+            _saver = new ChapterSaver(new StorySaveFile(_saveFileName), _chapterId, ids);
+            ChapterCampaignFlow.Restore(_zones, Progress);
+            if (_arrival.IsStreamed || Track.Current != null)
             {
                 Arrive();
             }
         }
 
-        private void PlacePlayer()
+        private void AnnounceArrival()
         {
-            var point = RespawnPoint;
-            _flow.Recentre(point);
-            _player.Respawn(point);
-            if (_track.Current == null && !string.IsNullOrEmpty(_chapterTitle))
+            if (Track.Current != null)
+            {
+                FaceObjective();
+            }
+            else if (!string.IsNullOrEmpty(_chapterTitle))
             {
                 _banner.Show(_chapterTitle);
             }
@@ -156,33 +131,39 @@ namespace ALS.Game
             Respawned?.Invoke();
         }
 
-        private void Update()
+        private void FaceObjective()
         {
-            var position = _player.transform.position;
-            foreach (var zone in _zones)
+            if (ChapterObjective.TryFind(this, null, _player.transform.position, out var target))
             {
-                zone.Tick(position, zone.CanEnter(_progress));
+                _player.Face(target);
             }
-
-            foreach (var checkpoint in _checkpoints)
-            {
-                checkpoint.Tick(position);
-            }
-
-            _environment.Tick(position, Time.deltaTime);
-            _encounters.Tick(Time.deltaTime);
         }
 
-        private void OnCheckpointReached(Checkpoint checkpoint)
+        private void OnApplicationPause(bool isPaused)
         {
-            if (!_track.TryReach(checkpoint.CheckpointId))
+            if (isPaused)
+            {
+                Autosave();
+            }
+        }
+
+        private void Update()
+        {
+            if (_arrival.IsPending)
             {
                 return;
             }
 
-            _banner.Show(_bannerText);
-            SaveProgress();
-            CheckpointReached?.Invoke();
+            var position = _player.transform.position;
+            foreach (var zone in _zones)
+            {
+                zone.Tick(position, zone.CanEnter(Progress));
+            }
+
+            _watch.Tick(position);
+            _environment.Tick(position, Time.deltaTime);
+            _encounters.Tick(Time.deltaTime);
+            _campaign.Tick();
         }
 
         private void OnZoneEntered(ChapterZone zone)
@@ -192,7 +173,7 @@ namespace ALS.Game
                 _flow.Recentre(zone.transform.position);
             }
 
-            _campaign.Enter(zone, _progress, _file);
+            _campaign.Enter(zone);
             _encounters.Begin(zone);
         }
     }

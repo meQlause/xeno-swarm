@@ -121,5 +121,33 @@ namespace ALS.Tests.EditMode
             Assert.IsTrue(description.Contains("EQUIPPED"));
             Assert.IsFalse(description.Contains("UNLIMITED"));
         }
+
+        [TestCase(0, 0, 8, 28)]
+        [TestCase(3, 1, 8, 28)]
+        [TestCase(8, 40, 8, 40)]
+        public void SecuringTopsUpToHalfAndNeverTakesRounds(int magazine, int reserve, int expected, int kept)
+        {
+            _loadout.SetPistolCapacity(8, 64);
+            _inventory.PistolMagazine = magazine;
+            _inventory.PistolReserve = reserve;
+            _loadout.Pistol.Secure(0.5f);
+            Assert.AreEqual(expected, _loadout.Pistol.Magazine);
+            Assert.AreEqual(kept, _loadout.Pistol.Reserve);
+        }
+
+        [Test]
+        public void AmmoChangedFiresOnlyWhenThePistolRoundsChange()
+        {
+            var changes = 0;
+            _loadout.SetPistolCapacity(8, 64);
+            _loadout.AmmoChanged += () => changes++;
+            _loadout.SetPistolCapacity(8, 64);
+            _loadout.ReloadPistol();
+            _loadout.Pistol.Secure(0.5f);
+            Assert.AreEqual(0, changes);
+            _loadout.TryConsumePistol(3);
+            _loadout.ReloadPistol();
+            Assert.AreEqual(2, changes);
+        }
     }
 }

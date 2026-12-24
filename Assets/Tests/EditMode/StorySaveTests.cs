@@ -64,5 +64,38 @@ namespace ALS.Tests.EditMode
             Assert.IsTrue(track.TryReach("cp3"));
             Assert.AreEqual("cp3", track.Current);
         }
+
+        [Test]
+        public void AnUnfinishedChaseStartsOverAndAFinishedOneStaysDone()
+        {
+            var progress = new StoryProgress(null);
+            progress.Complete("begin");
+            progress.ReopenUnfinished("begin", "finish");
+            Assert.IsFalse(progress.IsCompleted("begin"));
+            progress.Complete("begin");
+            progress.Complete("finish");
+            progress.ReopenUnfinished("begin", "finish");
+            Assert.IsTrue(progress.IsCompleted("begin"));
+        }
+
+        [Test]
+        public void CompletingTwiceIsToldOnce()
+        {
+            var progress = new StoryProgress(null);
+            var told = 0;
+            progress.Completed += _ => told++;
+            progress.Complete("z1");
+            progress.Complete("z1");
+            Assert.AreEqual(1, told);
+        }
+
+        [TestCase("E12", true)]
+        [TestCase("pickup:rifle_cache_A3", true)]
+        [TestCase("brk:crate_1", false)]
+        [TestCase("seen:Crawler", false)]
+        public void OnlyFightsDevicesAndPickupsAreMilestones(string id, bool expected)
+        {
+            Assert.AreEqual(expected, AutosaveRules.IsMilestone(id));
+        }
     }
 }

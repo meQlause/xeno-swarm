@@ -19,7 +19,10 @@ small puzzles, workbenches (checkpoint + save + upgrades) and a boss arena. Stor
   Light comes from the scene: emergency lights, fires, bioluminescent plants and alien growth, and a flashlight cone
   from Kai's suit that lights the way. Each chapter has its own lighting profile (Ch1 dusk dust-haze, Ch3 sickly
   green fog, Ch4 pale moonlit glass, Ch5 dark hive glow, Ch6 cold blue night, Ch7 flooded dark with red alarms).
-- Checkpoints: 3 to 4 workbenches per chapter (refill HP, save, respawn point; death respawns there in Story mode).
+- Checkpoints: 4 to 5 workbenches per chapter (heal, save, respawn point; death respawns there in Story mode), plus
+  `RespawnGate` prefabs without a bench: before the boss (`BG`, Ch3, Ch4, Ch5, Ch7), inside the Ch4 chase (`G2`, `G3`, listed in
+  `ChapterPursuit._gates`) and after the Ch8 stand (`SINK`). `CP0B` (Ch3, Ch4) and all gates are placed by hand in the main
+  scenes, so a rebuild through ALS > Campaign drops them.
 - Open and wide, never corridors: the chapter is a chain of large open areas (60 to 150 m across) joined by broad
   open ground, with room to roam, explore off the main line and kite enemies. Boundaries are soft and natural and sit far
   from the path: distant cliffs, chasms, rough rock fields, dense alien forest, deep water. The player is guided by

@@ -1702,6 +1702,7 @@ MonoBehaviour:
   - {fileID: 510183030}
   - {fileID: 1782858532}
   - {fileID: 1810128472}
+  - {fileID: 886511709}
   - {fileID: 992940479}
   _player: {fileID: 2087299653}
   _streamer: {fileID: 2063649210}
@@ -3042,7 +3043,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 842940002778812087, guid: 00c03cc3e91b97649aad1db0779396b9, type: 3}
       propertyPath: _radius
-      value: 4
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1989383495934820255, guid: 00c03cc3e91b97649aad1db0779396b9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6391,7 +6392,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 842940002778812087, guid: 00c03cc3e91b97649aad1db0779396b9, type: 3}
       propertyPath: _radius
-      value: 4
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1989383495934820255, guid: 00c03cc3e91b97649aad1db0779396b9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -11421,6 +11422,7 @@ Transform:
   - {fileID: 1782858531}
   - {fileID: 1810128471}
   - {fileID: 992940478}
+  - {fileID: 156840463}
   m_Father: {fileID: 2063598593}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1682506890
@@ -12351,7 +12353,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 842940002778812087, guid: 00c03cc3e91b97649aad1db0779396b9, type: 3}
       propertyPath: _radius
-      value: 4
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1989383495934820255, guid: 00c03cc3e91b97649aad1db0779396b9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12675,7 +12677,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 842940002778812087, guid: 00c03cc3e91b97649aad1db0779396b9, type: 3}
       propertyPath: _radius
-      value: 4
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1989383495934820255, guid: 00c03cc3e91b97649aad1db0779396b9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -16190,6 +16192,87 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 216dc16980019ec41b6460574e44bfc6, type: 3}
   m_PrefabInstance: {fileID: 2146763945}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1944446032
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1658041565}
+    m_Modifications:
+    - target: {fileID: 7331094420187734159, guid: a57ab2c282a10785084657196c17a410, type: 3}
+      propertyPath: _id
+      value: SINK
+      objectReference: {fileID: 0}
+    - target: {fileID: 7331094420187734159, guid: a57ab2c282a10785084657196c17a410, type: 3}
+      propertyPath: _radius
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410982337615520093, guid: a57ab2c282a10785084657196c17a410, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -66
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410982337615520093, guid: a57ab2c282a10785084657196c17a410, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.11
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410982337615520093, guid: a57ab2c282a10785084657196c17a410, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410982337615520093, guid: a57ab2c282a10785084657196c17a410, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410982337615520093, guid: a57ab2c282a10785084657196c17a410, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410982337615520093, guid: a57ab2c282a10785084657196c17a410, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410982337615520093, guid: a57ab2c282a10785084657196c17a410, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410982337615520093, guid: a57ab2c282a10785084657196c17a410, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410982337615520093, guid: a57ab2c282a10785084657196c17a410, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410982337615520093, guid: a57ab2c282a10785084657196c17a410, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5120934417720983341, guid: a57ab2c282a10785084657196c17a410, type: 3}
+      propertyPath: m_Name
+      value: SINK Crater Gate
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a57ab2c282a10785084657196c17a410, type: 3}
+--- !u!4 &156840463 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4410982337615520093, guid: a57ab2c282a10785084657196c17a410, type: 3}
+  m_PrefabInstance: {fileID: 1944446032}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &886511709 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7331094420187734159, guid: a57ab2c282a10785084657196c17a410, type: 3}
+  m_PrefabInstance: {fileID: 1944446032}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33cfaf36e2c06584f8d0a199a40bb40c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ALS.Game::ALS.Game.Checkpoint
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

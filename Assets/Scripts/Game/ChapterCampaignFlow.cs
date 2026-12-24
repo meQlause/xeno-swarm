@@ -20,6 +20,7 @@ namespace ALS.Game
         private string _bossZone;
         private bool _transitioning;
         private StoryProgress _progress;
+        private ChapterSaver _saver;
 
         public ChapterCampaignFlow(string chapter, BannerView banner, SkillWorld world, GameObject player)
         {
@@ -50,16 +51,17 @@ namespace ALS.Game
             return found != null ? found.RespawnPosition : start;
         }
 
-        public void Bind(StoryProgress progress, ChapterZone[] zones, bool isNewGame)
+        public void Bind(ChapterSaver saver, ChapterZone[] zones)
         {
-            _progress = progress;
-            Route.Bind(progress);
+            _saver = saver;
+            _progress = saver.Progress;
+            Route.Bind(_progress);
             foreach (var zone in zones)
             {
                 zone.MarkStory(_cutscenes.Has(zone.ZoneId));
             }
 
-            if (isNewGame && _chapter == FirstChapterId)
+            if (saver.IsNewGame && _chapter == FirstChapterId)
             {
                 _cutscenes.PlayOpening(PrologName);
             }
@@ -71,7 +73,8 @@ namespace ALS.Game
                     return;
                 }
 
-                progress.Complete(_bossZone);
+                _progress.Complete(_bossZone);
+                _saver.Autosave();
                 _cutscenes.TryNarrate(AfterBossPrefix + _bossZone);
                 _bossZone = null;
                 _banner.Show("Area secured. Keep moving.");
@@ -87,9 +90,9 @@ namespace ALS.Game
             }
         }
 
-        public void Enter(ChapterZone zone, StoryProgress progress, StorySaveFile file)
+        public void Enter(ChapterZone zone)
         {
-            if (zone.BossHealth > 0 && _bossZone == null && !progress.IsCompleted(zone.ZoneId))
+            if (zone.BossHealth > 0 && _bossZone == null && !_progress.IsCompleted(zone.ZoneId))
             {
                 _bossZone = zone.ZoneId;
                 _bosses.StartStoryBoss(zone.BossSpawnPosition, zone.Title, zone.BossHealth);
@@ -97,11 +100,27 @@ namespace ALS.Game
 
             if (zone.IsExit)
             {
-                Leave(zone, progress, file);
+                Leave(zone);
             }
-            else if (!progress.IsCompleted(zone.ZoneId) && _cutscenes.TryNarrate(zone.ZoneId))
+            else if (!_progress.IsCompleted(zone.ZoneId) && _cutscenes.TryNarrate(zone.ZoneId))
             {
-                progress.Complete(zone.ZoneId);
+                _progress.Complete(zone.ZoneId);
+            }
+        }
+
+        public void Tick()
+        {
+            if (!_cutscenes.IsBusy)
+            {
+                _saver.Tick();
+            }
+        }
+
+        public void Autosave()
+        {
+            if (!_cutscenes.IsBusy)
+            {
+                _saver.Autosave();
             }
         }
 
@@ -116,14 +135,14 @@ namespace ALS.Game
             }
         }
 
-        private void Leave(ChapterZone zone, StoryProgress progress, StorySaveFile file)
+        private void Leave(ChapterZone zone)
         {
             if (_transitioning)
             {
                 return;
             }
 
-            if (!string.IsNullOrEmpty(zone.ExitRequirement) && !progress.IsCompleted(zone.ExitRequirement))
+            if (!string.IsNullOrEmpty(zone.ExitRequirement) && !_progress.IsCompleted(zone.ExitRequirement))
             {
                 _banner.Show("Defeat the guardian to open the way.");
                 return;
@@ -132,8 +151,8 @@ namespace ALS.Game
             var next = StoryCampaign.NextChapter(_chapter);
             if (next == null)
             {
-                progress.Complete(FinalCompletionId);
-                file.Write(progress.ToSave(_chapter, zone.ExitCheckpoint));
+                _progress.Complete(FinalCompletionId);
+                _saver.Finish(zone.ExitCheckpoint);
                 _banner.Show("Last Light · Campaign complete");
                 return;
             }
@@ -141,7 +160,7 @@ namespace ALS.Game
             var destination = StoryCampaign.SceneForChapter(next);
             if (Application.CanStreamedLevelBeLoaded(destination))
             {
-                file.Write(StoryCampaign.Advance(progress, next));
+                _saver.Leave(next);
                 _transitioning = true;
                 SceneTravel.Go(destination);
             }
