@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 namespace ALS.UI
 {
+    [RequireComponent(typeof(CanvasRenderer))]
     public class HudShape : MaskableGraphic
     {
         private const float PixelsPerUnit = 1.2f;
