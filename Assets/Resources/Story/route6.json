@@ -19,6 +19,35 @@
       "_worldZ": 516
     },
     {
+      "_key": "SB9",
+      "_text": "Ikuti lampu antena",
+      "_worldX": 772,
+      "_worldZ": 629,
+      "_optional": true
+    },
+    {
+      "_key": "SB10",
+      "_text": "Datangi cahaya di kubah",
+      "_worldX": 685,
+      "_worldZ": 731,
+      "_optional": true
+    },
+    {
+      "_key": "lyra:ch6",
+      "_text": "Datangi sosok di kubah",
+      "_worldX": 670,
+      "_worldZ": 762,
+      "_ghost": true,
+      "_lure": true
+    },
+    {
+      "_key": "SB14",
+      "_text": "Cari kamar Lyra",
+      "_worldX": 510,
+      "_worldZ": 777,
+      "_optional": true
+    },
+    {
       "_key": "D13",
       "_text": "Buka pintu merah",
       "_worldX": 390,
