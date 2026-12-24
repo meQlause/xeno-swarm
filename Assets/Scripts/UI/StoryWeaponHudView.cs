@@ -89,7 +89,7 @@ namespace ALS.UI
                 return;
             }
 
-            _ammo.SetText(AmmoFormat, magazine, reserve);
+            _ammo.SetText(AmmoFormat, (float)magazine, (float)reserve);
         }
 
         public void ShowRounds()
