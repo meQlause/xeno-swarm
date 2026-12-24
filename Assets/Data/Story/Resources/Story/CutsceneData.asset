@@ -104,6 +104,11 @@ MonoBehaviour:
     _strokesPerSecond: 1.3
   _crawlOffset: {x: 4.6, y: 0, z: 4}
   _closeUp: 0.9
+  _entrance:
+    _distance: 13
+    _height: 2.2
+    _aimHeight: 3.4
+    _seconds: 3
   _ghost: {fileID: 919132149155446097, guid: e7538b60e4ed59c449114abbfa485012, type: 3}
   _ghostReach: 4
   _ghostColor: {r: 0.55, g: 0.85, b: 1, a: 1}

@@ -34,9 +34,13 @@ namespace ALS.Game
         {
             Prepare();
             var follow = -_main.transform.forward * (_range * distance);
-            _shot.transform.SetPositionAndRotation(point + follow, _main.transform.rotation);
-            _shot.Lens = LensSettings.FromCamera(_main);
-            _shot.gameObject.SetActive(true);
+            Show(new Pose(point + follow, _main.transform.rotation));
+        }
+
+        public void Reveal(Vector3 subject, EntranceShot entrance)
+        {
+            Prepare();
+            Show(entrance.Place(subject, _player.position));
         }
 
         public void PushIn(float deltaTime)
@@ -54,6 +58,13 @@ namespace ALS.Game
             {
                 _shot.gameObject.SetActive(false);
             }
+        }
+
+        private void Show(Pose pose)
+        {
+            _shot.transform.SetPositionAndRotation(pose.position, pose.rotation);
+            _shot.Lens = LensSettings.FromCamera(_main);
+            _shot.gameObject.SetActive(true);
         }
 
         private void Prepare()

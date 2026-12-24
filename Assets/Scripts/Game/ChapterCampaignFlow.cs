@@ -14,6 +14,7 @@ namespace ALS.Game
         private const string PrologName = "Prolog";
         private const string AfterBossPrefix = "after:";
         private const string SeenPrefix = "seen:";
+        private const string EntrancePrefix = "entrance:";
         private readonly string _chapter;
         private readonly BannerView _banner;
         private readonly BossSpawner _bosses;
@@ -97,6 +98,7 @@ namespace ALS.Game
             {
                 _bossZone = zone.ZoneId;
                 _bosses.StartStoryBoss(zone.BossSpawnPosition, zone.Title, zone.BossHealth);
+                Introduce(zone);
             }
 
             if (zone.IsExit)
@@ -133,6 +135,15 @@ namespace ALS.Game
             {
                 _bosses.Dismiss();
                 _bossZone = null;
+            }
+        }
+
+        private void Introduce(ChapterZone zone)
+        {
+            var key = EntrancePrefix + zone.ZoneId;
+            if (!_progress.IsCompleted(key) && _cutscenes.TryIntroduce(zone.BossSpawnPosition, zone.Title))
+            {
+                _progress.Complete(key);
             }
         }
 

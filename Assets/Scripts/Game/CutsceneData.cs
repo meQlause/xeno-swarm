@@ -47,6 +47,9 @@ namespace ALS.Game
         private float _closeUp = 0.9f;
 
         [SerializeField]
+        private EntranceShot _entrance = new EntranceShot(13f, 2.2f, 3.4f, 3f);
+
+        [SerializeField]
         private GameObject _ghost;
 
         [SerializeField]
@@ -85,6 +88,8 @@ namespace ALS.Game
         public Vector3 CrawlOffset => _crawlOffset;
 
         public float CloseUp => _closeUp;
+
+        public EntranceShot Entrance => _entrance;
 
         public NarrationTiming Timing => _timing;
 

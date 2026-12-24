@@ -19,10 +19,9 @@ namespace ALS.Game
         private NarrationScript _script;
         private CutsceneCamera _camera;
         private NarrationView _view;
+        private CutsceneInput _input;
         private bool _isRunning;
         private bool _isHolding;
-        private bool _isTapped;
-        private bool _isSkipped;
         private bool _hasArrived;
 
         public bool IsBusy => _isRunning;
@@ -38,8 +37,7 @@ namespace ALS.Game
             cutscenes._stage = stage;
             cutscenes._effect = CutsceneEffect.Create(cutscenes._data);
             cutscenes._view = NarrationView.Create(cutscenes._data.CharactersPerSecond);
-            cutscenes._view.Tapped += () => cutscenes._isTapped = true;
-            cutscenes._view.Skipped += () => cutscenes._isSkipped = true;
+            cutscenes._input = new CutsceneInput(cutscenes._view);
             return cutscenes;
         }
 
@@ -67,10 +65,17 @@ namespace ALS.Game
             return TryNarrate(zoneId);
         }
 
-        public void PlayOpening(string name)
+        public void PlayOpening(string name) => Launch(Opening(name));
+
+        public bool TryIntroduce(Vector3 spot, string title)
         {
-            _isRunning = true;
-            StartCoroutine(Opening(name));
+            if (_isRunning)
+            {
+                return false;
+            }
+
+            Launch(Introduction(spot, title));
+            return true;
         }
 
         public void Arrive(bool isPlaced) => _hasArrived |= isPlaced;
@@ -79,32 +84,34 @@ namespace ALS.Game
         {
             if (!_isRunning && _pending.Count > 0)
             {
-                _isRunning = true;
-                StartCoroutine(Narrate(_pending.Dequeue()));
+                Launch(Narrate(_pending.Dequeue()));
             }
+        }
+
+        private void Launch(IEnumerator scene)
+        {
+            _isRunning = true;
+            StartCoroutine(scene);
         }
 
         private IEnumerator Opening(string name)
         {
             Begin(false);
-            yield return StoryFilm.Play(name, _view, _scale, () => _isSkipped);
-            _isSkipped = false;
+            yield return StoryFilm.Play(name, _view, _scale, () => _input.IsSkipped);
+            _input.Clear();
             yield return new WaitUntil(() => _hasArrived);
-            yield return Crawl();
+            yield return CrawlScene.Play(_stage, _camera, _data, () => _input.IsSkipped);
             Finish();
         }
 
-        private IEnumerator Crawl()
+        private IEnumerator Introduction(Vector3 spot, string title)
         {
-            _stage.BeginCrawl(_data.CrawlOffset, _data.Crawl);
-            var midway = _stage.Actor.position - (_data.CrawlOffset * 0.2f);
-            _camera.Frame(midway, _data.CloseUp);
-            while (_stage.IsCrawling && !_isSkipped)
-            {
-                yield return null;
-            }
-
-            _stage.EndCrawl();
+            Begin(false);
+            _stage.Face(spot);
+            _camera.Reveal(spot, _data.Entrance);
+            _view.Say(title);
+            yield return _input.Hold(_data.Entrance.Seconds);
+            Finish();
         }
 
         private IEnumerator Narrate(NarrationBeat beat)
@@ -117,7 +124,7 @@ namespace ALS.Game
             if (beat.HasFilm)
             {
                 Begin(false);
-                yield return StoryFilm.Play(beat.Film, _view, _scale, () => _isSkipped);
+                yield return StoryFilm.Play(beat.Film, _view, _scale, () => _input.IsSkipped);
             }
 
             Begin(true);
@@ -131,43 +138,21 @@ namespace ALS.Game
 
             foreach (var line in beat.Lines)
             {
-                if (_isSkipped)
+                if (_input.IsSkipped)
                 {
                     break;
                 }
 
                 _view.Say(line);
-                yield return Hold(NarrationRules.LineSeconds(line, _data.Timing));
+                yield return _input.Hold(NarrationRules.LineSeconds(line, _data.Timing));
             }
 
             Finish();
         }
 
-        private IEnumerator Hold(float seconds)
-        {
-            _isTapped = false;
-            for (var elapsed = 0f; elapsed < seconds && !_isSkipped; elapsed += ReadingTime())
-            {
-                if (_isTapped)
-                {
-                    _isTapped = false;
-                    if (!_view.IsTyping)
-                    {
-                        break;
-                    }
-
-                    _view.Reveal();
-                }
-
-                yield return null;
-            }
-        }
-
-        private float ReadingTime() => _view.IsTyping ? 0f : Time.unscaledDeltaTime;
-
         private void Begin(bool isDialogue)
         {
-            _isSkipped = false;
+            _input.Clear();
             _isHolding = true;
             _stage.Hold();
             _view.Open(isDialogue);
