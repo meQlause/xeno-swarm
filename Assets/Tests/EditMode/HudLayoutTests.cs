@@ -106,6 +106,7 @@ namespace ALS.Tests.EditMode
             view.SetCategory("Heavy");
             Assert.IsTrue(category.gameObject.activeSelf);
             Assert.AreEqual("HEAVY", category.text);
+            Assert.AreEqual(TextWrappingModes.NoWrap, category.textWrappingMode);
             view.SetCategory(string.Empty);
             Assert.IsFalse(category.gameObject.activeSelf);
             view.SetReloadProgress(0.6f);

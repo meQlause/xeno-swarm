@@ -44,7 +44,7 @@ namespace ALS.Game
             _pickups.Bind(progress, scene.Player.transform);
             _ammo = new AmmoPickups(loadout, scene.Player.transform, _assets.Ammo, services.Spawner);
             _ammo.Bind(progress);
-            _hud.Bind(scene.Weapon, _assets.Mount);
+            _hud.Bind(scene.Weapon, _assets.Mount, scene.Player);
         }
 
         public void Tick()

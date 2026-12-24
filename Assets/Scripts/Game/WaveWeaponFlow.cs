@@ -143,7 +143,7 @@ namespace ALS.Game
             _hud.Overheat.gameObject.SetActive(false);
             var view = StoryWeaponHudView.Create(_hud.PauseButton.transform.parent);
             _heavyHud = new HeavyHud(view, _arsenal.Catalog, _loadout);
-            _heavyHud.Bind(weapon, _arsenal.HeavyMount);
+            _heavyHud.Bind(weapon, _arsenal.HeavyMount, _player);
         }
 
         private void OnWaveCleared(int waveCleared)
