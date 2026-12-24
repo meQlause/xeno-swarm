@@ -24,6 +24,8 @@ namespace ALS.Progression
 
         public string PickupId => _id;
 
+        public Currency Currency => _data.Currency;
+
         public void Bind(Wallet wallet, StatModifiers stats, Transform player)
         {
             _wallet = wallet;

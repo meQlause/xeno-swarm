@@ -104,7 +104,7 @@ namespace ALS.Game
             var flow = new WorkbenchFlow(states, _ui, chapter, presenter);
             flow.Bind(FindObjectsByType<Workbench>(), hp.transform);
             BindPickups(_defs, _ledgers.Wallet, services, hp.transform);
-            _pickups.BindPlaced(FindObjectsByType<PlacedPickup>(), chapter.Progress, hp.transform, services.Stats);
+            _pickups.BindPlaced(FindObjectsByType<PlacedPickup>(), chapter, hp.transform, services.Stats);
         }
 
         public void BindWorld(SkillScene scene, SkillWorld world, SkillOutputs outputs)

@@ -140,7 +140,8 @@
       "_worldZ": 0,
       "_wait": true,
       "_lines": [
-        "Dengan napas terakhirnya dia bilang Lyra tidak akan kembali untukku.",
+        "[LYRA?] Dia milik kami. Dia tidak akan kembali untukmu.",
+        "Tidak. Kamu bohong.",
         "Tapi ini... rasanya seperti sepotong diri Lyra.",
         "Aku jalan terus. Ke kawah."
       ],
@@ -152,6 +153,20 @@
         "Matanya kosong... dulu itu manusia?"
       ],
       "_effect": 6
+    },
+    {
+      "_zone": "pickup:S2",
+      "_lines": [
+        "[LYRA] Ingat waktu kubilang aku takut laut? Kamu menggenggam tanganku sampai aku tertawa."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "pickup:S12",
+      "_lines": [
+        "[LYRA] Janji nikahmu: \"Sejauh apa pun, aku akan menyusulmu.\" Aku hafal tiap katanya."
+      ],
+      "_effect": 5
     }
   ]
 }

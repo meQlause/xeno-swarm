@@ -193,9 +193,24 @@
       "_worldX": 40,
       "_worldZ": 562,
       "_lines": [
+        "Badai menutup jalan ke kawah. Lab bawah tanah ini tembus ke sana.",
         "Bertahanlah, Lyra. Aku datang."
       ],
       "_effect": 6
+    },
+    {
+      "_zone": "pickup:S4",
+      "_lines": [
+        "[LYRA] Hari ke-41. Aku terus bicara dengan Kai di kepalaku. Kubilang langit di sini sewarna jaketnya."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "pickup:S10",
+      "_lines": [
+        "[LYRA] Sarang meniru apa yang dimakannya. Aku tidak takut itu. Aku takut pada siapa yang ditirunya nanti."
+      ],
+      "_effect": 5
     }
   ]
 }

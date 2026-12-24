@@ -1,3 +1,4 @@
+using ALS.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -29,6 +30,7 @@ namespace ALS.UI
         private static readonly Color _fill = new Color(0.04f, 0.07f, 0.12f, 0.94f);
 
         private TMP_Text _line;
+        private TMP_Text _speaker;
         private GameObject _hint;
         private float _speed;
         private float _visible;
@@ -48,9 +50,11 @@ namespace ALS.UI
 
         public void Say(string line)
         {
-            _line.text = line;
+            var spoken = SpokenLine.Parse(line, SpeakerName);
+            _speaker.text = spoken.Speaker;
+            _line.text = spoken.Text;
             _line.maxVisibleCharacters = 0;
-            _length = line.Length;
+            _length = spoken.Text.Length;
             _visible = 0f;
             _hint.SetActive(false);
             gameObject.SetActive(_length > 0);
@@ -101,6 +105,7 @@ namespace ALS.UI
             var speaker = OverlayParts.Label(OverlayParts.Box(plate, "Text", Vector2.zero, Vector2.one), NameSize);
             speaker.text = SpeakerName;
             speaker.color = _frame;
+            _speaker = speaker;
         }
     }
 }

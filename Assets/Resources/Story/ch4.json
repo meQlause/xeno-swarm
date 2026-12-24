@@ -155,6 +155,20 @@
         "Lyra?"
       ],
       "_effect": 1
+    },
+    {
+      "_zone": "pickup:S4",
+      "_lines": [
+        "[LYRA] Hari ke-24. Gurun kaca ini memantulkan semuanya. Tadi aku menyapa bayanganku sendiri."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "pickup:S14",
+      "_lines": [
+        "[LYRA] Setiap malam aku mencari lampu kapalmu di langit. Padahal aku tahu rutemu tidak lewat sini."
+      ],
+      "_effect": 5
     }
   ]
 }

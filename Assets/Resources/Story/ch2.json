@@ -6,7 +6,7 @@
       "_worldX": 5,
       "_worldZ": 45,
       "_lines": [
-        "Suar itu makin kuat, asalnya dari utara.",
+        "Suar itu memantul di dinding ngarai. Kali ini asalnya dari utara.",
         "Anginnya kencang. Hampir terdengar seperti suara orang."
       ],
       "_effect": 1
@@ -28,7 +28,8 @@
       "_worldZ": 370,
       "_lines": [
         "Catatan drone ini bilang spesimen melucuti bangkai kapal. Logam, bahan bakar, apa pun di dalamnya.",
-        "Makhluk rakus. Kapalku tidak akan bertahan lama."
+        "Makhluk rakus. Kapalku tidak akan bertahan lama.",
+        "[LOG DRONE] Sinyal para kolonis tidak pernah berhenti. Ada sesuatu di bawah sana yang terus menjawab untuk mereka."
       ],
       "_effect": 2
     },
@@ -177,6 +178,20 @@
         "Lyra?"
       ],
       "_effect": 1
+    },
+    {
+      "_zone": "pickup:S1",
+      "_lines": [
+        "[LYRA] Hari ke-9. Angin di ngarai ini bisa menirukan suara orang. Timku tertawa. Aku tidak."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "pickup:S12",
+      "_lines": [
+        "[LYRA] Aku masih menyeduh dua cangkir kopi setiap pagi. Kebiasaan dari rumah."
+      ],
+      "_effect": 5
     }
   ]
 }

@@ -174,10 +174,17 @@
     {
       "_zone": "seen:Mimic",
       "_lines": [
-        "Dia menirukan bentuk barang di sini.",
+        "Yang ini meniru sosok orang. Di kubah, dia jadi Lyra.",
         "Jangan percaya apa pun."
       ],
       "_effect": 6
+    },
+    {
+      "_zone": "pickup:S2",
+      "_lines": [
+        "[LYRA] Kalau kamu mendengar ini, aku sudah dekat. Tunggu aku, Kai."
+      ],
+      "_effect": 5
     }
   ]
 }

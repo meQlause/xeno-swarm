@@ -6,6 +6,7 @@
       "_worldX": -4,
       "_worldZ": 6,
       "_lines": [
+        "Berapa lama aku pingsan? Jam di kokpit berhenti.",
         "Lambung bocor, komunikasi mati, navigasi hilang... monitor vitalku juga mati.",
         "Aku masih utuh. Kokpitnya macet, jadi aku keluar lewat palka kargo.",
         "Suar itu... Lyra, itu kamu?"
@@ -39,7 +40,7 @@
       "_worldX": 235,
       "_worldZ": -545,
       "_lines": [
-        "Sinyalnya makin kuat. Aku makin dekat."
+        "Sinyalnya datang dari segala arah. Ada yang memantulkannya."
       ],
       "_effect": 1
     },
@@ -89,6 +90,27 @@
         "Oke. Tembak dulu, tanya nanti."
       ],
       "_effect": 4
+    },
+    {
+      "_zone": "first:Ember",
+      "_lines": [
+        "Hangat... Lyra?"
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "pickup:memory_02",
+      "_lines": [
+        "[LYRA] Hari pertama di Veyra-9. Anginnya tidak pernah berhenti. Kamu pasti sudah mengeluh, Kai."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "pickup:memory_03",
+      "_lines": [
+        "[LYRA] Tanaman di sini menyala kalau disentuh. Yang paling keras kepala kuberi namamu."
+      ],
+      "_effect": 5
     }
   ]
 }

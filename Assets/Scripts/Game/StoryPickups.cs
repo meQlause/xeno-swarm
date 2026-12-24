@@ -9,6 +9,7 @@ namespace ALS.Game
     public class StoryPickups
     {
         private const string KeyPrefix = "pickup:";
+        private const string FirstEmber = "first:Ember";
         private readonly StoryDefinitions _defs;
         private readonly Wallet _wallet;
         private readonly IRandomSource _random;
@@ -47,20 +48,32 @@ namespace ALS.Game
             bosses.Died += (position, _) => _ember.Drop(position, _defs.Economy.BossEmberDrop);
         }
 
-        public void BindPlaced(PlacedPickup[] placed, StoryProgress progress, Transform player, StatModifiers stats)
+        public void BindPlaced(PlacedPickup[] placed, ChapterDirector chapter, Transform player, StatModifiers stats)
         {
+            _ember.Collected += (_, _) => chapter.Recall(FirstEmber);
             foreach (var pickup in placed)
             {
                 var key = KeyPrefix + pickup.PickupId;
-                if (progress.IsCompleted(key))
+                if (chapter.Progress.IsCompleted(key))
                 {
                     pickup.gameObject.SetActive(false);
                     continue;
                 }
 
                 pickup.Bind(_wallet, stats, player);
-                pickup.Collected += _ => progress.Complete(key);
+                pickup.Collected += found => Remember(chapter, key, found.Currency);
             }
+        }
+
+        private static void Remember(ChapterDirector chapter, string key, Currency currency)
+        {
+            if (currency == Currency.Ember)
+            {
+                chapter.Recall(FirstEmber);
+            }
+
+            chapter.Recall(key);
+            chapter.Progress.Complete(key);
         }
 
         private void DropScrap(Vector3 position)

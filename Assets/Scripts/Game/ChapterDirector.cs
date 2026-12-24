@@ -91,6 +91,8 @@ namespace ALS.Game
 
         public void Autosave() => _campaign?.Autosave();
 
+        public void Recall(string key) => _campaign.Recall(key);
+
         public void RespawnPlayer()
         {
             _spawner.ReleaseAll();

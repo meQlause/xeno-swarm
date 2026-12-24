@@ -37,7 +37,8 @@
       "_worldX": 460,
       "_worldZ": -320,
       "_lines": [
-        "Ada sosok di dalam kantong-kantong itu. Sarang ini menyimpan mereka."
+        "Ada sosok di dalam kantong-kantong itu. Sarang ini menyimpan mereka.",
+        "Itu lambang ekspedisi Lyra. Aku akan mengeluarkanmu."
       ],
       "_effect": 8
     },
@@ -152,6 +153,20 @@
         "Cangkangnya tebal. Peluru biasa mental."
       ],
       "_effect": 3
+    },
+    {
+      "_zone": "pickup:S5",
+      "_lines": [
+        "[LYRA] Hari ke-33. Kantong-kantong ini bukan telur. Sarang ini sedang menyimpan sesuatu."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "pickup:S18",
+      "_lines": [
+        "[LYRA] Kalau sarang ini bisa mengingat, apa ia juga bisa rindu?"
+      ],
+      "_effect": 5
     }
   ]
 }

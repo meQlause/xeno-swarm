@@ -142,7 +142,8 @@
       "_worldZ": 0,
       "_lines": [
         "Namaku... dari segala arah.",
-        "Dia sudah dekat. Atau tempat ini ingin aku berpikir begitu."
+        "Dia sudah dekat. Atau tempat ini ingin aku berpikir begitu.",
+        "Sarang itu menahannya. Dia memakai suaranya."
       ],
       "_effect": 8
     },
@@ -186,6 +187,20 @@
         "Jangan sampai meledak di dekatku."
       ],
       "_effect": 8
+    },
+    {
+      "_zone": "pickup:S13",
+      "_lines": [
+        "[LYRA] Hari ke-17. Jamur di rawa ini saling berkirim isyarat. Seluruh rawa seperti satu pikiran."
+      ],
+      "_effect": 5
+    },
+    {
+      "_zone": "pickup:S7",
+      "_lines": [
+        "[LYRA] Di sini aku bersenandung supaya tidak takut. Kamu tahu lagunya."
+      ],
+      "_effect": 5
     }
   ]
 }

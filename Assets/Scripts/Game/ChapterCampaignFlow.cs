@@ -103,9 +103,17 @@ namespace ALS.Game
             {
                 Leave(zone);
             }
-            else if (!_progress.IsCompleted(zone.ZoneId) && _cutscenes.TryNarrate(zone.ZoneId))
+            else
             {
-                _progress.Complete(zone.ZoneId);
+                Recall(zone.ZoneId);
+            }
+        }
+
+        public void Recall(string key)
+        {
+            if (!_progress.IsCompleted(key) && _cutscenes.TryNarrate(key))
+            {
+                _progress.Complete(key);
             }
         }
 

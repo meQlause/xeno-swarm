@@ -39,7 +39,7 @@ namespace ALS.Tests.PlayMode
             Assert.That(hud.enabled, Is.False);
             Assert.That(GameObject.Find("CutsceneShot").GetComponent<CinemachineCamera>(), Is.Not.Null);
             yield return WaitFor(() => Caption(view).Length > 0);
-            Assert.That(Caption(view), Does.StartWith("Lambung"));
+            Assert.That(Caption(view), Does.StartWith("Berapa lama"));
 
             yield return SkipNarration(view, player);
             Assert.That(hud.enabled, Is.True);
